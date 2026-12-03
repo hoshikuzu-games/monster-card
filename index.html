@@ -37,6 +37,41 @@ main{width:min(94vw,560px)}
 .card.reveal-ur{box-shadow:0 0 34px rgba(250,204,21,1)}
 #packMsg{min-height:24px;font-weight:800;color:#fde68a;text-align:center;margin-top:8px;font-size:15px}
 .soundbtn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-weight:700;cursor:pointer;font-size:13px}
+#packStage{position:relative;height:380px;display:flex;align-items:center;justify-content:center;overflow:visible;margin-top:6px}
+.pack{position:relative;width:218px;height:318px;border-radius:10px;cursor:pointer;user-select:none;touch-action:pan-y;animation:floaty 2.2s ease-in-out infinite;filter:drop-shadow(0 16px 28px rgba(0,0,0,.55));flex:none}
+.pack .foil{position:absolute;inset:0;border-radius:10px;background:linear-gradient(150deg,#312e81 0%,#6d28d9 30%,#db2777 55%,#f59e0b 80%,#312e81 100%);background-size:220% 220%;animation:foilshine 3.5s ease-in-out infinite alternate;overflow:hidden}
+@keyframes foilshine{from{background-position:0% 0%}to{background-position:100% 100%}}
+.pack .foil::after{content:"";position:absolute;top:-20%;left:-70%;width:45%;height:140%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(12deg);animation:sweep 2.8s ease-in-out infinite}
+@keyframes sweep{0%,55%{left:-70%}90%,100%{left:130%}}
+.pack .seal{position:absolute;top:0;left:0;right:0;height:26px;background:repeating-linear-gradient(90deg,#1e1b4b 0 10px,#312e81 10px 20px);clip-path:polygon(0 0,100% 0,100% 55%,96% 100%,92% 55%,88% 100%,84% 55%,80% 100%,76% 55%,72% 100%,68% 55%,64% 100%,60% 55%,56% 100%,52% 55%,48% 100%,44% 55%,40% 100%,36% 55%,32% 100%,28% 55%,24% 100%,20% 55%,16% 100%,12% 55%,8% 100%,4% 55%,0 100%);z-index:3;transform-origin:top center}
+.pack .sealB{top:auto;bottom:0;transform:scaleY(-1)}
+.pack .logo{position:absolute;top:44px;left:0;right:0;text-align:center;z-index:2}
+.pack .logo .t1{font-size:21px;font-weight:900;letter-spacing:.06em;color:#fff;text-shadow:0 2px 0 #7c2d12,0 0 16px rgba(250,204,21,.8)}
+.pack .logo .t2{font-size:11px;font-weight:800;letter-spacing:.34em;color:#fde68a;margin-top:2px}
+.pack .monster{position:absolute;top:96px;left:0;right:0;text-align:center;font-size:92px;z-index:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.pack .burstbg{position:absolute;top:78px;left:50%;transform:translateX(-50%);width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(253,224,71,.85) 0%,rgba(249,115,22,.45) 45%,transparent 70%);z-index:0}
+.pack .foot{position:absolute;bottom:34px;left:0;right:0;text-align:center;z-index:2;font-weight:900;font-size:13px;color:#fff}
+.pack .foot small{display:block;font-size:10.5px;color:#fde68a;letter-spacing:.18em;margin-top:3px}
+.pack.charging{animation:charge .12s linear infinite}
+.pack.torn .seal.top{animation:tearoff .6s ease-in both}
+@keyframes tearoff{to{transform:translate(70px,-46px) rotate(38deg);opacity:0}}
+.pack.torn .foil{animation:packfade .5s .25s ease both}
+@keyframes packfade{to{transform:scale(.85) translateY(26px);opacity:.25}}
+.pack .glowhole{position:absolute;top:8px;left:12%;right:12%;height:44px;border-radius:50%;background:radial-gradient(ellipse,#fff 0%,#fde68a 45%,transparent 75%);opacity:0;z-index:4}
+.pack.torn .glowhole{animation:glowhole .8s ease both}
+@keyframes glowhole{0%{opacity:0}30%{opacity:1}100%{opacity:.2}}
+#tearHint{text-align:center;font-size:12.5px;color:#a5b4fc;margin-top:2px}
+.fancards{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:5}
+.fancards.show{display:flex}
+.fcard{width:96px;height:136px;margin-left:-26px;position:relative;cursor:pointer;transform:rotate(var(--rot)) translateY(var(--ty));transition:transform .25s;perspective:600px;flex:none}
+.fcard:first-child{margin-left:0}
+.fcard:hover{transform:rotate(var(--rot)) translateY(calc(var(--ty) - 10px))}
+.fcard .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+.fcard.flipped .inner{transform:rotateY(180deg)}
+.fcard .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;text-align:center}
+.fcard .back{background:linear-gradient(150deg,#312e81,#6d28d9 55%,#db2777);border:2px solid #facc15;font-size:34px;color:#fde68a}
+.fcard .front{transform:rotateY(180deg)}
+.fcard .front .emoji{font-size:36px}.fcard .front .name{font-weight:800;font-size:11.5px}.fcard .front .meta{font-size:10px;color:#e0e7ff;line-height:1.45}.fcard .front .rar{font-size:10px;font-weight:800}
 .center{text-align:center;color:#dbeafe;font-size:13.5px;line-height:1.7}
 .cards{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
 .card{width:102px;border-radius:12px;padding:8px 6px 9px;text-align:center;position:relative;animation:flip .5s ease both;cursor:default}
@@ -91,10 +126,21 @@ main{width:min(94vw,560px)}
 <main>
   <!-- PACK -->
   <section id="panelPack" class="panel on">
-    <div class="packvisual" id="packVisual">🎁</div>
+    <div id="packStage">
+      <div class="pack" id="packVisual">
+        <div class="foil"></div><div class="burstbg"></div>
+        <div class="logo"><div class="t1">STAR<br>MONSTERS</div><div class="t2">カードパック</div></div>
+        <div class="monster">🐉</div>
+        <div class="foot">5枚入り<small>TRADING CARD PACK</small></div>
+        <div class="seal top"></div><div class="seal sealB"></div><div class="glowhole"></div>
+      </div>
+      <div class="fancards" id="fanCards"></div>
+    </div>
+    <div id="tearHint">👆 パックをタップ、または上の封を横にスワイプして破って開封！</div>
     <div id="packMsg"></div>
-    <p class="center">1パック5枚入り。キラキラ光ったらレアの合図！<br>URは超低確率の激レアです。バトルに勝つとパック券+1。</p>
+    <p class="center">破ったあとは、出てきたカードを1枚ずつタップしてめくってね。<br>URは超低確率の激レアです。バトルに勝つとパック券+1。</p>
     <button class="bigbtn" id="openBtn">パックを開封する</button>
+    <button class="subbtn" id="flipAllBtn" style="display:none;margin:0 auto">全部めくる</button>
     <div class="cards" id="packResult"></div>
   </section>
 
@@ -232,38 +278,77 @@ function rollCard(){
   const rar=rollRarity(); const pool=CARDS.filter(c=>c.rar===rar);
   return pool[Math.floor(Math.random()*pool.length)];
 }
-let opening=false;
-document.getElementById('openBtn').addEventListener('click',async()=>{
+let opening=false, flippedCount=0, currentDraw=[];
+async function openPack(){
   if(save.tickets<=0||opening)return;
   opening=true; save.tickets--; persist(); updateStatus();
   const btn=document.getElementById('openBtn'); btn.disabled=true;
   const pv=document.getElementById('packVisual'); const msg=document.getElementById('packMsg');
   const box=document.getElementById('packResult'); box.innerHTML='';
+  const fan=document.getElementById('fanCards'); fan.innerHTML=''; fan.classList.remove('show');
+  document.getElementById('flipAllBtn').style.display='none';
+  pv.classList.remove('torn'); pv.style.display='block';
   // 1) charge / shake
-  pv.textContent='🎁'; pv.style.opacity='1'; pv.classList.remove('burst'); pv.classList.add('charging');
-  msg.textContent='開封中…！'; tone(200,.4,'sawtooth',.06,0,420);
+  pv.classList.add('charging'); msg.textContent='封が震えてる…！'; tone(200,.45,'sawtooth',.06,0,430);
+  await wait(800);
+  // 2) tear the seal off
+  pv.classList.remove('charging'); pv.classList.add('torn'); sfx('tear'); noiseBurst(.45,.3); flashScreen(); sparkles(16);
+  msg.textContent='バリッ！封が破れた！';
+  if(navigator.vibrate)navigator.vibrate(60);
   await wait(750);
-  // 2) tear open
-  pv.classList.remove('charging'); pv.classList.add('burst'); sfx('tear'); flashScreen(); sparkles(14);
-  msg.textContent='バリッ！';
-  await wait(560); pv.textContent='✨';
-  // 3) reveal one by one
-  let bestRar='N'; const order={N:0,R:1,SR:2,UR:3};
+  pv.style.display='none';
+  // 3) cards slide out, face down, fanned
+  currentDraw=[]; flippedCount=0;
   for(let i=0;i<5;i++){
-    const c=rollCard(); if(order[c.rar]>order[bestRar])bestRar=c.rar;
-    const isNew=!save.own[c.id]; save.own[c.id]=(save.own[c.id]||0)+1;
+    const c=rollCard(); const isNew=!save.own[c.id]; save.own[c.id]=(save.own[c.id]||0)+1;
+    currentDraw.push({c,isNew});
+    const fc=document.createElement('div'); fc.className='fcard'; fc.dataset.idx=i;
+    fc.style.setProperty('--rot',((i-2)*9)+'deg'); fc.style.setProperty('--ty',(Math.abs(i-2)*7)+'px');
+    fc.innerHTML=`<div class="inner"><div class="face back">✦<div style="font-size:10px;letter-spacing:.2em;margin-top:4px">STAR<br>MONSTERS</div></div>`+
+      `<div class="face front r-${c.rar}" style="border-radius:10px"><div class="emoji">${c.emoji}</div><div class="name">${c.name}</div><div class="rar">${c.rar}・${RARNAME[c.rar]}</div><div class="meta">${c.type} HP${c.hp} 攻撃${c.atk}</div>${isNew?'<div style="background:#ef4444;border-radius:999px;font-size:9.5px;font-weight:800;padding:0 6px;margin-top:2px">NEW!</div>':''}</div></div>`;
+    fc.addEventListener('click',()=>flipCard(fc));
+    fan.appendChild(fc);
+  }
+  persist(); updateStatus();
+  fan.classList.add('show'); sfx('pop');
+  msg.textContent='カードが出てきた！タップしてめくろう👆';
+  document.getElementById('flipAllBtn').style.display='block';
+}
+function flipCard(fc){
+  if(fc.classList.contains('flipped'))return;
+  fc.classList.add('flipped');
+  const {c}=currentDraw[+fc.dataset.idx]; flippedCount++;
+  sfx('reveal',c.rar);
+  if(c.rar==='SR'||c.rar==='UR'){flashScreen(); sparkles(c.rar==='UR'?28:16); if(navigator.vibrate)navigator.vibrate([40,40,80]);
+    document.getElementById('packMsg').textContent=c.rar==='UR'?'🌈 ウルトラレア！！！':'✨ スーパーレア！';}
+  if(flippedCount>=5)finishOpening();
+}
+function finishOpening(){
+  const order={N:0,R:1,SR:2,UR:3}; let bestRar='N';
+  const box=document.getElementById('packResult'); box.innerHTML='';
+  for(const {c,isNew} of currentDraw){
+    if(order[c.rar]>order[bestRar])bestRar=c.rar;
     const d=document.createElement('div'); d.className='card r-'+c.rar+((c.rar==='SR')?' reveal-sr':'')+((c.rar==='UR')?' reveal-ur':'');
     d.innerHTML=cardHTML(c,(isNew?'<div class="newbadge">NEW!</div>':'')+`<div class="count">×${save.own[c.id]}</div>`);
-    box.appendChild(d); sfx('reveal',c.rar);
-    if(c.rar==='SR'||c.rar==='UR'){flashScreen(); sparkles(c.rar==='UR'?26:16); msg.textContent=c.rar==='UR'?'🌈 ウルトラレア！！！':'✨ スーパーレア！';}
-    else msg.textContent=(i+1)+'枚目…';
-    persist(); updateStatus();
-    await wait(c.rar==='UR'?900:(c.rar==='SR'?650:380));
+    box.appendChild(d);
   }
-  msg.textContent=bestRar==='UR'?'🌈 URゲット！おめでとう！！':bestRar==='SR'?'✨ SR入りパックだった！':bestRar==='R'?'レア入りパック！':'開封完了！';
-  pv.textContent='🎁'; pv.classList.remove('burst'); pv.style.opacity='1';
-  btn.disabled=save.tickets<=0; opening=false; updateStatus();
+  document.getElementById('packMsg').textContent=bestRar==='UR'?'🌈 URゲット！おめでとう！！':bestRar==='SR'?'✨ SR入りパックだった！':bestRar==='R'?'レア入りパック！':'開封完了！コレクションに追加したよ';
+  document.getElementById('flipAllBtn').style.display='none';
+  document.getElementById('fanCards').classList.remove('show');
+  const pv=document.getElementById('packVisual'); pv.classList.remove('torn'); pv.style.display='block';
+  opening=false; updateStatus();
+}
+document.getElementById('openBtn').addEventListener('click',openPack);
+document.getElementById('flipAllBtn').addEventListener('click',()=>{
+  document.querySelectorAll('.fcard:not(.flipped)').forEach((fc,i)=>setTimeout(()=>flipCard(fc),i*220));
 });
+// tap pack = open, swipe across the seal = open
+const packEl=document.getElementById('packVisual');
+packEl.addEventListener('click',()=>{ if(!opening&&save.tickets>0)openPack(); });
+let swipeX=null;
+packEl.addEventListener('pointerdown',e=>{swipeX=e.clientX;});
+packEl.addEventListener('pointermove',e=>{ if(swipeX!==null&&Math.abs(e.clientX-swipeX)>55){swipeX=null; if(!opening&&save.tickets>0)openPack();} });
+packEl.addEventListener('pointerup',()=>{swipeX=null;});
 // collection
 function renderCollection(){
   const g=document.getElementById('colGrid'); g.innerHTML='';
