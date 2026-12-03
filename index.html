@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>STAR MONSTERS - カードバトル＆パック開封</title>
+<meta name="description" content="パックを開封してモンスターカードを集め、ターン制バトルで戦うオリジナルカードゲーム。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#0b1026;color:#fff;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;min-height:100vh;padding:14px;display:flex;flex-direction:column;align-items:center}
+h1{font-size:26px;letter-spacing:.08em;text-align:center;background:linear-gradient(90deg,#ffe259,#ffa751,#ff6ec7,#7873f5,#4ade80,#ffe259);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.sub{color:#c7d2fe;font-size:12.5px;margin:5px 0 10px;text-align:center}
+.status{display:flex;gap:14px;font-weight:700;font-size:14px;margin-bottom:10px;flex-wrap:wrap;justify-content:center}
+.status span{color:#fde68a}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{background:rgba(255,255,255,.08);color:#e0e7ff;border:1px solid rgba(255,255,255,.2);padding:9px 18px;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer}
+.tabs button.on{background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff;border-color:transparent}
+main{width:min(94vw,560px)}
+.panel{display:none}.panel.on{display:block}
+.bigbtn{display:block;margin:14px auto;background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff;border:none;font-weight:800;font-size:17px;padding:13px 30px;border-radius:999px;cursor:pointer;box-shadow:0 6px 20px rgba(236,72,153,.4)}
+.bigbtn:disabled{opacity:.45;box-shadow:none}
+.bigbtn:active{transform:scale(.97)}
+.subbtn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);font-weight:700;padding:9px 18px;border-radius:999px;cursor:pointer}
+.packvisual{font-size:84px;text-align:center;margin:18px 0 4px;filter:drop-shadow(0 8px 24px rgba(245,158,11,.5))}
+.center{text-align:center;color:#dbeafe;font-size:13.5px;line-height:1.7}
+.cards{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.card{width:102px;border-radius:12px;padding:8px 6px 9px;text-align:center;position:relative;animation:flip .5s ease both;cursor:default}
+@keyframes flip{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:rotateY(0) scale(1);opacity:1}}
+.card .emoji{font-size:42px;line-height:1.15}
+.card .name{font-weight:800;font-size:12.5px;margin-top:2px}
+.card .meta{font-size:11px;color:#e0e7ff;margin-top:2px;line-height:1.5}
+.card .rar{font-size:11px;font-weight:800;letter-spacing:.05em}
+.r-N{background:linear-gradient(180deg,#334155,#1e293b)}
+.r-R{background:linear-gradient(180deg,#1d4ed8,#172554)}
+.r-SR{background:linear-gradient(180deg,#7c3aed,#3b0764)}
+.r-UR{background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6,#06b6d4);background-size:300% 300%;animation:shine 2.5s linear infinite;box-shadow:0 0 18px rgba(236,72,153,.7)}
+.r-UR .meta{color:#fff}
+.count{position:absolute;top:5px;right:7px;background:rgba(0,0,0,.55);border-radius:999px;font-size:11px;font-weight:800;padding:1px 7px}
+.newbadge{position:absolute;top:5px;left:7px;background:#ef4444;border-radius:999px;font-size:10px;font-weight:800;padding:1px 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:10px;margin-top:12px}
+.grid .card{width:auto}
+.pickable{cursor:pointer}.pickable:active{transform:scale(.96)}
+.pickable.sel{outline:3px solid #facc15}
+.vs{display:flex;gap:10px;align-items:stretch;justify-content:center;margin-top:8px}
+.fighter{flex:1;max-width:250px;background:rgba(255,255,255,.06);border-radius:14px;padding:12px;text-align:center}
+.fighter .emoji{font-size:56px}
+.fighter .name{font-weight:800;margin-top:2px}
+.hpbar{height:12px;background:rgba(255,255,255,.15);border-radius:999px;margin:8px 0 4px;overflow:hidden}
+.hpfill{height:100%;background:linear-gradient(90deg,#4ade80,#22c55e);border-radius:999px;transition:width .4s}
+.hpfill.low{background:linear-gradient(90deg,#f87171,#ef4444)}
+.hptext{font-size:12.5px;color:#dbeafe}
+.vsmid{align-self:center;font-weight:900;font-size:20px;color:#facc15}
+#log{background:rgba(0,0,0,.35);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.8;height:132px;overflow-y:auto;margin-top:12px;text-align:left;white-space:pre-wrap}
+.atkrow{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.shake{animation:shake .35s}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.note{font-size:12px;color:#a5b4fc;text-align:center;margin-top:16px;line-height:1.7}
+</style>
+</head>
+<body>
+<h1>✦ STAR MONSTERS ✦</h1>
+<p class="sub">パック開封 × コレクション × ターン制バトル（全18種・オリジナル）</p>
+<div class="status">
+  <div>所持カード <span id="stTotal">0</span>枚</div>
+  <div>図鑑 <span id="stKinds">0</span>/18</div>
+  <div>パック券 <span id="stTickets">1</span></div>
+  <div>勝利数 <span id="stWins">0</span></div>
+</div>
+<div class="tabs">
+  <button id="tabPack" class="on">🎁 パック</button>
+  <button id="tabCol">📚 コレクション</button>
+  <button id="tabBattle">⚔️ バトル</button>
+</div>
+
+<main>
+  <!-- PACK -->
+  <section id="panelPack" class="panel on">
+    <div class="packvisual">🎁</div>
+    <p class="center">1パック5枚入り。キラキラ光ったらレアの合図！<br>URは超低確率の激レアです。バトルに勝つとパック券+1。</p>
+    <button class="bigbtn" id="openBtn">パックを開封する</button>
+    <div class="cards" id="packResult"></div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section id="panelCol" class="panel">
+    <p class="center">集めたカードの一覧。持っていないカードは ？？？ で表示されます。<br>バトルで使いたいカードは、バトル画面で選んでください。</p>
+    <div class="grid" id="colGrid"></div>
+  </section>
+
+  <!-- BATTLE -->
+  <section id="panelBattle" class="panel">
+    <p class="center" id="battleHint">まず自分のモンスターを1体選んでください（所持カードから選べます）。</p>
+    <div class="cards" id="myPick"></div>
+    <div class="vs">
+      <div class="fighter" id="myFighter" style="display:none">
+        <div class="emoji" id="myEmoji"></div><div class="name" id="myName"></div>
+        <div class="hpbar"><div class="hpfill" id="myHpFill" style="width:100%"></div></div>
+        <div class="hptext" id="myHpText"></div>
+      </div>
+      <div class="vsmid" id="vsMid" style="display:none">VS</div>
+      <div class="fighter" id="foeFighter" style="display:none">
+        <div class="emoji" id="foeEmoji"></div><div class="name" id="foeName"></div>
+        <div class="hpbar"><div class="hpfill" id="foeHpFill" style="width:100%"></div></div>
+        <div class="hptext" id="foeHpText"></div>
+      </div>
+    </div>
+    <div class="atkrow" id="atkRow" style="display:none">
+      <button class="bigbtn" id="atkBtn" style="margin:0">⚔️ こうげき</button>
+      <button class="subbtn" id="spBtn">✨ 必殺技（あと3ターン）</button>
+    </div>
+    <button class="bigbtn" id="startBattleBtn" style="display:none">バトル開始！</button>
+    <div id="log" style="display:none"></div>
+  </section>
+  <p class="note">属性相性：🔥＞🌿＞💧＞🔥　✨は全属性に強く、🌑は✨に強い<br>データはこのブラウザに自動保存されます。</p>
+</main>
+
+<script>
+const CARDS=[
+ {id:1,name:"ホシリス",emoji:"🐿️",type:"🌿",hp:70,atk:14,rar:"N"},
+ {id:2,name:"ヒノコグマ",emoji:"🐻",type:"🔥",hp:78,atk:16,rar:"N"},
+ {id:3,name:"ミズペン",emoji:"🐧",type:"💧",hp:74,atk:15,rar:"N"},
+ {id:4,name:"ツキウサ",emoji:"🐰",type:"✨",hp:68,atk:16,rar:"N"},
+ {id:5,name:"イワガメ",emoji:"🐢",type:"🌿",hp:95,atk:11,rar:"N"},
+ {id:6,name:"カゼトリ",emoji:"🦅",type:"💧",hp:66,atk:18,rar:"N"},
+ {id:7,name:"ヨルネコ",emoji:"🐈‍⬛",type:"🌑",hp:72,atk:17,rar:"N"},
+ {id:8,name:"サンダーパンダ",emoji:"🐼",type:"✨",hp:80,atk:17,rar:"R"},
+ {id:9,name:"マグマゴーレム",emoji:"🗿",type:"🔥",hp:110,atk:18,rar:"R"},
+ {id:10,name:"クラゲホシ",emoji:"🪼",type:"💧",hp:85,atk:20,rar:"R"},
+ {id:11,name:"モリドラコ",emoji:"🦎",type:"🌿",hp:92,atk:21,rar:"R"},
+ {id:12,name:"シャドウウルフ",emoji:"🐺",type:"🌑",hp:88,atk:22,rar:"R"},
+ {id:13,name:"エンジェルコアラ",emoji:"🐨",type:"✨",hp:100,atk:23,rar:"SR"},
+ {id:14,name:"フレイムドラゴン",emoji:"🐉",type:"🔥",hp:115,atk:27,rar:"SR"},
+ {id:15,name:"ウミリュウ",emoji:"🐲",type:"💧",hp:118,atk:26,rar:"SR"},
+ {id:16,name:"ダークフェニックス",emoji:"🐦‍⬛",type:"🌑",hp:112,atk:28,rar:"SR"},
+ {id:17,name:"セイウンテンシ",emoji:"🦄",type:"✨",hp:125,atk:31,rar:"UR"},
+ {id:18,name:"コスモキング",emoji:"🦁",type:"🔥",hp:135,atk:33,rar:"UR"},
+];
+const RARNAME={N:"ノーマル",R:"レア",SR:"スーパーレア",UR:"ウルトラレア✨"};
+const ADV={"🔥":["🌿"],"🌿":["💧"],"💧":["🔥"],"✨":["🔥","🌿","💧"],"🌑":["✨"]};
+let save=JSON.parse(localStorage.getItem('starMonsters')||'null')||{own:{},tickets:1,wins:0,seen:{}};
+if(Object.keys(save.own).length===0){ // starter: give 3 cards first time
+  save.own={2:1,3:1,1:1};
+}
+function persist(){localStorage.setItem('starMonsters',JSON.stringify(save));}
+function byId(id){return CARDS.find(c=>c.id===id);}
+function totalCards(){return Object.values(save.own).reduce((a,b)=>a+b,0);}
+function updateStatus(){
+  document.getElementById('stTotal').textContent=totalCards();
+  document.getElementById('stKinds').textContent=Object.keys(save.own).length;
+  document.getElementById('stTickets').textContent=save.tickets;
+  document.getElementById('stWins').textContent=save.wins;
+  document.getElementById('openBtn').disabled=save.tickets<=0;
+  document.getElementById('openBtn').textContent=save.tickets>0?`パックを開封する（券×${save.tickets}）`:"パック券がない…バトルで勝とう！";
+}
+// tabs
+const tabs={tabPack:'panelPack',tabCol:'panelCol',tabBattle:'panelBattle'};
+for(const t in tabs){document.getElementById(t).addEventListener('click',()=>{
+  for(const k in tabs){document.getElementById(k).classList.toggle('on',k===t);document.getElementById(tabs[k]).classList.toggle('on',k===t);}
+  if(t==='tabCol')renderCollection(); if(t==='tabBattle')renderPick();
+});}
+// card html
+function cardHTML(c,extra=''){
+  return `<div class="emoji">${c.emoji}</div><div class="name">${c.name}</div>`+
+  `<div class="rar">${c.rar}・${RARNAME[c.rar]}</div>`+
+  `<div class="meta">${c.type} HP${c.hp} 攻撃${c.atk}</div>`+extra;
+}
+// pack
+function rollRarity(){
+  const r=Math.random()*100;
+  if(r<2)return "UR"; if(r<12)return "SR"; if(r<38)return "R"; return "N";
+}
+function rollCard(){
+  const rar=rollRarity(); const pool=CARDS.filter(c=>c.rar===rar);
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+document.getElementById('openBtn').addEventListener('click',()=>{
+  if(save.tickets<=0)return;
+  save.tickets--; const box=document.getElementById('packResult'); box.innerHTML='';
+  const drawn=[];
+  for(let i=0;i<5;i++){
+    const c=rollCard(); drawn.push(c);
+    const isNew=!save.own[c.id]; save.own[c.id]=(save.own[c.id]||0)+1;
+    const d=document.createElement('div'); d.className='card r-'+c.rar; d.style.animationDelay=(i*0.18)+'s';
+    d.innerHTML=cardHTML(c,(isNew?'<div class="newbadge">NEW!</div>':'')+`<div class="count">×${save.own[c.id]}</div>`);
+    box.appendChild(d);
+  }
+  persist(); updateStatus();
+});
+// collection
+function renderCollection(){
+  const g=document.getElementById('colGrid'); g.innerHTML='';
+  for(const c of CARDS){
+    const n=save.own[c.id]||0; const d=document.createElement('div');
+    if(n>0){d.className='card r-'+c.rar; d.innerHTML=cardHTML(c)+`<div class="count">×${n}</div>`;}
+    else{d.className='card r-N'; d.innerHTML=`<div class="emoji">❓</div><div class="name">？？？</div><div class="rar">${c.rar}・${RARNAME[c.rar]}</div><div class="meta">未入手</div>`;}
+    g.appendChild(d);
+  }
+}
+// battle
+let myPickId=null, battle=null;
+function renderPick(){
+  const box=document.getElementById('myPick'); box.innerHTML='';
+  if(battle)return;
+  for(const idStr of Object.keys(save.own)){
+    const c=byId(+idStr); const d=document.createElement('div');
+    d.className='card r-'+c.rar+' pickable'+(myPickId===c.id?' sel':''); d.innerHTML=cardHTML(c);
+    d.addEventListener('click',()=>{myPickId=c.id; renderPick(); document.getElementById('startBattleBtn').style.display='block'; document.getElementById('battleHint').textContent=c.name+' を選んだよ。バトル開始を押してね！';});
+    box.appendChild(d);
+  }
+}
+function mult(att,def){return (ADV[att]||[]).includes(def)?1.4:1;}
+function dmgCalc(att,def,power){const base=att.atk*power; const m=mult(att.type,def.type); return Math.max(1,Math.round(base*m*(0.9+Math.random()*0.25)));}
+function logAdd(t){const el=document.getElementById('log'); el.style.display='block'; el.textContent+=t+'\n'; el.scrollTop=el.scrollHeight;}
+function showFighter(prefix,c,hp){document.getElementById(prefix+'Fighter').style.display='block';document.getElementById(prefix+'Emoji').textContent=c.emoji;document.getElementById(prefix+'Name').textContent=c.name+' '+c.type;updHp(prefix,c,hp);}
+function updHp(prefix,c,hp){const pct=Math.max(0,hp/c.hp*100);const f=document.getElementById(prefix+'HpFill');f.style.width=pct+'%';f.classList.toggle('low',pct<=30);document.getElementById(prefix+'HpText').textContent=`HP ${Math.max(0,hp)} / ${c.hp}`;}
+document.getElementById('startBattleBtn').addEventListener('click',()=>{
+  if(!myPickId)return;
+  const me={...byId(myPickId)}; const foePool=CARDS.filter(c=>c.rar===me.rar||Math.random()<0.5);
+  const foe={...foePool[Math.floor(Math.random()*foePool.length)]};
+  battle={me,foe,myHp:me.hp,foeHp:foe.hp,turn:1,spCharge:0,over:false};
+  document.getElementById('myPick').innerHTML=''; document.getElementById('startBattleBtn').style.display='none';
+  document.getElementById('vsMid').style.display='block';
+  document.getElementById('log').textContent=''; document.getElementById('atkRow').style.display='flex';
+  showFighter('my',me,me.hp); showFighter('foe',foe,foe.hp);
+  logAdd(`⚔️ バトル開始！ ${me.name} VS ${foe.name}`);
+  updSp();
+});
+function updSp(){document.getElementById('spBtn').textContent=battle&&battle.spCharge>=2?`✨ 必殺技（使用可能！）`:`✨ 必殺技（あと${battle?2-battle.spCharge:3}回攻撃で解放）`; document.getElementById('spBtn').disabled=!battle||battle.spCharge<2;}
+function foeTurn(){
+  if(!battle||battle.over)return;
+  const d=dmgCalc(battle.foe,battle.me,1); battle.myHp-=d;
+  const eff=mult(battle.foe.type,battle.me.type)>1?' 効果はばつぐん！':'';
+  logAdd(`相手の ${battle.foe.name} のこうげき！ ${d}ダメージ${eff}`);
+  updHp('my',battle.me,battle.myHp);
+  const f=document.getElementById('myFighter'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+  if(battle.myHp<=0){battle.over=true; logAdd('💀 自分のモンスターが倒れた…負け。パックで強いカードを狙おう！'); document.getElementById('atkRow').style.display='none'; endCleanup();}
+}
+function checkWin(){
+  if(battle.foeHp<=0){battle.over=true; save.wins++; save.tickets++; persist(); updateStatus();
+    logAdd(`🎉 勝利！ パック券を1枚ゲット（合計${save.tickets}枚）`);
+    document.getElementById('atkRow').style.display='none'; endCleanup(); return true;}
+  return false;
+}
+function endCleanup(){const b=battle; setTimeout(()=>{battle=null; document.getElementById('battleHint').textContent='もう一戦する？モンスターを選んでね。'; renderPick();},600);}
+document.getElementById('atkBtn').addEventListener('click',()=>{
+  if(!battle||battle.over)return;
+  const d=dmgCalc(battle.me,battle.foe,1); battle.foeHp-=d; battle.spCharge=Math.min(2,battle.spCharge+1);
+  const eff=mult(battle.me.type,battle.foe.type)>1?' 効果はばつぐん！':'';
+  logAdd(`▶ ${battle.me.name} のこうげき！ ${d}ダメージ${eff}`);
+  updHp('foe',battle.foe,battle.foeHp); updSp();
+  const f=document.getElementById('foeFighter'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+  if(!checkWin()) setTimeout(foeTurn,550);
+});
+document.getElementById('spBtn').addEventListener('click',()=>{
+  if(!battle||battle.over||battle.spCharge<2)return;
+  const d=dmgCalc(battle.me,battle.foe,2.1); battle.foeHp-=d; battle.spCharge=0;
+  logAdd(`✨ ${battle.me.name} の必殺技！！ ${d}ダメージ！`);
+  updHp('foe',battle.foe,battle.foeHp); updSp();
+  if(!checkWin()) setTimeout(foeTurn,550);
+});
+persist(); updateStatus();
+</script>
+</body>
+</html>
