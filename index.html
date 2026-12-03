@@ -22,7 +22,21 @@ main{width:min(94vw,560px)}
 .bigbtn:disabled{opacity:.45;box-shadow:none}
 .bigbtn:active{transform:scale(.97)}
 .subbtn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);font-weight:700;padding:9px 18px;border-radius:999px;cursor:pointer}
-.packvisual{font-size:84px;text-align:center;margin:18px 0 4px;filter:drop-shadow(0 8px 24px rgba(245,158,11,.5))}
+.packvisual{font-size:84px;text-align:center;margin:18px 0 4px;filter:drop-shadow(0 8px 24px rgba(245,158,11,.5));animation:floaty 2.2s ease-in-out infinite;transition:transform .3s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.packvisual.charging{animation:charge .12s linear infinite}
+@keyframes charge{0%{transform:translateX(-4px) rotate(-3deg) scale(1.03)}50%{transform:translateX(4px) rotate(3deg) scale(1.07)}100%{transform:translateX(-4px) rotate(-3deg) scale(1.03)}}
+.packvisual.burst{animation:burst .55s ease both}
+@keyframes burst{0%{transform:scale(1)}35%{transform:scale(1.45) rotate(6deg)}100%{transform:scale(.2);opacity:0}}
+#flash{position:fixed;inset:0;background:radial-gradient(circle,#fff 0%,#fde68a 35%,transparent 75%);opacity:0;pointer-events:none;z-index:50}
+#flash.go{animation:flashgo .7s ease both}
+@keyframes flashgo{0%{opacity:0}15%{opacity:.95}100%{opacity:0}}
+.sparkle{position:fixed;font-size:20px;pointer-events:none;z-index:51;animation:sparkfly .9s ease-out both}
+@keyframes sparkfly{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.card.reveal-sr{box-shadow:0 0 22px rgba(167,139,250,.9)}
+.card.reveal-ur{box-shadow:0 0 34px rgba(250,204,21,1)}
+#packMsg{min-height:24px;font-weight:800;color:#fde68a;text-align:center;margin-top:8px;font-size:15px}
+.soundbtn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-weight:700;cursor:pointer;font-size:13px}
 .center{text-align:center;color:#dbeafe;font-size:13.5px;line-height:1.7}
 .cards{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
 .card{width:102px;border-radius:12px;padding:8px 6px 9px;text-align:center;position:relative;animation:flip .5s ease both;cursor:default}
@@ -65,7 +79,9 @@ main{width:min(94vw,560px)}
   <div>図鑑 <span id="stKinds">0</span>/18</div>
   <div>パック券 <span id="stTickets">1</span></div>
   <div>勝利数 <span id="stWins">0</span></div>
+  <button class="soundbtn" id="soundBtn">🔊 音 ON</button>
 </div>
+<div id="flash"></div>
 <div class="tabs">
   <button id="tabPack" class="on">🎁 パック</button>
   <button id="tabCol">📚 コレクション</button>
@@ -75,7 +91,8 @@ main{width:min(94vw,560px)}
 <main>
   <!-- PACK -->
   <section id="panelPack" class="panel on">
-    <div class="packvisual">🎁</div>
+    <div class="packvisual" id="packVisual">🎁</div>
+    <div id="packMsg"></div>
     <p class="center">1パック5枚入り。キラキラ光ったらレアの合図！<br>URは超低確率の激レアです。バトルに勝つとパック券+1。</p>
     <button class="bigbtn" id="openBtn">パックを開封する</button>
     <div class="cards" id="packResult"></div>
@@ -142,6 +159,48 @@ if(Object.keys(save.own).length===0){ // starter: give 3 cards first time
   save.own={2:1,3:1,1:1};
 }
 function persist(){localStorage.setItem('starMonsters',JSON.stringify(save));}
+// ---- Sound (WebAudio, no external files) ----
+let audioCtx=null, soundOn=localStorage.getItem('starMonstersSound')!=='off';
+const soundBtn=document.getElementById('soundBtn');
+function updSoundBtn(){soundBtn.textContent=soundOn?'🔊 音 ON':'🔇 音 OFF';}
+soundBtn.addEventListener('click',()=>{soundOn=!soundOn;localStorage.setItem('starMonstersSound',soundOn?'on':'off');updSoundBtn(); if(soundOn)sfx('pop');});
+updSoundBtn();
+function ac(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended')audioCtx.resume(); return audioCtx;}
+function tone(freq,dur,type='sine',vol=.16,when=0,slideTo=null){
+  if(!soundOn)return; try{const c=ac(),t=c.currentTime+when;const o=c.createOscillator(),g=c.createGain();
+  o.type=type;o.frequency.setValueAtTime(freq,t); if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t+dur+.02);}catch(e){}
+}
+function noiseBurst(dur=.25,vol=.2){
+  if(!soundOn)return; try{const c=ac(),len=c.sampleRate*dur,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+  const src=c.createBufferSource();src.buffer=buf;const g=c.createGain();g.gain.value=vol;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=900;
+  src.connect(f).connect(g).connect(c.destination); src.start();}catch(e){}
+}
+function sfx(kind,rar){
+  if(kind==='tear'){noiseBurst(.3,.25); tone(180,.25,'sawtooth',.08,0,60);}
+  else if(kind==='pop'){tone(520,.09,'triangle',.15); tone(780,.1,'triangle',.12,.05);}
+  else if(kind==='reveal'){
+    if(rar==='UR'){[523,659,784,1046,784,1046,1318].forEach((f,i)=>tone(f,.22,'triangle',.18,i*.09)); noiseBurst(.5,.08);}
+    else if(rar==='SR'){[523,659,784,1046].forEach((f,i)=>tone(f,.18,'triangle',.16,i*.08));}
+    else if(rar==='R'){[440,554,659].forEach((f,i)=>tone(f,.14,'triangle',.14,i*.06));}
+    else tone(392,.1,'triangle',.12);
+  }
+  else if(kind==='hit'){noiseBurst(.12,.18); tone(140,.15,'square',.12,0,70);}
+  else if(kind==='special'){[300,450,600,900].forEach((f,i)=>tone(f,.16,'sawtooth',.1,i*.05)); noiseBurst(.3,.15);}
+  else if(kind==='win'){[523,659,784,1046].forEach((f,i)=>tone(f,.25,'triangle',.16,i*.11));}
+  else if(kind==='lose'){[400,350,300,220].forEach((f,i)=>tone(f,.25,'sine',.14,i*.12));}
+}
+function flashScreen(){const f=document.getElementById('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');}
+function sparkles(n=16){
+  const em=['✨','⭐','💫','🌟'];
+  for(let i=0;i<n;i++){const s=document.createElement('div'); s.className='sparkle'; s.textContent=em[Math.floor(Math.random()*em.length)];
+    s.style.left=(45+Math.random()*10)+'vw'; s.style.top=(35+Math.random()*10)+'vh';
+    s.style.setProperty('--dx',(Math.random()*260-130)+'px'); s.style.setProperty('--dy',(Math.random()*260-130)+'px');
+    document.body.appendChild(s); setTimeout(()=>s.remove(),950);}
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function byId(id){return CARDS.find(c=>c.id===id);}
 function totalCards(){return Object.values(save.own).reduce((a,b)=>a+b,0);}
 function updateStatus(){
@@ -149,7 +208,7 @@ function updateStatus(){
   document.getElementById('stKinds').textContent=Object.keys(save.own).length;
   document.getElementById('stTickets').textContent=save.tickets;
   document.getElementById('stWins').textContent=save.wins;
-  document.getElementById('openBtn').disabled=save.tickets<=0;
+  document.getElementById('openBtn').disabled=save.tickets<=0||(typeof opening!=='undefined'&&opening);
   document.getElementById('openBtn').textContent=save.tickets>0?`パックを開封する（券×${save.tickets}）`:"パック券がない…バトルで勝とう！";
 }
 // tabs
@@ -173,18 +232,37 @@ function rollCard(){
   const rar=rollRarity(); const pool=CARDS.filter(c=>c.rar===rar);
   return pool[Math.floor(Math.random()*pool.length)];
 }
-document.getElementById('openBtn').addEventListener('click',()=>{
-  if(save.tickets<=0)return;
-  save.tickets--; const box=document.getElementById('packResult'); box.innerHTML='';
-  const drawn=[];
+let opening=false;
+document.getElementById('openBtn').addEventListener('click',async()=>{
+  if(save.tickets<=0||opening)return;
+  opening=true; save.tickets--; persist(); updateStatus();
+  const btn=document.getElementById('openBtn'); btn.disabled=true;
+  const pv=document.getElementById('packVisual'); const msg=document.getElementById('packMsg');
+  const box=document.getElementById('packResult'); box.innerHTML='';
+  // 1) charge / shake
+  pv.textContent='🎁'; pv.style.opacity='1'; pv.classList.remove('burst'); pv.classList.add('charging');
+  msg.textContent='開封中…！'; tone(200,.4,'sawtooth',.06,0,420);
+  await wait(750);
+  // 2) tear open
+  pv.classList.remove('charging'); pv.classList.add('burst'); sfx('tear'); flashScreen(); sparkles(14);
+  msg.textContent='バリッ！';
+  await wait(560); pv.textContent='✨';
+  // 3) reveal one by one
+  let bestRar='N'; const order={N:0,R:1,SR:2,UR:3};
   for(let i=0;i<5;i++){
-    const c=rollCard(); drawn.push(c);
+    const c=rollCard(); if(order[c.rar]>order[bestRar])bestRar=c.rar;
     const isNew=!save.own[c.id]; save.own[c.id]=(save.own[c.id]||0)+1;
-    const d=document.createElement('div'); d.className='card r-'+c.rar; d.style.animationDelay=(i*0.18)+'s';
+    const d=document.createElement('div'); d.className='card r-'+c.rar+((c.rar==='SR')?' reveal-sr':'')+((c.rar==='UR')?' reveal-ur':'');
     d.innerHTML=cardHTML(c,(isNew?'<div class="newbadge">NEW!</div>':'')+`<div class="count">×${save.own[c.id]}</div>`);
-    box.appendChild(d);
+    box.appendChild(d); sfx('reveal',c.rar);
+    if(c.rar==='SR'||c.rar==='UR'){flashScreen(); sparkles(c.rar==='UR'?26:16); msg.textContent=c.rar==='UR'?'🌈 ウルトラレア！！！':'✨ スーパーレア！';}
+    else msg.textContent=(i+1)+'枚目…';
+    persist(); updateStatus();
+    await wait(c.rar==='UR'?900:(c.rar==='SR'?650:380));
   }
-  persist(); updateStatus();
+  msg.textContent=bestRar==='UR'?'🌈 URゲット！おめでとう！！':bestRar==='SR'?'✨ SR入りパックだった！':bestRar==='R'?'レア入りパック！':'開封完了！';
+  pv.textContent='🎁'; pv.classList.remove('burst'); pv.style.opacity='1';
+  btn.disabled=save.tickets<=0; opening=false; updateStatus();
 });
 // collection
 function renderCollection(){
@@ -228,15 +306,15 @@ document.getElementById('startBattleBtn').addEventListener('click',()=>{
 function updSp(){document.getElementById('spBtn').textContent=battle&&battle.spCharge>=2?`✨ 必殺技（使用可能！）`:`✨ 必殺技（あと${battle?2-battle.spCharge:3}回攻撃で解放）`; document.getElementById('spBtn').disabled=!battle||battle.spCharge<2;}
 function foeTurn(){
   if(!battle||battle.over)return;
-  const d=dmgCalc(battle.foe,battle.me,1); battle.myHp-=d;
+  const d=dmgCalc(battle.foe,battle.me,1); battle.myHp-=d; sfx('hit');
   const eff=mult(battle.foe.type,battle.me.type)>1?' 効果はばつぐん！':'';
   logAdd(`相手の ${battle.foe.name} のこうげき！ ${d}ダメージ${eff}`);
   updHp('my',battle.me,battle.myHp);
   const f=document.getElementById('myFighter'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
-  if(battle.myHp<=0){battle.over=true; logAdd('💀 自分のモンスターが倒れた…負け。パックで強いカードを狙おう！'); document.getElementById('atkRow').style.display='none'; endCleanup();}
+  if(battle.myHp<=0){battle.over=true; sfx('lose'); logAdd('💀 自分のモンスターが倒れた…負け。パックで強いカードを狙おう！'); document.getElementById('atkRow').style.display='none'; endCleanup();}
 }
 function checkWin(){
-  if(battle.foeHp<=0){battle.over=true; save.wins++; save.tickets++; persist(); updateStatus();
+  if(battle.foeHp<=0){battle.over=true; sfx('win'); save.wins++; save.tickets++; persist(); updateStatus();
     logAdd(`🎉 勝利！ パック券を1枚ゲット（合計${save.tickets}枚）`);
     document.getElementById('atkRow').style.display='none'; endCleanup(); return true;}
   return false;
@@ -244,7 +322,7 @@ function checkWin(){
 function endCleanup(){const b=battle; setTimeout(()=>{battle=null; document.getElementById('battleHint').textContent='もう一戦する？モンスターを選んでね。'; renderPick();},600);}
 document.getElementById('atkBtn').addEventListener('click',()=>{
   if(!battle||battle.over)return;
-  const d=dmgCalc(battle.me,battle.foe,1); battle.foeHp-=d; battle.spCharge=Math.min(2,battle.spCharge+1);
+  const d=dmgCalc(battle.me,battle.foe,1); battle.foeHp-=d; battle.spCharge=Math.min(2,battle.spCharge+1); sfx('hit');
   const eff=mult(battle.me.type,battle.foe.type)>1?' 効果はばつぐん！':'';
   logAdd(`▶ ${battle.me.name} のこうげき！ ${d}ダメージ${eff}`);
   updHp('foe',battle.foe,battle.foeHp); updSp();
@@ -253,7 +331,7 @@ document.getElementById('atkBtn').addEventListener('click',()=>{
 });
 document.getElementById('spBtn').addEventListener('click',()=>{
   if(!battle||battle.over||battle.spCharge<2)return;
-  const d=dmgCalc(battle.me,battle.foe,2.1); battle.foeHp-=d; battle.spCharge=0;
+  const d=dmgCalc(battle.me,battle.foe,2.1); battle.foeHp-=d; battle.spCharge=0; sfx('special'); flashScreen();
   logAdd(`✨ ${battle.me.name} の必殺技！！ ${d}ダメージ！`);
   updHp('foe',battle.foe,battle.foeHp); updSp();
   if(!checkWin()) setTimeout(foeTurn,550);
