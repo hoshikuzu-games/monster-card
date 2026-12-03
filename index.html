@@ -2,23 +2,43 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ほしくず召喚録</title>
 <style>
-body{font-family:sans-serif;background:#14122b;color:#f4f1ff;max-width:440px;margin:auto;padding:16px;text-align:center}
-button{font-size:1.05rem;padding:11px 18px;margin:4px;border:0;border-radius:999px;background:#7c5cff;color:#fff}
+*{box-sizing:border-box}
+body{font-family:sans-serif;background:radial-gradient(circle at 50% 30%,#302a68,#0d0b1f 70%) fixed;color:#fff;max-width:440px;margin:auto;padding:16px;text-align:center;overflow-x:hidden}
+button{font:inherit;color:#fff;border:0;cursor:pointer}
+.btn{padding:11px 20px;border-radius:999px;background:#7c5cff;margin:6px}
+h1{font-size:1.4rem;margin:4px}
+#picks{display:flex;justify-content:center;gap:10px;margin:10px}
+#picks button{width:34px;height:50px;border-radius:4px;border:2px solid transparent}
+#picks button.on{border-color:#fff;transform:translateY(-4px)}
+#pack{position:relative;width:230px;height:400px;margin:16px auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;filter:drop-shadow(0 16px 18px #0009)}
+.layer{position:absolute;inset:0;background:
+ repeating-linear-gradient(90deg,#fff5 0 2px,#0003 2px 5px) top/100% 30px no-repeat,
+ repeating-linear-gradient(90deg,#fff5 0 2px,#0003 2px 5px) bottom/100% 30px no-repeat,
+ linear-gradient(90deg,#0007,#fff6 9%,transparent 22%,transparent 72%,#fff5 90%,#0007),
+ linear-gradient(115deg,transparent 30%,#fff7 var(--sh,44%),transparent calc(var(--sh,44%) + 14%)),
+ var(--foil)}
+#logo{position:absolute;top:130px;width:100%;font-weight:900;font-size:1.5rem;text-shadow:0 2px 6px #000a;pointer-events:none}
+#logo i{display:block;font-size:5rem;font-style:normal}
+#guide{position:absolute;top:56px;left:8px;right:8px;border-top:2px dashed #fffc;pointer-events:none}
+#guide span{position:absolute;top:-13px;left:0;font-size:1.2rem;animation:go 1.3s infinite}
+@keyframes go{to{left:90%;opacity:0}}
+#glow{position:absolute;top:52px;left:0;height:6px;width:0;background:#fff;box-shadow:0 0 18px 6px #ffe9a0;pointer-events:none}
+.bit{position:fixed;width:7px;height:11px;pointer-events:none;z-index:9}
+.c{border:3px solid var(--k);border-radius:12px;padding:8px 4px;background:linear-gradient(160deg,#37316b,#17142f);font-size:.8rem}
+.c i{display:block;font-size:2.2rem;font-style:normal}.c b{color:var(--k)}
+#big{display:block;width:230px;height:340px;margin:20px auto;font-size:1.4rem;box-shadow:0 0 24px var(--k)}
+#big i{font-size:7rem;margin:30px 0}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.c{border:3px solid var(--k);border-radius:12px;padding:8px 4px;background:#221f45;color:#fff;font:inherit;font-size:.8rem;margin:0}
-.c i{display:block;font-size:2.2rem;font-style:normal}.c b{color:var(--k)}.c.sel{background:#4a3f8f}
-#msg{min-height:3em;white-space:pre-line}
-#pack{position:relative;width:180px;height:260px;border-radius:10px;background:linear-gradient(135deg,#3b2a8c,#7c5cff 45%,#ffc53d 55%,#3b2a8c);font-weight:bold;border-top:10px dashed #ddd;border-bottom:10px dashed #ddd}
-#pack span{display:block;font-size:4rem}#pack small{display:block;margin-top:12px}
-.back{border-color:#7c5cff;background:linear-gradient(135deg,#3b2a8c,#7c5cff);font-size:2rem;min-height:110px}
+[hidden]{display:none!important}
 </style></head><body>
 <h1>ほしくず召喚録</h1>
-<p>石 <b id="gem"></b>　勝利 <b id="win"></b></p>
-<button id="buy">パックを買う（5枚・50石）</button>
-<div id="stage" hidden><button id="pack"><span>✦</span>ほしくずパック<small>タップで開封</small></button></div>
-<div id="new" class="grid"></div><div id="msg">パックを開けてカードを集め、図鑑のカードを選んで戦おう</div>
+<p id="msg"></p>
+<div id="shop"><div id="picks"></div>
+<div id="pack"></div>
+<button class="btn" id="auto">ボタンで開ける</button></div>
+<div id="show" hidden></div>
+<div id="result" hidden><div id="new" class="grid"></div><button class="btn" id="again">もう1パック</button></div>
 <h2>図鑑 <span id="num"></span></h2><div id="book" class="grid"></div>
-<button id="reset">最初から</button>
 <script>
 const $=id=>document.getElementById(id);
 const R={N:['#9aa0b5',60],R:['#4cb3ff',27],SR:['#c77dff',10],SSR:['#ffc53d',3]};
@@ -27,44 +47,67 @@ const C=[['こけ丸','🍄','N',12],['ぬま坊','🐸','N',14],['まめ火','�
 ['氷柱ウサギ','🐇','R',22],['錆びた番兵','🛡️','R',25],['潮騒クラゲ','🪼','R',23],
 ['月読みフクロウ','🦉','SR',34],['雷鳴の鍛冶師','⚒️','SR',37],
 ['星喰いクジラ','🐋','SSR',50],['暁の庭師','🌻','SSR',48]];
-const fresh=()=>({gem:100,win:0,own:{}});
-let s=fresh(),sel=null,armed=false;
-try{s=JSON.parse(localStorage.getItem('hoshi'))||s}catch{}
+let own={};
+try{own=JSON.parse(localStorage.getItem('hoshi'))?.own||{}}catch{}
+const FOIL=['linear-gradient(160deg,#1b1760,#5b46d9,#14104a)','linear-gradient(160deg,#08653a,#27c271,#075231)','linear-gradient(160deg,#a96a05,#ffcf4a,#9b5d00)','linear-gradient(160deg,#a81868,#ff6fbb,#8d1258)','linear-gradient(160deg,#8e98b8,#e8ecff,#b9a8d8,#7d89a8)'];
+let foil=0,p=0,start=null,state='ready',got=[],at=0,ac=null,last=0;
 const rnd=n=>Math.floor(Math.random()*n);
 function draw(){let x=Math.random()*100,r='N';for(const k in R){if(x<R[k][1]){r=k;break}x-=R[k][1]}
- const p=C.map((c,i)=>i).filter(i=>C[i][2]===r);return p[rnd(p.length)]}
-const power=i=>C[i][3]+((s.own[i]||1)-1)*3;
-function card(i,tag='div'){const [n,e,r]=C[i],d=document.createElement(tag);d.className='c';d.style.setProperty('--k',R[r][0]);
- d.innerHTML=`<b>${r}</b><i>${e}</i>${n}<br>力${power(i)}　×${s.own[i]}`;return d}
-function save(){try{localStorage.setItem('hoshi',JSON.stringify(s))}catch{}}
-function ui(){$('gem').textContent=s.gem;$('win').textContent=s.win;$('buy').disabled=busy||s.gem<50;$('reset').disabled=busy;$('book').hidden=busy;$('num').hidden=busy}
-function show(){save();
- ui();
- const ids=Object.keys(s.own).map(Number);$('num').textContent=ids.length+'/'+C.length;
- $('book').replaceChildren(...ids.map(i=>{const d=card(i,'button');if(i===sel)d.classList.add('sel');d.onclick=()=>{sel=i;show()};return d}));
- if(sel!==null){const b=document.createElement('button');b.textContent='このカードで戦う';b.onclick=fight;b.style.gridColumn='1/-1';$('book').prepend(b)}}
-let busy=false;
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-// 購入した時点で中身を確定して保存する（途中で閉じても失わない）
-let got=[];
-function buy(){if(busy||s.gem<50)return;busy=true;s.gem-=50;got=Array.from({length:5},draw);got.forEach(i=>s.own[i]=(s.own[i]||0)+1);
- sel=null;$('new').replaceChildren();$('stage').hidden=false;$('pack').disabled=false;$('msg').textContent='パックをタップして開封！';save();ui()}
-async function open(){$('pack').disabled=true;
- await $('pack').animate([{transform:'rotate(-5deg)'},{transform:'rotate(5deg)'},{transform:'rotate(-8deg)'},{transform:'rotate(8deg)'},{transform:'none'}],500).finished;
- await $('pack').animate([{transform:'none',opacity:1},{transform:'scale(1.4) translateY(-30px)',opacity:0}],300).finished;
- $('stage').hidden=true;let left=got.length;
- $('msg').textContent='カードをタップしてめくろう';
- $('new').replaceChildren(...got.map(i=>{const d=document.createElement('button');d.className='c back';d.textContent='✦';
-  d.onclick=async()=>{d.onclick=null;await d.animate([{transform:'none'},{transform:'rotateY(90deg)'}],180).finished;
-   const f=card(i);d.className='c';d.style.setProperty('--k',R[C[i][2]][0]);d.innerHTML=f.innerHTML;
-   const big=C[i][2]==='SR'||C[i][2]==='SSR';
-   d.animate([{transform:'rotateY(90deg)'},{transform:big?'scale(1.2)':'none',boxShadow:big?'0 0 30px '+R[C[i][2]][0]:'none'},{transform:'none'}],big?700:200);
-   if(--left===0){await wait(300);busy=false;$('msg').textContent='開封完了！';show()}};
-  return d}))}
-function fight(){const e=draw(),a=power(sel)+rnd(21),b=C[e][3]+rnd(21),w=a>=b,g=w?15:5;s.gem+=g;if(w)s.win++;
- $('msg').textContent=`${C[sel][0]} ${a} 対 ${C[e][0]} ${b}\n${w?'勝ち！':'負け…'} 石+${g}`;$('new').replaceChildren();show();scrollTo({top:0,behavior:'smooth'})}
-$('buy').onclick=buy;$('pack').onclick=open;
-$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='もう一度押すと消去';return}
- s=fresh();sel=null;armed=false;$('reset').textContent='最初から';$('new').replaceChildren();show()};
-show();
+ const q=C.map((c,i)=>i).filter(i=>C[i][2]===r);return q[rnd(q.length)]}
+function card(i){const [n,e,r]=C[i],d=document.createElement('div');d.className='c';d.style.setProperty('--k',R[r][0]);
+ d.innerHTML=`<b>${r}</b><i>${e}</i>${n}<br>力${C[i][3]+((own[i]||1)-1)*3}　×${own[i]||1}`;return d}
+function book(){const ids=Object.keys(own).map(Number);$('num').textContent=ids.length+'/'+C.length;$('book').replaceChildren(...ids.map(card))}
+// ちぎれ目のギザギザ（上下の切れ端で同じ線を使う）
+const W=230,H=400,Y=56;
+const edge=Array.from({length:24},(_,i)=>[i*10,Y+(i%2?4:-3)+rnd(5)-2]);
+const zig=(y,d)=>Array.from({length:24},(_,i)=>[i*10,y+(i%2?d:0)]);
+const poly=pts=>'polygon('+pts.map(([x,y])=>x+'px '+y+'px').join(',')+')';
+let body,rest,torn;
+function build(){p=0;state='ready';
+ const layer=()=>{const d=document.createElement('div');d.className='layer';return d};
+ body=layer();rest=layer();torn=layer();
+ body.style.clipPath=poly([...edge,...zig(H,-7).reverse()]);
+ rest.style.clipPath=torn.style.clipPath=poly([...zig(0,7),...edge.slice().reverse()]);
+ const extra=document.createElement('div');extra.innerHTML='<div id="logo"><i>🌠</i>ほしくずパック<br><small>5枚入り</small></div><div id="guide"><span>👉</span></div><div id="glow"></div>';
+ $('pack').replaceChildren(body,rest,torn,...extra.children);$('pack').style.setProperty('--foil',FOIL[foil]);
+ tear(0);$('shop').hidden=false;$('show').hidden=$('result').hidden=true;$('msg').textContent='上の点線を左から右へなぞって、ちぎれ！'}
+// 切れ端を「ちぎれた側」と「残り」に分けて、ちぎれた側をめくり上げる
+function tear(v){p=v;const x=v*W;
+ const part=(a,b)=>poly([[a,0],...zig(0,7).filter(q=>q[0]>a&&q[0]<b),[b,0],[b,Y],...edge.filter(q=>q[0]>a&&q[0]<b).reverse(),[a,Y]]);
+ torn.style.clipPath=part(0,x);rest.style.clipPath=part(x,W);
+ torn.style.transformOrigin=x+'px '+Y+'px';torn.style.transform=`translateY(${-v*10}px) rotate(${v*16}deg)`;
+ $('glow').style.width=x+'px';$('glow').hidden=!v;$('guide').hidden=v>0}
+function crackle(){const now=Date.now();if(now-last<45)return;last=now;
+ try{navigator.vibrate?.(12);ac??=new AudioContext();ac.resume();
+ const b=ac.createBuffer(1,ac.sampleRate*.07,ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)*(Math.random()>.5?.5:.1);
+ const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start()}catch{}}
+function bits(x,y,n,spread){for(let k=0;k<n;k++){const d=document.createElement('div');d.className='bit';
+ d.style.cssText=`left:${x}px;top:${y}px;background:${['#fff','#ffe27a','#c9bfff'][rnd(3)]}`;document.body.append(d);
+ d.animate([{transform:'none',opacity:1},{transform:`translate(${rnd(spread)-spread/2}px,${rnd(spread)-spread/3}px) rotate(${rnd(720)}deg)`,opacity:0}],600+rnd(400)).onfinish=()=>d.remove()}}
+function move(v){if(v<=p)return;tear(v);crackle();const r=$('pack').getBoundingClientRect();bits(r.left+v*W,r.top+Y,3,110);if(v>=.92)burst()}
+async function burst(){if(state!=='ready')return;state='open';start=null;tear(1);
+ // 中身はここで確定して保存
+ got=Array.from({length:5},draw);got.forEach(i=>own[i]=(own[i]||0)+1);try{localStorage.setItem('hoshi',JSON.stringify({own}))}catch{}
+ $('book').replaceChildren();$('num').textContent='';
+ const r=$('pack').getBoundingClientRect();bits(r.left+W/2,r.top+Y,60,360);
+ torn.animate([{transform:torn.style.transform,opacity:1},{transform:'translate(220px,-220px) rotate(220deg)',opacity:0}],{duration:600,fill:'forwards'});
+ await body.animate([{transform:'none'},{transform:'scale(1.08) rotate(-3deg)'},{transform:'scale(1.04) rotate(3deg)'},{transform:'none'}],450).finished;
+ await $('pack').animate([{transform:'none',opacity:1},{transform:'translateY(260px)',opacity:0}],{duration:450,easing:'ease-in'}).finished;
+ $('shop').hidden=true;$('show').hidden=false;at=0;next()}
+function next(){if(at>=got.length){$('show').hidden=true;$('result').hidden=false;$('new').replaceChildren(...got.map(card));$('msg').textContent='開封完了！';book();return}
+ const i=got[at++],d=card(i);d.id='big';$('show').replaceChildren(d);$('msg').textContent=at+' / 5　タップで次へ';
+ const big=C[i][2]==='SR'||C[i][2]==='SSR';
+ d.animate([{transform:'translateY(120px) scale(.6) rotateY(180deg)',opacity:0},{transform:big?'scale(1.12)':'none',opacity:1},{transform:'none'}],big?800:350);
+ if(big){const r=d.getBoundingClientRect();bits(r.left+115,r.top+170,70,420)}
+ d.onclick=next}
+$('pack').onpointerdown=e=>{if(state!=='ready')return;const r=$('pack').getBoundingClientRect();
+ if(e.clientY-r.top>120||e.clientX-r.left>W*(p+.3))return;start=true;$('pack').setPointerCapture(e.pointerId)};
+$('pack').onpointermove=e=>{if(!start)return;const x=(e.clientX-$('pack').getBoundingClientRect().left)/W;move(Math.min(1,Math.min(x,p+.25)))};
+$('pack').onpointerup=$('pack').onpointercancel=()=>start=null;
+$('auto').onclick=()=>{if(state!=='ready'||start)return;const t=setInterval(()=>{if(state!=='ready')return clearInterval(t);move(Math.min(1,p+.06))},35)};
+$('again').onclick=()=>{build();book()};
+FOIL.forEach((f,n)=>{const b=document.createElement('button');b.style.background=f;b.ariaLabel='パックの色'+(n+1);if(!n)b.className='on';
+ b.onclick=()=>{if(state!=='ready'||p>0)return;foil=n;[...$('picks').children].forEach((c,m)=>c.className=m===n?'on':'');$('pack').style.setProperty('--foil',f)};$('picks').append(b)});
+build();book();
 </script></body></html>
