@@ -205,7 +205,7 @@ html{overflow-x:hidden}
 .echip{display:inline-block;font-style:normal;font-weight:900;font-size:.68rem;line-height:1.5;padding:0 7px;border-radius:99px;color:#fff;background:color-mix(in srgb,var(--e) 45%,#0b0920);border:1px solid var(--e);white-space:nowrap}
 .bfoe{margin:12px 0 8px;padding:10px;border-radius:14px;border:2px solid var(--n);background:linear-gradient(120deg,color-mix(in srgb,var(--n) 30%,#151236),#0d0b24)}
 .bfoe .who{display:flex;gap:10px;align-items:center;text-align:left}.bfoe .who>span{font-size:2rem}.bfoe small{display:block;font-size:.7rem;opacity:.85}.bfoe .party{display:flex;gap:6px;margin-top:8px}.bfoe .party>span{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;border-radius:9px;background:#0008;border:1px solid var(--k)}.bfoe .party b{color:var(--k)}
-.bslots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#battle .bslot{min-width:0;height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#fff;border:2px dashed #ffffff55;border-radius:12px;background:#ffffff0d;padding:4px}
+.bslots{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}#battle .bslot{min-width:0;height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#fff;border:2px dashed #ffffff55;border-radius:12px;background:#ffffff0d;padding:4px}
 #battle .bslot.on{border-style:solid;border-color:#ffe27a;background:#2a2160}.bslot span{font-size:.62rem;opacity:.8}.bslot b{font-size:1.5rem;opacity:.5}.bslot .th{width:44px;height:62px}.bslot small{max-width:100%;font-size:.6rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bfilter{display:flex;gap:5px;margin:8px 0 0}#battle .bfilter button{flex:1;padding:7px 0;border-radius:99px;border:1px solid #fff4;background:#ffffff12;color:#fff;font-weight:bold}#battle .bfilter button.on{background:#7b5cff;border-color:#fff}
 #battle .bdeck .c{position:relative;font-size:.7rem}#battle .bdeck .c.picked::before{content:attr(data-n);position:absolute;left:-7px;top:-9px;z-index:5;width:24px;height:24px;border-radius:50%;background:#ffe27a;color:#251a00;font-weight:900;display:grid;place-items:center;font-size:.85rem}
@@ -451,7 +451,7 @@ html.lite #pack.idle{animation:none}
 .vsh.me{bottom:0;background:linear-gradient(340deg,#2f7dff,#0b2a8a 60%,#04102f);clip-path:polygon(0 24%,100% 0,100% 100%,0 100%);--x:100%}
 @keyframes vsin{from{translate:var(--x) 0}}
 .vsi{font-size:5.5rem;line-height:1.1;filter:drop-shadow(0 6px 10px #000a)}
-.vscs{display:flex;gap:8px}.vsc{display:block;width:84px;height:122px;border-radius:10px;overflow:hidden;border:3px solid var(--k);background:#0b0920;box-shadow:0 0 16px var(--k);animation:vsc .4s calc(.5s + var(--d)*.12s) cubic-bezier(.2,1.6,.4,1) both}
+.vscs{display:flex;gap:8px}.vsc{display:block;flex:0 1 66px;min-width:0;height:100px;border-radius:10px;overflow:hidden;border:3px solid var(--k);background:#0b0920;box-shadow:0 0 16px var(--k);animation:vsc .4s calc(.5s + var(--d)*.12s) cubic-bezier(.2,1.6,.4,1) both}
 .vsc img,.vsc svg{width:100%;height:100%;object-fit:cover;object-position:50% 18%}.vsc img.mid{object-position:50% 50%}
 @keyframes vsc{from{opacity:0;scale:2;translate:0 40px}}
 .vsm{position:absolute;left:0;right:0;top:50%;translate:0 -50%;font-size:6.5rem;font-weight:900;font-style:italic;color:#fff;-webkit-text-stroke:3px #2a1200;paint-order:stroke fill;text-shadow:0 0 30px #ffb800,0 7px 0 #b86a00;animation:vsm .5s .3s cubic-bezier(.3,1.5,.5,1) both}
@@ -614,6 +614,10 @@ html.locked :is(#packsel,#hubbtn){visibility:hidden}
 .achcat{margin:16px 0 4px;text-align:left;color:#ffe27a;border-bottom:1px solid #ffffff33}.achcat small{opacity:.8}
 #achtodo{display:block;width:100%;margin:6px 0}
 html.lite #floaty,html.fighting #floaty{display:none}
+#battle .bslots .bslot{padding:3px 1px}
+.bfoe .party{gap:4px}.bfoe .party>span{min-width:0}.bfoe .party .echip{padding:0 3px;font-size:.58rem}
+.tteam{gap:4px}.tteam>span{padding:3px}.tteam .th{height:56px}
+.bpanel.list.squad{grid-template-columns:1fr 1fr}#battle .squad .cmd.row{gap:4px;padding-left:5px;padding-right:5px;min-width:0}.squad .cmd .ri small{font-size:.55rem;white-space:nowrap}.squad .cmd em{font-size:.58rem}
 </style></head><body>
 <a id="share" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">𝕏で共有</a><button id="mute">🔊</button><div id="flash"></div>
 <div id="boot" style="position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#17142f;color:#fff;font-family:sans-serif"><b style="font-size:1.5rem">ほしくず召喚録</b><span id="bootmsg" style="line-height:1.8;overflow-wrap:anywhere">読み込み中…<br><small>絵と音が多いので、少し時間がかかります</small></span></div>
@@ -2368,7 +2372,8 @@ function chooseLook(g,k,name,cost,need){if(ripping&&state!=='done')return;
  stats.look={...stats.look,[g]:k};saveStats();applyLook();if(state==='ready'&&p===0)build();showModes();showLooks();$('lookmsg').textContent=name+'に変更しました';achievements();if(g==='space')previewSpace(k)}
 function showSkip(){$('skip').textContent='⏩ 演出スキップ：'+(stats.skip?'ON':'OFF');$('skip').classList.toggle('on',!!stats.skip)}
 $('skip').onclick=()=>{if(ripping)return;stats.skip=!stats.skip;saveStats();showSkip();if(state==='ready'&&p===0)build()};
-// ── NPCバトル：集めたカード3枚のチームでコマンドバトル ──
+// ── NPCバトル：集めたカード5枚のチームでコマンドバトル ──
+const TEAM=5,SLOTN=['先頭','2番手','3番手','4番手','5番手'];
 const NPCS=[
  {id:'popo',icon:'🐣',name:'見習い召喚士ポポ',lv:'初級',say:'お、お手やわらかにお願いします！',pool:['N'],bonus:-2,ai:0,hint:.85,win:15,first:50},
  {id:'marda',icon:'⚔️',name:'傭兵団長マルダ',lv:'中級',say:'腕試しといこうじゃないか。',pool:['R','SR'],bonus:0,ai:1,hint:.7,win:40,first:100},
@@ -2569,7 +2574,7 @@ function movesOf(i){const e=elemOf(i);
  const s={fire:{n:'ほのおまとい',kind:'atkup',d:'こうげきが上がる'},water:{n:'いやしの雫',kind:'heal',d:'HPを4割回復'},wood:{n:'やどりぎ',kind:'seed',d:'3ターンHPを吸い取る'},light:{n:'聖なる盾',kind:'guard',pri:3,d:'このターンの被害を大きく減らす'},dark:{n:'のろい',kind:'atkdown',d:'相手のこうげきを下げる'}}[e];
  return[{n:a[0],e,pow:1,acc:96,pp:99,max:99,d:'安定した属性技'},{n:a[1],e,pow:1.6,acc:78,pp:3,max:3,big:1,...a[2],d:a[3]},{n:'瞬撃',e:null,pow:.6,acc:100,pp:8,max:8,pri:1,d:'必ず先に攻撃できる'},{...s,e,pp:3,max:3}]}
 function fighterOf(i,pw){const s=bStats(i,pw);return{i,pw,e:elemOf(i),...s,max:s.hp,moves:movesOf(i),atkS:0,defS:0,burn:0,seed:0,stun:false,guard:false,guarded:false}}
-function bPickFoes(n){if(n.foes)return n.foes;if(n.boss||n.el)return npcTeam(n);const pool=C.map((c,i)=>i).filter(i=>n.pool.includes(C[i][2])),foes=[];while(foes.length<3){const i=pool[rnd(pool.length)];if(!foes.includes(i))foes.push(i)}return foes}
+function bPickFoes(n){if(n.foes)return n.foes;if(n.boss||n.el)return npcTeam(n);const pool=C.map((c,i)=>i).filter(i=>n.pool.includes(C[i][2])),foes=[];while(foes.length<TEAM){const i=pool[rnd(pool.length)];if(!foes.includes(i))foes.push(i)}return foes}
 // ══ NPC戦の拡張：新しい召喚士・ボス・難易度・セリフ・ストーリー・勝ち抜きタワー（記録はこの端末だけ。オンラインのデータは変えない） ══
 const line=(start,ko,mid,special,last,win,lose,phase)=>({start,ko,mid,special,last,win,lose,phase});
 const NPC_LINES={
@@ -2596,18 +2601,18 @@ const withDiff=n=>{const k=DIFFS[stats.diff]?stats.diff:0,d=DIFFS[k];return{...n
 // 属性とレア度を指定してカードを選ぶ（足りなければ属性を問わず補う）
 function pickCards(pool,el,count_,skip=[]){const all_=C.map((c,i)=>i).filter(i=>pool.includes(C[i][2])&&!skip.includes(i)),q=all_.filter(i=>!el||elemOf(i)===el),out=[];
  while(out.length<count_){let src=q.filter(i=>!out.includes(i));if(!src.length)src=all_.filter(i=>!out.includes(i));out.push(src[rnd(src.length)])}return out}
-function npcTeam(n){if(!n.boss)return pickCards(n.pool,n.el,3);const b=pickCards(n.boss.pool,n.el,1);return[...pickCards(n.pool,n.el,2,b),b[0]]}
+function npcTeam(n){if(!n.boss)return pickCards(n.pool,n.el,TEAM);const b=pickCards(n.boss.pool,n.el,1);return[...pickCards(n.pool,n.el,TEAM-1,b),b[0]]}
 // ── 召喚バトルのメニュー ──
 const modeBtn=(icon,name,sub,fn,color)=>{const b=bbtn(`<span class="mi_">${icon}</span><b>${name}</b><small>${sub}</small>`,fn,'bmode');b.style.setProperty('--n',color);return b};
 function npcButton(n,stars,kinds){const w=stats.battle||{},done=w.first?.[n.id],locked=n.need&&(stats.story||0)<n.need,d=withDiff(n);
  const b=bbtn(locked?`<span class="bico">❔</span><span class="binfo"><b>？？？</b><small>ストーリーを全部クリアすると現れる</small></span><span class="go">🔒</span>`:`<span class="bico">${n.icon}</span><span class="binfo"><i class="stars">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</i><b>${n.name}</b><small>${d.lv}／${n.boss?'第2形態あり':n.pool.join('・')}</small><small class="win">勝利 +${d.win}pt${done?'':'　初回 +'+n.first+'pt'}</small></span>${done?'<span class="stamp">撃破</span>':'<span class="go">▶</span>'}`,()=>bDeck(withDiff(n)),'npc'+(n.boss?' boss':''));
- b.style.setProperty('--n',n.color||NPCC[n.id]);b.disabled=kinds<3||!!locked;return b}
-function bMenu(){netLeave();bt=null;const w=stats.battle||{},kinds=Object.keys(own).filter(i=>C[i]).length,total=(w.w||0)+(w.l||0),no=kinds<3;
+ b.style.setProperty('--n',n.color||NPCC[n.id]);b.disabled=kinds<TEAM||!!locked;return b}
+function bMenu(){netLeave();bt=null;const w=stats.battle||{},kinds=Object.keys(own).filter(i=>C[i]).length,total=(w.w||0)+(w.l||0),no=kinds<TEAM;
  const story=modeBtn('📖','ストーリー',`${stats.story||0}/${STAGES.length} クリア`,()=>bStory(),'#4aa8ff'),tower=modeBtn('🗼','勝ち抜きタワー',`最高 ${stats.tower?.best||0}階${stats.tower?.run?'・挑戦中':''}`,()=>bTower(),'#ff7a4d');story.disabled=tower.disabled=no;
  const modes=el('div','bmodes');modes.append(story,tower);
  const diff=el('div','bdiff','<span>難易度</span>');diff.append(...DIFFS.map((d,k)=>{const b=bbtn(d.n,()=>{stats.diff=k;saveStats();const y=scrollY;bMenu();scrollTo(0,y)},'mode'+((stats.diff||0)===k?' on':''));return b}),el('small','',(stats.diff||0)?`相手が強くなり、勝利ptが${DIFFS[stats.diff].mul}倍`:'下の対戦とボス戦の強さを変えられます'));
- bShow(el('div','bhero',`<b>召喚バトル</b><small>3体のチームで戦うコマンドバトル</small><div><span><em>${w.w||0}</em>勝</span><span><em>${w.l||0}</em>敗</span><span><em>${total?Math.round((w.w||0)/total*100):0}</em>%</span></div>`),
-  netRow(),no&&el('p','bwarn',`バトルにはカードが3種類必要です（今 ${kinds}種類）。ガチャで集めよう！`),modes,diff,
+ bShow(el('div','bhero',`<b>召喚バトル</b><small>5体のチームで戦うコマンドバトル</small><div><span><em>${w.w||0}</em>勝</span><span><em>${w.l||0}</em>敗</span><span><em>${total?Math.round((w.w||0)/total*100):0}</em>%</span></div>`),
+  netRow(),no&&el('p','bwarn',`バトルにはカードが5種類必要です（今 ${kinds}種類）。ガチャで集めよう！`),modes,diff,
   el('h3','bhead','召喚士と対戦'),...[...NPCS,...NPCS2].map((n,k)=>npcButton(n,[1,2,3,4,3,3,3,4,4,4][k],kinds)),
   el('h3','bhead','ボス戦'),...BOSSES.map((n,k)=>npcButton(n,k<2?4:5,kinds)),
   el('div','bchart',`<b>属性の相性</b><p>${echip('fire')}▶${echip('wood')}▶${echip('water')}▶${echip('fire')}</p><p>${echip('light')}⇄${echip('dark')}</p><small>有利な相手には1.6倍。HPを全部けずられたら次のカードが出ます。技を当てたり受けたりすると必殺ゲージがたまります。力は図鑑の合成で上がります。</small>`))}
@@ -2682,7 +2687,7 @@ const CHAPTERS=[
   ['境界を砕く者',60,['SSR','UR'],null,5,4,[[60,'小さき召喚士よ。汝の星も、記憶も、すべて喰らおう。'],[23,'相棒、びびってんじゃないだろうな！'],[ME,'まさか。'],[YUME,'みんなの星の力を、カードに込めて！！']],[[60,'光が……あふれていく……。境界が、閉じる……。'],[57,'よくここまで来ましたね。星々は、いま夜空へ還ります。'],[YUME,'見て！ 星が戻ってくる！'],[23,'やったな、相棒。……でも、次の勝負は負けないからな。'],[NA,'おしまい。── バトル画面の「ボス戦」に、裏ボスが現れた。']],{pool:['XR'],hp:2.1,atk:1.15,phase:'境界崩壊',sig:{n:'次元断ち',pow:2.4,drain:.35,burn:.5}}]]}];
 const STAGES=CHAPTERS.flatMap((ch,c)=>ch.stages.map((s,k)=>({ch,c,k,s})));
 // 相手チーム: 役のカードを必ず入れる（普通の敵は先頭、ボスは大将）
-function storyTeam(face,pool,elk,boss){const o=pickCards(pool,elk,2,[face]);return boss?[o[0],o[1],face]:[face,o[0],o[1]]}
+function storyTeam(face,pool,elk,boss){const o=pickCards(pool,elk,TEAM-1,[face]);return boss?[...o,face]:[face,...o]}
 function storyNpc(idx){const {ch,c,k,s}=STAGES[idx],[name,face,pool,elk,bonus,ai,before,after_,boss]=s,done=(stats.story||0)>idx,win=20+idx*6,first=(60+idx*20)*(boss?3:1),dk=idx===14;
  return{mode:'story',id:'st'+idx,stage:idx,face,icon:faceImg(face),name:(dk?'影に操られた':'')+C[face][0],lv:ch.t.split(' ')[0]+'-'+(k+1)+(boss?' ボス':''),pool,el:elk||undefined,bonus,ai,potion:boss?1:basePot(ai),hint:.65,win,first,color:ch.color,boss,foes:storyTeam(face,pool,elk,boss),say:before.filter(x=>x[0]===face).pop()?.[1]||'いくよ。',
   lines:line(boss?'覚悟はいい？':'いくよ！','やるね！','どうだ！',boss?'受けてみなさい！':'これで決める！','まだ終わらない！','…参った！','出直しておいで。','まだ……終われない！'),
@@ -2698,6 +2703,8 @@ function bStory(){netLeave();bt=null;const cleared=stats.story||0,out=[el('div',
 // ── 勝ち抜きタワー ──
 const TBUFF={heal:['💚','全員のHPを40%回復','倒れた仲間には効かない'],revive:['💫','仲間を1体復活','HP50%で戻る'],atk:['⚔️','こうげき +12%','この挑戦中ずっと'],hp:['❤️','最大HP +12%','この挑戦中ずっと'],spd:['👟','すばやさ +15%','この挑戦中ずっと'],item:['🎒','道具の補充','きずぐすり+2・ちからの実+1'],gauge:['💥','必殺ゲージ満タン','次の戦いの開始時']};
 const tw=()=>stats.tower||={best:0,run:null};
+function towerGrow(){const run=tw().run;if(!run||run.team.length>=TEAM)return;const add=Object.keys(own).map(Number).filter(i=>C[i]&&!run.team.includes(i)).sort((a,b)=>cpow(b)-cpow(a)).slice(0,TEAM-run.team.length);
+ if(run.team.length+add.length<TEAM)tw().run=null;else{run.team.push(...add);run.hp.push(...add.map(()=>1));run.foes=null}saveStats()}
 const TFOES=[['🗿','塔の番兵'],['🎭','星の傀儡'],['🧙','迷いの召喚士'],['🥷','鏡の剣士'],['👻','さまよう影'],['🤖','古代の機兵']];
 function towerNpc(fl){const isBoss=fl%5===0,pool=fl<=3?['N','R']:fl<=6?['R','SR']:fl<=10?['SR','SSR']:fl<=20?['SSR','UR']:['UR','XR'],bonus=Math.round(-7+fl*1.5),ai=Math.min(4,Math.floor(fl/3)),B=BOSSES[(fl/5-1)%BOSSES.length|0],[ic,nm]=TFOES[(fl*5+1)%TFOES.length],win=(20+fl*6)*(isBoss?3:1);
  const base=isBoss?{...B,pool,boss:{...B.boss,pool,hp:1.6+Math.min(.9,fl*.02)}}:{icon:ic,name:nm,pool,color:'#ff9a5a',lines:line('ここは通さん。','ぐっ…','甘い！','全力だ！','まだだ！','上へ行け…。','塔に散れ。')};
@@ -2705,8 +2712,8 @@ function towerNpc(fl){const isBoss=fl%5===0,pool=fl<=3?['N','R']:fl<=6?['R','SR'
   isFirst:()=>false,back:()=>bTower(),setup:towerSetup,onEnd:towerEnd}}
 function towerSetup(b){const run=tw().run;b.team.me.forEach((f,k)=>{f.max=Math.round(f.max*run.buff.hp);f.atk*=run.buff.atk;f.spd*=run.buff.spd;f.hp=run.hp[k]>0?Math.max(1,Math.round(f.max*run.hp[k])):0;if(!f.hp)f.dead=true});
  b.items.me={...run.items};b.paid={...run.paid};for(const k in b.paid){const lack=b.paid[k]-(stats.bag?.[k]||0);if(lack>0){b.paid[k]-=lack;b.items.me[k]=Math.max(0,b.items.me[k]-lack)}}if(run.gauge){b.gauge.me=100;run.gauge=0}b.at.me=Math.max(0,b.team.me.findIndex(f=>f.hp>0))}
-function towerFight(){const run=tw().run;if(!run)return bTower();const n=towerNpc(run.floor);if(!run.foes?.every(i=>C[i]))run.foes=npcTeam(n);saveStats();bStart(n,run.team.slice(),run.foes.slice())}
-function towerBegin(){const n=towerNpc(1),foes=npcTeam(n);n.begin=(pick,f)=>{const carry=bagCarry();tw().run={floor:1,team:pick,hp:[1,1,1],paid:carry,items:bagStart(carry),buff:{atk:1,hp:1,spd:1},gauge:0,foes:f,pick:null,earned:0};towerFight()};n.foes=foes;bDeck(n)}
+function towerFight(){towerGrow();const run=tw().run;if(!run)return bTower();const n=towerNpc(run.floor);if(!run.foes?.every(i=>C[i]))run.foes=npcTeam(n);saveStats();bStart(n,run.team.slice(),run.foes.slice())}
+function towerBegin(){const n=towerNpc(1),foes=npcTeam(n);n.begin=(pick,f)=>{const carry=bagCarry();tw().run={floor:1,team:pick,hp:Array(TEAM).fill(1),paid:carry,items:bagStart(carry),buff:{atk:1,hp:1,spd:1},gauge:0,foes:f,pick:null,earned:0};towerFight()};n.foes=foes;bDeck(n)}
 function towerEnd(won,b){const t=tw(),run=t.run;if(!run)return{buttons:[['タワーに戻る',()=>bTower(),'cmd back']]};
  if(!won){t.run=null;saveStats();return{html:`<p class="bgain">記録 ${run.floor-1}階突破（この挑戦で +${run.earned}pt）</p>`,buttons:[['タワーに戻る',()=>bTower(),'cmd back']]}}
  run.hp=b.team.me.map(f=>f.hp>0?Math.min(1,f.hp/f.max+.2):0);run.items={...b.items.me};run.paid={...b.paid};run.earned+=b.n.win;t.best=Math.max(t.best,run.floor);const fl=run.floor++;run.foes=null;
@@ -2715,9 +2722,9 @@ function towerEnd(won,b){const t=tw(),run=t.run;if(!run)return{buttons:[['タワ
 function towerPick(k){const run=tw().run;if(!run?.pick?.includes(k))return;
  if(k==='heal')run.hp=run.hp.map(h=>h?Math.min(1,h+.4):0);else if(k==='revive'){const j=run.hp.indexOf(0);if(j>=0)run.hp[j]=.5}else if(k==='item'){run.items.potion+=2;run.items.power+=1}else if(k==='gauge')run.gauge=1;else run.buff[k]*=k==='spd'?1.15:1.12;
  run.pick=null;saveStats();bTower()}
-function bTower(){netLeave();bt=null;const t=tw(),run=t.run,out=[el('div','bhero tower',`<b>勝ち抜きタワー</b><small>HPと道具を持ち越して、どこまで登れるか</small><div><span>最高<em>${t.best}</em>階</span>${run?`<span>挑戦中<em>${run.floor}</em>階</span>`:''}</div>`)],bar=el('div','bbar bstick');
+function bTower(){netLeave();bt=null;towerGrow();const t=tw(),run=t.run,out=[el('div','bhero tower',`<b>勝ち抜きタワー</b><small>HPと道具を持ち越して、どこまで登れるか</small><div><span>最高<em>${t.best}</em>階</span>${run?`<span>挑戦中<em>${run.floor}</em>階</span>`:''}</div>`)],bar=el('div','bbar bstick');
  bar.append(bbtn('戻る',()=>{bMenu();scrollTo(0,0)},'mode'));
- if(!run){out.push(el('div','bchart','<b>ルール</b><small>最初に選んだ3枚で挑戦。勝つと生き残った仲間のHPが20%回復し、強化を1つ選べます。5階ごとにボスが登場。上の階ほど相手が強く、もらえるptも増えます。全滅か「にげる」で終了。</small>'));bar.append(bbtn('挑戦する',towerBegin,'btn bgo'))}
+ if(!run){out.push(el('div','bchart','<b>ルール</b><small>最初に選んだ5枚で挑戦。勝つと生き残った仲間のHPが20%回復し、強化を1つ選べます。5階ごとにボスが登場。上の階ほど相手が強く、もらえるptも増えます。全滅か「にげる」で終了。</small>'));bar.append(bbtn('挑戦する',towerBegin,'btn bgo'))}
  else{out.push(el('div','tteam',run.team.map((i,k)=>`<span style="--k:${R[C[i][2]][0]}"><div class="th">${IMG[C[i][1]]?`<img src="${IMG[C[i][1]]}" alt="">`:MOB}</div><small>${C[i][0]}</small><i><i style="width:${run.hp[k]*100}%"></i></i><em>${run.hp[k]?Math.round(run.hp[k]*100)+'%':'ひんし'}</em></span>`).join('')),
    el('p','bsub',`きずぐすり×${run.items.potion}　かけら×${run.items.revive}　実×${run.items.power}　／　この挑戦で +${run.earned}pt`));
   if(run.pick){out.push(el('h3','bhead','強化を1つ選ぶ'));for(const k of run.pick){const [ic,n,d]=TBUFF[k],b=bbtn(`<span class="bico">${ic}</span><span class="binfo"><b>${n}</b><small>${d}</small></span><span class="go">▶</span>`,()=>towerPick(k),'npc');b.style.setProperty('--n','#ffd23d');out.push(b)}}
@@ -2727,15 +2734,15 @@ function bTower(){netLeave();bt=null;const t=tw(),run=t.run,out=[el('div','bhero
 function netRow(){const r=el('div','netrow');r.append(bbtn('🌐 オンライン対戦',()=>bOnline(),''),bbtn('🏆 ランキング',()=>bRank(),''));return r}
 function bDeck(n){const pick=[],foes=n.online?[]:bPickFoes(n),ids=Object.keys(own).map(Number).filter(i=>C[i]).sort((a,b)=>cpow(b)-cpow(a));let filter=null;
  const slots=el('div','bslots'),grid=el('div','grid bdeck'),chips=el('div','bfilter'),start=bbtn('勝負！',()=>n.online?n.go(pick.slice()):n.begin?n.begin(pick.slice(),foes):bStart(n,pick.slice(),foes),'btn bgo','bok');
- const toggle=i=>{const k=pick.indexOf(i);if(k>=0)pick.splice(k,1);else if(pick.length<3)pick.push(i);else return;se('bsel',1.4);update()};
- const update=()=>{slots.replaceChildren(...[0,1,2].map(k=>{const i=pick[k],d=el('button','bslot'+(i===undefined?'':' on'));d.type='button';
-   d.innerHTML=i===undefined?`<span>${['先頭','2番手','3番手'][k]}</span><b>＋</b>`:`<span>${['先頭','2番手','3番手'][k]}</span><div class="th">${IMG[C[i][1]]?`<img src="${IMG[C[i][1]]}" alt="">`:MOB}</div><small>${EL[elemOf(i)].i} ${C[i][0]}</small>`;if(i!==undefined)d.onclick=()=>toggle(i);return d}));
+ const toggle=i=>{const k=pick.indexOf(i);if(k>=0)pick.splice(k,1);else if(pick.length<TEAM)pick.push(i);else return;se('bsel',1.4);update()};
+ const update=()=>{slots.replaceChildren(...SLOTN.map((nm,k)=>{const i=pick[k],d=el('button','bslot'+(i===undefined?'':' on'));d.type='button';
+   d.innerHTML=i===undefined?`<span>${nm}</span><b>＋</b>`:`<span>${nm}</span><div class="th">${IMG[C[i][1]]?`<img src="${IMG[C[i][1]]}" alt="">`:MOB}</div><small>${EL[elemOf(i)].i} ${C[i][0]}</small>`;if(i!==undefined)d.onclick=()=>toggle(i);return d}));
   for(const d of grid.children){const i=+d.dataset.i,k=pick.indexOf(i);d.classList.toggle('picked',k>=0);d.dataset.n=k<0?'':k+1;d.hidden=!!filter&&elemOf(i)!==filter}
   for(const b of chips.children)b.classList.toggle('on',b.dataset.e===(filter||''));
-  start.disabled=pick.length!==3;start.textContent=pick.length===3?'勝負！':`あと${3-pick.length}枚`};
+  start.disabled=pick.length!==TEAM;start.textContent=pick.length===TEAM?'勝負！':`あと${TEAM-pick.length}枚`};
  grid.append(...ids.map(i=>{const d=card(i),s=bStats(i,cpow(i));d.insertAdjacentHTML('beforeend',`<span class="bstat">${echip(elemOf(i))}<small>HP${s.hp} 速${s.spd}</small></span>`);d.onclick=()=>toggle(i);return d}));
  chips.append(...['',...ELK].map(k=>{const b=bbtn(k?EL[k].i:'全部',()=>{filter=k||null;update()},'');b.dataset.e=k;return b}));
- const auto=()=>{const score=i=>{const e=elemOf(i);return cpow(i)*(1+foes.reduce((s,f)=>s+(typeMul(e,elemOf(f))-1)*.12-(typeMul(elemOf(f),e)-1)*.1,0))};pick.splice(0,3,...ids.slice().sort((a,b)=>score(b)-score(a)).slice(0,3));update()};
+ const auto=()=>{const score=i=>{const e=elemOf(i);return cpow(i)*(1+foes.reduce((s,f)=>s+(typeMul(e,elemOf(f))-1)*.12-(typeMul(elemOf(f),e)-1)*.1,0))};pick.splice(0,TEAM,...ids.slice().sort((a,b)=>score(b)-score(a)).slice(0,TEAM));update()};
  const bar=el('div','bbar bstick');bar.append(bbtn('戻る',()=>n.online?bOnline():n.back?n.back():bMenu(),'mode'),bbtn('おまかせ',auto,'mode'),start);
  const head=el('div','bfoe',`<div class="who"><span>${n.icon}</span><div><b>${n.name}</b><small>「${n.say}」</small></div></div><div class="party">${foes.map(f=>`<span style="--k:${R[C[f][2]][0]}"><b>${C[f][2]}</b>${echip(elemOf(f))}</span>`).join('')}</div>`);head.style.setProperty('--n',n.color||NPCC[n.id]||'#4fe0b0');
  bShow(head,slots,chips,grid,bar);update();scrollTo(0,0)}
@@ -2743,8 +2750,8 @@ function bStart(n,mine,foes=bPickFoes(n)){
  bt={n,team:{me:mine.map(i=>fighterOf(i,cpow(i))),foe:foes.map(i=>fighterOf(i,Math.max(1,C[i][3]+n.bonus)))},at:{me:0,foe:0},gauge:{me:0,foe:0},seen:{me:new Set,foe:new Set},
   paid:bagCarry(),items:{me:bagStart(bagCarry()),foe:{potion:n.potion??basePot(n.ai),power:n.power||0,revive:n.revive||0}},turn:0,busy:true};
  if(n.boss&&n.mode==='story')bt.gauge.foe=40;
- if(n.boss&&n.mode!=='story'){const f=bt.team.foe[2],x=n.boss;f.max=f.hp=Math.round(f.max*x.hp);f.atk*=x.atk;f.boss=x;f.sig=x.sig;bt.gauge.foe=40}
- if(n.mode==='story'){const k=n.boss?2:0,o=bt.team.foe.filter((x,j)=>j!==k),avg=o.reduce((a,x)=>a+x.pw,0)/o.length;const f=fighterOf(n.face,Math.max(1,Math.round(avg)+4));if(n.boss){f.max=f.hp=Math.round(f.max*n.boss.hp);f.atk*=n.boss.atk;f.boss=n.boss;f.sig=n.boss.sig}bt.team.foe[k]=f}
+ if(n.boss&&n.mode!=='story'){const f=bt.team.foe[TEAM-1],x=n.boss;f.max=f.hp=Math.round(f.max*x.hp);f.atk*=x.atk;f.boss=x;f.sig=x.sig;bt.gauge.foe=40}
+ if(n.mode==='story'){const k=n.boss?TEAM-1:0,o=bt.team.foe.filter((x,j)=>j!==k),avg=o.reduce((a,x)=>a+x.pw,0)/o.length;const f=fighterOf(n.face,Math.max(1,Math.round(avg)+4));if(n.boss){f.max=f.hp=Math.round(f.max*n.boss.hp);f.atk*=n.boss.atk;f.boss=n.boss;f.sig=n.boss.sig}bt.team.foe[k]=f}
  n.setup?.(bt);
  bOpen()}
 // ── 本物の3D対戦場（外部ライブラリなしのWebGL）。指でドラッグすると360度回せる ──
@@ -3083,7 +3090,7 @@ function bMoves(){const f=cur('me');bMsg(bt,`技をえらぼう　<small>相手�
 function rowOf(f,right){return `<span class="th" style="--k:${R[C[f.i][2]][0]}">${IMG[C[f.i][1]]?`<img src="${IMG[C[f.i][1]]}" alt="">`:MOB}</span><span class="ri"><b>${C[f.i][0]}</b><span class="bar"><i class="${f.hp/f.max<=.22?'red':f.hp/f.max<=.5?'low':''}" style="width:${Math.max(0,f.hp/f.max*100)}%"></i></span><small>${EL[f.e].i}${EL[f.e].n}　HP ${Math.max(0,f.hp)}/${f.max}</small></span><em>${right}</em>`}
 function bSwitch(forced){const b=bt,foe=cur('foe');b.busy=false;bMsg(b,forced?'次はどのカードを出す？':'どのカードに交代する？');
  bPanel('list',...b.team.me.map((f,k)=>{const now=k===b.at.me&&f.hp>0,x=typeMul(f.e,foe.e),y=typeMul(foe.e,f.e),tag=f.hp<=0?'ひんし':now?'出ている':x>1?'◎有利':y>1?'△不利':'交代';
-  const d=bbtn(rowOf(f,tag),async()=>{if(!forced)return bTurn({type:'switch',k});b.busy=true;bPanel('');if(b.online){const f=b.pick;b.pick=null;return f?.(k)}await bSend('me',k);if(bLive(b))bCommand()},'cmd row');d.disabled=now||f.hp<=0;return d}),!forced&&bBack())}
+  const d=bbtn(rowOf(f,tag),async()=>{if(!forced)return bTurn({type:'switch',k});b.busy=true;bPanel('');if(b.online){const f=b.pick;b.pick=null;return f?.(k)}await bSend('me',k);if(bLive(b))bCommand()},'cmd row');d.disabled=now||f.hp<=0;return d}),!forced&&bBack());b.panel.classList.add('squad')}
 const ITEMS={potion:{n:'きずぐすり',i:'🧪',d:'出ているカードのHPを半分回復'},revive:{n:'ほしのかけら',i:'💫',d:'倒れた仲間をHP半分で復活'},power:{n:'ちからの実',i:'🔴',d:'出ているカードのこうげきを上げる'}};
 function bItems(){const b=bt,f=cur('me');bMsg(b,'どの道具を使う？<small>（使うと1ターン）</small>');
  bPanel('list',...Object.entries(ITEMS).map(([k,t])=>{const x=bbtn(`<span class="ico">${t.i}</span><span class="ri"><b>${t.n}</b><small>${t.d}</small></span><em>×${b.items.me[k]}</em>`,()=>bTurn({type:'item',k}),'cmd row');
@@ -3158,7 +3165,7 @@ async function bEnd(won,fled){const b=bt;if(!b||b.over)return;b.over=true;b.busy
 // ── オンライン（Firebase Realtime Database）: ライブラリを読み込まず REST と EventSource だけで通信する ──
 const FB={key:'AIzaSyAfw3zQoY2hgQHkKo--LQhmLEbYCEVZf7k',db:'https://hoshikuzu-bf29e-default-rtdb.asia-southeast1.firebasedatabase.app',
  auth:'https://identitytoolkit.googleapis.com/v1/accounts:signUp',refresh:'https://securetoken.googleapis.com/v1/token'};
-const NETV='b3-'+C.length;// 同じ版どうしでだけ対戦できる
+const NETV='b5-'+C.length;// 同じ版どうしでだけ対戦できる
 const NET_KEY='hoshi_net';
 const net={me:(()=>{try{return JSON.parse(localStorage.getItem(NET_KEY))||{}}catch{return{}}})(),tok:null,exp:0,room:null,rank:{}};
 const netSave=()=>{try{localStorage.setItem(NET_KEY,JSON.stringify(net.me))}catch{}};
@@ -3212,9 +3219,9 @@ async function bRank(kind='rate'){netLeave();bt=null;const list=el('div','rlist'
 function netLeave(quit=true){qStop();const r=net.room;if(!r)return;net.room=null;r.stop?.();clearTimeout(r.slow);clearTimeout(r.join);
  if(quit&&!r.done)netReq(r.role==='h'&&!r.started?'DELETE':'PUT',r.role==='h'&&!r.started?'rooms/'+r.code:`rooms/${r.code}/quit/${r.role}`,r.role==='h'&&!r.started?undefined:true).catch(()=>{})}
 addEventListener('pagehide',()=>{const r=net.room;if(r&&!r.done&&net.tok)fetch(`${FB.db}/rooms/${r.code}/quit/${r.role}.json?auth=${net.tok}`,{method:'PUT',body:'true',keepalive:true}).catch(()=>{})});
-function bOnline(note=''){netLeave();bt=null;const m=net.me,kinds=Object.keys(own).filter(i=>C[i]).length,ready=!!m.name&&kinds>=3;
+function bOnline(note=''){netLeave();bt=null;const m=net.me,kinds=Object.keys(own).filter(i=>C[i]).length,ready=!!m.name&&kinds>=TEAM;
  const code=el('input');code.inputMode='numeric';code.maxLength=6;code.placeholder='6桁の合言葉';
- const msg=el('p','bwarn',note||(!m.name?'まずニックネームを登録してください':kinds<3?'カードが3種類必要です':''));
+ const msg=el('p','bwarn',note||(!m.name?'まずニックネームを登録してください':kinds<TEAM?'カードが5種類必要です':''));
  const make=bbtn('<b>部屋を作る</b><small>合言葉を友達に伝える</small>',()=>pickTeam(team=>netHost(team)),'btn netbtn'),
   join=bbtn('<b>合言葉で入る</b>',()=>{const v=code.value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\D/g,'');if(v.length!==6){msg.textContent='6桁の数字を入れてください';return}pickTeam(team=>netJoin(v,team))},'btn netbtn alt');
  const random=bbtn('<b>🎲 ランダム対戦</b><small>合言葉なしで、待っている人と自動でマッチング</small>',()=>pickTeam(team=>netRandom(team)),'btn netbtn rnd_');
@@ -3245,7 +3252,7 @@ function netUpdate(r,d){if(net.room!==r||!d)return;r.data=d;
  r.check?.();const b=r.bt;if(b&&!b.over&&d.quit?.[r.role==='h'?'g':'h']){r.foeQuit=true;if(r.waiting)r.waiting(null);else if(!b.busy)bEnd(true)}}
 const seeded=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function netStart(r,d){const other=r.role==='h'?d.guest:d.host,mine=r.role==='h'?d.host:d.guest;
- const team=x=>{const a=Object.values(x?.team||[]).slice(0,3).map(([i,pw])=>{i=num(i,0,C.length-1);return fighterOf(i,C[i][3]?num(pw,0,C[i][3]+LVMAX*LVUP+AWMAX):0)});if(a.length!==3)throw new Error('team');return a};
+ const team=x=>{const a=Object.values(x?.team||[]).slice(0,TEAM).map(([i,pw])=>{i=num(i,0,C.length-1);return fighterOf(i,C[i][3]?num(pw,0,C[i][3]+LVMAX*LVUP+AWMAX):0)});if(a.length!==TEAM)throw new Error('team');return a};
  let me,foe;try{me=team(mine);foe=team(other)}catch{return bOnline('相手のデータが読めませんでした')}
  const raw=cleanName(other.name)||'？';
  const b=bt={n:{id:'net'+r.code,icon:'🌐',lv:'オンライン',name:esc(raw),raw,ai:9,win:50},online:r,canon:r.role==='h'?['me','foe']:['foe','me'],rng:seeded(num(d.seed,1,2147480000)),
