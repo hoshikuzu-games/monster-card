@@ -356,6 +356,16 @@ html.fighting,html.fighting body{overflow:hidden}html.fighting #share{visibility
 #rackpos{display:block;margin-top:6px;font-weight:900;font-size:.95rem;text-align:center}
 #rackjump{display:flex;gap:6px;margin:6px 0 4px}#rackjump button{flex:1;min-width:0;padding:7px 0;border-radius:99px;border:2px solid var(--k);background:#0f0c29;color:var(--k);font-weight:900;font-size:.78rem}#rackjump button.on{background:var(--k);color:#120c2a}
 #rackwrap small{display:block;text-align:center;opacity:.65;font-size:.68rem;margin-bottom:12px}
+/* ── シンプルテクスチャモード(軽量) ── */
+html.lite body{background:#17133a}
+html.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}
+html.lite .c[data-r]:not(.unknown),html.lite .d3 .d3face,html.lite .d3 .d3back{background:#1b1640!important;border-color:var(--m3)!important}
+html.lite .c[data-r]:not(.unknown){box-shadow:none!important;animation:none!important}
+html.lite #big[data-r]:has(>i:only-child){background:#1b1640!important}
+html.lite .c[data-r]:not(.canup)::after,html.lite .c .art::after,html.lite #big::before,html.lite #big::after,html.lite .d3front::after,html.lite .d3shine,html.lite .rays,html.lite #dim .beam,html.lite .cband .lines,html.lite #leak{display:none!important}
+html.lite .c .art,html.lite #big .art{box-shadow:0 0 0 1.5px var(--m3,#fff4)!important}
+html.lite #pack{filter:none!important}
+html.lite #pack.idle{animation:none}
 </style></head><body>
 <a id="share" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">𝕏で共有</a><button id="mute">🔊</button><div id="flash"></div>
 <div id="boot" style="position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#17142f;color:#fff;font-family:sans-serif"><b style="font-size:1.5rem">ほしくず召喚録</b><span id="bootmsg" style="line-height:1.8;overflow-wrap:anywhere">読み込み中…<br><small>絵と音が多いので、少し時間がかかります</small></span></div>
@@ -378,13 +388,15 @@ addEventListener('load',()=>{if(document.getElementById('boot'))say('読み込�
 <div id="result" hidden><div id="new" class="grid"></div></div>
 </div>
 <div data-view="battle"><div id="battle"></div></div>
-<div data-view="set" id="settings"><h2>設定</h2><div class="vrow"><div><b>音楽の音量</b><output data-k="music"></output></div><div class="vctl"><button class="mode" data-k="music" data-step="-10" aria-label="音楽の音量を下げる">－</button><input type="range" min="0" max="100" step="5" data-k="music" aria-label="音楽の音量"><button class="mode" data-k="music" data-step="10" aria-label="音楽の音量を上げる">＋</button></div></div><div class="vrow"><div><b>効果音の音量</b><output data-k="sfx"></output></div><div class="vctl"><button class="mode" data-k="sfx" data-step="-10" aria-label="効果音の音量を下げる">－</button><input type="range" min="0" max="100" step="5" data-k="sfx" aria-label="効果音の音量"><button class="mode" data-k="sfx" data-step="10" aria-label="効果音の音量を上げる">＋</button></div></div><div class="vrow"><div><b>流す曲</b></div><div class="songs"><button class="mode" data-bgm="both">3曲を順番に</button><button class="mode" data-bgm="0">Lucid</button><button class="mode" data-bgm="1">CAPTIVATE</button><button class="mode" data-bgm="2">Adorable</button><button class="mode wide" data-bgm="off">音楽オフ</button></div><p id="nowplay"></p></div><div class="credit"><b>使用楽曲</b><p>Lucid ／ CAPTIVATE ／ Adorable<br>作曲：SHUNTA<br>配布：<a href="https://opentracks.com/" target="_blank" rel="noopener noreferrer">OpenTracks（旧DOVA-SYNDROME）</a></p><b>音声ファイルについてのルール</b><p>このゲームの音声ファイルを取り出して、ゲーム以外の目的で使うことは禁止です。このゲームで遊ぶ方は、このルールを守ってください。</p></div></div>
+<div data-view="set" id="settings"><h2>設定</h2><div class="vrow"><div><b>シンプルテクスチャモード</b></div><div class="vctl"><button class="mode" data-lite="0" style="flex:1">オフ</button><button class="mode" data-lite="1" style="flex:1">オン（軽量）</button></div><small style="display:block;opacity:.7;font-size:.7rem;margin-top:6px;line-height:1.6">動きが重い端末向け。画質・光や粒の演出・背景を減らし、図鑑は一覧表示になります</small></div><div class="vrow"><div><b>📮 要望箱</b></div><a class="btn" id="wishbox" href="https://marshmallow-qa.com/ix7t4k03t1g2d6g?t=0WsomJ&amp;utm_medium=url_text&amp;utm_source=promotion" target="_blank" rel="noopener" style="display:block;margin:0;text-align:center;text-decoration:none;color:#fff;font-weight:bold">マシュマロで要望を送る ↗</a><small style="display:block;opacity:.7;font-size:.7rem;margin-top:6px;line-height:1.6">ほしい機能や追加してほしいことを、匿名で送れます（外部サイトが開きます）</small></div><div class="vrow"><div><b>音楽の音量</b><output data-k="music"></output></div><div class="vctl"><button class="mode" data-k="music" data-step="-10" aria-label="音楽の音量を下げる">－</button><input type="range" min="0" max="100" step="5" data-k="music" aria-label="音楽の音量"><button class="mode" data-k="music" data-step="10" aria-label="音楽の音量を上げる">＋</button></div></div><div class="vrow"><div><b>効果音の音量</b><output data-k="sfx"></output></div><div class="vctl"><button class="mode" data-k="sfx" data-step="-10" aria-label="効果音の音量を下げる">－</button><input type="range" min="0" max="100" step="5" data-k="sfx" aria-label="効果音の音量"><button class="mode" data-k="sfx" data-step="10" aria-label="効果音の音量を上げる">＋</button></div></div><div class="vrow"><div><b>流す曲</b></div><div class="songs"><button class="mode" data-bgm="both">3曲を順番に</button><button class="mode" data-bgm="0">Lucid</button><button class="mode" data-bgm="1">CAPTIVATE</button><button class="mode" data-bgm="2">Adorable</button><button class="mode wide" data-bgm="off">音楽オフ</button></div><p id="nowplay"></p></div><div class="credit"><b>使用楽曲</b><p>Lucid ／ CAPTIVATE ／ Adorable<br>作曲：SHUNTA<br>配布：<a href="https://opentracks.com/" target="_blank" rel="noopener noreferrer">OpenTracks（旧DOVA-SYNDROME）</a></p><b>音声ファイルについてのルール</b><p>このゲームの音声ファイルを取り出して、ゲーム以外の目的で使うことは禁止です。このゲームで遊ぶ方は、このルールを守ってください。</p></div></div>
 <div data-view="look"><div id="lookpt"></div><p id="lookmsg"></p><div id="looks"></div></div>
 <div data-view="ach"><details id="ach" open><summary>実績 <span id="achnum"></span></summary><div id="achlist"></div></details></div>
 <div data-view="rates"><details id="rates" open><summary>提供割合（確率）</summary><div id="table"></div></details></div>
 <div data-view="book"><h2>図鑑 <span id="num"></span></h2><p style="margin:0;font-size:.75rem;opacity:.7">カードを押すと詳細と合成。「合成OK」は強化できるカードです</p><button id="bulk" type="button"></button><button id="bookmode" type="button"></button><div id="rackwrap"><div id="rackjump"></div><div id="rack"><canvas id="rackgl"></canvas></div><span id="rackpos"></span><div class="rackctl"><button id="rackprev" type="button" aria-label="手前へ">▼</button><input id="rackbar" type="range" min="0" value="0" aria-label="ラックの位置"><button id="racknext" type="button" aria-label="奥へ">▲</button></div><small>上下スライドで奥へ／左右で回す／カードを押すと詳細</small></div><div id="book" class="grid"></div></div>
 <script>
 const $=id=>document.getElementById(id);
+// シンプルテクスチャモード(軽量)。低スペック端末向けに、解像度・粒の数・背景・光の演出を減らす
+const isLite=()=>!!stats.set?.lite,DPR=max=>isLite()?1:Math.min(devicePixelRatio||1,max);
 const R={N:['#9aa0b5',59.4],R:['#4cb3ff',27],SR:['#c77dff',10],SSR:['#ffc53d',3],UR:['#ff5fd2',.5],XR:['#ff3b5c',.1]};
 // XRは正体を隠す: 開封中はNのふりをする（確定音も出さない）
 const disguise=r=>r==='XR'?'N':r;
@@ -683,7 +695,7 @@ function rackInfo(){const q=rackS,n=q.rows.length;if(!n)return;const at=Math.max
  if(q.info===t)return;q.info=t;$('rackpos').textContent=t;$('rackpos').style.color=R[o.r][0];
  if(document.activeElement!==$('rackbar'))$('rackbar').value=at;
  for(const b of $('rackjump').children)b.classList.toggle('on',b.textContent===o.r)}
-function bookView(){const grid=stats.bookView==='grid'||rackS.dead;$('rackwrap').hidden=grid;$('book').hidden=!grid;$('bookmode').hidden=!!rackS.dead;$('bookmode').textContent=grid?'🗄 ラックで見る':'▦ 一覧で見る'}
+function bookView(){const grid=rackS.dead||(isLite()?stats.liteBook!=='rack':stats.bookView==='grid');$('rackwrap').hidden=grid;$('book').hidden=!grid;$('bookmode').hidden=!!rackS.dead;$('bookmode').textContent=grid?'🗄 ラックで見る':'▦ 一覧で見る'}
 function rackGo(k){const q=rackS;q.goal=Math.max(0,Math.min(q.rows.length-1,k));q.v=0}
 // ── カードの表面を描いて貼る ──
 function rackFace(i){const q=rackS,[n,e,r]=C[i],has=!!own[i],up=has&&canMerge(i),sig=has?[own[i],lv[i]||0,up,cpow(i),q.imgs[e]?.ready?1:0].join():'?';
@@ -760,7 +772,7 @@ function rackCam(aspect,yaw){const pitch=.49,dist=12,T=[0,1.2,-.9],cy=Math.cos(y
 const rackBase=rel=>[rel*RK.rise,-rel*RK.depth];
 function rackPulled(k,c){const p=rackS.pull;if(!p||p.k!==k||p.c!==c)return 0;const x=Math.min(1,(performance.now()-p.t0)/260),e=1-Math.pow(1-x,3);return p.back?p.from*(1-e):e}
 function rackDraw(){const q=rackS,g=q.gl,cv=$('rackgl');if(!g||!q.rows.length)return;
- const dpr=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const dpr=DPR(2),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
  const time=performance.now()/1000,cam=rackCam(w/h,q.yaw+Math.sin(time*.55)*.022);q.mvp=cam.m;
  g.viewport(0,0,w,h);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.uniformMatrix4fv(q.u.VP,false,cam.m);g.uniform3fv(q.u.eye,cam.E);g.uniform1f(q.u.time,time);g.uniform1i(q.u.tx,0);
  const wood=[.25,.18,.5],dark=[.12,.09,.29],gold=[.78,.62,.34],metal=[.55,.55,.78],D=RK.depth,wide=(RK.cols*RK.gap)+.42;
@@ -799,7 +811,7 @@ function rackPick(px,py){const q=rackS;if(!q.mvp)return null;
 function bindRack(){const q=rackS,box=$('rack');if(q.built)return;q.built=true;
  let ok=false;try{ok=rackInit()}catch(e){console.warn(e)}if(!ok){q.dead=true;return}
  new IntersectionObserver(a=>{q.seen=a[a.length-1].isIntersecting;if(q.seen)rackStart()}).observe(box);
- $('bookmode').onclick=()=>{stats.bookView=stats.bookView==='grid'?'rack':'grid';saveStats();bookView()};
+ $('bookmode').onclick=()=>{const k=isLite()?'liteBook':'bookView';stats[k]=$('book').hidden?'grid':'rack';saveStats();bookView()};
  $('rackbar').oninput=e=>{q.pos=q.goal=+e.target.value;q.v=0};
  $('rackprev').onclick=()=>rackGo(Math.round(q.goal??q.pos)-1);$('racknext').onclick=()=>rackGo(Math.round(q.goal??q.pos)+1);
  // 上へなぞると奥へ、左右になぞるとラックを回して横から見られる
@@ -960,19 +972,23 @@ let muted=false,out,sfxG,musicG;
 // 利用条件に合わせ、ファイルは簡単に取り出して聴けないよう変換して置いている
 const TRACKS=[{file:'music/t1.txt',song:'Lucid / SHUNTA'},{file:'music/t2.txt',song:'CAPTIVATE / SHUNTA'},{file:'music/t3.txt',song:'Adorable / SHUNTA'}];
 const unlockTrack=text=>{const k=new TextEncoder().encode('hoshikuzu-shokanroku'),b=atob(text.trim()),d=new Uint8Array(b.length);for(let i=0;i<d.length;i++)d[i]=b.charCodeAt(i)^k[i%k.length];return d.buffer};
-const SET0={music:50,sfx:100,bgm:'both'},opt=()=>({...SET0,...stats.set});
+const SET0={music:50,sfx:100,bgm:'both',lite:0},opt=()=>({...SET0,...stats.set});
 function applyVol(){const o=opt();if(sfxG)sfxG.gain.value=o.sfx/100;if(musicG)musicG.gain.value=o.music/100*.35}
 const bgm={src:null,i:0,req:0,busy:false,failed:false};
 function bgmStop(){bgm.req++;bgm.busy=false;const n=bgm.src;bgm.src=null;if(n){n.onended=null;n.stop();n.disconnect()}}
 async function bgmPlay(i){bgmStop();bgm.i=i;const my=bgm.req;bgm.busy=true;bgm.failed=false;showSettings();
  let buf;try{const r=await fetch(TRACKS[i].file);if(!r.ok)throw 0;buf=await ac.decodeAudioData(unlockTrack(await r.text()))}catch{if(my===bgm.req){bgm.busy=false;bgm.failed=true;showSettings()}return}
- if(my!==bgm.req)return;const n=ac.createBufferSource(),both=opt().bgm==='both';n.buffer=buf;n.loop=!both;n.connect(musicG);
- n.onended=()=>{if(bgm.src===n)bgmPlay((i+1)%TRACKS.length)};n.start();bgm.src=n;bgm.busy=false;showSettings()}
+ if(my!==bgm.req)return;bgmRun(buf,i,0)}
+function bgmRun(buf,i,from){const n=ac.createBufferSource(),both=opt().bgm==='both';n.buffer=buf;n.loop=!both;n.connect(musicG);
+ n.onended=()=>{if(bgm.src===n)bgmPlay((i+1)%TRACKS.length)};n.start(0,from);Object.assign(bgm,{src:n,buf,i,t0:ac.currentTime-from,busy:false});showSettings()}
 // ブラウザは操作があるまで音を出せないので、最初のタップで始める
 function bgmStart(){if(!audio()||bgm.src||bgm.busy||bgm.failed)return;const m=opt().bgm;if(m!=='off')bgmPlay(m==='both'?bgm.i:+m)}
 function setOpt(k,v){stats.set={...opt(),[k]:v};saveStats();applyVol();showSettings()}
 function setBgm(m){audio();setOpt('bgm',m);if(m==='off'){bgmStop();bgm.failed=false;showSettings()}else bgmPlay(m==='both'?bgm.i:+m)}
+function applyLite(){document.documentElement.classList.toggle('lite',isLite())}
+function setLite(v){setOpt('lite',v);applyLite();bookView()}
 function showSettings(){const o=opt(),box=document.getElementById('settings');if(!box)return;
+ box.querySelectorAll('[data-lite]').forEach(b=>b.classList.toggle('on',+b.dataset.lite===+o.lite));
  for(const k of ['music','sfx']){box.querySelector(`input[data-k=${k}]`).value=o[k];box.querySelector(`output[data-k=${k}]`).textContent=o[k]+'%'}
  box.querySelectorAll('[data-bgm]').forEach(b=>b.classList.toggle('on',b.dataset.bgm===o.bgm));
  box.querySelector('#nowplay').textContent=muted?'全体がミュート中です（右上の🔇で解除）':o.bgm==='off'?'音楽はオフです':bgm.failed?'曲を読み込めませんでした。もう一度曲を選んでください':bgm.busy?'読み込み中…':bgm.src?'♪ '+TRACKS[bgm.i].song:'画面をタップすると始まります'}
@@ -980,12 +996,28 @@ function bindSettings(){const box=document.getElementById('settings');
  box.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>setOpt(r.dataset.k,+r.value));
  box.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;setOpt(k,Math.max(0,Math.min(100,opt()[k]+ +b.dataset.step)));if(k==='sfx')se('bsel',1.4)});
  box.querySelector('input[data-k=sfx]').onchange=()=>se('bsel',1.4);
- box.querySelectorAll('[data-bgm]').forEach(b=>b.onclick=()=>setBgm(b.dataset.bgm));showSettings()}
+ box.querySelectorAll('[data-bgm]').forEach(b=>b.onclick=()=>setBgm(b.dataset.bgm));
+ box.querySelectorAll('[data-lite]').forEach(b=>b.onclick=()=>setLite(+b.dataset.lite));applyLite();showSettings()}
+// ── Chromeを閉じて(裏に回して)戻ると音が出なくなる対策 ──
+// iPhone/iPad(ChromeもSafariと同じ仕組み)は、戻った後に「再生中なのに無音」になることがあるので、次のタップで音の装置を作り直して曲を続きから鳴らす
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let audioStale=false,audioCheck=0;
+function audioRebuild(){const old=ac;if(!old)return;audioStale=false;const buf=bgm.src&&bgm.buf,i=bgm.i,from=buf?Math.max(0,old.currentTime-bgm.t0)%buf.duration:0;
+ bgmStop();playing=null;ac=null;try{old.close().catch(()=>{})}catch{}
+ if(!audio())return;if(buf&&opt().bgm!=='off')bgmRun(buf,i,from);else bgmStart()}
+function audioWake(e){if(muted||!ac||document.hidden)return;if(audioStale&&e.type!=='pointerdown')return audioRebuild();
+ if(ac.state!=='running')ac.resume().catch(()=>{});
+ // 起こしても時間が進まなければ壊れているので、次の操作で作り直す
+ const a=ac,t=a.currentTime;clearTimeout(audioCheck);audioCheck=setTimeout(()=>{if(a===ac&&!muted&&!document.hidden&&(a.state!=='running'||a.currentTime===t))audioStale=true},600)}
+for(const k of ['pointerdown','touchend','click','keydown'])document.addEventListener(k,audioWake,true);
 document.addEventListener('click',bgmStart,true);document.addEventListener('touchend',bgmStart,true);
-document.addEventListener('visibilitychange',()=>{if(ac&&!muted)document.hidden?ac.suspend():ac.resume()});
+function audioBack(){if(!ac||document.hidden)return;if(IOS)audioStale=true;bgm.failed=false;if(!muted)ac.resume().catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(!document.hidden)audioBack();else if(!muted)ac.suspend().catch(()=>{})});
+addEventListener('pageshow',e=>{if(e.persisted)audioBack()});addEventListener('focus',()=>{if(ac&&!muted&&ac.state!=='running')audioBack()});
 function audio(){if(muted)return null;try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
+ ac.onstatechange=function(){if(this===ac&&this.state==='interrupted')audioStale=true};
  out=master(ac);musicG=ac.createGain();musicG.connect(ac.destination);applyVol();}
- ac.resume();return ac}catch{return null}}
+ ac.resume().catch(()=>{});return ac}catch{return null}}
 function boom(){try{navigator.vibrate?.(80)}catch{}}
 // カードをめくる音
 const FLIP="SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//twwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAOAAASXgAiIiIiIiIiMzMzMzMzM0RERERERERVVVVVVVVVZmZmZmZmZnd3d3d3d3eIiIiIiIiImZmZmZmZmZmqqqqqqqqqu7u7u7u7u8zMzMzMzMzd3d3d3d3d7u7u7u7u7v////////8AAAAATGF2YzYwLjMxAAAAAAAAIDcAAAAAJAS0AAAAAAAAEl64hsj2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7cMQAAA8dy0CUEoAKFRKs/xLAAGDLiQBOMeBQcY3V+QhCHOc5znOchCEIQhCHPyEb/nFCcgcDgcD4fdCVEw+AAAAAHA4HCEIc5zn5yEIHA4HCEapznO8hznoQk4cDgcDgcIQn/Q5zvoQhzn5G/0Ic4mHzn//O/9/0Ic5znPkOd8hCBwPh8Pi4ePhj+ADqdW7StW8MyqepKAAJJQJAsMDLYogDBFEiDA0y82yKHKhKeqsbfSOvma4kAHrZTdtbb6ScHB4uXUbq46kbhbX/rewtTl/j2zNJXnyDnAM3hdLSBMwZetwMj4iB8TiTJCDIlxKGQu0TtFaUR54u99K3i9A1j0DgYCMYt7N//UpkJf9QvgMMKkdYZGWFO1IokEfJO1xAwpDgL+q2u9YbfZYdSm4YgR8r1IoD/Ez/+3LEEoATSQdv/PeAAjM8LRDEiyDW3qvV6QBuHKA+wHMy0WwLp6wLbyyNa59KxWPIMdveRW57A3ijyaGzyYpis/ruu7+2rv3byIx2pmlX8lGRvjXc/v3vPnd38OfGtf53Smb2pr5vHsCCg+UFX1pFUn2SgumkyaNCGGUPuxmcFjX0ewH2LUJTQMpV93sIAgkoBtQ8EAFEJDQdMbMl1a8Vmz9etrdXdbG22lXCMOyY1D8zK4ln687vqSAkgig5s0qiUIiJllN+WmrxU3kk73MtEl8T9In5Mmdr6TjIjbzMa8mkRqBEIiLZ/brKXCj0QjMhmZrURDOVza2KU6n3ql3J+xCIjIrFo3q2qN9Vd7v9YxP8EQG/+4VMdiRREAAAABOmwFIOtWk9ISbsquJdOcSeZmJ2xFxViuVTe//7cMQRgNO14WPHmHqCQKEquPYZ+SyK5DnqtWNPmYtw+mlPRzSQpXTwIUKrarVC9etaEmjGRnwxKk7olqOnEqrbOHJ8udSPIhJEjIKcDdbyjtYMzQqIwzLGbhw+ZszZ1IxsKItj9m6qrrl0sp9Phsx/tSsY/pA1X8KpVRIUSAtV9WBrof+Ry///s3/QI8CMMKxCq5iAFKljqji4k5cS6RTjpIncqRHNzEtSrK39t1bAuXvY4VXVxgyMUqZ6Wj4pPjjDClKpNKihOev2gK1HLbVn3rNtnRlei9yMlQJDcsaY2HPplPJRNF3xwVzZWjzrfvH/x6w29x8hJrW+677ZFOgzT/62juMshCpeCjsvOBcWbnb/psL/CoT//+wfumk0NgSUY1EQAAAAB5tylc0sSmA0rpuU0NXvC5T/+3LEDIDS2TVNx6TRwkAtK3j0mnk4q4WX2e1ibtSIE1R+YZBEkIQuEQsslCSWj4KJrTXQiQZJVnLIx2S5E3q6o+MMqThJpoiFUiRQ4RkRQErUh3Kd1zOZS2bTchDOYqXvbmKkoOiWdjX3tGEKrP3mjvPr9vqi4AB4JsER8HYFU4Slr2WsHlXpGuE0tOyvI5XIir0rJmZYQAEU/KhChcj9LudDhzgUkRQFgPyjnEiQHlMUiQm3IoSEjszUa76z05vdSQQnPG9/Risjb6+whi665O4jFaNHOvXUTC6PVBQCAF6gVC4JhttQAYJgmCYrbnqhGjRkZO3BB7TJ0ZHz/mAhBCI92TJk7v+9z5/2u9ff29+P3u792eTJpp2AGV5hhlgAAD58+odjMQBAABNmshRYJxhm4HWpy5R0+v/7cMQLgBItDV3HpY/KN6npOPSOeLdIx+yqE0kiZYRGnJooEY1yY8bxaNqoULPgoaQgli5ifEQ9iMSsESdKBJZCqUfRwKjsRCJWUpEx6dnCkKjU2Kh+mBsfN5i5cZU9a7GmXGR9loXUxlGysiMWFy78exnrWmbPBz/eFG+4VbIo/L8Xf5oUVBTorhv/i7+goVBuiEYAAAAi8sS4M1lGKWJWFhRStOlPwHcFhUs+XJWWneq5FALCsEaPIsJUEA8aDKiqHERtES9CoaZUK4NkJJGWIhSS1FHFGMCFQVFSVD6HhUDrJ8QjRVlJAjxErGkKEjc5aMWrqUrRZFulmGwTE4UJexpEp1zsIiiX5lCJDn0e9xO2TFUISlrVZrYgkiooeXVUEAAAARMMgaZOSGFNfdJxXItvFZhprUX/+3LEDYASTR1D1YSACnawLHcw8AJkErjJCxFlTTS2ExYNKrociTANqMSCS1S7JqaJQjk5EicKBo+Ue0KYlBpsqsTCAhQKNipAwYQlDSrCNAhIZV6YS3saRjIVha0txqmhEQRyYWTJzJXD8l5dLFslOsj07ixLiK+0bY1WSJRNZ9Cn7aE2ltf/1jf3d7bP18dhaZBGEi0Uk2o0PcijxtmcBndGvhPhgecFuwk+6cTf+0ni2IUvrBP6NbIwkSuw0ynJw9XLJCVSvaHkRnhOEkB/Ea2TWpKqjNLYtr4k3iFDxHpqu6RLuG37Hu2JK2xan1W93kSl/usP4/tfGM6z+8xi2N7zu2c3p/n4+pZ9f0rvHzfdKVvndIF8419evzu/1/n//////0j7KGeX9uurbKabSjjckltwGwLVlf/7cMQIABIVE3u5iQASFhOoN5+AAFLcUxpQ18EIIXuJBq9aUzURPaxDdeuPYCkmpPk0kAwwBZBi1MtENIu58T+I5BCAfCQUjSIk0dNlqACUWonx3DsQLx1FEyNzBGTY5JEjUmSMWtbLpJ15Gjkk07H2TMnMqSVTtzp8sF2jWpbL1dv81MziZiY1mKRt/88SGjQarOz0iQaCAAAAAEpME+LfK3iYkJXKdPJOOkcrycCwmkaT1MSfNDkAhPQn+pUvIUFDDVKG3LnafPjxNemZS1NuVOwqRvDKICj0znQUdHLKaerWaK1ZppmOQ7YsU34b/l/O5ZcGxIHFtFHioRHACFBICkw5qGGWliqE7jsqSCcSlYrQph5tm5y4vfTVcUAAAAYfBcz9tfdVwmIvG/Tg0scYfS07Omtq2tX/+3LEDoHRLMczLD2Ugd0UJdD8JehchUaTtOsdItVKGwgwqFMN62sjhuGkuopoCakIQkuJSlhCYK9nZEQTZSTJEW1saqchgITBfisqgaH4nDtc6o8rfPWKNPHKnWvuxG1WHug/HnhMtQmLtUeNaWsyIREo8sFI9IhEqSSlMZBle30BN0yNZuI4vZNTqT5YVAni4mUhKjUTIZqmyFTikglloYNeQyQDqTLSROAm5O64MCPzZjlthCrlJrsRqaW2NlrNJFXeKT07+2xdHg8CKSU4oScUkBQ5spSfc8QwPBwNmqQmQrvLLEE22gVbbJKltlzH2NoNadtcr1IGOEAAAADElNzlMYxpG9Y4kozHSXAFMO2GrCUgMp5CTFiIEJsLcLaAaihIExcDUnrHCyfDwKjIRYQGAGLZJ8nDIP/7cMQggY8smyuHsNSB8ybklPSPEGhPMCGmTapKLQTHAhMaCkl/S/RhERIHG4dWoFEoIUMSArl2DsWYUe92TGmx0AoMtacKqXhoRoo9B4obb4j51HbGXLQW4vp2J1ZnZX5diFC4iMlaTgFEDeO8sahIWMAY6KRKctGQouUYZRc3DJpdEDwhEqM+CplEvGKKZKIWlnneRKLI8TMpNLdbQ6jfIe5KCRWUkDcggGXWwxqv0jYTY1mRmc5/P8lJjiHEGOaAo9ijxXV2f81VALkJAAAAzq2c905PhecAeoXjgA4NTEcjgyCEyJWoBxK9djfPDB2qo/qMuXjPAjOLzSJYDwwoFKIzCRpKdFhKNqw+gJ3ZK8/uSmwsbGmQMwVTKJQbWwgBUn4iMNFQ96VJArjgmegygwEywzLfa6r/+3LENwCN/J8nhjzQwc4go9T0jtL7EgwB7SXjR5IP2cisN1bUamqhSrWEJKMdxdDnO52dgkylRz9AqPbm9QhxhRrShGUOuAlodVSXlJZmcx59JIi2mEZMHUFDIDZLHEiMrDJcxPE++eSZpG8rfsK1paGEwBGkb1ptAgwiXQFoDOCrlGdLArZz87MqBwADon96Z8NCTmHZAFO9J6ojqLVdIac1zMJ2pCFPduk8h0bL+7FMkGNlhHs93Tw26NI7XImxhqtdDcSFHZGpiLTyoPyyDI5hvXhGqEtzasrDU1rCkpo81EUNoFwveLIJC5cswEMaVGx64okAXoqRVTFBjrKO9WlhUdLpo7tIffXQMreePWyiD4crb0GYFB3HEQYNdNb2WuMFt3VrqBJcynbGqBaeaXdllpky4dJQof/7cMRXgM7hAxqjPGvByiHiwMMPCG9XVCIzGiiV3DOHJFeKVIkyuWcNYUBZCYrppNxiLTYWDgOoEw8HziuMYQNqiiyLXvsc/hZVKV09tL7KAAqHNlWnbsym85GyXYsQgyMpJkLAC80qwPom1XIqmpGc6aWJXyktXWlKtVKUMkAdTEw4fvj6YYUWYG3GipIXQaabNNQfXUBbVpZapHHqKuqoF3TSh15ZTTqyK11GEqO+pAEeeuxUwDNpCJoBtfy6odG1V8UoTZaJ3eUkFF9XuicSNKD0l1ugcuZtTLePmc5LpW/ys1+2/U0XnMchdJlWoDG54iercZL23CxYDpOvQVKspBtYGNLc2hqCUCrYI0P8SxZTwp8qikQACFWDrWLNeTrIxTkbnmgFTaRsjJESpfcM0Y6AujKqlID/+3LEdIAMEK0dIKRrwZgX4uQWGaAk1WMzMfsaiVM1VSZldS2MilXJSaNAx6qJ25rG/jMx67FGaVdeRmq7RgzNrQrKWakZz+Ma/AIVFC1hKGsOrFUuGvxvboVfy6TH9CkO/Fp4/FzXQAwQhqqqoCoC22qqpVQqQuUaqFKqpqFEzoVeqolVX1XVVjagKl8YKqiVVS9RKqpNaJUmnhlEqUWGuqqTNyl7MGFMqlxowEtjbe3xmYCYMpMKaM19mDARw/OxhTfwMKZu/G2/NmAmDD+dUFeDBUX4uT/xJBXTe0xBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVIAMBHDXUv21hqxhV9SDCgpMFq/s2tRqrUSCEw7G8LYalVgpqJDHV/u1Jj//7cMSjgI6JuQChmGXJ1rNdIDEOAeMYCTWKXSZv43+omqpfsf/G7WolnEwdaJjHqq3oUgIyhMftSkak1ASAkNSakBCgwpmNVVaJlEhjwyhh1hrDh////67Q1msFA3RKTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/+3LEp4POjejGIYBmSAAANIAAAASqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg==";
@@ -1022,7 +1054,7 @@ function drawDent(g,w,h,cx,cy,k){g.clearRect(0,0,w,h);const a=Math.min(1,Math.ab
  for(const [dx,dy,c] of [[-.2,-.24,'0,0,0'],[.2,.26,'255,226,160']]){const x=cx+dx*R_*Math.sign(k),y=cy+dy*R_*Math.sign(k);gr=g.createRadialGradient(x,y,0,x,y,R_*.75);gr.addColorStop(0,`rgba(${c},${(c[0]==='0'?.75:.28)*a})`);gr.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gr;g.fillRect(0,0,w,h)}}
 async function ssrHit(target,onBang){const box=target.closest('#show'),wasFront=box?.classList.contains('front');
  await playHit('ssrhit',.95);if(!target.isConnected)return;box?.classList.add('front');
- const cv=document.createElement('canvas'),d=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;cv.id='dent';cv.width=w*d;cv.height=h*d;cv.style.cssText=`position:fixed;left:0;top:0;width:${w}px;height:${h}px;pointer-events:none;z-index:5`;
+ const cv=document.createElement('canvas'),d=DPR(2),w=innerWidth,h=innerHeight;cv.id='dent';cv.width=w*d;cv.height=h*d;cv.style.cssText=`position:fixed;left:0;top:0;width:${w}px;height:${h}px;pointer-events:none;z-index:5`;
  document.body.append(cv);const g=cv.getContext('2d');g.scale(d,d);const q=target.getBoundingClientRect(),cx=q.left+q.width/2,cy=q.top+q.height/2;
  // キューイン: どんどん凹んで、中身も奥へ吸い込まれる
  const sink=target.animate([{scale:'1',filter:'brightness(1)'},{scale:'.86',filter:'brightness(.9)',offset:.45},{scale:'.38',filter:'brightness(.45) saturate(1.6)'}],{duration:SSR_BANG,easing:'cubic-bezier(.5,0,.9,.6)',fill:'forwards'});
@@ -1039,7 +1071,7 @@ function flash(color,op=.9,ms=500){$('flash').style.background=color;$('flash').
 function ring(x,y,color){const q=use3d();if(q)return q.wave(q.world(x,y),color,{r:270,tilt:1.05+Math.random()*.35,roll:(Math.random()-.5)*.5,thick:.016});const d=document.createElement('div');d.className='ring';d.style.cssText=`left:${x}px;top:${y}px;color:${color}`;document.documentElement.append(d);
  d.animate([{transform:'scale(.2)',opacity:1},{transform:'scale(7)',opacity:0}],{duration:700,easing:'ease-out'}).onfinish=()=>d.remove()}
 function shake(n){(document.getElementById('bfull')||document.body).animate([0,1,-1,.8,-.6,.3,0].map(k=>({transform:`translate(${k*n}px,${-k*n*.6}px)`})),400)}
-function bits(x,y,n,spread){const q=use3d();if(q)return q.emit(q.world(x,y,20),{n,speed:spread*1.25,up:spread*.35,colors:['#fff','#ffe27a','#c9bfff'],life:950,size:5,g:520,flat:true});for(let k=0;k<n;k++){const d=document.createElement('div');d.className='bit';
+function bits(x,y,n,spread){if(isLite())n=Math.ceil(n*.4);const q=use3d();if(q)return q.emit(q.world(x,y,20),{n,speed:spread*1.25,up:spread*.35,colors:['#fff','#ffe27a','#c9bfff'],life:950,size:5,g:520,flat:true});for(let k=0;k<n;k++){const d=document.createElement('div');d.className='bit';
  d.style.cssText=`left:${x}px;top:${y}px;background:${['#fff','#ffe27a','#c9bfff'][rnd(3)]}`;document.documentElement.append(d);
  d.animate([{transform:'none',opacity:1},{transform:`translate(${rnd(spread)-spread/2}px,${rnd(spread)-spread/3}px) rotate(${rnd(720)}deg)`,opacity:0}],600+rnd(400)).onfinish=()=>d.remove()}}
 async function burst(){if(state!=='ready')return;state='open';start=null;tear(1);
@@ -1077,7 +1109,7 @@ async function xrEntrance(d){const ns=C.map((c,i)=>i).filter(i=>C[i][2]==='N'),f
  $('show').replaceChildren(fake);hush();flip();$('msg').textContent=at+' / '+got.length+'　タップで次へ';
  fake.animate([{transform:'rotateY(90deg) scale(.7)'},{transform:'none'}],300);
  const live=()=>fake.isConnected;await wait(1500);if(!live())return;$('msg').textContent='';
- const cv=document.createElement('canvas'),k=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;cv.id='glass';cv.width=w*k;cv.height=h*k;cv.style.width=w+'px';cv.style.height=h+'px';
+ const cv=document.createElement('canvas'),k=DPR(2),w=innerWidth,h=innerHeight;cv.id='glass';cv.width=w*k;cv.height=h*k;cv.style.width=w+'px';cv.style.height=h+'px';
  document.documentElement.append(cv);const g=cv.getContext('2d');g.scale(k,k);
  const q=fake.getBoundingClientRect(),cx=q.left+q.width*.55,cy=q.top+q.height*.42,far=Math.hypot(w,h),N=16;
  // 割れ目: 中心から放射状の線と、それを結ぶ輪。破片もこの線で作る
@@ -1167,7 +1199,7 @@ function next(){clearUr();document.getElementById('glass')?.remove();if(at>=got.
   d.onclick=next;if(cutKind==='scissors')setTimeout(()=>sliceCard(d),big?750:450)};
  delay?setTimeout(appear,delay):appear()}
 // ── 追加の開封演出（絵はcanvas、音はその場で合成） ──
-function fxLayer(){const c=document.createElement('canvas'),d=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;
+function fxLayer(){const c=document.createElement('canvas'),d=DPR(2),w=innerWidth,h=innerHeight;
  c.id='fxcv';c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';document.documentElement.append(c);
  const g=c.getContext('2d'),items=[];let alive=true;
  // add(長さms, 描く関数(g, 進み0〜1, 経過秒), 開始の遅れms)
@@ -1315,7 +1347,7 @@ function fx3d(){if(X3!==undefined)return X3;X3=null;try{
  const dyn=buf(),packBuf=buf(),tex=gl.createTexture();
  let W_=0,H_=0,D=1,vp,tasks=[],parts=[],sprites=[],smoke=[],packs=[],running=false,quake=0,orbit=[0,0],shown_=0;
  const rgb=c=>{if(Array.isArray(c))return c;let h=String(c).trim();if(h.length===4)h='#'+[...h.slice(1)].map(x=>x+x).join('');return /^#[0-9a-f]{6}/i.test(h)?[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)/255):[1,1,1]};
- function size(){const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,1.75);if(w!==W_||h!==H_||cv.width!==Math.round(w*d)){W_=w;H_=h;cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.width=w+'px';cv.style.height=h+'px'}D=Math.max(h,w)*1.35}
+ function size(){const w=innerWidth,h=innerHeight,d=DPR(1.75);if(w!==W_||h!==H_||cv.width!==Math.round(w*d)){W_=w;H_=h;cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.width=w+'px';cv.style.height=h+'px'}D=Math.max(h,w)*1.35}
  const X={w:()=>W_,h:()=>H_,D:()=>D,rgb,
   world:(sx,sy,z=0)=>[sx-W_/2,H_/2-sy,z],
   add(life,draw,delay=0){tasks.push({t:performance.now()+delay,life,draw});X.run()},
@@ -1331,7 +1363,7 @@ function fx3d(){if(X3!==undefined)return X3;X3=null;try{
   // その場限りの光（毎フレーム呼ぶ）。ang/len で細長くできる
   glow(p,r,color,a=1,len=r,ang=0,soft=false){(soft?smoke:sprites).push(p,r,rgb(color),a,len,ang)},
   // 飛び散る粒。o: n, speed, colors, life, size, g(重力), drag, up, z(奥行きの散り), streak, flat(紙吹雪), soft(煙), delay
-  emit(p,o={}){const{n=30,speed=400,colors=['#fff'],life=700,size=7,g=500,drag=1.4,up=0,z=1,streak=0,flat=false,soft=false,delay=0,spread=0}=o,t=performance.now()+delay;
+  emit(p,o={}){const{n:n0=30,speed=400,colors=['#fff'],life=700,size=7,g=500,drag=1.4,up=0,z=1,streak=0,flat=false,soft=false,delay=0,spread=0}=o,t=performance.now()+delay,n=isLite()?Math.ceil(n0*.35):n0;
    for(let k=0;k<n&&parts.length<1400;k++){const a=Math.random()*TAU,u=(Math.random()*2-1)*z,r=Math.sqrt(1-Math.min(1,u*u)),v=speed*(.2+Math.random()*.8);
     parts.push({p:[p[0]+(Math.random()-.5)*spread,p[1]+(Math.random()-.5)*spread*.3,p[2]||0],v:[Math.cos(a)*r*v,Math.sin(a)*r*v+up*(.5+Math.random()*.7),u*v],t,life:life*(.5+Math.random()*.5),size:size*(.6+Math.random()*.8),c:rgb(colors[rnd(colors.length)]),g,drag,streak,flat,soft,spin:Math.random()*TAU,w:(Math.random()-.5)*14})}X.run()},
   // 立体の衝撃波（傾いた輪が広がる）
@@ -1610,7 +1642,7 @@ function release(done){if(!fing)return;const f=fing;fing=null;if(!f.on)return;
 // ── お楽しみ要素：点線に従わなくても切れる ──
 // 上のギザギザや点線から下へ → 指の通りに縦に裂ける ／ 袋の本体を切る → ハサミが現れてカードごと切れる
 let cand=null,free=null,cutKind=null;
-function startFree(kind,c){const cv=document.createElement('canvas'),d=Math.min(devicePixelRatio||1,2);cv.id='cutcv';cv.width=innerWidth*d;cv.height=innerHeight*d;
+function startFree(kind,c){const cv=document.createElement('canvas'),d=DPR(2);cv.id='cutcv';cv.width=innerWidth*d;cv.height=innerHeight*d;
  cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';document.documentElement.append(cv);const g=cv.getContext('2d');g.scale(d,d);
  free={kind,r:c.r,pts:[[c.x,c.y]],len:0,snip:0,p0:p,cv,g,sc:null};
  if(kind==='scissors'){free.sc=document.createElement('div');free.sc.id='scissors';free.sc.innerHTML='<span>✂️</span>';document.documentElement.append(free.sc);snip()}
@@ -1876,7 +1908,7 @@ function init3d(){if(B3!==undefined)return B3;B3=null;try{
  cv.onpointermove=e=>{const d=B3.drag;if(!d)return;B3.yaw-=(e.clientX-d.x)*.012;B3.pitch=Math.max(.02,Math.min(1.25,B3.pitch+(e.clientY-d.y)*.007));B3.drag={x:e.clientX,y:e.clientY};B3.idle=performance.now()};
  cv.onpointerup=cv.onpointercancel=()=>B3.drag=null;
  cv.addEventListener('webglcontextlost',()=>{B3=undefined});
- const me_=B3;requestAnimationFrame(function loop(now){if(B3!==me_)return;requestAnimationFrame(loop);if(cv.isConnected&&cv.offsetParent)draw3d(now/1000)});
+ const me_=B3;requestAnimationFrame(function loop(now){if(B3!==me_)return;requestAnimationFrame(loop);if(cv.isConnected&&cv.offsetParent&&(!isLite()||now-(me_.drawn||0)>30)){me_.drawn=now;draw3d(now/1000)}});
 }catch(e){console.warn(e);B3=null}return B3}
 function put3d(m,model,color,o={}){const{gl,U,aP,aN}=B3;gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,24,12);
  gl.uniformMatrix4fv(U.model,false,model);gl.uniform4f(U.col,color[0],color[1],color[2],o.a??1);gl.uniform3fv(U.rim,o.rim||[.12,.14,.3]);gl.uniform1f(U.emis,o.e||0);gl.uniform1f(U.floor_,o.floor||0);gl.uniform1f(U.white,o.w||0);gl.uniform1f(U.pic,o.tex?1:0);gl.uniform1f(U.kind,o.k||0);if(o.tex)gl.bindTexture(gl.TEXTURE_2D,o.tex);gl.drawArrays(gl.TRIANGLES,0,m.n)}
@@ -1948,20 +1980,20 @@ function bakeSpace(gl,sh,aP,aN){
 // 光の粒。いつもカメラの方を向く丸い光（ang で傾け、sx/sy で細長くする）
 function spark(p,sx,color,a=1,sy=sx,ang=0){const{gl,quad,cam}=B3,c=Math.cos(ang),n=Math.sin(ang),X=cam.r.map((v,i)=>(v*c+cam.u[i]*n)*sx),Y=cam.u.map((v,i)=>(v*c-cam.r[i]*n)*sy);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.depthMask(false);put3d(quad,new Float32Array([...X,0,...Y,0,...cam.f,0,...p,1]),color,{k:5,a});gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA)}
-function draw3d(t){const b=B3,{gl,U,cv,ball,tube,disc,torus,box}=b,{T,S,RX,RY,RZ,of}=M4,w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);
+function draw3d(t){const b=B3,{gl,U,cv,ball,tube,disc,torus,box}=b,{T,S,RX,RY,RZ,of}=M4,w=cv.clientWidth,h=cv.clientHeight,d=DPR(2);
  if(!w)return;if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
  const sway=!b.drag&&performance.now()-b.idle>2500?Math.sin(t*.45)*.3:0;b.sway=(b.sway||0)+(sway-(b.sway||0))*.03;b.quake*=.9;
  const yaw=b.yaw+b.sway+.12,pit=b.pitch,dist=(7.6-b.zoom)*Math.max(1,1.15/(w/h)),q=b.quake,
   eye=[Math.sin(yaw)*Math.cos(pit)*dist+(Math.random()-.5)*q,Math.sin(pit)*dist+1+(Math.random()-.5)*q,Math.cos(yaw)*Math.cos(pit)*dist];
  const view=M4.look(eye,[0,.95,0]),dl=Math.hypot(eye[0],eye[1]-.95,eye[2]);b.cam={r:[view[0],view[4],view[8]],u:[view[1],view[5],view[9]],f:[-eye[0]/dl,(.95-eye[1])/dl,-eye[2]/dl]};
- b.space(b.cam,Math.tan(.35),w/h,b.A?.el.classList.contains('sp')?[.62,.42,.22]:[1,1,1]);gl.useProgram(b.pr);
+ const lt=isLite();if(lt){gl.clearColor(.05,.04,.13,1);gl.clear(gl.COLOR_BUFFER_BIT)}else b.space(b.cam,Math.tan(.35),w/h,b.A?.el.classList.contains('sp')?[.62,.42,.22]:[1,1,1]);gl.useProgram(b.pr);
  b.vp=M4.mul(M4.persp(.7,w/h,.1,60),view);gl.uniformMatrix4fv(U.vp,false,b.vp);gl.uniform3fv(U.eye,eye);gl.uniform1f(U.time,t);
  // 惑星と小惑星（回すと一緒に動くので奥行きが分かる）
  const G=[.8,2.15,-11],E=[8,1.2,6];
- put3d(ball,of(T(...G),RZ(.32),RX(.16),RY(t*.03),S(1.15)),[1,1,1],{k:1});
+ if(!lt){put3d(ball,of(T(...G),RZ(.32),RX(.16),RY(t*.03),S(1.15)),[1,1,1],{k:1});
  put3d(ball,of(T(...E),RZ(-.35),RY(t*.05),S(.9)),[1,1,1],{k:2});
- for(const [n,r] of b.rocks.entries()){const a=r.a+t*.025*(1+n%3*.2);put3d(b.rocks3[n%3],of(T(Math.sin(a)*r.r,r.y+Math.sin(t*.6+r.w)*.08,Math.cos(a)*r.r),RY(r.w+t*.22),RX(r.w*2+t*.13),S(r.s)),[1,1,1],{k:3})}
+ for(const [n,r] of b.rocks.entries()){const a=r.a+t*.025*(1+n%3*.2);put3d(b.rocks3[n%3],of(T(Math.sin(a)*r.r,r.y+Math.sin(t*.6+r.w)*.08,Math.cos(a)*r.r),RY(r.w+t*.22),RX(r.w*2+t*.13),S(r.s)),[1,1,1],{k:3})}}
  // 足場
  for(const s of ['me','foe']){const [x,,z]=HOME[s];put3d(tube(.9),of(T(x,-.36,z),S(.95,.34,.95)),[.1,.11,.17],{rim:[.25,.4,.75]});put3d(disc,of(T(x,-.018,z),S(.86)),[.13,.15,.25]);
   put3d(torus(.035),of(T(x,-.01,z),S(.86)),[.55,.8,1],{e:.9});put3d(torus(.018),of(T(x,-.008,z),S(.55)),[.4,.4,.85],{e:.8})}
@@ -1973,7 +2005,7 @@ function draw3d(t){const b=B3,{gl,U,cv,ball,tube,disc,torus,box}=b,{T,S,RX,RY,RZ
   f.hit=Math.max(0,f.hit-.03)}
  // 半透明：床と技の光
  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
- put3d(b.ring,of(T(...G),RZ(.32),RX(.16),S(1.15)),[1,1,1],{k:4});
+ if(!lt)put3d(b.ring,of(T(...G),RZ(.32),RX(.16),S(1.15)),[1,1,1],{k:4});
  put3d(disc,of(T(0,-.38,0),S(4.8)),[0,0,0],{floor:1});
  const now=performance.now()/1000;b.fx=b.fx.filter(e=>now<e.t0+e.life);
  for(const e of b.fx){const k=(now-e.t0)/e.life;if(k>=0)e.draw(k)}
@@ -2365,7 +2397,7 @@ applyLook();showSkip();bindSettings();build();applyLook();book();rates();setTab(
 <script>
 // 3Dパウチ（外部ライブラリなしのWebGL）。失敗した場合は2Dパックのまま遊べる
 (async()=>{try{
-const cv=document.createElement('canvas');cv.id='gl';const CW=390,CH=520,dpr=Math.min(devicePixelRatio||1,2);
+const cv=document.createElement('canvas');cv.id='gl';const CW=390,CH=520,dpr=DPR(2);
 cv.width=CW*dpr;cv.height=CH*dpr;
 const gl=cv.getContext('webgl',{antialias:true});if(!gl)throw new Error('WebGLなし');
 const art=new Image();art.src=TEX;await art.decode();
@@ -2613,10 +2645,12 @@ let swung=0,swAt=0;
 let look='',openAt=0,yaw=0,prev=performance.now(),shown=false;
 cv.addEventListener('webglcontextlost',()=>document.body.classList.remove('three'));
 function frame(now){requestAnimationFrame(frame);
+ const lt=isLite();if(lt&&now-prev<30&&!window.snap)return;
+ const rs=lt?.75:DPR(2);if(cv.width!==Math.round(CW*rs)){cv.width=Math.round(CW*rs);cv.height=Math.round(CH*rs);cv.style.width=CW+'px';cv.style.height=CH+'px';gl.viewport(0,0,cv.width,cv.height)}
  const dt=Math.min(.05,(now-prev)/1000);prev=now;const t=now/1000,el=$('pack');
  if(cv.parentNode!==el)el.prepend(cv);
- const col=tint||PACK_COLOR,key=got.length+col+power+skinBody+capsule;if(key!==look){look=key;paint(col);paintBack(col);paintSky(col);upload(0,sheet);upload(1,rear);upload(2,sky);paintStar(col,false);paintStar(col,true);upload(3,starSheet);upload(4,starRear);
-  cv.style.filter=tint?`drop-shadow(0 0 5px ${col}) drop-shadow(0 0 ${12+power*9}px ${col})`+(power>1?` drop-shadow(0 0 ${power*14}px ${col})`:''):`drop-shadow(0 0 16px ${col})`}
+ const col=tint||PACK_COLOR,key=got.length+col+power+skinBody+capsule+lt;if(key!==look){look=key;paint(col);paintBack(col);paintSky(col);upload(0,sheet);upload(1,rear);upload(2,sky);paintStar(col,false);paintStar(col,true);upload(3,starSheet);upload(4,starRear);
+  cv.style.filter=lt?'none':tint?`drop-shadow(0 0 5px ${col}) drop-shadow(0 0 ${12+power*9}px ${col})`+(power>1?` drop-shadow(0 0 ${power*14}px ${col})`:''):`drop-shadow(0 0 16px ${col})`}
  const idle=state==='ready'&&!ripping;
  if(pack!==got){pack=got;free=false;drag=null;vel=0;yaw=0;pitch=0;backs=0;armed=true;lastYaw=0;starAt=0;swung=0}
  const isStar=starred();if(isStar&&!starAt)starAt=-1e7;if(!isStar)starAt=0;el.classList.toggle('starred',isStar);
@@ -2647,7 +2681,7 @@ function frame(now){requestAnimationFrame(frame);
   const draw=(m,part,top)=>{gl.uniform1f(U.part,part);gl.uniform2f(U.pivot,100,200);gl.uniform1f(U.ang,top?-v*.12:0);gl.uniform1f(U.tumble,top?tumble:0);gl.uniform1f(U.twist,top?v*3.6:0);
    gl.uniform3f(U.lift,top?fx:0,top?v*20+fy:0,0);gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.vertexAttribPointer(aPos,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(aNrm,3,gl.FLOAT,false,24,12);gl.drawArrays(gl.TRIANGLES,0,m.count)};
   gl.uniform1f(U.time,t%1000);gl.bindTexture(gl.TEXTURE_2D,textures[2]);draw(capBottom,0);
-  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);starAt||draw(galaxy,3);if(!blown){draw(capTop,2,true);starAt||draw(orbit,4)}gl.depthMask(true);gl.disable(gl.BLEND)}
+  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);starAt||lt||draw(galaxy,3);if(!blown){draw(capTop,2,true);starAt||lt||draw(orbit,4)}gl.depthMask(true);gl.disable(gl.BLEND)}
  else for(const part of [0,1,2]){if(part===1&&v>=1||part===2&&(v<=0||blown))continue;const torn=part===2;
   gl.uniform1f(U.part,part);gl.uniform2f(U.pivot,tx,starAt?STAR_Y:56);gl.uniform1f(U.ang,torn?-v*.42:0);gl.uniform1f(U.tumble,torn?tumble:0);
   gl.uniform3f(U.lift,torn?fx:0,torn?v*18+fy:0,torn?v*14:0);
