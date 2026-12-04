@@ -1856,7 +1856,7 @@ function shopOpen(note=''){const keep=document.querySelector('#detail .shop')?do
  o.innerHTML=`<div class="dbox shop" style="--k:#ffd23d" role="dialog" aria-label="ptショップ"><h3>🛒 ptショップ</h3><p class="spt">所持 ${stats.pt}pt</p>${note?`<p class="snote">${note}</p>`:''}
  <h4>確定パック</h4>${TICKETS.map(([r,name,price])=>item('t'+r,name,'次のパックの1枚が'+r+'以上',price)).join('')}
  <h4>合成</h4>${item('charm','合成お守り',`次の合成の成功率+${CHARM}%（所持 ${stats.charm||0}）`,CHARM_COST)}
- <h4>バトル道具の持ち込み数（NPC戦）</h4>${POUCH.map(([k,name,cost])=>{const n=bag[k]||0,price=cost[n];return item('b'+k,name+' +1',`追加 ${n}/${cost.length}（ずっと有効）`,price||0,price?'':'最大')}).join('')}
+ <h4>バトル道具の持ち込み数（NPC戦・オンライン）</h4>${POUCH.map(([k,name,cost])=>{const n=bag[k]||0,price=cost[n];return item('b'+k,name+' +1',`追加 ${n}/${cost.length}（ずっと有効）`,price||0,price?'':'最大')}).join('')}
  <h4>完凸したカード</h4>
  <div class="sitem"><span><b>一括覚醒</b><small>覚醒できる ${aws.length}種類</small></span><button class="sbuy" data-k="allaw"${aws.length?'':' disabled'}>覚醒</button></div>
  <div class="sitem"><span><b>余りをまとめて交換</b><small>覚醒◆${AWMAX}（と力0）のカードの余り</small></span><button class="sbuy" data-k="allsell"${gain?'':' disabled'}>+${gain}pt</button></div>
@@ -2360,7 +2360,7 @@ async function bEnd(won,fled){const b=bt;if(!b||b.over)return;b.over=true;b.busy
 // ── オンライン（Firebase Realtime Database）: ライブラリを読み込まず REST と EventSource だけで通信する ──
 const FB={key:'AIzaSyAfw3zQoY2hgQHkKo--LQhmLEbYCEVZf7k',db:'https://hoshikuzu-bf29e-default-rtdb.asia-southeast1.firebasedatabase.app',
  auth:'https://identitytoolkit.googleapis.com/v1/accounts:signUp',refresh:'https://securetoken.googleapis.com/v1/token'};
-const NETV='b2-'+C.length;// 同じ版どうしでだけ対戦できる
+const NETV='b3-'+C.length;// 同じ版どうしでだけ対戦できる
 const NET_KEY='hoshi_net';
 const net={me:(()=>{try{return JSON.parse(localStorage.getItem(NET_KEY))||{}}catch{return{}}})(),tok:null,exp:0,room:null,rank:{}};
 const netSave=()=>{try{localStorage.setItem(NET_KEY,JSON.stringify(net.me))}catch{}};
@@ -2424,10 +2424,13 @@ function bOnline(note=''){netLeave();bt=null;const m=net.me,kinds=Object.keys(ow
  screen.append(el('div','bhero',`<b>オンライン対戦</b><small>ランダム対戦・合言葉で友達と勝負</small><div><span>レート<em>${num(m.rate,0,99999,1000)}</em></span><span><em>${m.win||0}</em>勝</span><span><em>${m.lose||0}</em>敗</span></div>`),nameForm(()=>bOnline()),random,make,j,msg,el('p','brule','勝つとレート+25と50pt、負けるとレート-15。途中で抜けると負けになります。'),bbtn('戻る',bMenu,'mode'));bShow(screen);scrollTo(0,0)}
 const pickTeam=go=>bDeck({online:true,id:'net',icon:'🌐',name:'オンライン対戦',say:'相手の編成は始まるまで分かりません',go});
 const teamData=ids=>ids.map(i=>[i,cpow(i)]);
+// ショップで買った道具の持ち込み+は、オンラインでも有効。部屋の host/guest に bag として載せて、両方の端末で同じ数にする
+const bagData=()=>({potion:stats.bag?.potion||0,power:stats.bag?.power||0,revive:stats.bag?.revive||0});
+const bagItems=b=>({potion:2+num(b?.potion,0,3,0),revive:1+num(b?.revive,0,1,0),power:1+num(b?.power,0,2,0)});
 function waitScreen(html,cancel='やめる'){const s=el('div','nwait',`<div class="spin"></div>${html}`);s.append(bbtn(cancel,()=>bOnline(),'mode'));bShow(s)}
 // 空いている6桁の合言葉で部屋を作る
 async function netMakeRoom(team){let code,old;for(let k=0;k<5;k++){code=String(100000+rnd(900000));old=await netReq('GET',`rooms/${code}/created`);if(!old||Date.now()-old>3700000)break;code=null}if(!code)throw new Error('room');
- await netReq('PUT','rooms/'+code,{v:NETV,created:{'.sv':'timestamp'},seed:1+rnd(2147480000),host:{uid:net.me.uid,name:net.me.name,team:teamData(team)}});return code}
+ await netReq('PUT','rooms/'+code,{v:NETV,created:{'.sv':'timestamp'},seed:1+rnd(2147480000),host:{uid:net.me.uid,name:net.me.name,team:teamData(team),bag:bagData()}});return code}
 async function netHost(team){netLeave();bt=null;waitScreen('<p>部屋を作っています…</p>');
  try{await netToken();const code=await netMakeRoom(team);
   const r=net.room={code,role:'h',data:null,started:false,done:false};
@@ -2436,7 +2439,7 @@ async function netHost(team){netLeave();bt=null;waitScreen('<p>部屋を作っ�
 async function netJoin(code,team){netLeave();bt=null;waitScreen('<p>部屋を探しています…</p>');
  try{await netToken();const d=await netReq('GET','rooms/'+code);if(!d?.host)return bOnline('その合言葉の部屋はありません');if(d.guest||d.quit)return bOnline('その部屋はもう使われています');
   if(d.v!==NETV)return bOnline('ゲームの版が違います。2人ともページを開き直してください');if(d.host.uid===net.me.uid)return bOnline('自分の部屋には入れません（別の端末で試してね）');
-  await netReq('PUT',`rooms/${code}/guest`,{uid:net.me.uid,name:net.me.name,team:teamData(team)});
+  await netReq('PUT',`rooms/${code}/guest`,{uid:net.me.uid,name:net.me.name,team:teamData(team),bag:bagData()});
   const r=net.room={code,role:'g',data:null,started:false,done:false};waitScreen('<p>対戦を準備しています…</p>');r.stop=netWatch('rooms/'+code,x=>netUpdate(r,x))}
  catch(e){netLeave();bOnline(netError(e))}}
 function netUpdate(r,d){if(net.room!==r||!d)return;r.data=d;
@@ -2448,7 +2451,7 @@ function netStart(r,d){const other=r.role==='h'?d.guest:d.host,mine=r.role==='h'
  let me,foe;try{me=team(mine);foe=team(other)}catch{return bOnline('相手のデータが読めませんでした')}
  const raw=cleanName(other.name)||'？';
  const b=bt={n:{id:'net'+r.code,icon:'🌐',lv:'オンライン',name:esc(raw),raw,ai:9,win:50},online:r,canon:r.role==='h'?['me','foe']:['foe','me'],rng:seeded(num(d.seed,1,2147480000)),
-  team:{me,foe},at:{me:0,foe:0},gauge:{me:0,foe:0},seen:{me:new Set,foe:new Set},items:{me:{potion:2,revive:1,power:1},foe:{potion:2,revive:1,power:1}},turn:0,busy:true};
+  team:{me,foe},at:{me:0,foe:0},gauge:{me:0,foe:0},seen:{me:new Set,foe:new Set},items:{me:bagItems(mine.bag),foe:bagItems(other.bag)},turn:0,busy:true};
  r.bt=b;if(typeof ripping==='undefined'||!ripping||state==='done')setTab('battle');
  bOpen()}
 // 両方の端末の状態が同じかを確かめるための要約
@@ -2522,7 +2525,7 @@ async function qClaim(s,target){s.busy=true;const uid=net.me.uid;let code=null,l
 async function qJoin(s,match){s.busy=true;const code=String(match.code),by=String(match.by);
  try{if(!/^\d{6}$/.test(code))throw new Error('code');const d=await netReq('GET','rooms/'+code);if(s.dead)return;
   if(!d?.host||d.host.uid!==by||d.guest||d.quit||d.v!==NETV)throw new Error('room');
-  await netReq('PUT',`rooms/${code}/guest`,{uid:net.me.uid,name:net.me.name,team:teamData(s.team)});
+  await netReq('PUT',`rooms/${code}/guest`,{uid:net.me.uid,name:net.me.name,team:teamData(s.team),bag:bagData()});
   if(s.dead){netReq('PUT',`rooms/${code}/quit/g`,true).catch(()=>{});return}
   qStop(s);netEnter(s,code,'g',by)}
  catch(e){if(s.dead)return;s.skip.add(by);try{await qPut(s)}catch{}s.busy=false}}
