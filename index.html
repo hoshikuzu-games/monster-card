@@ -82,7 +82,7 @@ body:not(.three) #pack.charge{filter:drop-shadow(0 0 6px var(--rc)) drop-shadow(
 #pack{transition:translate .35s ease-out}
 html.locked,html.locked body{overscroll-behavior:none;touch-action:none}
 html.locked{overflow:hidden}html.locked body{overflow-y:visible;min-height:100vh}
-html.locked :is(#tabs,#skip,#auto,#ptline,#shopbtn,#modes,.fxhead,#fxs,#ach,#rates,h2,#book,#mode){visibility:hidden}
+html.locked :is(#tabs,#skip,#auto,#ptline,#shopbtn,#slotbtn,#modes,.fxhead,#fxs,#ach,#rates,h2,#book,#mode){visibility:hidden}
 #tabs{display:flex;gap:4px;margin:10px 0 4px;padding:4px;border-radius:14px;background:#ffffff14}
 #tabs button{flex:1;padding:8px 0;border-radius:10px;background:transparent;font-size:.85rem;font-weight:bold;white-space:nowrap}
 #tabs button.on{background:#7c5cff}
@@ -423,6 +423,62 @@ body[data-title] h1{background:var(--title);-webkit-background-clip:text;backgro
 .sw.acc,.sw.title,.sw.float,.sw.tap{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#ffffff1c;font-style:normal;font-weight:900;font-size:1.1rem;color:#fff}
 .sw.title{color:#14102a}.sw.title[data-k=plain]{color:#fff}.sw.acc[data-k=auto]{background:conic-gradient(#7c5cff,#e0567a,#7c5cff)}
 body .sw.bg[data-k=moon]{background:radial-gradient(circle 8px at 68% 30%,#fff6cf 96%,transparent),linear-gradient(#07102e,#1b2a5c 70%,#0a0f24)}
+html .shoprow{display:flex;gap:8px;margin:0 0 8px}html .shoprow>button{flex:1;margin:0}
+#slotbtn{padding:10px;background:linear-gradient(90deg,#6a0a3c,#c2186a,#6a0a3c);border-color:#ff7ab0;color:#fff}
+.dbox.slot{width:min(340px,100%);overflow:visible;padding:10px 8px}
+.dbox.slot .spt{margin:0;font-size:1.1rem;color:#ffe27a}
+.stage3{position:relative;height:342px;perspective:900px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.cab{position:absolute;left:50%;top:16px;width:262px;height:304px;margin-left:-141px;transform-style:preserve-3d;--d:64px}
+.cf{position:absolute;box-sizing:border-box}
+.cf.front,.cf.back{inset:0;border-radius:16px}
+.cf.front{transform:translateZ(calc(var(--d) / 2));background:linear-gradient(105deg,#ff7ab0 0,#c2186a 14%,#7a0c48 50%,#c2186a 86%,#ff9cc6);border:3px solid #ffd23d;box-shadow:inset 0 0 0 2px #7a4a00,inset 0 2px 14px #fff6}
+.cf.back{transform:translateZ(calc(var(--d) / -2)) rotateY(180deg);background:linear-gradient(#5a0a38,#240318)}
+.cf.left,.cf.right{top:12px;bottom:12px;width:var(--d);background:linear-gradient(90deg,#4a062e,#a8145c 50%,#4a062e);border-block:3px solid #b8860b}
+.cf.left{left:calc(var(--d) / -2);transform:rotateY(-90deg)}.cf.right{right:calc(var(--d) / -2);transform:rotateY(90deg)}
+.cf.top,.cf.bottom{left:12px;right:12px;height:var(--d);background:linear-gradient(#ff8abc,#8a1050)}
+.cf.top{top:calc(var(--d) / -2);transform:rotateX(90deg)}.cf.bottom{bottom:calc(var(--d) / -2);transform:rotateX(-90deg);filter:brightness(.45)}
+.marq{margin:8px 10px 7px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,#3a1260,#10041f);border:2px solid #ffd23d;position:relative;font-weight:900;color:#fff;text-shadow:0 0 8px #ff7ab0}
+.marq em{margin-left:6px;font-size:1.35rem;color:#ffe27a;text-shadow:0 2px 0 #8a4a00,0 0 12px #ffd23d}
+.marq::before,.marq::after{content:'';position:absolute;left:14px;right:14px;height:6px;background:radial-gradient(circle 3px,#fff 50%,#ffd23d 80%,transparent) 0 0/18px 6px;animation:bulb .7s steps(2) infinite}
+.marq::before{top:1px}.marq::after{bottom:1px;animation-direction:reverse}
+@keyframes bulb{to{background-position:18px 0}}
+.wins{position:relative;display:flex;gap:5px;justify-content:center;margin:0 6px;padding:6px 0;border-radius:12px;background:#08030f;box-shadow:0 0 0 3px #ffd23d,0 0 0 5px #7a4a00}
+.win{position:relative;width:74px;height:182px;overflow:hidden;perspective:620px;border-radius:8px;background:#1b1530}
+.win::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(#000e 0,#0006 20%,transparent 33%,#fff1 46%,transparent 56%,transparent 68%,#0006 80%,#000e)}
+.drum{position:absolute;left:0;right:0;top:45px;height:92px;transform-style:preserve-3d;--rad:171.5px}
+.sf{position:absolute;inset:0;box-sizing:border-box;border:3px solid var(--k);border-radius:8px;overflow:hidden;background:#17142f;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sf img,.pf img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;pointer-events:none}
+.sf b,.pf b{position:absolute;left:0;top:0;padding:0 6px 1px;border-radius:0 0 8px 0;background:var(--k);color:#14102a;font-size:.7rem;font-weight:900}
+.sf small,.pf small{position:absolute;left:0;right:0;bottom:0;background:#000b;color:#fff;font-size:.56rem;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.win.run .sf img{filter:blur(2px) brightness(1.15)}html.lite .win.run .sf img{filter:none}
+.win.reach{box-shadow:0 0 0 3px #ff2d55,0 0 18px 5px #ff2d55;animation:reach .35s ease-in-out infinite alternate}@keyframes reach{to{box-shadow:0 0 0 3px #ffe27a,0 0 26px 8px #ffe27a}}
+.win.on{box-shadow:0 0 0 3px #fff,0 0 22px 7px #ffd23d;animation:reach .25s ease-in-out infinite alternate}
+.wins .line{position:absolute;left:-7px;right:-7px;top:50%;height:94px;margin-top:-47px;pointer-events:none;z-index:3;background:linear-gradient(90deg,#ff2d6a 0 9px,transparent 9px calc(100% - 9px),#ff2d6a calc(100% - 9px)) 50% 50%/100% 6px no-repeat}
+.tray{margin:11px 14px 0;height:30px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#0b0418;border:2px solid #ffd23d88}
+.dbox.slot .smsg{margin:0;min-height:0;font-weight:900;font-size:.85rem;color:#7fffd4;text-shadow:0 0 8px #2affc0}
+.cab.hit .marq{animation:reach .2s ease-in-out infinite alternate}
+.arm{position:absolute;right:-44px;top:56px;width:34px;height:102px;padding:0;border:0;background:none;transform-style:preserve-3d;transform-origin:50% 100%;transform:translateZ(8px) rotateX(0deg);transition:transform .26s cubic-bezier(.3,1.6,.5,1);cursor:pointer}
+.arm.down{transform:translateZ(8px) rotateX(-105deg)}
+.arm .rod{position:absolute;left:13px;top:24px;bottom:0;width:8px;border-radius:4px;background:linear-gradient(90deg,#666,#fff 45%,#777)}
+.arm .knob{position:absolute;left:1px;top:0;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff,#ff4d5e 28%,#b0001e 70%,#4a000c)}
+.hub{position:absolute;right:-36px;top:146px;width:30px;height:26px;border-radius:6px 13px 13px 6px;background:linear-gradient(#fff3b0,#c78a00 55%,#6a4200);transform:translateZ(8px)}
+.shadow3{position:absolute;left:12%;right:12%;bottom:-2px;height:18px;border-radius:50%;background:radial-gradient(ellipse,#000c,transparent 70%)}
+.dbox.slot .snote{margin:4px 0}
+.sbets{display:flex;gap:5px}.sbets button{flex:1;margin:0;padding:8px 0}.sbets button:disabled{opacity:.5}
+.dbox.slot .lever{display:block;width:100%;margin:8px 0;padding:15px;font-size:1.1rem;touch-action:manipulation;box-shadow:0 5px 0 #0007}.dbox.slot .lever:active{transform:translateY(4px);box-shadow:0 1px 0 #0007}.dbox.slot .lever.stop{background:linear-gradient(#ff5a6e,#c0102c)}.dbox.slot .lever:disabled{opacity:.45}
+.dbox.slot .swap3{display:block;width:100%;margin:0 0 8px}
+.spay{width:100%;font-size:.8rem;border-collapse:collapse}.spay caption{font-size:.72rem;opacity:.85}.spay td{padding:3px 1px;border-bottom:1px solid #ffffff22}
+.th{display:inline-block;width:24px;height:24px;margin-right:2px;vertical-align:middle;box-sizing:border-box;border:2px solid var(--k,#888);border-radius:5px;overflow:hidden;font-style:normal;line-height:20px}.th img{width:100%;height:100%;object-fit:cover;display:block}
+.dbox.slot .dclose{display:block;margin:6px auto 0}
+.coin{position:fixed;top:0;z-index:40;width:17px;height:17px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,#fff8c0,#ffc81e 45%,#b87400);box-shadow:inset 0 0 0 2px #ffe27a,0 0 6px #ffd23d88}
+.prize3{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#05030ecc;perspective:900px;overflow:hidden}
+.prize3 .rays{position:absolute;left:50%;top:44%;width:150vmax;height:150vmax;margin:-75vmax;border-radius:50%;background:repeating-conic-gradient(var(--k) 0 6deg,transparent 6deg 20deg);opacity:.28;-webkit-mask:radial-gradient(#000,transparent 62%);mask:radial-gradient(#000,transparent 62%);animation:turn 9s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.prize3 .pc{position:relative;width:190px;height:240px;transform-style:preserve-3d}
+.prize3 .pf,.prize3 .pb{position:absolute;inset:0;box-sizing:border-box;border:5px solid var(--k);border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#17142f;box-shadow:0 0 40px var(--k)}
+.prize3 .pf b{font-size:1.2rem;padding:2px 12px}.prize3 .pf small{font-size:1rem}
+.prize3 .pb{transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;font-size:5rem;color:#ffe27a;background:linear-gradient(160deg,#37316b,#17142f)}
+.prize3 strong{position:relative;text-align:center;font-size:1.7rem;line-height:1.4;color:#fff;text-shadow:0 0 10px var(--k),0 3px 0 #000}
 #floaty{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 #floaty i{position:absolute;top:-8%;border-radius:50%;font-style:normal;line-height:1;animation:fall linear infinite}
 #floaty.up i{top:104%;animation-name:rise}
@@ -453,7 +509,7 @@ addEventListener('load',()=>{if(document.getElementById('boot'))say('読み込�
 <div id="shop">
 <div id="pack"></div>
 <button class="btn" id="auto">ボタンで開ける</button>
-<button id="skip" class="mode"></button><div id="ptline"></div><button id="shopbtn" class="mode">🛒 ptショップ</button><div id="modes"></div>
+<button id="skip" class="mode"></button><div id="ptline"></div><div class="shoprow"><button id="shopbtn" class="mode">🛒 ptショップ</button><button id="slotbtn" class="mode">🎰 スロット</button></div><div id="modes"></div>
 <div class="fxhead">開封演出</div><div id="fxs"></div></div>
 <div id="show" hidden></div>
 <div id="result" hidden><div id="new" class="grid"></div></div>
@@ -721,6 +777,9 @@ tiers('ショップ・着せ替え','sl',()=>cnt('sold'),g=>`余りカードを$
 tiers('ショップ・着せ替え','lo',()=>Object.keys(stats.lookOwn||{}).length,g=>`着せ替えを${g}個解放する`,[[1,'おしゃれの始まり'],[10,'衣装持ち'],[25,'着せ替え好き'],[50,'トップスタイリスト'],[90,'全身コーディネート']]);
 addAch('ショップ・着せ替え','egg','目が回る','隠された星形を見つける',()=>stats.lookOwn?.['shape:star']?1:0,1);
 addAch('ショップ・着せ替え','fxall','演出マスター','開封演出をすべて解放する',()=>FXS.filter(f=>fxOpen(f[0])).length,FXS.length);
+tiers('スロット','slt',()=>cnt('slot'),g=>`スロットを${g}回まわす`,[[1,'レバーオン'],[100,'リールの友'],[1000,'回胴の主']]);
+tiers('スロット','sl7',()=>cnt('slot777'),g=>`スロットでXRを${g}回3枚揃える`,[[1,'ラッキーセブン'],[5,'七の申し子']]);
+tiers('スロット','slw',()=>cnt('slotbest'),g=>`1回で${g}pt以上当てる`,[[1000,'一攫千金'],[10000,'星が降る夜']]);
 tiers('やりこみ','meta',doneCount,g=>`実績を${g}個解除する`,[[25,'実績ハンター'],[50,'実績コレクター'],[100,'実績マスター'],[150,'実績の覇王']]);
 function toast(name,k){const d=document.createElement('div');d.className='toast';d.style.top=(12+k*66)+'px';d.innerHTML='🏆 実績解除 +'+ACH_PT+'pt<br><b>'+name+'</b>';document.body.append(d);
  d.animate([{transform:'translate(-50%,-90px)',opacity:0},{transform:'translate(-50%,0)',opacity:1,offset:.1},{transform:'translate(-50%,0)',opacity:1,offset:.85},{transform:'translate(-50%,-20px)',opacity:0}],{duration:3200,delay:k*250,fill:'both'}).onfinish=()=>d.remove()}
@@ -1997,6 +2056,85 @@ function shopOpen(note=''){const keep=document.querySelector('#detail .shop')?do
    const q=POUCH.find(x=>'b'+x[0]===k),n=bag[q[0]]||0,price=q[2][n];if(!price||stats.pt<price)return;stats.pt-=price;stats.bag={...bag,[q[0]]:n+1};ding();upDone();shopOpen(q[1]+'の持ち込みが増えた')})};
  document.body.append(o);o.scrollTop=keep}
 $('shopbtn').onclick=()=>{if(ripping||p>0)return;se('bsel',1.4);shopOpen()};
+// ── ptスロット（3D・絵柄はゲームのカード。ptはゲーム内でもらえるものだけ。結果はレバーを引いた時点で確定して保存する） ──
+const SLOT_BETS=[10,50,100,500],SLOT_SYM=['XR','UR','SSR','SR','R','N'];
+// [絵柄(レア度), 倍率, 確率, 2つ揃い]
+const SLOT_PAY=[['XR',100,1/500],['UR',30,1/250],['SSR',15,1/100],['SR',8,1/60],['R',4,1/30],['R',2,1/20,true],['N',1,1/10]];
+const slotWins=r=>(r[0]===r[1]&&r[1]===r[2])||(r[0]==='R'&&r[1]==='R');
+function slotRoll(){let x=Math.random();for(const [s,m,pr,two] of SLOT_PAY){if(x<pr){const o=SLOT_SYM.filter(v=>v!==s);return{reel:two?[s,s,o[rnd(o.length)]]:[s,s,s],mult:m}}x-=pr}
+ let r;do{r=[0,1,2].map(()=>SLOT_SYM[rnd(SLOT_SYM.length)])}while(slotWins(r));return{reel:r,mult:0}}
+// 絵柄になるカード: レア度ごとに1枚（持っているカードを優先して選ぶ）
+let slotLine=null;
+function slotPick(){const prev=slotLine||{};slotLine=Object.fromEntries(SLOT_SYM.map(r=>{let q=C.map((c,i)=>i).filter(i=>C[i][2]===r&&IMG[C[i][1]]);const mine=q.filter(i=>own[i]);if(mine.length>1)q=mine;if(q.length>1)q=q.filter(i=>i!==prev[r]);return[r,q[rnd(q.length)]]}))}
+const slotArt=i=>`<img src="${IMG[C[i][1]]}" alt="" draggable="false"${SQUARE.includes(C[i][1])?' style="object-position:50% 50%"':''}>`;
+const slotFace=r=>{const i=slotLine[r];return`${slotArt(i)}<b>${r}</b><small>${C[i][0]}</small>`};
+// ドラムは12面。6種類を2周ぶん並べる（リールごとに順番を変える）
+const SLOT_STRIP=[[0,1,2,3,4,5],[3,0,4,1,5,2],[5,3,1,4,2,0]].map(o=>[...o,...o].map(k=>SLOT_SYM[k]));
+const SLOT_STEP=30,SLOT_SPEED=1100;
+let slotLast=['XR','XR','XR'];
+function slotOpen(){document.getElementById('detail')?.remove();if(!slotLine)slotPick();
+ const o=el('div');o.id='detail';let spin=null,cool=0,rx=-9,ry=-17;
+ let bet=SLOT_BETS.includes(stats.slotBet)?stats.slotBet:10;
+ o.innerHTML=`<div class="dbox slot" style="--k:#ff4d8d" role="dialog" aria-label="ptスロット"><p class="spt"></p>
+ <div class="stage3"><div class="cab">
+  <div class="cf back"></div><div class="cf left"></div><div class="cf right"></div><div class="cf top"></div><div class="cf bottom"></div>
+  <div class="cf front"><div class="marq"><span>ほしくず<em>SLOT</em></span></div>
+   <div class="wins">${[0,1,2].map(k=>`<div class="win"><div class="drum">${SLOT_STRIP[k].map((r,j)=>`<div class="sf" data-r="${r}" style="--k:${R[r][0]};transform:rotateX(${-j*SLOT_STEP}deg) translateZ(var(--rad))"></div>`).join('')}</div></div>`).join('')}<i class="line"></i></div>
+   <div class="tray"><span class="smsg" aria-live="polite">レバーを引こう</span></div></div>
+  <button type="button" class="arm" aria-label="レバー"><i class="rod"></i><i class="knob"></i></button><i class="hub"></i>
+ </div><div class="shadow3"></div></div>
+ <p class="snote">筐体はドラッグで回せます</p>
+ <div class="sbets">${SLOT_BETS.map(b=>`<button type="button" class="mode" data-bet="${b}">${b}pt</button>`).join('')}</div>
+ <button type="button" class="btn lever"></button>
+ <button type="button" class="mode swap3">🔀 絵柄のカードを入れ替える</button>
+ <table class="spay"><caption>配当（真ん中の列・ベット×倍率）</caption><tbody></tbody></table>
+ <p class="snote">戻ってくるptは平均でベットの約${Math.round(SLOT_PAY.reduce((a,x)=>a+x[1]*x[2],0)*100)}%です。ストップを押すタイミングで結果は変わりません。</p><button type="button" class="dclose">閉じる</button></div>`;
+ const q=s=>o.querySelector(s),drums=[...o.querySelectorAll('.drum')],wins=[...o.querySelectorAll('.win')],cab=q('.cab'),stage=q('.stage3'),msg=t=>q('.smsg').textContent=t;
+ const reel=[0,1,2].map(k=>({a:SLOT_STRIP[k].indexOf(slotLast[k])*SLOT_STEP,mode:'idle'}));
+ const draw=k=>drums[k].style.transform=`translateZ(calc(-1 * var(--rad))) rotateX(${reel[k].a}deg)`;
+ const paint=()=>{drums.forEach((d,k)=>[...d.children].forEach(f=>f.innerHTML=slotFace(f.dataset.r)));
+  q('.spay tbody').innerHTML=SLOT_PAY.map(([r,m,pr,two])=>{const t=`<i class="th" style="--k:${R[r][0]}">${slotArt(slotLine[r])}</i>`;return`<tr><td>${t}${t}${two?'<i class="th any">？</i>':t}</td><td><b style="color:${R[r][0]}">${r}</b></td><td>×${m}</td><td>1/${Math.round(1/pr)}</td></tr>`}).join('')};
+ const ui=()=>{q('.spt').textContent='所持 '+(stats.pt-(spin?spin.win:0))+'pt';o.querySelectorAll('[data-bet]').forEach(b=>{b.classList.toggle('on',+b.dataset.bet===bet);b.disabled=!!spin});q('.swap3').disabled=!!spin;
+  const l=q('.lever');l.textContent=spin?(spin.n<3?'ストップ（'+(spin.n+1)+'/3）':'…'):'レバーを引く（'+bet+'pt）';l.disabled=spin?spin.n>=3:stats.pt<bet;l.classList.toggle('stop',!!spin)};
+ const after=()=>{showModes();achievements()};
+ const coins=n=>{if(isLite())return;for(let k=0;k<n;k++){const c=document.createElement('i');c.className='coin';c.style.left=Math.random()*100+'vw';document.documentElement.append(c);const dx=(Math.random()-.5)*160,t=900+Math.random()*900;
+  c.animate([{transform:'translate3d(0,-8vh,0) rotateY(0) rotateZ(0)'},{transform:`translate3d(${dx}px,112vh,0) rotateY(${720+Math.random()*900}deg) rotateZ(${dx}deg)`}],{duration:t,delay:Math.random()*700,easing:'cubic-bezier(.35,0,.8,.7)',fill:'both'}).onfinish=()=>c.remove()}};
+ const prize=(r,win,big)=>{const i=slotLine[r],p=document.createElement('div');p.className='prize3';p.style.setProperty('--k',R[r][0]);
+  p.innerHTML=`<i class="rays"></i><div class="pc"><div class="pf">${slotFace(r)}</div><div class="pb">★</div></div><strong>${big?'大当たり！！':'当たり！'}<br>+${win}pt</strong>`;p.onclick=e=>{e.stopPropagation();p.remove()};o.append(p);
+  p.querySelector('.pc').animate([{transform:'translateZ(-600px) rotateY(0) scale(.3)'},{transform:`translateZ(0) rotateY(${big?1440:720}deg) scale(1)`}],{duration:big?1300:900,easing:'cubic-bezier(.15,.8,.25,1.08)',fill:'both'});setTimeout(()=>p.remove(),big?3600:2100)};
+ const finish=()=>{const {win,mult}=spin,r=spin.reel[0];slotLast=spin.reel;spin=null;cool=performance.now()+700;ui();wins.forEach(w=>w.classList.remove('reach'));
+  cab.classList.toggle('hit',mult>0);if(mult>0)wins.forEach((w,k)=>w.classList.toggle('on',mult!==2||k<2));
+  if(mult>=30){msg('大当たり！！ +'+win+'pt');se('shakin',1.6);se('cutin',1.4);flash(R[r][0],.8,700);shake(26);coins(mult===100?110:70);prize(r,win,true);try{navigator.vibrate?.([80,40,160])}catch{}}
+  else if(mult>=4){msg('当たり！ +'+win+'pt');se('kira',1.3);flash('#ffe27a',.35,350);coins(mult>=8?34:18);prize(r,win,false)}
+  else if(mult){msg(mult===1?'ベットが戻った +'+win+'pt':'小当たり +'+win+'pt');se('heal',1.1);coins(8)}else msg('はずれ');
+  after();ui()};
+ const stop=()=>{if(!spin||spin.n>=3||performance.now()-spin.at<250)return;const k=spin.n++;spin.at=performance.now();const z=reel[k],sym=spin.reel[k];
+  // 今の角度より少し先（下へ流れる向き）で、目的の絵柄が正面に来る角度を探す
+  const slow=k===2&&spin.reach;let t=null;for(let a=Math.floor((z.a-(slow?360:60))/SLOT_STEP)*SLOT_STEP;;a-=SLOT_STEP)if(SLOT_STRIP[k][((a/SLOT_STEP)%12+12)%12]===sym){t=a;break}
+  Object.assign(z,{mode:'stop',from:z.a,to:t,t0:performance.now(),dur:Math.max(220,4.2*(z.a-t)/SLOT_SPEED*1000*(slow?1.35:1))});wins[k].classList.remove('run');
+  if(k===1&&spin.reel[0]===sym){spin.reach=true;wins[2].classList.add('reach');msg('リーチ！');if(sym==='XR'||sym==='UR'||sym==='SSR'){se('charge',1.2);shake(5)}}ui()};
+ const pull=()=>{if(spin||stats.pt<bet||performance.now()<cool)return;const r=slotRoll(),win=bet*r.mult;
+  stats.pt+=win-bet;stats.slotBet=bet;const c={...stats.cnt};c.slot=(c.slot||0)+1;if(r.mult===100)c.slot777=(c.slot777||0)+1;c.slotbest=Math.max(c.slotbest||0,win);stats.cnt=c;saveStats();
+  spin={...r,win,n:0,at:performance.now()};o.querySelector('.prize3')?.remove();cab.classList.remove('hit');wins.forEach(w=>{w.classList.remove('on','reach');w.classList.add('run')});reel.forEach(z=>z.mode='spin');
+  msg('ストップで止めよう');se('capout',1.4);q('.arm').classList.add('down');setTimeout(()=>q('.arm')?.classList.remove('down'),300);ui()};
+ const close=()=>{o.remove();if(spin){slotLast=spin.reel;spin=null;after()}};
+ let last=performance.now();
+ const loop=now=>{if(!o.isConnected){if(spin){slotLast=spin.reel;spin=null;after()}return}const dt=Math.min(50,now-last)/1000;last=now;
+  reel.forEach((z,k)=>{if(z.mode==='spin')z.a-=SLOT_SPEED*dt*(spin?.reach&&k===2?.6:1);
+   else if(z.mode==='stop'){const u=Math.min(1,(now-z.t0)/z.dur),s=1.2,v=u-1;z.a=z.from+(z.to-z.from)*(1+(s+1)*v*v*v+s*v*v);if(u>=1){z.a=z.to;z.mode='idle';se('pa',1.1);wins[k].animate([{transform:'translateY(4px)'},{transform:'none'}],160);try{navigator.vibrate?.(25)}catch{}if(k===2&&spin)finish()}}
+   draw(k)});
+  const w=isLite()||drag?0:Math.sin(now/1500)*3.5;cab.style.transform=`rotateX(${rx}deg) rotateY(${ry+w}deg)`;requestAnimationFrame(loop)};
+ let drag=null,moved=0;
+ stage.onpointerdown=e=>{drag=[e.clientX,e.clientY,rx,ry];moved=0};
+ stage.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved=Math.max(moved,Math.hypot(dx,dy));if(moved>8){try{stage.setPointerCapture(e.pointerId)}catch{}ry=Math.max(-48,Math.min(48,drag[3]+dx*.35));rx=Math.max(-28,Math.min(18,drag[2]-dy*.25))}};
+ stage.onpointerup=stage.onpointercancel=()=>drag=null;
+ o.onclick=ev=>{if(ev.target===o||ev.target.closest('.dclose'))return close();
+  const b=ev.target.closest('[data-bet]');if(b&&!spin){bet=+b.dataset.bet;ui();msg(stats.pt<bet?'ptが足りません':'ベット '+bet+'pt')}
+  if(ev.target.closest('.swap3')&&!spin){slotPick();paint();se('pa',1.1);msg('絵柄を入れ替えた')}
+  if(ev.target.closest('.lever'))spin?stop():pull();
+  if(ev.target.closest('.arm')&&moved<=8&&!spin)pull()};
+ document.body.append(o);paint();reel.forEach((z,k)=>draw(k));ui();requestAnimationFrame(loop);for(const k of ['capout','pa','heal','kira','shakin','cutin','charge'])loadSe(k)}
+$('slotbtn').onclick=()=>{if(ripping||p>0)return;slotOpen()};
 // 合成の溜めの音: SSRが当たった時の音（ユーザー提供）の「キュイーン」の部分だけ。1.05秒からの銃声は鳴らさない
 const KYUIIN=1000;
 async function kyuiin(){if(!audio())return;const b=await loadSe('ssrhit');if(!b||muted)return;const n=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime,end=KYUIIN/1000+.02;
