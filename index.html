@@ -495,6 +495,45 @@ html .shoprow{display:flex;gap:8px;margin:0 0 8px}html .shoprow>button{flex:1;ma
 .sc_box{width:100%;box-sizing:border-box;padding:12px;text-align:left;border-radius:14px;border:2px solid #ffe27a;background:#0b0820e6}.sc_box b{color:#ffe27a;font-size:.85rem}.sc_box p{margin:6px 0;min-height:3.2em;line-height:1.6}.sc_box small{display:block;text-align:right;font-size:.65rem;opacity:.7}
 .tteam{display:flex;gap:8px;margin:10px 0}.tteam>span{flex:1;min-width:0;padding:6px;border:2px solid var(--k);border-radius:12px;background:#ffffff14;text-align:center}.tteam .th{height:70px;overflow:hidden;border-radius:8px}.tteam .th img,.tteam .th svg{width:100%;height:100%;object-fit:cover}.tteam small{display:block;font-size:.62rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tteam>span>i{display:block;height:6px;border-radius:4px;background:#0008;overflow:hidden}.tteam>span>i>i{display:block;height:100%;background:#5cffa0}.tteam em{font-style:normal;font-size:.65rem}.tnext{text-align:center;font-size:.95rem}
+/* ── ガチャの大型アップデート ── */
+#packsel{margin:0 0 8px;text-align:center}.pchips{position:relative;display:flex;gap:7px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pchips::-webkit-scrollbar{display:none}
+.pchip{flex:none;width:82px;padding:7px 3px;border-radius:14px;border:2px solid #ffffff33;background:linear-gradient(170deg,#ffffff22,#ffffff08);color:#fff;font:inherit;text-align:center}.pchip i{display:block;font-style:normal;font-size:1.4rem}.pchip b{display:block;font-size:.62rem;line-height:1.3;min-height:2.6em}.pchip small{display:block;font-size:.6rem;color:#ffe27a}
+.pchip.on{border-color:#ffe27a;box-shadow:0 0 14px #ffd23d99;background:linear-gradient(170deg,#7a5a1a,#2a1c4a)}.pchip.fire.on{border-color:#ff7a3d}.pchip.water.on{border-color:#3db8ff}.pchip.wood.on{border-color:#55d873}.pchip.premium{background:linear-gradient(150deg,#5a2a8a,#1a5a8a)}
+.pinfo{padding:6px 8px;border-radius:12px;background:#0006}.pinfo p{margin:0 0 5px;font-size:.68rem;line-height:1.5}
+.pity{display:flex;gap:8px}.pity span{flex:1;font-size:.62rem;opacity:.95}.pity em{font-style:normal;font-weight:900;font-size:.95rem;color:#ffe27a;margin:0 2px}.pity i{display:block;height:5px;border-radius:3px;background:#fff2;overflow:hidden}.pity i i{background:linear-gradient(90deg,#ffd23d,#ff5fd2)}
+.pfeat{display:flex;justify-content:center;gap:8px;margin:4px 0 6px}.pfeat span{position:relative;width:52px;height:66px;border:2px solid var(--k);border-radius:8px;overflow:hidden;box-shadow:0 0 10px var(--k)}.pfeat img{width:100%;height:100%;object-fit:cover}.pfeat b{position:absolute;left:0;bottom:0;right:0;font-size:.6rem;background:#000b}
+#pack.nopay,#machine.nopay{pointer-events:none;filter:grayscale(.8) brightness(.55)}
+#hubbtn{display:block;width:100%;margin:0 0 8px;padding:11px;position:relative;background:linear-gradient(90deg,#0d4a78,#1a8ac2,#0d4a78);border-color:#7ad9ff;color:#fff}#hubbtn em{font-style:normal;margin-left:8px;padding:1px 8px;border-radius:99px;background:#ff2d55;font-size:.75rem}
+.htabs{display:flex;gap:5px}.htabs button{flex:1;margin:0;padding:9px 0;font-size:.75rem}.hnote{color:#7fffd4;font-weight:900}
+.lcal{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:6px 0}.lcal span{padding:5px 2px;border-radius:9px;background:#ffffff14;text-align:center;border:2px solid transparent}.lcal small{display:block;font-size:.55rem;opacity:.8}.lcal b{font-size:.65rem}.lcal .done{opacity:.4}.lcal .now{border-color:#ffe27a;box-shadow:0 0 10px #ffd23d}
+.ghub .sitem small{display:block}.hbar{display:block;height:6px;margin-top:4px;border-radius:3px;background:#0008;overflow:hidden}.hbar i{display:block;height:100%;background:linear-gradient(90deg,#5cffa0,#7ad9ff)}.hbar.big{height:10px}.setl{display:block;opacity:.65;font-size:.6rem}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0;padding:10px;border-radius:12px;background:#fff7e0}.stamps i{font-style:normal;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px dashed #c9a86a;color:#0000;font-size:1.3rem}.stamps i.on{border:3px solid #e0415a;color:#e0415a;transform:rotate(-12deg)}
+.hchips{display:flex;gap:4px}.hchips button{flex:1;margin:0;padding:6px 0}.hchips small{display:block;font-size:.55rem}
+.exgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.ghub .exgrid .sbuy{display:block;min-width:0;width:auto;padding:3px;border:2px solid var(--k);border-radius:10px;background:#0006;color:#fff;font:inherit;overflow:hidden}.exgrid img,.exgrid .mob{display:block;width:100%;height:80px;object-fit:cover;border-radius:6px}.exgrid .mob{line-height:80px;font-size:2rem}.exgrid small{display:block;font-size:.58rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.exgrid em{font-style:normal;font-size:.55rem;opacity:.8}.ghub .exgrid .sbuy[data-no]{opacity:.55}
+.ghub .dclose{display:block;margin:10px auto 0}
+.omen{position:fixed;inset:0;z-index:45;background:radial-gradient(ellipse at 70% 20%,color-mix(in srgb,var(--c) 40%,#05030e),#05030ef2 70%);overflow:hidden;animation:omenin .2s}@keyframes omenin{from{opacity:0}}
+.omen>i{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 14px 5px var(--c);animation:meteo .8s cubic-bezier(.3,0,.8,.6) both}.omen>i::after{content:'';position:absolute;left:3px;top:2px;width:130px;height:3px;transform-origin:0 50%;transform:rotate(-38deg);background:linear-gradient(90deg,var(--c),transparent)}
+@keyframes meteo{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(-72vw,56vw)}}
+.omen>b{position:absolute;left:0;right:0;bottom:22%;text-align:center;font-size:1.7rem;font-weight:900;font-style:italic;color:#fff;text-shadow:0 0 18px var(--c),0 3px 0 #000}
+.ocut{position:absolute;left:-10%;right:-10%;top:28%;height:210px;transform:rotate(-7deg);overflow:hidden;border-block:5px solid #fff;background:var(--c);box-shadow:0 0 40px var(--c);animation:ocut .35s cubic-bezier(.2,1.5,.4,1)}.ocut img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) brightness(.55) contrast(1.9);mix-blend-mode:multiply;animation:ozoom 1s linear forwards}.ocut strong{position:absolute;right:14%;bottom:8px;font-size:2rem;font-style:italic;color:#fff;-webkit-text-stroke:2px #1a0820;paint-order:stroke fill}
+@keyframes ocut{from{transform:rotate(-7deg) translateX(110%)}}@keyframes ozoom{to{scale:1.18}}
+.rtags{position:absolute;left:0;right:0;top:-6px;z-index:8;display:flex;justify-content:center;gap:8px;pointer-events:none;animation:rtag .35s cubic-bezier(.2,2,.4,1) both}@keyframes rtag{from{opacity:0;transform:scale(2.4)}}
+.rtags b{padding:3px 12px;border-radius:99px;font-weight:900;font-size:1rem;box-shadow:0 3px 8px #0008}.tnew{background:linear-gradient(90deg,#ff2d55,#ff8a1e);color:#fff}.tkira{background:linear-gradient(90deg,#fff7a0,#a0fff0,#ffc0f0);color:#2a1050}
+#new .c{position:relative}.rnew,.rkira{position:absolute;z-index:4;font-style:normal;font-weight:900;font-size:.65rem;pointer-events:none}.rnew{left:4px;top:26px;padding:1px 6px;border-radius:99px;background:#ff2d55;color:#fff}.rkira{right:4px;top:26px;font-size:1.1rem}
+.c.kshine{position:relative}.c.kshine::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 20%,#ff8ad855 32%,#fff9 38%,#8affef55 46%,transparent 58%,#fff27a44 74%,transparent 86%);background-size:260% 260%;mix-blend-mode:screen;animation:kshine 2.6s linear infinite}@keyframes kshine{from{background-position:120% 0}to{background-position:-120% 0}}html.lite .c.kshine::after{animation:none}
+.pbt{position:relative;font-size:1.3rem;font-weight:900;color:#ffe27a;letter-spacing:.2em}
+html.locked :is(#packsel,#hubbtn){visibility:hidden}
+/* ── ストーリーの会話 ── */
+.nface{width:1.25em;height:1.25em;border-radius:50%;object-fit:cover;object-position:50% 16%;vertical-align:middle}.npc .bico .nface{width:60px;height:60px}.vsi .nface{width:1.6em;height:1.6em;border:3px solid #fff}
+.bscene{position:relative;overflow:hidden;align-items:stretch;justify-content:flex-start;padding:0;text-align:left;height:min(590px,74vh);display:flex;flex-direction:column;margin:8px 0;border-radius:18px;border:2px solid var(--c);background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--c) 45%,#120c2e),#080616 75%);cursor:pointer;user-select:none;-webkit-user-select:none;box-shadow:0 0 22px color-mix(in srgb,var(--c) 40%,transparent)}
+.sc_sky i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--c);animation:twk 2.4s ease-in-out infinite alternate}@keyframes twk{from{opacity:.15;transform:translateY(0)}to{opacity:1;transform:translateY(-14px)}}
+.bscene .sc_t{position:relative;z-index:3;text-align:center;margin:10px;font-weight:900;color:#fff;text-shadow:0 0 10px var(--c);letter-spacing:.1em}
+.sc_stage{position:relative;flex:1;min-height:0}
+.sc_now{position:absolute;left:50%;bottom:-18px;width:min(92%,330px);height:calc(100% + 24px);translate:-50% 0;transition:filter .25s;animation:scin .4s cubic-bezier(.2,1.1,.4,1)}.sc_now img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:18px;-webkit-mask:radial-gradient(ellipse 70% 72% at 50% 44%,#000 60%,transparent 99%);mask:radial-gradient(ellipse 70% 72% at 50% 44%,#000 60%,transparent 99%);animation:breathe 4s ease-in-out infinite alternate}
+.sc_now.idle{filter:brightness(.45) saturate(.6)}.sc_now.dark{filter:brightness(.6) saturate(1.8) hue-rotate(250deg) contrast(1.2)}.sc_now.shout{animation:shout .45s}.sc_now.quiet{filter:brightness(.78) saturate(.75)}
+.sc_prev{position:absolute;left:-14%;bottom:0;height:78%;aspect-ratio:2/3;object-fit:cover;border-radius:18px;opacity:.32;filter:brightness(.7) blur(1px);-webkit-mask:radial-gradient(ellipse 70% 68% at 50% 42%,#000 55%,transparent);mask:radial-gradient(ellipse 70% 68% at 50% 42%,#000 55%,transparent)}
+@keyframes scin{from{opacity:0;transform:translateX(60px) scale(.96)}}@keyframes breathe{to{transform:scale(1.035) translateY(-4px)}}@keyframes shout{0%{transform:scale(1)}20%{transform:scale(1.09) translateX(-7px)}40%{transform:scale(1.07) translateX(7px)}60%{transform:translateX(-4px)}}
+.bscene .sc_box{position:relative;z-index:3;margin:0 8px 8px;width:auto}.sc_box b{display:flex;align-items:center;gap:8px;min-height:1.4em}.sc_box b em{font-style:normal;font-size:.6rem;padding:1px 8px;border-radius:99px;background:var(--c);color:#14102a}.sc_box p{font-size:.92rem}.sc_box.me{border-color:#7ad9ff}.sc_box.me b{color:#7ad9ff}.sc_box.narr{border-color:#fff6;text-align:center}.sc_box.narr p{text-align:center;font-style:italic}
 #floaty{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 #floaty i{position:absolute;top:-8%;border-radius:50%;font-style:normal;line-height:1;animation:fall linear infinite}
 #floaty.up i{top:104%;animation-name:rise}
@@ -685,17 +724,15 @@ try{const v=JSON.parse(localStorage.getItem(STAT_KEY));if(v)stats={...stats,...v
 const saveStats=()=>{try{localStorage.setItem(STAT_KEY,JSON.stringify(stats))}catch{}};
 function countPack(){stats.packs+=got.length;if(got.filter(i=>isHi(C[i][2])).length>=3)stats.lucky++;
  stats.dry=got.some(i=>isTop(C[i][2]))?0:stats.dry+got.length;
- lastGain=got.reduce((a,i)=>a+PT[C[i][2]],0);stats.pt+=lastGain;stats.queue.splice(0,got.length);stats.maxDry=Math.max(stats.maxDry,stats.dry);saveStats()}
+ lastGain=got.reduce((a,i)=>a+PT[C[i][2]],0);stats.pt+=lastGain;queueOf(packNow()).splice(0,got.length);stats.maxDry=Math.max(stats.maxDry,stats.dry);saveStats()}
 const kinds=()=>Object.keys(own).length;
 const have=r=>Object.keys(own).filter(i=>C[i]&&C[i][2]===r).length,all=r=>C.filter(c=>c[2]===r).length;
 // もらえるpt（カード1枚ごと）と、まとめ引きの解放に必要なpt
 const PT={N:3,R:8,SR:25,SSR:80,UR:250,XR:800},ACH_PT=50,COST={1:0,3:50,5:150,10:500};
 let lastGain=0;
 const open_=n=>n===1||stats.unlocked[n];
-// 次に出るカードは先に決めて保存する（枚数の切り替えや再読み込みで引き直せない）
-function peek(n){stats.queue=stats.queue.filter(i=>C[i]);while(stats.queue.length<n)stats.queue.push(draw());saveStats();return stats.queue.slice(0,n)}
 const label=n=>n===1?'1枚':n+'連';
-function showModes(){$('ptline').textContent='所持 '+stats.pt+'pt';
+function showModes(){$('ptline').textContent='所持 '+stats.pt+'pt';renderPacks();
  $('modes').replaceChildren(...Object.keys(COST).map(Number).map(n=>{const b=document.createElement('button');
   b.className='mode'+(stats.mode===n?' on':'')+(open_(n)?'':' lock');
   b.innerHTML=open_(n)?label(n):'🔒'+label(n)+'<small>'+COST[n]+'ptで解放</small>';b.onclick=()=>choose(n);return b}));showFx()}
@@ -805,6 +842,13 @@ tiers('ストーリー・タワー','bs',()=>cnt('boss'),g=>`ボスに${g}回勝
 for(const [id,n] of [['volga','竜王ヴォルガ'],['levia','支配者リヴァイア'],['nox','魔女ノクス'],['aster','星喰いアステリオン']])addAch('ストーリー・タワー','bk'+id,n+'撃破',n+'に勝つ',()=>cnt('boss_'+id),1);
 tiers('ストーリー・タワー','oni',()=>cnt('oni'),g=>`難易度「鬼」で${g}回勝つ`,[[1,'鬼退治'],[20,'鬼神']]);
 tiers('ストーリー・タワー','nf',()=>['kagu','minamo','moku','seles','crow','zeny'].filter(k=>stats.battle?.first?.[k]).length,g=>`新しい召喚士${g}人に勝つ`,[[1,'新たな出会い'],[6,'召喚士巡り']]);
+tiers('ガチャ','pp',()=>cnt('paidpack'),g=>`有料パックで${g}枚引く`,[[10,'目当てを狙う'],[100,'課金（pt）の味'],[1000,'パックの主']]);
+tiers('ガチャ','ki',()=>Object.keys(stats.kira||{}).length,g=>`キラカードを${g}種類集める`,[[1,'きらり'],[10,'光り物好き'],[30,'まばゆい図鑑'],[60,'全身キラキラ']]);
+tiers('ガチャ','st',()=>Math.floor((stats.stamp||0)/20),g=>`スタンプカードを${g}枚埋める`,[[1,'はじめての満点'],[10,'スタンプ収集家'],[50,'判子の達人']]);
+tiers('ガチャ','lvl',()=>levelOf(),g=>`召喚士レベル${g}になる`,[[5,'駆け出し召喚士'],[15,'一人前'],[30,'熟練召喚士'],[50,'大召喚士']]);
+tiers('毎日','lg',()=>stats.login||0,g=>`ログインボーナスを${g}回受け取る`,[[1,'また来たね'],[7,'一週間'],[30,'常連さん']]);
+tiers('毎日','ms',()=>cnt('mission'),g=>`ミッションを${g}回達成`,[[1,'お仕事開始'],[30,'働き者'],[100,'ミッションの鬼']]);
+tiers('ガチャ','sets',()=>Object.keys(stats.sets||{}).length,g=>`コレクションセットを${g}個完成`,[[1,'ひとそろい'],[8,'整理上手'],[17,'完全コレクション']]);
 tiers('やりこみ','meta',doneCount,g=>`実績を${g}個解除する`,[[25,'実績ハンター'],[50,'実績コレクター'],[100,'実績マスター'],[150,'実績の覇王']]);
 function toast(name,k){const d=document.createElement('div');d.className='toast';d.style.top=(12+k*66)+'px';d.innerHTML='🏆 実績解除 +'+ACH_PT+'pt<br><b>'+name+'</b>';document.body.append(d);
  d.animate([{transform:'translate(-50%,-90px)',opacity:0},{transform:'translate(-50%,0)',opacity:1,offset:.1},{transform:'translate(-50%,0)',opacity:1,offset:.85},{transform:'translate(-50%,-20px)',opacity:0}],{duration:3200,delay:k*250,fill:'both'}).onfinish=()=>d.remove()}
@@ -819,7 +863,7 @@ function achievements(){let n=0;const val=f=>{try{return f()||0}catch{return 0}}
   return head+`<div class="ach${ok?' ok':''}"><span>${ok?'🏆':'🔒'}</span><div><b>${name}</b><small>${text}</small><i style="width:${v/goal*100}%"></i></div><em>${v}/${goal}</em></div>`}).join('');
  $('achlist').innerHTML=`<button type="button" id="achtodo" class="mode">${stats.achTodo?'全部の実績を表示':'未解除だけ表示'}</button>`+rows;
  $('achtodo').onclick=()=>{stats.achTodo=!stats.achTodo;achievements()}}
-function card(i){const [n,e,r]=C[i],d=document.createElement('div');d.className='c';d.dataset.i=i;d.dataset.r=r;d.style.setProperty('--k',R[r][0]);
+function card(i){const [n,e,r]=C[i],d=document.createElement('div');d.className='c'+(stats.kira?.[i]?' kshine':'');d.dataset.i=i;d.dataset.r=r;d.style.setProperty('--k',R[r][0]);
  if(awTier(i))d.classList.add('aw'+awTier(i));
  d.innerHTML=`<b>${r}</b>${lv[i]?`<small class="lv"> ★${lv[i]}${aw[i]?' ◆'+aw[i]:''}</small>`:''}<div class="art">${IMG[e]?`<img src="${IMG[e]}" alt=""${SQUARE.includes(e)?' style="object-position:50% 50%"':''}>`:MOB}</div><span class="nm">${n}</span><span class="pw">力${cpow(i)}　×${own[i]||1}</span>`;return d}
 // カードの詳細（図鑑と開封結果でカードを押すと出る）
@@ -1090,7 +1134,7 @@ function bindMachine(m){const angle=e=>{const r=document.getElementById('mgrip')
   const a=angle(e);let step_=a-d.a;step_-=Math.round(step_/(Math.PI*2))*Math.PI*2;d.a=a;d.sum=Math.max(0,d.sum+step_);setTurn(d.sum/(Math.PI*2),true);if(mturn>=.95)dispense()};
  m.onpointerup=()=>{const d=mdrag;mdrag=null;if(d&&!d.moved)dispense()};m.onpointercancel=()=>mdrag=null}
 // 残りを自動で回し、カプセルが転がり出て、手元まで飛んでくる
-async function dispense(){if(!machine||state!=='ready'||ripping)return;ripping=true;mdrag=null;$('auto').disabled=true;audio();$('msg').textContent='';
+async function dispense(){if(!machine||state!=='ready'||ripping||!canPay())return;ripping=true;mdrag=null;$('auto').disabled=true;audio();$('msg').textContent='';
  const m=document.getElementById('machine');scrollTo(0,0);document.documentElement.classList.add('locked');
  const q=m.getBoundingClientRect();m.style.translate=`0 ${Math.round(innerHeight/2-(q.top+q.height/2))}px`;
  // 自動で回す時は残りの回す音から、指で回しきった時はガコンから鳴らす
@@ -1163,9 +1207,9 @@ function build(){blown=false;standing?.remove();$('pack').style.opacity='';clear
  body=layer();rest=layer();torn=layer();
  body.style.clipPath=poly([...edge,...zig(H,-7).reverse()]);
  rest.style.clipPath=torn.style.clipPath=poly([...zig(0,7),...edge.slice().reverse()]);
- const extra=document.createElement('div');extra.innerHTML='<div id="logo">ほしくずパック<small>'+got.length+'枚入り</small></div><div id="guide"><span>👉</span></div><div id="glow"></div><div id="leak"></div>'+(capsule?'<div class="capt">▶ 横になぞってひねる</div><div class="capb">ほしくずカプセル<small>カード'+got.length+'枚入り</small></div>':'');
+ const extra=document.createElement('div');extra.innerHTML='<div id="logo">'+PACKS[packNow()].n+'<small>'+got.length+'枚入り</small></div><div id="guide"><span>👉</span></div><div id="glow"></div><div id="leak"></div>'+(capsule?'<div class="capt">▶ 横になぞってひねる</div><div class="capb">ほしくずカプセル<small>カード'+got.length+'枚入り</small></div>':'');
  $('pack').replaceChildren(body,rest,torn,...extra.children);$('pack').style.setProperty('--tex','url('+TEX+')');$('pack').style.setProperty('--rc',PACK_COLOR);$('pack').className='idle';$('pack').style.setProperty('--lc',PACK_COLOR);
- tear(0);$('shop').hidden=false;$('show').hidden=$('result').hidden=$('again').hidden=true;$('msg').textContent=capsule?'カプセルを右へなぞってひねる／下側はスライドで回転':'パックを右へなぞって開封／下半分はスライドで回転';showMachine()}
+ tear(0);$('shop').hidden=false;$('show').hidden=$('result').hidden=$('again').hidden=true;$('msg').textContent=capsule?'カプセルを右へなぞってひねる／下側はスライドで回転':'パックを右へなぞって開封／下半分はスライドで回転';showMachine();renderPacks()}
 // 切れ端を「ちぎれた側」と「残り」に分けて、ちぎれた側をめくり上げる
 function tear(v){p=v;const x=v*W;$('pack').classList.toggle('turning',v>0);
  const part=(a,b)=>poly([[a,0],...zig(0,7).filter(q=>q[0]>a&&q[0]<b),[b,0],[b,Y],...edge.filter(q=>q[0]>a&&q[0]<b).reverse(),[a,Y]]);
@@ -1292,9 +1336,9 @@ function shake(n){(document.getElementById('bfull')||document.body).animate([0,1
 function bits(x,y,n,spread){if(isLite())n=Math.ceil(n*.4);const q=use3d();if(q)return q.emit(q.world(x,y,20),{n,speed:spread*1.25,up:spread*.35,colors:['#fff','#ffe27a','#c9bfff'],life:950,size:5,g:520,flat:true});for(let k=0;k<n;k++){const d=document.createElement('div');d.className='bit';
  d.style.cssText=`left:${x}px;top:${y}px;background:${['#fff','#ffe27a','#c9bfff'][rnd(3)]}`;document.documentElement.append(d);
  d.animate([{transform:'none',opacity:1},{transform:`translate(${rnd(spread)-spread/2}px,${rnd(spread)-spread/3}px) rotate(${rnd(720)}deg)`,opacity:0}],600+rnd(400)).onfinish=()=>d.remove()}}
-async function burst(){if(state!=='ready')return;state='open';start=null;tear(1);
+async function burst(){if(state!=='ready')return;if(!canPay())return build();state='open';start=null;tear(1);
  // 開けた時点で保存
- got.forEach(i=>own[i]=(own[i]||0)+1);countPack();saveOwn()
+ got.forEach(i=>own[i]=(own[i]||0)+1);gachaOpen();countPack();saveOwn()
  $('book').replaceChildren();$('num').textContent='';
  // 演出スキップ: 保存したら、そのまま結果画面へ
  if(stats.skip){kira();capsule?se('capopen',2):se('open',1.2);flash('#fff',.5,250);$('shop').hidden=true;at=got.length;return next()}
@@ -1398,9 +1442,9 @@ function cardFx(d,r){const x=use3d();if(!x)return;const rank=RANKS.indexOf(r),co
   if(r==='XR')for(let k=0;k<9;k++){const a=k*.698+t*.75,R_=172+(k%3)*18,m=[p[0]+Math.cos(a)*R_,p[1]+Math.sin(a*2+k)*h*.36,Math.sin(a)*R_];x.draw('rock',of(T(...m),RY(t*2+k),RX(t+k),S((7+(k%3)*4)*on)),'#ffffff',1,3,true);x.glow(m,20,'#ff2d4f',.5)}})}
 // 結果の一覧は、1枚ずつ回りながら並ぶ
 function dealResults(){if(stats.skip)return;[...$('new').children].forEach((c,k)=>c.animate([{transform:'perspective(700px) translate3d(0,46px,-240px) rotateY(-105deg)',opacity:0},{transform:'perspective(700px) translate3d(0,-4px,30px) rotateY(10deg)',opacity:1,offset:.75},{transform:'perspective(700px)',opacity:1}],{duration:520,delay:k*75,easing:'ease-out',fill:'backwards'}))}
-function next(){clearUr();document.getElementById('glass')?.remove();if(at>=got.length){state='done';unlockView();scrollTo(0,0);$('show').hidden=true;$('result').hidden=$('again').hidden=false;$('new').replaceChildren(...sortedGot().map(card));$('msg').textContent='開封完了！ +'+lastGain+'pt';$('new').classList.toggle('single',got.length===1);book();dealResults();return}
+function next(){clearUr();document.getElementById('glass')?.remove();if(at>=got.length){state='done';unlockView();scrollTo(0,0);$('show').hidden=true;$('result').hidden=$('again').hidden=false;$('new').replaceChildren(...sortedGot().map(card));$('msg').textContent='開封完了！ +'+lastGain+'pt'+openNote;$('new').classList.toggle('single',got.length===1);book();dealResults();resultMarks();showBest();giftFlush();return}
  const i=got[at++],d=card(i),r=C[i][2],big=isHi(r),delay=r==='UR'?900:r==='SSR'?700:r==='SR'?300:0;d.id='big';
- $('show').replaceChildren(d);$('msg').textContent=at+' / '+got.length+'　タップで次へ';tiltBig(d);
+ $('show').replaceChildren(d);$('msg').textContent=at+' / '+got.length+'　タップで次へ';tiltBig(d);revealBadge(at-1,i,delay,d);
  const keep=carry;carry=false;if(!keep)hush();
  if(r==='UR')return urEntrance(d);
  if(r==='XR')return xrEntrance(d);
@@ -1821,12 +1865,12 @@ const CURVE=[[0,0],[.2,.1],[.45,.22],[.7,.34],[.86,.46],[.96,1]];
 function at_(t){for(let k=1;k<CURVE.length;k++){const [a,x]=CURVE[k-1],[b,y]=CURVE[k];if(t<=b)return x+(y-x)*(t-a)/(b-a)}return 1}
 function step(v){tear(v);const r=$('pack').getBoundingClientRect();bits(r.left+v*W,r.top+seam(),2+Math.round(v*4),90+v*120);
  $('pack').animate([{transform:`translate(${rnd(7)-3}px,${v*5}px) rotate(${(rnd(3)-1)*v*2}deg)`},{transform:'none'}],90)}
-async function startRip(){if(state!=='ready'||ripping)return;
+async function startRip(){if(state!=='ready'||ripping||!canPay())return;
  if(machine)return dispense();
  ripping=true;
  if(stats.skip)return burst();
 $('auto').disabled=true;$('pack').className='';
- lockView();await wait(400);
+ lockView();await wait(400);await omen();
  const fx=fxNow();
  if(fx!=='tear'){loadRip();kira();await runFx(fx);return burst()}
  const buf=muted?null:await loadRip();
@@ -1854,7 +1898,7 @@ function ripFollow(v){if(!sounding()||ac.currentTime<ripEnd-.015)return;
  ripPlay(from,dur);ripEnd=ac.currentTime+dur}
 function finishTear(){fing=null;ripping=true;$('auto').disabled=true;$('pack').className='';$('msg').textContent='';
  kira();capsule||ripPlay(.93);try{navigator.vibrate?.([60,40,120])}catch{}
- lockView();burst()}
+ lockView();omen().then(burst)}
 function release(done){if(!fing)return;const f=fing;fing=null;if(!f.on)return;
  if(done&&p>=.75)return finishTear();ripping=false;$('auto').disabled=false;$('msg').textContent='そのまま続きをなぞって開封'}
 // ── お楽しみ要素：点線に従わなくても切れる ──
@@ -1935,16 +1979,20 @@ function shareLink(){const top=state==='done'&&got.slice().sort((a,b)=>DESC.inde
 $('again').onclick=()=>{se('papa');build();book()};
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';muted?ac?.suspend():(audio(),bgmStart());showSettings()};
 // 提供割合は抽選と同じ設定(R, C)から計算するので、表示と中身がずれない
-function rates(){const keys=DESC,pct=x=>+x.toFixed(2)+'%',count=r=>C.filter(c=>c[2]===r).length;
+function rates(){const keys=DESC,pk=packNow(),pct=x=>+x.toFixed(2)+'%',count=r=>C.filter(c=>c[2]===r).length;
  const table=(head,rows)=>'<table><tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(v=>`<td>${v}</td>`).join('')+'</tr>').join('')+'</table>';
  const tag=r=>`<b style="color:${R[r][0]}">${r}</b>`;
- $('table').innerHTML=table(['レア度','種類','1枚あたり'],keys.map(r=>[tag(r),count(r),pct(R[r][1])]))
+ $('table').innerHTML='<small><b>パックの種類と天井</b></small>'+table(['レア度',...['ほしくず・その他','プレミアム']],keys.map(r=>[tag(r),pct(R[r][1]),pct(packRates('premium').find(a=>a[0]===r)[1])]))
+  +table(['パック','1枚の代金','内容'],Object.values(PACKS).map(v=>[v.n,v.cost?v.cost+'pt':'無料',v.d]))
+  +table(['今日のピックアップ',''],Object.entries(featured()).map(([r,i])=>[tag(r)+' '+C[i][0],'同じレア度の中で50%＋通常分']))
+  +`<small>天井：SSR以上が出ないまま${CEIL_A}枚目はSSR以上、UR以上が出ないまま${CEIL_B}枚目はUR以上が確定します（全パック共通）。キラは1枚ごとに${KIRA}分の1（プレミアムは${KIRA_P}分の1）。星のスタンプ・毎日のチケットは別にもらえます。</small><br><br><small><b>ほしくずパック</b></small>`
+  +table(['レア度','種類','1枚あたり'],keys.map(r=>[tag(r),count(r),pct(R[r][1])]))
   +table(['1回の開封で1枚以上','1枚','3連','5連','10連'],[['XR',R.XR[1]],['UR以上',R.UR[1]+R.XR[1]],['SSR以上',R.SSR[1]+R.UR[1]+R.XR[1]],['SR以上',R.SR[1]+R.SSR[1]+R.UR[1]+R.XR[1]],['R以上',100-R.N[1]]].map(([n,q])=>[n,...[1,3,5,10].map(k=>pct((1-(1-q/100)**k)*100))]))
   +table(['もらえるpt',''],[...keys.map(r=>[tag(r)+' 1枚','+'+PT[r]+'pt']),['実績解除 1つ','+'+ACH_PT+'pt'],...NPCS.map(n=>['バトル勝利：'+n.name,'+'+n.win+'pt（初勝利 +'+n.first+'）'])])
   +table(['つかうpt',''],[...[3,5,10].map(n=>[n+'連の解放（一度だけ）','−'+COST[n]+'pt']),['開封演出の解放（1つ、一度だけ）','−'+FX_COST+'pt'],...Object.values(LOOKS).map(l=>['きせかえ「'+l.label+'」（1つ）','−'+l.cost+'pt']),['きせかえの色：2色グラデーション（1つ）','−200pt'],['きせかえの色：虹','−300pt']])
   +table(['レア度','キャラ（1枚あたり）','確率'],keys.flatMap(r=>C.filter(c=>c[2]===r).map(c=>[tag(r),c[0],pct(R[r][1]/count(r))])))
   +table(['演出','1回の開封あたり'],[['昇格演出（1枚引き）','毎回'],['昇格演出（3・5・10連）','なし']])
-  +'<small>昇格演出は見せ方だけで、排出率は変わりません。各カードは独立に抽選します。天井や確定枠はありません。表示は小数第3位を四捨五入しています。</small>'}
+  +'<small>昇格演出は見せ方だけで、排出率は変わりません。天井と確定チケット以外、各カードは独立に抽選します。開封前の予告演出は中身のレア度を超える色を出しません。表示は小数第3位を四捨五入しています。</small>'}
 // きせかえ（各項目の1つ目は無料。ほかはptで一度解放すれば何度でも切り替え）
 const LOOKS={box:{label:'入れもの',cost:300,items:[['pack','パック'],['capsule','カプセル']]},
  bg:{label:'背景とボタン',cost:150,items:[['night','星空'],['sunset','夕焼け'],['sea','深海'],['sakura','夜桜'],['gold','黄金']]},
@@ -2059,7 +2107,7 @@ const POUCH=[['potion','キズぐすり',[500,1000,2000]],['power','ちからの
 function buyTicket(min,price){if(stats.pt<price||state!=='ready'||ripping||p>0)return false;
  // 次のパックの先頭に、指定レア以上の1枚を割り込ませる（元から決まっていたカードはその後ろに残る）
  const ok=RANKS.slice(RANKS.indexOf(min));let x=Math.random()*ok.reduce((a,r)=>a+R[r][1],0),r=min;for(const k of ok){if(x<R[k][1]){r=k;break}x-=R[k][1]}
- const q=C.map((c,i)=>i).filter(i=>C[i][2]===r);stats.pt-=price;stats.queue.unshift(q[rnd(q.length)]);count('ticket');saveStats();ding();build();$('msg').textContent=min+'以上確定！ このパックを開けよう';return true}
+ const q=C.map((c,i)=>i).filter(i=>C[i][2]===r);stats.pt-=price;stats.pack='normal';stats.queue.unshift(q[rnd(q.length)]);count('ticket');saveStats();ding();build();$('msg').textContent=min+'以上確定！ このパックを開けよう';return true}
 function shopOpen(note=''){const keep=document.querySelector('#detail .shop')?document.getElementById('detail').scrollTop:0;
  document.getElementById('detail')?.remove();const o=el('div');o.id='detail';const bag=stats.bag||{};
  const item=(key,name,sub,price,off)=>`<div class="sitem"><span><b>${name}</b><small>${sub}</small></span><button class="sbuy" data-k="${key}"${off||stats.pt<price?' disabled':''}>${price?price+'pt':off}</button></div>`;
@@ -2277,54 +2325,67 @@ function bThink(){const b=bt,lv=b.n.ai,f=cur('foe'),t=cur('me'),ready=f.moves.ma
   return{heal:f.hp<f.max*.45?f.atk*1.7:0,guard:f.guarded?0:f.atk*(f.hp<f.max*.4?.85:.35),seed:t.seed?0:f.atk*1.05,atkup:f.atkS<1&&f.hp>f.max*.6?f.atk*1.05:0,atkdown:t.atkS>-1&&f.hp>f.max*.5?f.atk*.95:0}[m.kind]};
  if(Math.random()>[.12,.55,.85,.95,1][lv]){const atk=ready.filter(x=>x.m.pow),pool=Math.random()<.75?atk:ready;return{type:'move',k:pool[rnd(pool.length)].k}}
  const jit=lv>=4?.06:.2,best=ready.map(x=>({k:x.k,s:score(x)*(1-jit/2+Math.random()*jit)})).sort((x,y)=>y.s-x.s)[0];return{type:'move',k:best.k}}
-// ── 会話の場面 ──
-function bScene(title,lines,done){let k=0;const box=el('div','bscene'),draw=()=>{const [icon,name,text]=lines[k];box.innerHTML=`<p class="sc_t">${title}</p><div class="sc_face">${icon}</div><div class="sc_box"><b>${name}</b><p>${text}</p><small>タップで次へ ▼　${k+1}/${lines.length}</small></div>`};
- box.onclick=()=>{if(++k>=lines.length){box.onclick=null;return done()}draw()};draw();const bar=el('div','bbar');bar.append(bbtn('スキップ',done,'mode'));bShow(box,bar);scrollTo(0,0)}
+// ── 会話の場面（キャラは描かれたカードの絵。話している子が大きく出て、前の子は後ろに下がる） ──
+const artOf=i=>IMG[C[i][1]];
+const faceImg=i=>`<img class="nface" src="${artOf(i)}" alt="">`;
+// 役名: カード番号 → 名前の帯に出す肩書き
+const CAST={25:'案内人',23:'ライバル',24:'見習い召喚士',47:'砂の旅人',28:'草原の守り手',46:'火山の技師',22:'炎の鍛冶場の主',48:'火口の竜姫',26:'潮騒の歌い手',21:'月の巫女',45:'深海の氷姫',49:'時の番人',27:'星喰いの魔女',29:'影の都の女王',59:'虹の召喚士',58:'虚空の竜女王',57:'星の女神',60:'星喰い'};
+const YUME=25,ME='me',NA='narr';
+function bScene(title,lines,done,color='#8a7bff'){let k=0,timer=0,prev=null,last=null;const box=el('div','bscene');box.style.setProperty('--c',color);
+ box.innerHTML=`<div class="sc_sky">${Array.from({length:isLite()?6:22},(_,n)=>`<i style="left:${(n*47)%100}%;top:${(n*31)%70}%;animation-delay:${-n*.37}s"></i>`).join('')}</div><p class="sc_t">${title}</p><div class="sc_stage"></div><div class="sc_box"><b></b><p></p><small></small></div>`;
+ const q=s=>box.querySelector(s);let full='';
+ const finish=()=>{clearInterval(timer);timer=0;q('.sc_box p').textContent=full};
+ const draw=()=>{const [who,text,mood]=lines[k],stage=q('.sc_stage'),card=typeof who==='number';
+  if(card&&who!==last){prev=last;last=who;stage.innerHTML=(prev!==null?`<img class="sc_prev" src="${artOf(prev)}" alt="">`:'')+`<div class="sc_now" style="--k:${R[C[who][2]][0]}"><img src="${artOf(who)}" alt=""></div>`}
+  const now=stage.querySelector('.sc_now');if(now){now.className='sc_now'+(card?'':' idle')+(mood==='dark'?' dark':'');if(card){void now.offsetWidth;if(/！/.test(text))now.classList.add('shout');else if(/^[…。]/.test(text))now.classList.add('quiet')}}
+  const b=q('.sc_box');b.className='sc_box '+(card?'':who);b.querySelector('b').innerHTML=card?`<em>${mood==='dark'?'影に操られた':CAST[who]}</em>${C[who][0]}`:who===ME?'あなた':'';
+  full=text;let n=0;clearInterval(timer);const p=b.querySelector('p');p.textContent='';timer=setInterval(()=>{if(!p.isConnected)return clearInterval(timer);p.textContent=full.slice(0,++n);if(n>=full.length){clearInterval(timer);timer=0}},BQ?28:1);
+  b.querySelector('small').textContent=`タップで次へ ▼　${k+1}/${lines.length}`;if(/！！/.test(text))shake(7)};
+ const end=()=>{clearInterval(timer);done()};
+ box.onclick=()=>{if(timer)return finish();if(++k>=lines.length){box.onclick=null;return end()}draw()};
+ const bar=el('div','bbar');bar.append(bbtn('スキップ',end,'mode'));bShow(box,bar);draw();scrollTo(0,0)}
 // ── ストーリー ──
-const ME=['🧑','あなた'],MIMI=['🧚','案内妖精ミミ'],REN=['🧢','ライバルのレン'];
-const say_=(w,t)=>[w[0],w[1],t];
-// [名前, 絵文字, 敵の呼び名, 出るレア度, 属性, 力の補正, 賢さ, 前の会話, 勝った後の会話]
+// [題名, 相手のカード, 出るレア度, 属性, 力の補正, 賢さ, 前の会話, 勝った後の会話, ボス設定]
 const CHAPTERS=[
  {t:'第1章 星が消えた草原',color:'#7ed957',reward:'SR',stages:[
-  ['旅立ちの朝','🐣','見習いのトト',['N'],null,-6,0,[[MIMI,'大変！ 夜空の星が、どんどん消えてるの！'],[ME,'星がないと、召喚の力も消えちゃう。'],[['🐣','見習いのトト'],'旅に出るなら、ぼくと腕試しして！']],[[['🐣','見習いのトト'],'すごいや！ きみなら星を取り戻せるかも。']]],
-  ['通せんぼの荒くれ','🪓','荒くれのゴン',['N','R'],null,-5,0,[[['🪓','荒くれのゴン'],'この道を通りたきゃ、俺を倒してみな！']],[[['🪓','荒くれのゴン'],'ちっ、星を盗んだ影なら火山の方へ行ったぜ。']]],
-  ['ライバル登場','🧢','ライバルのレン',['R'],null,-4,1,[[REN,'よう。星を取り戻すのは、このオレだ。'],[ME,'じゃあ、どっちが強いか勝負だ！']],[[REN,'今日のところは譲ってやるよ。次は負けないからな！']]],
-  ['草原の主','🦌','草原の主エルダ',['N','R'],'wood',-4,1,[[MIMI,'草原の主が、星を失って暴れてる！'],[['🦌','草原の主エルダ'],'グオオォォ……！']],[[['🦌','草原の主エルダ'],'…すまぬ。我を正気に戻してくれた礼だ。'],[MIMI,'星のかけらを一つ取り戻したよ！']],{pool:['SR'],hp:1.5,atk:1,phase:'森の怒り',sig:{n:'大樹の激震',pow:2,stun:.4}}]]},
+  ['旅立ちの朝',24,['N'],null,-6,0,[[NA,'ある夜、空から星がひとつずつ消えはじめた。'],[YUME,'起きて！ お願い、力を貸してほしいの。'],[ME,'きみは……？'],[YUME,'わたしはユメ。星の光がなくなると、召喚の力も消えちゃうんだ。'],[24,'あたしはフウカ！ 旅に出るなら、まず腕試ししようよ！']],[[24,'わあ、強い！ 風に乗ってるみたいだった。'],[YUME,'この人なら、きっと星を取り戻せるよ。']]],
+  ['砂の通り道',47,['N','R'],null,-5,0,[[47,'この先は通せない。最近、弱い旅人ばかり倒れていてね。'],[ME,'じゃあ、弱くないって証明する。'],[47,'いい目だ。砂に埋もれても知らないよ！']],[[47,'……合格。星を持った影は、火山の方へ流れていったよ。']]],
+  ['赤い髪の好敵手',23,['R'],null,-4,1,[[23,'ちょっと待ちな。星を取り戻すのは、このあたしだ！'],[YUME,'ホムラ！ 協力すればいいのに……。'],[23,'ぬるいこと言うな。強い方が行けばいい。勝負だ！']],[[23,'くっ……今日のところは譲ってやる。次は負けない！'],[ME,'また勝負しよう。'],[23,'……ふん。当たり前だ。']]],
+  ['狂い咲く庭',28,['N','R'],'wood',-4,1,[[YUME,'ひどい……草原の花が、全部こっちを向いてる。'],[28,'……光を……返して……。','dark'],[ME,'この人も、星を奪われたんだ。'],[YUME,'アウラを正気に戻してあげて！']],[[28,'…あたたかい。ごめんなさい、わたし、どうかしていたのね。'],[28,'この星のかけらは、あなたに預けます。'],[YUME,'ひとつめ、取り戻したよ！']],{pool:['SR'],hp:1.5,atk:1,phase:'暁の狂い咲き',sig:{n:'ひまわりの檻',pow:2,stun:.4}}]]},
  {t:'第2章 灼熱の火山',color:'#ff7a3d',reward:'SR',stages:[
-  ['火山のふもと','🧗','登山家マグ',['R'],'fire',-3,1,[[MIMI,'暑い…。水属性のカードが役に立ちそう。']],[[['🧗','登山家マグ'],'頂上には竜がいる。気をつけろよ。']]],
-  ['炎の修行場','🥋','炎の門下生',['R','SR'],'fire',-2,1,[[['🥋','炎の門下生'],'師匠の元へは行かせん！']],[[['🥋','炎の門下生'],'強い…！ 師匠もきっと喜ぶ。']]],
-  ['道場主の試練','🔥','炎の道場主カグツチ',['R','SR'],'fire',-1,2,[[['🔥','炎の道場主カグツチ'],'竜に挑むなら、まずオレを越えてみろ！']],[[['🔥','炎の道場主カグツチ'],'合格だ！ お前の魂、熱かったぜ。']]],
-  ['紅蓮の竜王','🐲','紅蓮の竜王ヴォルガ',['R','SR'],'fire',-1,2,[[['🐲','紅蓮の竜王ヴォルガ'],'星の力は我がもの。返してほしくば奪ってみよ！'],[MIMI,'くるよ！ 構えて！']],[[['🐲','紅蓮の竜王ヴォルガ'],'見事…。星を集めているのは、我ではない。'],[ME,'じゃあ、いったい誰が？'],[['🐲','紅蓮の竜王ヴォルガ'],'海の底の者が知っていよう。']],{pool:['SSR'],hp:1.7,atk:1.05,phase:'終焉の業火',sig:{n:'業炎の咆哮',pow:2.3,burn:1}}]]},
+  ['歯車の山道',46,['R'],'fire',-3,1,[[46,'あ、ちょうどいい！ 新しい機巧の実験相手を探してたの。'],[YUME,'実験って……痛くない？'],[46,'たぶん！']],[[46,'データ取れた！ ありがと。頂上の火口には竜がいるから気をつけて。']]],
+  ['再戦の風',24,['R','SR'],null,-2,1,[[24,'追いついた！ あれから特訓したんだから！'],[ME,'受けて立つよ。']],[[24,'また負けちゃった……。でも、一緒に行きたくなっちゃった！'],[YUME,'仲間は多いほど心強いね。']]],
+  ['鍛冶場の試練',22,['R','SR'],'fire',-1,2,[[22,'竜に挑む？ 冗談じゃないよ、そんな鈍い刃で！'],[22,'あたしの雷で鍛え直してやる。構えな！']],[[22,'いい音がした。あんたの召喚は、もう立派な業物だ。'],[22,'火口の竜姫を……あの子を、頼むよ。']]],
+  ['火口の竜姫',48,['R','SR'],'fire',-1,2,[[48,'下がりなさい。星の力は、我が竜が預かります。'],[23,'待ちくたびれたぞ！ ……って、こいつはデカいな。'],[YUME,'相手の属性は、編成画面で確かめてね！']],[[48,'見事です。……奪ったのではありません。守っていたのです。'],[ME,'守る？ 何から？'],[48,'海の底の氷姫が知っています。空を喰らうものの名を。']],{pool:['SSR'],hp:1.7,atk:1.05,phase:'天翔ける逆鱗',sig:{n:'天穹の竜咆',pow:2.3,burn:1}}]]},
  {t:'第3章 沈んだ神殿',color:'#3db8ff',reward:'SSR',stages:[
-  ['潮の道','🐠','素潜りのナギ',['R','SR'],'water',0,2,[[MIMI,'海の底の神殿…。草属性が頼りになるね。']],[[['🐠','素潜りのナギ'],'神殿の巫女さまに会うといいよ。']]],
-  ['巫女の問い','🐚','潮騒の巫女ミナモ',['SR'],'water',0,2,[[['🐚','潮騒の巫女ミナモ'],'あなたの覚悟、確かめさせてください。']],[[['🐚','潮騒の巫女ミナモ'],'どうか、支配者さまをお救いください。']]],
-  ['レンの焦り','🧢','ライバルのレン',['SR'],null,1,2,[[REN,'また先を越された…！ オレだって強くなったんだ！'],[ME,'レン、一人で無理するなよ。']],[[REN,'くそっ…。オレは、オレのやり方で強くなる。']]],
-  ['深海の支配者','🐋','深海の支配者リヴァイア',['SR'],'water',1,3,[[['🐋','深海の支配者リヴァイア'],'静寂を乱すのは何者だ。']],[[['🐋','深海の支配者リヴァイア'],'影の都の魔女が、星を捧げている。急げ。'],[MIMI,'魔女ノクス…！']],{pool:['SSR'],hp:1.85,atk:1.05,phase:'大海原の怒り',sig:{n:'大渦呑み',pow:2.3,stun:.5}}]]},
+  ['潮騒の浜',26,['R','SR'],'water',0,2,[[26,'♪ 海の底へ行くのなら、わたしの歌を越えていって。'],[ME,'歌を？'],[26,'覚悟のない人は、波にさらわれてしまうから。']],[[26,'きれいな戦い方。神殿への道、ひらいてあげる。']]],
+  ['月の問い',21,['SR'],'water',0,2,[[21,'月が告げています。あなたは何のために星を求めるのですか。'],[ME,'みんなの夜空を取り戻したい。'],[21,'その言葉に偽りがないか、確かめさせていただきます。']],[[21,'……澄んだ心です。どうか、あの方を救ってください。']]],
+  ['焦りの炎',23,['SR'],null,1,2,[[23,'……また、あんたが先か。'],[YUME,'ホムラ、傷だらけだよ！'],[23,'うるさい！ あたしは強くなきゃ意味がないんだ！！'],[ME,'だったら、全部ぶつけてきて。']],[[23,'くそっ……。どうして、そんなに強いんだよ。'],[ME,'一人じゃないから。'],[23,'……あたしは、あたしのやり方で強くなる。じゃあな。'],[YUME,'行っちゃった……。影が、あの子を見てる気がする。']]],
+  ['深海の氷姫',45,['SR'],'water',1,3,[[45,'静寂を乱すのは、誰。'],[ME,'星を喰らうものの話を聞きに来た。'],[45,'知れば、心まで凍るわ。それでも知りたいのなら——力を示して。']],[[45,'氷が……溶けていく。こんな感覚、いつぶりかしら。'],[45,'影の都の女王が、星を捧げている。急ぎなさい。'],[YUME,'ノクス女王……！']],{pool:['SSR'],hp:1.85,atk:1.05,phase:'万年氷の目覚め',sig:{n:'絶対零度',pow:2.3,stun:.5}}]]},
  {t:'第4章 影の都',color:'#b57bff',reward:'SSR',stages:[
-  ['眠らない路地','🐈‍⬛','路地裏の黒猫',['SR'],'dark',2,2,[[['🐈‍⬛','路地裏の黒猫'],'ニャア。この先は戻れないよ。']],[[['🐈‍⬛','路地裏の黒猫'],'光のカードを大事にね。']]],
-  ['影法師の罠','🦇','影法師クロウ',['SR','SSR'],'dark',2,3,[[['🦇','影法師クロウ'],'魔女様の邪魔はさせないよ。']],[[['🦇','影法師クロウ'],'そうそう、きみの友達が連れて行かれたっけ。'],[ME,'レンが！？']]],
-  ['操られた好敵手','🧢','影に操られたレン',['SSR'],'dark',2,3,[[['🧢','影に操られたレン'],'……強く…もっと、強く……。'],[ME,'目を覚ませ、レン！']],[[REN,'…悪い、助かった。魔女は塔の上だ。一緒に行こうぜ。']]],
-  ['虚無の魔女','🧙','虚無の魔女ノクス',['SSR'],'dark',3,3,[[['🧙','虚無の魔女ノクス'],'星なんて、喰べられるためにあるのよ。'],[REN,'ふざけるな！ 行け、相棒！']],[[['🧙','虚無の魔女ノクス'],'もう遅いわ…。星喰いは目覚める。'],[MIMI,'空に、大きな裂け目が！']],{pool:['UR'],hp:1.9,atk:1.1,phase:'虚無の化身',sig:{n:'虚無の契約',pow:2.2,drain:.5,weak:1}}]]},
+  ['止まった時計塔',49,['SR'],'dark',2,2,[[49,'ここは時が止まった街。帰る道は、もう過ぎ去ったよ。'],[YUME,'じゃあ、進むしかないね。'],[49,'ならば君の一秒一秒を、見せてもらおう。']],[[49,'君の時間は、まだ前に進んでいる。女王の塔はあちらだ。']]],
+  ['魔女の遊び場',27,['SR','SSR'],'dark',2,3,[[27,'きゃは！ 女王様のところへは行かせないよ〜。'],[27,'そうそう、赤い髪の子、いい顔して堕ちていったなあ。'],[ME,'ホムラに何をした！？']],[[27,'いったた……。塔の入口で待ってるよ。もう、きみの知ってる子じゃないけどね。']]],
+  ['堕ちた炎',23,['SSR'],'dark',2,3,[[23,'……強く……もっと、強く……。','dark'],[YUME,'ホムラ！ わたしたちだよ！'],[23,'……邪魔するな。全部、燃やす……！','dark'],[ME,'目を覚ませ、ホムラ！！']],[[23,'……あれ。あたし、何を……。'],[ME,'おかえり。'],[23,'……ばか。こんなところまで来やがって。'],[23,'借りは返す。女王は塔の上だ、一緒に行くぞ！']]],
+  ['終夜の玉座',29,['SSR'],'dark',3,3,[[29,'星は、眠りを妨げる。すべて消えれば、永遠の夜が訪れるわ。'],[23,'寝言は寝て言え！'],[29,'威勢のいい子。もう一度、私のものにしてあげる。'],[YUME,'来るよ！！']],[[29,'…もう遅いの。私はただ、あれを鎮めようとしていただけ。'],[29,'星を捧げなければ、世界ごと呑まれる。'],[YUME,'空に、大きな裂け目が……！']],{pool:['UR'],hp:1.9,atk:1.1,phase:'永夜の戴冠',sig:{n:'終夜の帳',pow:2.2,drain:.5,weak:1}}]]},
  {t:'第5章 星の果て',color:'#ff5fd2',reward:'UR',stages:[
-  ['星の階段','🛡️','聖騎士セレス',['SR','SSR'],'light',3,3,[[['🛡️','聖騎士セレス'],'この先へ行く資格、剣で示してください。']],[[['🛡️','聖騎士セレス'],'あなたに星の加護を。']]],
-  ['星詠みの予言','🔮','星詠みのオルテ',['SSR'],null,4,3,[[['🔮','星詠みのオルテ'],'視えるのは闇だけ。それでも進むの？']],[[['🔮','星詠みのオルテ'],'…未来が、変わったわ。']]],
-  ['召喚王の覚悟','👑','召喚王ネビュラ',['SSR','UR'],null,4,4,[[['👑','召喚王ネビュラ'],'星喰いに挑む器か、王が見定めてやろう。']],[[['👑','召喚王ネビュラ'],'行け。世界の星を、お前に託す。']]],
-  ['星喰い','🌌','星喰いアステリオン',['SSR','UR'],null,5,4,[[['🌌','星喰いアステリオン'],'小さき召喚士よ。汝の星も喰らおう。'],[REN,'負けるなよ！'],[MIMI,'みんなの星の力を、カードに込めて！']],[[['🌌','星喰いアステリオン'],'光が…あふれていく……。'],[MIMI,'見て！ 夜空に星が戻ってくる！'],[REN,'やったな、相棒。…でも、次の勝負は負けないぜ。'],['✨','おしまい','裏ボスがバトル画面の「ボス戦」に現れた！']],{pool:['XR'],hp:2.1,atk:1.15,phase:'超新星',sig:{n:'星喰らい',pow:2.4,drain:.35,burn:.5}}]]}];
+  ['虹の階段',59,['SR','SSR'],'light',3,3,[[59,'この先は星の果て。虹を渡る資格を、示してください。'],[23,'試験ばっかりだな、この旅は。'],[59,'あなたも一緒に、どうぞ。']],[[59,'虹があなたを選びました。どうか、その手を離さないで。']]],
+  ['巻き戻る未来',49,['SSR'],null,4,3,[[49,'何度巻き戻しても、君は敗れる。それが私の見た未来だ。'],[ME,'未来は、まだ決まってない。'],[49,'ならば証明してごらん。']],[[49,'……初めて見る結末だ。行きたまえ、時は君の味方だ。']]],
+  ['虚空の番人',58,['SSR','UR'],null,4,4,[[58,'星喰いに挑むだと。我が竜すら恐れる相手だぞ。'],[23,'ビビってたら星は戻らないんだよ！'],[58,'よかろう。我に勝てぬ者が、あれに勝てるはずもない。']],[[58,'認めよう。……世界の星を、そなたらに託す。']]],
+  ['境界を砕く者',60,['SSR','UR'],null,5,4,[[60,'小さき召喚士よ。汝の星も、記憶も、すべて喰らおう。'],[23,'相棒、びびってんじゃないだろうな！'],[ME,'まさか。'],[YUME,'みんなの星の力を、カードに込めて！！']],[[60,'光が……あふれていく……。境界が、閉じる……。'],[57,'よくここまで来ましたね。星々は、いま夜空へ還ります。'],[YUME,'見て！ 星が戻ってくる！'],[23,'やったな、相棒。……でも、次の勝負は負けないからな。'],[NA,'おしまい。── バトル画面の「ボス戦」に、裏ボスが現れた。']],{pool:['XR'],hp:2.1,atk:1.15,phase:'境界崩壊',sig:{n:'次元断ち',pow:2.4,drain:.35,burn:.5}}]]}];
 const STAGES=CHAPTERS.flatMap((ch,c)=>ch.stages.map((s,k)=>({ch,c,k,s})));
-const toLines=list=>list.map(x=>x.length===2?say_(x[0],x[1]):x);
-function storyNpc(idx){const {ch,c,k,s}=STAGES[idx],[name,icon,who,pool,elk,bonus,ai,before,after_,boss]=s,done=(stats.story||0)>idx,win=20+idx*6,first=(60+idx*20)*(boss?3:1);
- return{mode:'story',id:'st'+idx,stage:idx,icon,name:who,lv:ch.t.split(' ')[0]+'-'+(k+1)+(boss?' ボス':''),pool,el:elk||undefined,bonus,ai,potion:boss?1:basePot(ai),hint:.65,win,first,color:ch.color,boss,say:before[before.length-1][1],
-  lines:line(boss?'覚悟はいいか。':'いくぞ！','やるな！','どうだ！',boss?'受けてみよ！':'必殺だ！','まだ終わらない！','…負けた！','出直しておいで。','まだだ……まだ終わらぬ！'),
+// 相手チーム: 役のカードを必ず入れる（普通の敵は先頭、ボスは大将）
+function storyTeam(face,pool,elk,boss){const o=pickCards(pool,elk,2,[face]);return boss?[o[0],o[1],face]:[face,o[0],o[1]]}
+function storyNpc(idx){const {ch,c,k,s}=STAGES[idx],[name,face,pool,elk,bonus,ai,before,after_,boss]=s,done=(stats.story||0)>idx,win=20+idx*6,first=(60+idx*20)*(boss?3:1),dk=idx===14;
+ return{mode:'story',id:'st'+idx,stage:idx,face,icon:faceImg(face),name:(dk?'影に操られた':'')+C[face][0],lv:ch.t.split(' ')[0]+'-'+(k+1)+(boss?' ボス':''),pool,el:elk||undefined,bonus,ai,potion:boss?1:basePot(ai),hint:.65,win,first,color:ch.color,boss,foes:storyTeam(face,pool,elk,boss),say:before.filter(x=>x[0]===face).pop()?.[1]||'いくよ。',
+  lines:line(boss?'覚悟はいい？':'いくよ！','やるね！','どうだ！',boss?'受けてみなさい！':'これで決める！','まだ終わらない！','…参った！','出直しておいで。','まだ……終われない！'),
   isFirst:()=>(stats.story||0)<=idx,back:()=>bStory(),
   onEnd:(won,b,first_)=>{if(!won)return{buttons:[['ステージ一覧',()=>bStory(),'cmd back'],['もう一度',()=>bDeck(storyNpc(idx)),'cmd fight']]};
-   let html='';if(first_){stats.story=idx+1;if(boss){giveTicket(ch.reward);html=`<p class="bgain">章クリア！ 次のパックに${ch.reward}以上が1枚確定</p>`}saveStats();achievements()}
-   return{html,buttons:[['つづきを読む ▶',()=>bScene(name,toLines(after_),()=>{bStory();if(idx+1<STAGES.length)document.getElementById('stg'+(idx+1))?.scrollIntoView({block:'center'})}),'cmd fight']]}}}}
-function giveTicket(min){const ok=RANKS.slice(RANKS.indexOf(min));let x=Math.random()*ok.reduce((a,r)=>a+R[r][1],0),r=min;for(const k of ok){if(x<R[k][1]){r=k;break}x-=R[k][1]}
- const q=C.map((c,i)=>i).filter(i=>C[i][2]===r);stats.queue.unshift(q[rnd(q.length)]);saveStats();if(!ripping)build()}
-function playStage(idx){const {s}=STAGES[idx];bScene(s[0],toLines(s[7]),()=>bDeck(storyNpc(idx)))}
+   let html='';if(first_){stats.story=idx+1;if(boss){giveTicket(ch.reward);html=`<p class="bgain">章クリア！ ほしくずパックに${ch.reward}以上が1枚確定</p>`}saveStats();achievements()}
+   return{html,buttons:[['つづきを読む ▶',()=>bScene(name,after_,()=>{bStory();if(idx+1<STAGES.length)document.getElementById('stg'+(idx+1))?.scrollIntoView({block:'center'})},ch.color),'cmd fight']]}}}}
+function playStage(idx){const {s,ch}=STAGES[idx];bScene(s[0],s[6],()=>bDeck(storyNpc(idx)),ch.color)}
 function bStory(){netLeave();bt=null;const cleared=stats.story||0,out=[el('div','bhero story',`<b>ストーリー</b><small>消えた星を取り戻す旅</small><div><span><em>${cleared}</em>/ ${STAGES.length} クリア</span></div>`)];
  CHAPTERS.forEach((ch,c)=>{const base=c*4,open=cleared>=base;const h=el('h3','bhead',`${open?ch.t:'第'+(c+1)+'章 ？？？'}<small>章クリア報酬：${ch.reward}以上確定</small>`);out.push(h);if(!open)return;
-  ch.stages.forEach((s,k)=>{const idx=base+k,done=cleared>idx,lock=cleared<idx,b=bbtn(`<span class="bico">${lock?'❔':s[1]}</span><span class="binfo"><i class="stars">${c+1}-${k+1}${s[9]?'　BOSS':''}</i><b>${lock?'？？？':s[0]}</b><small class="win">勝利 +${20+idx*6}pt${done?'':'　初回 +'+(60+idx*20)*(s[9]?3:1)+'pt'}</small></span>${done?'<span class="stamp">CLEAR</span>':lock?'<span class="go">🔒</span>':'<span class="go">▶</span>'}`,()=>playStage(idx),'npc'+(s[9]?' boss':''));b.id='stg'+idx;b.style.setProperty('--n',ch.color);b.disabled=lock;out.push(b)})});
+  ch.stages.forEach((s,k)=>{const idx=base+k,done=cleared>idx,lock=cleared<idx,b=bbtn(`<span class="bico">${lock?'❔':faceImg(s[1])}</span><span class="binfo"><i class="stars">${c+1}-${k+1}${s[8]?'　BOSS':''}</i><b>${lock?'？？？':s[0]}</b><small class="win">勝利 +${20+idx*6}pt${done?'':'　初回 +'+(60+idx*20)*(s[8]?3:1)+'pt'}</small></span>${done?'<span class="stamp">CLEAR</span>':lock?'<span class="go">🔒</span>':'<span class="go">▶</span>'}`,()=>playStage(idx),'npc'+(s[8]?' boss':''));b.id='stg'+idx;b.style.setProperty('--n',ch.color);b.disabled=lock;out.push(b)})});
  const bar=el('div','bbar bstick');bar.append(bbtn('戻る',()=>{bMenu();scrollTo(0,0)},'mode'));bShow(...out,bar);scrollTo(0,0)}
 // ── 勝ち抜きタワー ──
 const TBUFF={heal:['💚','全員のHPを40%回復','倒れた仲間には効かない'],revive:['💫','仲間を1体復活','HP50%で戻る'],atk:['⚔️','こうげき +12%','この挑戦中ずっと'],hp:['❤️','最大HP +12%','この挑戦中ずっと'],spd:['👟','すばやさ +15%','この挑戦中ずっと'],item:['🎒','道具の補充','きずぐすり+2・ちからの実+1'],gauge:['💥','必殺ゲージ満タン','次の戦いの開始時']};
@@ -2373,12 +2434,14 @@ function bDeck(n){const pick=[],foes=n.online?[]:bPickFoes(n),ids=Object.keys(ow
 function bStart(n,mine,foes=bPickFoes(n)){
  bt={n,team:{me:mine.map(i=>fighterOf(i,cpow(i))),foe:foes.map(i=>fighterOf(i,Math.max(1,C[i][3]+n.bonus)))},at:{me:0,foe:0},gauge:{me:0,foe:0},seen:{me:new Set,foe:new Set},
   items:{me:{potion:2+(stats.bag?.potion||0),revive:1+(stats.bag?.revive||0),power:1+(stats.bag?.power||0)},foe:{potion:n.potion??basePot(n.ai),power:n.power||0,revive:n.revive||0}},turn:0,busy:true};
- if(n.boss){const f=bt.team.foe[2],x=n.boss;f.max=f.hp=Math.round(f.max*x.hp);f.atk*=x.atk;f.boss=x;f.sig=x.sig;bt.gauge.foe=40}
+ if(n.boss&&n.mode==='story')bt.gauge.foe=40;
+ if(n.boss&&n.mode!=='story'){const f=bt.team.foe[2],x=n.boss;f.max=f.hp=Math.round(f.max*x.hp);f.atk*=x.atk;f.boss=x;f.sig=x.sig;bt.gauge.foe=40}
+ if(n.mode==='story'){const k=n.boss?2:0,o=bt.team.foe.filter((x,j)=>j!==k),avg=o.reduce((a,x)=>a+x.pw,0)/o.length;const f=fighterOf(n.face,Math.max(1,Math.round(avg)+4));if(n.boss){f.max=f.hp=Math.round(f.max*n.boss.hp);f.atk*=n.boss.atk;f.boss=n.boss;f.sig=n.boss.sig}bt.team.foe[k]=f}
  n.setup?.(bt);
  bOpen()}
 // ── 本物の3D対戦場（外部ライブラリなしのWebGL）。指でドラッグすると360度回せる ──
 // 相手のキャラは、まだ持っていなければ姿の色・絵・名前を伏せる
-const bName=(i,mine)=>mine||own[i]||bt?.online?C[i][0]:'？？？';
+const bName=(i,mine)=>mine||own[i]||bt?.online||bt?.n.face===i?C[i][0]:'？？？';
 const hex=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)/255);
 const M4={mul(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o},
  id:()=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]),
@@ -2474,7 +2537,7 @@ function model3d(o){const{box,quad,torus}=B3,P=[],{T,S,RX,RY,of}=M4,col=hex(o.ra
  P.push([box,of(T(0,.06,0),S(.9,.12,.4)),[.3,.24,.66],{rim:col}]);
  if(o.ring)P.push([torus(.04),null,col,{e:1,anim:t=>of(T(0,.16,0),RY(t),S(.8+Math.sin(t*3)*.04))}]);
  return P}
-function look3(i,mine){const [name,,r]=C[i],known=mine||!!own[i]||!!bt?.online,src=known&&IMG[C[i][1]];
+function look3(i,mine){const [name,,r]=C[i],known=mine||!!own[i]||!!bt?.online||bt?.n.face===i,src=known&&IMG[C[i][1]];
  return{rank:R[r][0],unknown:!known,key:(known?'c':'u')+i,src:src||null,mark:known?'':'？',label:known?(src?'':name):'？？？',ring:RANKS.indexOf(r)>=4}}
 const NPCC={popo:'#ffe27a',marda:'#d9b25a',orte:'#6fe3ff',nebula:'#ffcc3d'};
 function fighter(side,o){return{side,P:model3d(o),born:performance.now()/1000,off:[0,0,0],hit:0,down:0,spin:0,win:false}}
@@ -2581,7 +2644,7 @@ function arena(){const a=el('div','arena',`<div class="sky"></div><div class="bh
   h.querySelector('.balls').innerHTML=balls;const gz=h.querySelector('.gauge');gz.querySelector('i').style.width=b.gauge[side]+'%';gz.classList.toggle('full',b.gauge[side]>=100)}
   q('.rnd').textContent=b.turn?'ターン '+b.turn:'バトル開始'};
  A.put=(side,i)=>{A.card[side]=i;const mine=side==='me',o=look3(i,mine);if(g){g.f[side]=fighter(side,o);pillar3(side,o.rank)}A.hp();summonFx(side,i)};
- A.trainer=()=>{if(g){const c=NPCC[bt.n.id]||'#4fe0b0';g.f.foe=fighter('foe',{rank:c,key:'n'+bt.n.id+(bt.n.raw||''),mark:bt.n.icon,label:bt.n.raw||bt.n.name});pillar3('foe',c)}};
+ A.trainer=()=>{if(g){const c=NPCC[bt.n.id]||'#4fe0b0';g.f.foe=fighter('foe',bt.n.face!=null?look3(bt.n.face,false):{rank:c,key:'n'+bt.n.id+(bt.n.raw||''),mark:bt.n.icon,label:bt.n.raw||bt.n.name});pillar3('foe',c)}};
  A.down=side=>{koFx(side);const f=g?.f[side];if(f)tween(600*BQ+1,t=>f.down=t*t)};
  A.up=side=>{const f=g?.f[side];if(f)f.down=0};
  A.cheer=side=>{const f=g?.f[side];if(f)f.win=true};
@@ -2685,7 +2748,7 @@ async function cutin(rows,big,ms){document.getElementById('cutin')?.remove();con
  setTimeout(()=>{flash(big?'#ffd86b':'#fff',big?.7:.35,260);shake(big?16:7);try{navigator.vibrate?.(big?[60,30,90]:40)}catch{}},ms*.24);
  await wait(ms+rows.length*60);o.remove()}
 // カットインに出す1行分（相手の未所持カードは今まで通り伏せる）
-function cutRow(side,i,word){const [,e,r]=C[i],known=side==='me'||!!own[i]||!!bt?.online;
+function cutRow(side,i,word){const [,e,r]=C[i],known=side==='me'||!!own[i]||!!bt?.online||bt?.n.face===i;
  return{side,word,name:`${r}　${bName(i,side==='me')}`,art:known?(IMG[e]?`<img src="${IMG[e]}" alt=""${SQUARE.includes(e)?' class="mid"':''}>`:MOB):'<span>？</span>'}}
 const bw=ms=>wait(ms*BQ);
 const brnd=()=>bt?.rng?bt.rng():Math.random(),sides=()=>bt.canon||['me','foe'];
@@ -2964,8 +3027,132 @@ function netEnter(s,code,role,other){const r=net.room={code,role,data:null,start
 // 上のタブ（開封中は隠れる）
 function setTab(t){document.querySelectorAll('[data-view]').forEach(e=>e.classList.toggle('off',e.dataset.view!==t));
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));scrollTo(0,0)}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{if(ripping&&state!=='done')return;if(b.dataset.tab==='battle'&&!bt&&!net.room&&!net.search)bMenu();if(b.dataset.tab==='set')showSettings();if(b.dataset.tab==='look'){$('lookmsg').textContent='';showLooks()}setTab(b.dataset.tab)});
-applyLook();showSkip();bindSettings();build();applyLook();book();rates();setTab('gacha');document.getElementById('boot')?.remove();
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{if(ripping&&state!=='done')return;if(b.dataset.tab==='rates')rates();if(b.dataset.tab==='battle'&&!bt&&!net.room&&!net.search)bMenu();if(b.dataset.tab==='set')showSettings();if(b.dataset.tab==='look'){$('lookmsg').textContent='';showLooks()}setTab(b.dataset.tab)});
+// ══ ガチャの大型アップデート：パックの種類・天井・星のスタンプ・毎日のお楽しみ・やり込み ══
+const PACKS={normal:{n:'ほしくずパック',i:'🌠',cost:0,d:'いつもの無料パック'},
+ pickup:{n:'日替わりピックアップ',i:'🎯',cost:18,d:'今日の注目カード3枚が出やすい（同じレア度の中で50%）'},
+ fire:{n:'炎アップパック',i:'🔥',cost:15,d:''},water:{n:'水アップパック',i:'💧',cost:15,d:''},wood:{n:'草アップパック',i:'🌿',cost:15,d:''},light:{n:'光アップパック',i:'🌟',cost:15,d:''},dark:{n:'闇アップパック',i:'🌙',cost:15,d:''},
+ friend:{n:'友達パック',i:'🤝',cost:20,d:'友達カードだけが出る'},
+ premium:{n:'プレミアムパック',i:'💎',cost:120,d:'SR以上しか出ない。キラも出やすく、星のしるしが3倍'}};
+for(const k of ['fire','water','wood','light','dark'])PACKS[k].d=`同じレア度に${PACKS[k].n[0]}属性があれば80%でそれが出る`;
+const CEIL_A=80,CEIL_B=300,KIRA=48,KIRA_P=24,STAMP_ROW=20,STAR_COST={R:30,SR:80,SSR:250,UR:800,XR:2500};
+const packNow=()=>PACKS[stats.pack]?stats.pack:'normal';
+const packCost=(n=got.length)=>PACKS[packNow()].cost*n;
+const canPay=()=>stats.pt>=packCost();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const seed=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+function featured(){const h=seed(today());return Object.fromEntries(['SR','SSR','UR'].map((r,k)=>{const q=C.map((c,i)=>i).filter(i=>C[i][2]===r);return[r,q[(h>>>(k*5))%q.length]]}))}
+const isFriend=i=>!!FRIEND[C[i][1]];
+// そのパックでのレア度ごとの確率(%)。minは天井の下限
+function packRates(key,min=0){const w=DESC.slice().reverse().map(r=>{const k=RANKS.indexOf(r);return[r,k<min||(key==='premium'&&k<2)?0:R[r][1]]}),sum_=w.reduce((a,x)=>a+x[1],0);return w.map(([r,v])=>[r,v/sum_*100])}
+function drawPack(key,min=0){const rt=packRates(key,min);let x=Math.random()*100,r=rt.filter(a=>a[1]).pop()[0];for(const [k,v] of rt){if(x<v){r=k;break}x-=v}
+ let q=C.map((c,i)=>i).filter(i=>C[i][2]===r);
+ if(key==='friend'){const f=q.filter(isFriend);if(f.length)q=f}
+ else if(key==='pickup'){const f=featured()[r];if(f!=null&&Math.random()<.5)return f}
+ else if(ELK.includes(key)){const f=q.filter(i=>elemOf(i)===key);if(f.length&&Math.random()<.8)q=f}
+ return q[rnd(q.length)]}
+// パックごとに「次に出るカード」を持つ（ほしくずパックは今までの stats.queue）
+const queueOf=key=>key==='normal'?stats.queue:((stats.pq||={})[key]||=[]);
+const setQueue=(key,q)=>{if(key==='normal')stats.queue=q;else(stats.pq||={})[key]=q};
+const pity=()=>stats.pity||={a:Math.min(stats.dry||0,CEIL_A-1),b:0};
+const pityStep=(p_,i)=>{const k=RANKS.indexOf(C[i][2]);p_.a=k>=3?0:p_.a+1;p_.b=k>=4?0:p_.b+1};
+function peek(n){const key=packNow();if(key==='pickup'&&stats.pqDay!==today()){setQueue(key,[]);stats.pqDay=today()}
+ const q=queueOf(key).filter(i=>C[i]),p_={...pity()};
+ for(let k=0;k<n;k++){const need=p_.b>=CEIL_B-1?4:p_.a>=CEIL_A-1?3:0;if(k>=q.length)q.push(drawPack(key,need));else if(need&&RANKS.indexOf(C[q[k]][2])<need)q[k]=drawPack(key,need);pityStep(p_,q[k])}
+ setQueue(key,q);saveStats();return q.slice(0,n)}
+// 開けた時の追加の記録: 代金・天井・スタンプ・キラ
+let kiraAt=[],newIds=new Set,openNote='';
+function gachaOpen(){dayCheck();const key=packNow(),cost=packCost(),prem=key==='premium';stats.pt-=cost;if(cost){count('paidpack',got.length);count('spent',cost)}
+ newIds=new Set(got.filter(i=>own[i]===got.filter(j=>j===i).length));
+ const p_=pity();for(const i of got)pityStep(p_,i);
+ let bonus=0;kiraAt=got.map(i=>{if(Math.random()*(prem?KIRA_P:KIRA)>=1)return false;const k={...stats.kira};if(!k[i])bonus+=100;k[i]=(k[i]||0)+1;stats.kira=k;count('kira');return true});
+ const add=got.length*(prem?3:1),before=Math.floor((stats.stamp||0)/STAMP_ROW);stats.stamp=(stats.stamp||0)+got.length;stats.stars=(stats.stars||0)+add;
+ let tickets=0;for(let c=before+1;c<=Math.floor(stats.stamp/STAMP_ROW);c++){bonus+=100;if(c%5===0){giveLater('SSR');tickets++}}
+ stats.pt+=bonus;openNote=(cost?`（−${cost}pt）`:'')+(bonus?`　ボーナス +${bonus}pt`:'')+(tickets?'　SSR確定チケット！':'')}
+// 確定チケット: 次の「ほしくずパック」に割り込ませる（開封の途中なら後で）
+const rollMin=min=>drawPack('normal',RANKS.indexOf(min));
+function giveLater(min){stats.gifts=[...(stats.gifts||[]),min]}
+function giftFlush(){if(!stats.gifts?.length)return;for(const m of stats.gifts)stats.queue.unshift(rollMin(m));stats.gifts=[];saveStats()}
+function giveTicket(min){giveLater(min);saveStats();if(!ripping&&state!=='open'){giftFlush();if(state==='ready'&&p===0)build()}}
+// ── ガチャ画面の上: パックの切り替えと天井の残り ──
+function renderPacks(){const box=document.getElementById('packsel');if(!box)return;const key=packNow(),a=pity().a,b=pity().b,keep=box.firstChild?.scrollLeft||0;
+ const chips=el('div','pchips');chips.append(...Object.entries(PACKS).map(([k,v])=>{const x=document.createElement('button');x.type='button';x.className='pchip '+k+(k===key?' on':'');x.innerHTML=`<i>${v.i}</i><b>${v.n.replace('パック','')}</b><small>${v.cost?v.cost+'pt/枚':'無料'}</small>`;x.onclick=()=>choosePack(k);return x}));
+ let pick='';if(key==='pickup'){const f=featured();pick=`<div class="pfeat">${Object.values(f).map(i=>`<span style="--k:${R[C[i][2]][0]}">${IMG[C[i][1]]?`<img src="${IMG[C[i][1]]}" alt="">`:''}<b>${C[i][2]}</b></span>`).join('')}</div>`}
+ box.replaceChildren(chips,el('div','pinfo',`<p><b>${PACKS[key].i} ${PACKS[key].n}</b>　${PACKS[key].d}</p>${pick}<div class="pity"><span>SSR以上確定まで<em>${CEIL_A-a}</em>枚<i><i style="width:${a/CEIL_A*100}%"></i></i></span><span>UR以上確定まで<em>${CEIL_B-b}</em>枚<i><i style="width:${b/CEIL_B*100}%"></i></i></span></div>`));
+ chips.scrollLeft=keep;const on=chips.querySelector('.on');if(on&&(on.offsetLeft<chips.scrollLeft||on.offsetLeft+on.offsetWidth>chips.scrollLeft+chips.clientWidth))chips.scrollLeft=on.offsetLeft-(chips.clientWidth-on.offsetWidth)/2;const hb=document.getElementById('hubbtn');if(hb){const n=hubTodo();hb.innerHTML=`🌟 毎日・スタンプ・やり込み${n?`<em>${n}</em>`:''}`}
+ // 足りない時は開けられないようにする
+ if(state==='ready'&&!ripping){const no=!canPay();$('pack').classList.toggle('nopay',no);$('auto').disabled=no;$('auto').textContent=no?`あと${packCost()-stats.pt}pt必要`:packCost()?`ボタンで開ける（${packCost()}pt）`:'ボタンで開ける';document.getElementById('machine')?.classList.toggle('nopay',no)}}
+function choosePack(k){if(state!=='ready'||ripping||p>0)return;stats.pack=k;saveStats();se('pa',1.1);build()}
+// ── 開封の予告（本当に入っているレア度より高くは見せない。演出は見せ方だけで中身は変わらない） ──
+async function omen(){if(stats.skip||!BQ)return;const rs=got.map(i=>RANKS.indexOf(disguise(C[i][2]))),best=Math.max(...rs),top=got[rs.indexOf(best)];
+ if(Math.random()>(best>=3?.9:best===2?.7:.12))return;
+ let shown=best>=2?best:1;if(best>2&&Math.random()<.3)shown=best-1;const col=R[RANKS[shown]][0],rainbow=shown>=4;
+ const o=el('div','omen');o.style.setProperty('--c',col);document.documentElement.append(o);let skip;const tapped=new Promise(r=>skip=r);o.onclick=skip;const hold=ms=>Promise.race([wait(ms),tapped.then(()=>0)]);
+ const n=isLite()?5:rainbow?26:8+shown*3;for(let k=0;k<n;k++){const s=document.createElement('i');s.style.cssText=`left:${20+Math.random()*100}%;top:${-10+Math.random()*60}%;animation-delay:${Math.random()*.45}s;--c:${rainbow?`hsl(${k*43},100%,68%)`:col}`;o.append(s)}
+ o.append(el('b','',rainbow?'虹の流星群……！！':shown===3?'金の流れ星！':shown===2?'紫の流れ星':'青い流れ星'));se('summon',1.2);if(rainbow){shake(12);flash('#ffffff',.4,500)}
+ await hold(950);
+ if(best>=3&&o.isConnected&&Math.random()<.45&&IMG[C[top][1]]){o.append(el('div','ocut',`<img src="${IMG[C[top][1]]}" alt=""><strong>${best>=4?'超激アツ！！':'激アツ！'}</strong>`));se('cutin',1.4);flash(col,.7,400);shake(18);await hold(1000)}
+ o.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'});await wait(220);o.remove()}
+// 1枚ずつ見る画面の札（NEW・キラ）
+function revealBadge(k,i,delay,d){const tags=[];if(newIds.has(i)&&got.indexOf(i)===k)tags.push('<b class="tnew">NEW!</b>');if(kiraAt[k])tags.push('<b class="tkira">✨キラ！</b>');if(!tags.length)return;
+ // 大きい演出（UR・XR・SSR）の間は出さず、表になってから札を付ける
+ const t0=performance.now(),look=()=>{if(at!==k+1||state==='done'||performance.now()-t0>30000)return;
+  if(performance.now()-t0<delay+500||!d.isConnected||d.classList.contains('veil')||d.style.opacity==='0'||d.innerHTML==='<i>✦</i>'||document.querySelector('#glass,#dent'))return setTimeout(look,150);
+  const t=el('div','rtags',tags.join(''));$('show').append(t);if(kiraAt[k]){se('kira',1.1);const q=t.getBoundingClientRect();bits(q.left+q.width/2,q.top,70,420)}};
+ setTimeout(look,60)}
+function resultMarks(){[...$('new').children].forEach(d=>{const i=+d.dataset.i;if(newIds.has(i))d.insertAdjacentHTML('beforeend','<em class="rnew">NEW</em>');if(got.some((j,k)=>j===i&&kiraAt[k]))d.insertAdjacentHTML('beforeend','<em class="rkira">✨</em>')})}
+// 複数引きの最後に「今回の一番」
+function showBest(){if(stats.skip||!BQ||got.length<2)return;const i=got.slice().sort((a,b)=>RANKS.indexOf(C[b][2])-RANKS.indexOf(C[a][2])||cpow(b)-cpow(a))[0],r=C[i][2];if(!isTop(r)||!IMG[C[i][1]])return;
+ const o=el('div','prize3',`<i class="rays"></i><small class="pbt">今回の一番</small><div class="pc"><div class="pf"><img src="${IMG[C[i][1]]}" alt=""><b>${r}</b><small>${C[i][0]}</small></div><div class="pb">★</div></div><strong>力 ${cpow(i)}</strong>`);o.style.setProperty('--k',R[r][0]);o.onclick=()=>o.remove();document.body.append(o);
+ o.querySelector('.pc').animate([{transform:'translateZ(-700px) rotateY(0)'},{transform:'translateZ(0) rotateY(1080deg)'}],{duration:1100,easing:'cubic-bezier(.15,.8,.25,1.05)',fill:'both'});se('kira',1.2);const [x,y]=[innerWidth/2,innerHeight*.4];setTimeout(()=>{if(o.isConnected){bits(x,y,120,560);shake(14)}},900);setTimeout(()=>o.remove(),3200)}
+// ── 毎日のお楽しみ ──
+const LOGIN=[['50pt',()=>stats.pt+=50],['100pt',()=>stats.pt+=100],['SR確定',()=>giveTicket('SR')],['150pt',()=>stats.pt+=150],['星のしるし30',()=>stats.stars=(stats.stars||0)+30],['300pt',()=>stats.pt+=300],['SSR確定',()=>giveTicket('SSR')]];
+const wins=()=>stats.battle?.w||0;
+// [キー, 説明, 今の累計, 必要な増分]
+const MISSIONS=[['open10','カードを10枚引く',()=>stats.packs,10],['open30','カードを30枚引く',()=>stats.packs,30],['win1','バトルで1回勝つ',wins,1],['win3','バトルで3回勝つ',wins,3],['slot5','スロットを5回まわす',()=>cnt('slot'),5],['merge1','合成を1回する',()=>cnt('mok')+cnt('mfail'),1],['paid5','有料パックで5枚引く',()=>cnt('paidpack'),5],['boss1','ボスに1回勝つ',()=>cnt('boss'),1]];
+function dayCheck(){const d=today();if(stats.daily?.date===d)return;const h=seed(d+'m'),pool=MISSIONS.slice(),pick=[];for(let k=0;k<3;k++)pick.push(pool.splice((h>>>(k*7))%pool.length,1)[0]);
+ stats.daily={date:d,list:pick.map(m=>m[0]),base:Object.fromEntries(pick.map(m=>[m[0],m[2]()])),got:{},login:false,free:false,all:false};saveStats()}
+const mission=k=>MISSIONS.find(m=>m[0]===k),missionNow=k=>Math.min(mission(k)[3],mission(k)[2]()-stats.daily.base[k]);
+function claim(kind,k){dayCheck();const d=stats.daily;
+ if(kind==='login'&&!d.login){const n=stats.login||0,[name,give]=LOGIN[n%7];d.login=true;stats.login=n+1;give();saveStats();return 'ログインボーナス：'+name}
+ if(kind==='free'&&!d.free){d.free=true;count('free');giveTicket('SR');return 'ほしくずパックの次の1枚がSR以上になりました'}
+ if(kind==='mission'&&d.list.includes(k)&&!d.got[k]&&missionNow(k)>=mission(k)[3]){d.got[k]=1;stats.pt+=80;stats.stars=(stats.stars||0)+10;count('mission');return 'ミッション達成！ +80pt・星のしるし+10'}
+ if(kind==='all'&&!d.all&&d.list.every(x=>d.got[x])){d.all=true;count('allclear');giveTicket('SR');return '3つ全部達成！ SR以上確定チケット'}}
+// ── 召喚士レベルとコレクションセット ──
+const exp=()=>stats.packs+wins()*3,levelOf=()=>Math.floor(Math.sqrt(exp()/5))+1,expAt=l=>(l-1)*(l-1)*5;
+function claimLevel(){const l=levelOf(),from=stats.lvPaid||1;if(l<=from)return;let pt=0,sr=0,ssr=0;for(let k=from+1;k<=l;k++){pt+=50;if(k%10===0){giveLater('SSR');ssr++}else if(k%5===0){giveLater('SR');sr++}}stats.lvPaid=l;stats.pt+=pt;saveStats();if(!ripping){giftFlush();if(state==='ready'&&p===0)build()}return `+${pt}pt${sr?`・SR確定×${sr}`:''}${ssr?`・SSR確定×${ssr}`:''}`}
+const ids_=f=>C.map((c,i)=>i).filter(f);
+const SETS=[['村人の集い',()=>ids_(i=>C[i][2]==='N'&&/村|屋|飼|おばさん|門番|釣り|旅人|じいさん|親方/.test(C[i][0])),200],['見習いたち',()=>ids_(i=>C[i][0].startsWith('見習い')),200],
+ ['草原の仲間',()=>[25,24,47,28],300],['火山の挑戦者',()=>[23,46,22,48],500],['海の歌',()=>[26,21,45],500],['影の都の住人',()=>[49,27,29],700],['星の果て',()=>[59,58,57,60],2000],['物語の主人公',()=>[25,23],150],
+ ['竜を従える者',()=>[48,58],600],['女神と星喰い',()=>[57,60],1500],
+ ...[['fire','炎'],['water','水'],['wood','草'],['light','光'],['dark','闇']].map(([k,n])=>[n+'のSR以上',()=>ids_(i=>elemOf(i)===k&&RANKS.indexOf(C[i][2])>=2&&!isFriend(i)),800]),
+ ['友達の輪',()=>ids_(isFriend),3000],['UR勢ぞろい',()=>ids_(i=>C[i][2]==='UR'),3000]];
+const setHave=s=>s[1]().filter(i=>own[i]).length,setDone=()=>Object.keys(stats.sets||{}).length;
+function claimSet(n){const s=SETS.find(x=>x[0]===n);if(!s||stats.sets?.[n]||setHave(s)<s[1]().length)return;stats.sets={...stats.sets,[n]:1};stats.pt+=s[2];saveStats();return n+' 完成！ +'+s[2]+'pt'}
+function hubTodo(){if(!stats.daily)return 0;const d=stats.daily;return(!d.login)+(!d.free)+d.list.filter(k=>!d.got[k]&&missionNow(k)>=mission(k)[3]).length+(!d.all&&d.list.every(k=>d.got[k]))+(levelOf()>(stats.lvPaid||1))+SETS.filter(s=>!stats.sets?.[s[0]]&&setHave(s)===s[1]().length).length}
+// ── 「毎日・スタンプ・やり込み」の画面 ──
+let hubTab='daily',hubRank='SR';
+function hubOpen(note=''){dayCheck();const keep=document.querySelector('#detail .ghub')?document.getElementById('detail').scrollTop:0;document.getElementById('detail')?.remove();
+ const o=el('div');o.id='detail';const d=stats.daily,n=stats.login||0,row=(t,s,btn,k,off,bar)=>`<div class="sitem"><span><b>${t}</b><small>${s}</small>${bar!=null?`<i class="hbar"><i style="width:${bar*100}%"></i></i>`:''}</span><button class="sbuy" data-k="${k}"${off?' disabled':''}>${btn}</button></div>`;
+ let body='';
+ if(hubTab==='daily'){const idx=(d.login?n-1:n)%7;body=`<h4>ログインボーナス（通算${n}日）</h4><div class="lcal">${LOGIN.map((x,k)=>`<span class="${k<idx||(k===idx&&d.login)?'done':k===idx?'now':''}"><small>${k+1}日目</small><b>${x[0]}</b></span>`).join('')}</div>${row('今日のボーナス',LOGIN[idx][0],d.login?'受取済':'受け取る','login',d.login)}${row('今日の無料特別チケット','次のほしくずパックの1枚がSR以上',d.free?'受取済':'受け取る','free',d.free)}
+  <h4>今日のミッション（0時に入れ替わる）</h4>${d.list.map(k=>{const m=mission(k),v=missionNow(k);return row(m[1],`${v}/${m[3]}　報酬 80pt・しるし10`,d.got[k]?'受取済':'受け取る','m:'+k,d.got[k]||v<m[3],v/m[3])}).join('')}${row('全部達成ボーナス','SR以上確定チケット',d.all?'受取済':'受け取る','all',d.all||!d.list.every(k=>d.got[k]))}`}
+ else if(hubTab==='stamp'){const s=stats.stamp||0,inRow=s%STAMP_ROW,card_=Math.floor(s/STAMP_ROW);body=`<h4>星のスタンプカード（${card_+1}枚目）</h4><div class="stamps">${Array.from({length:STAMP_ROW},(_,k)=>`<i class="${k<inRow?'on':''}">★</i>`).join('')}</div><p class="snote">1枚引くとスタンプ1つ。カードが埋まると100pt、5枚目ごとにSSR以上確定チケット。</p>
+  <h4>星のしるし交換所　所持 ${stats.stars||0}</h4><div class="hchips">${Object.keys(STAR_COST).map(r=>`<button class="mode${r===hubRank?' on':''}" data-r="${r}">${r}<small>${STAR_COST[r]}</small></button>`).join('')}</div><div class="exgrid">${ids_(i=>C[i][2]===hubRank).map(i=>`<button class="sbuy ex" data-k="x:${i}"${(stats.stars||0)<STAR_COST[hubRank]?' data-no="1"':''} style="--k:${R[hubRank][0]}">${IMG[C[i][1]]?`<img src="${IMG[C[i][1]]}" alt="" loading="lazy">`:'<span class="mob">👤</span>'}<small>${C[i][0]}</small><em>${own[i]?'×'+own[i]:'未所持'}</em></button>`).join('')}</div>`}
+ else{const l=levelOf(),can=l>(stats.lvPaid||1),a=expAt(l),b=expAt(l+1),kn=Object.keys(stats.kira||{}).length;body=`<h4>召喚士レベル</h4>${row('Lv.'+l,`次まで ${b-exp()}　（1枚引くと1、勝利で3）　レベルごとに50pt、5ごとに確定チケット`,can?'受け取る':'受取済','level',!can,(exp()-a)/(b-a))}
+  <h4>キラカード　${kn}/${C.length}種</h4><i class="hbar big"><i style="width:${kn/C.length*100}%"></i></i><p class="snote">引いたカードは${KIRA}分の1（プレミアムは${KIRA_P}分の1）でキラに。図鑑で光ります。初めてのキラは100pt。</p>
+  <h4>コレクションセット　${setDone()}/${SETS.length}</h4>${SETS.map(s=>{const t=s[1]().length,h=setHave(s),done=stats.sets?.[s[0]];return row(s[0],`${h}/${t}　報酬 ${s[2]}pt　<span class="setl">${s[1]().slice(0,6).map(i=>own[i]?C[i][0]:'？？？').join('・')}${t>6?' ほか':''}</span>`,done?'完成':'受け取る','s:'+s[0],done||h<t,h/t)}).join('')}`}
+ o.innerHTML=`<div class="dbox shop ghub" style="--k:#7ad9ff" role="dialog" aria-label="毎日・スタンプ・やり込み"><div class="htabs">${[['daily','📅 毎日'],['stamp','⭐ スタンプ'],['yari','🏅 やり込み']].map(([k,t])=>`<button class="mode${k===hubTab?' on':''}" data-t="${k}">${t}</button>`).join('')}</div><p class="spt">所持 ${stats.pt}pt</p>${note?`<p class="snote hnote">${note}</p>`:''}${body}<button class="dclose">閉じる</button></div>`;
+ o.onclick=ev=>{if(ev.target===o||ev.target.closest('.dclose')){o.remove();return showModes()}
+  const t=ev.target.closest('[data-t]');if(t){hubTab=t.dataset.t;return hubOpen()}const r=ev.target.closest('[data-r]');if(r){hubRank=r.dataset.r;return hubOpen()}
+  const b=ev.target.closest('.sbuy');if(!b||b.disabled)return;const k=b.dataset.k;
+  if(k[0]==='x'){const i=+k.slice(2),cost=STAR_COST[C[i][2]];if(b.dataset.no)return hubOpen('星のしるしが足りません（必要 '+cost+'）');
+   return twice(b,'<b>もう一度で交換</b>',()=>{if((stats.stars||0)<cost)return;stats.stars-=cost;own[i]=(own[i]||0)+1;count('exch');saveOwn();saveStats();book();ding();achievements();hubOpen(C[i][0]+'を手に入れた！')})}
+  const msg=k[0]==='m'?claim('mission',k.slice(2)):k[0]==='s'?claimSet(k.slice(2)):k==='level'?claimLevel():claim(k);if(!msg)return;se('heal',1.2);saveStats();showModes();achievements();hubOpen(msg)};
+ document.body.append(o);o.scrollTop=keep}
+function gachaInit(){$('modes').insertAdjacentHTML('beforebegin','<button id="hubbtn" class="mode" type="button"></button>');$('pack').parentNode.insertAdjacentHTML('afterbegin','<div id="packsel"></div>');
+ $('hubbtn').onclick=()=>{if(ripping||p>0)return;se('bsel',1.4);hubOpen()};dayCheck();giftFlush();setInterval(()=>{const d=stats.daily?.date;dayCheck();if(d!==stats.daily.date&&state==='ready'&&!ripping&&p===0)build()},60000)}
+gachaInit();applyLook();showSkip();bindSettings();build();applyLook();book();rates();setTab('gacha');document.getElementById('boot')?.remove();
 </script><style>
 #gl{position:absolute;left:-95px;top:-60px;width:390px;height:520px;pointer-events:none}
 .three #pack{filter:none;margin-bottom:52px}
@@ -3008,7 +3195,7 @@ function paint(tint){const c=sheet.getContext('2d');c.setTransform(2,0,0,2,0,0);
  c.setLineDash([7,5]);c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2;c.beginPath();c.moveTo(8,56);c.lineTo(192,56);c.stroke();c.setLineDash([]);
  c.textAlign='center';c.font='bold 11px sans-serif';c.fillStyle='#fff';c.fillText('▶ ここをなぞって開ける',100,45);
  c.fillStyle='#fff';c.shadowColor=tint;c.shadowBlur=18;
- c.font='900 23px sans-serif';c.fillText('ほしくずパック',100,325);c.font='bold 12px sans-serif';c.fillText(got.length+'枚入り',100,347);c.shadowBlur=0}
+ c.font='900 23px sans-serif';const pn=PACKS[packNow()].n;c.font=`900 ${pn.length>8?18:23}px sans-serif`;c.fillText(pn,100,325);c.font='bold 12px sans-serif';c.fillText(got.length+'枚入り',100,347);c.shadowBlur=0}
 const rear=document.createElement('canvas');rear.width=400;rear.height=800;
 function paintBack(tint){const c=rear.getContext('2d');c.setTransform(2,0,0,2,0,0);
  c.fillStyle='#070916';c.fillRect(0,0,200,400);
