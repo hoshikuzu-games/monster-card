@@ -249,6 +249,7 @@ html.fighting,html.fighting body{overflow:hidden}html.fighting #share{visibility
 .rrow .no{width:28px;text-align:center;font-size:1rem}.rrow .no.n1{color:#ffd23d;font-size:1.4rem}.rrow .no.n2{color:#dfe6f5;font-size:1.25rem}.rrow .no.n3{color:#e39a5c;font-size:1.15rem}
 .rrow .th{width:28px;height:40px;border-color:var(--k)}.rrow .ri{flex:1;min-width:0}.rrow .ri b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85rem}.rrow .ri small{font-size:.62rem;opacity:.75}.rrow em{font-style:normal;font-weight:900;font-size:1.15rem;color:#ffe27a}.rrow em i{font-style:normal;font-size:.62rem;margin-left:2px}
 #battle>div>button.mode{display:block;width:100%;margin:8px 0 0;padding:11px}#battle>div>button.ndel{font-size:.7rem;opacity:.75}
+#battle .netbtn.rnd_{background:linear-gradient(120deg,#e0367a,#8a3ff0 55%,#2f6dff);color:#fff;box-shadow:0 4px 0 #0008}.qnone{font-size:1.15rem;font-weight:900}
 [hidden]{display:none!important}
 #book .c[data-i],#new .c{cursor:pointer}
 #detail{position:fixed;inset:0;z-index:15;display:flex;overflow-y:auto;overscroll-behavior:contain;padding:14px;background:#05030ee6}
@@ -2223,7 +2224,7 @@ async function bRank(kind='rate'){netLeave();bt=null;const list=el('div','rlist'
   list.replaceChildren(...(top.length?top.map((v,k)=>el('div','rrow'+(v.uid===net.me.uid?' mine':''),`<b class="no n${k+1}">${k+1}</b>${thumb(v.icon)}<span class="ri"><b>${esc(v.name)}</b><small>対戦 ${v.win}勝${v.lose}敗</small></span><em>${get(v)}<i>${unit}</i></em>`)):[el('p','bsub','まだ誰もいません。名前を登録すると一番乗りです')]))}
  catch(e){if(list.isConnected)list.innerHTML=`<p class="bwarn">${netError(e)}</p>`}}
 // ── 合言葉の部屋 ──
-function netLeave(quit=true){const r=net.room;if(!r)return;net.room=null;r.stop?.();clearTimeout(r.slow);
+function netLeave(quit=true){qStop();const r=net.room;if(!r)return;net.room=null;r.stop?.();clearTimeout(r.slow);clearTimeout(r.join);
  if(quit&&!r.done)netReq(r.role==='h'&&!r.started?'DELETE':'PUT',r.role==='h'&&!r.started?'rooms/'+r.code:`rooms/${r.code}/quit/${r.role}`,r.role==='h'&&!r.started?undefined:true).catch(()=>{})}
 addEventListener('pagehide',()=>{const r=net.room;if(r&&!r.done&&net.tok)fetch(`${FB.db}/rooms/${r.code}/quit/${r.role}.json?auth=${net.tok}`,{method:'PUT',body:'true',keepalive:true}).catch(()=>{})});
 function bOnline(note=''){netLeave();bt=null;const m=net.me,kinds=Object.keys(own).filter(i=>C[i]).length,ready=!!m.name&&kinds>=3;
@@ -2231,14 +2232,17 @@ function bOnline(note=''){netLeave();bt=null;const m=net.me,kinds=Object.keys(ow
  const msg=el('p','bwarn',note||(!m.name?'まずニックネームを登録してください':kinds<3?'カードが3種類必要です':''));
  const make=bbtn('<b>部屋を作る</b><small>合言葉を友達に伝える</small>',()=>pickTeam(team=>netHost(team)),'btn netbtn'),
   join=bbtn('<b>合言葉で入る</b>',()=>{const v=code.value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\D/g,'');if(v.length!==6){msg.textContent='6桁の数字を入れてください';return}pickTeam(team=>netJoin(v,team))},'btn netbtn alt');
- make.disabled=join.disabled=!ready;const j=el('div','njoin');j.append(code,join);const screen=el('div');
- screen.append(el('div','bhero',`<b>オンライン対戦</b><small>友達と合言葉で勝負</small><div><span>レート<em>${num(m.rate,0,99999,1000)}</em></span><span><em>${m.win||0}</em>勝</span><span><em>${m.lose||0}</em>敗</span></div>`),nameForm(()=>bOnline()),make,j,msg,el('p','brule','勝つとレート+25と50pt、負けるとレート-15。途中で抜けると負けになります。'),bbtn('戻る',bMenu,'mode'));bShow(screen);scrollTo(0,0)}
+ const random=bbtn('<b>🎲 ランダム対戦</b><small>合言葉なしで、待っている人と自動でマッチング</small>',()=>pickTeam(team=>netRandom(team)),'btn netbtn rnd_');
+ make.disabled=join.disabled=random.disabled=!ready;const j=el('div','njoin');j.append(code,join);const screen=el('div');
+ screen.append(el('div','bhero',`<b>オンライン対戦</b><small>ランダム対戦・合言葉で友達と勝負</small><div><span>レート<em>${num(m.rate,0,99999,1000)}</em></span><span><em>${m.win||0}</em>勝</span><span><em>${m.lose||0}</em>敗</span></div>`),nameForm(()=>bOnline()),random,make,j,msg,el('p','brule','勝つとレート+25と50pt、負けるとレート-15。途中で抜けると負けになります。'),bbtn('戻る',bMenu,'mode'));bShow(screen);scrollTo(0,0)}
 const pickTeam=go=>bDeck({online:true,id:'net',icon:'🌐',name:'オンライン対戦',say:'相手の編成は始まるまで分かりません',go});
 const teamData=ids=>ids.map(i=>[i,cpow(i)]);
 function waitScreen(html,cancel='やめる'){const s=el('div','nwait',`<div class="spin"></div>${html}`);s.append(bbtn(cancel,()=>bOnline(),'mode'));bShow(s)}
+// 空いている6桁の合言葉で部屋を作る
+async function netMakeRoom(team){let code,old;for(let k=0;k<5;k++){code=String(100000+rnd(900000));old=await netReq('GET',`rooms/${code}/created`);if(!old||Date.now()-old>3700000)break;code=null}if(!code)throw new Error('room');
+ await netReq('PUT','rooms/'+code,{v:NETV,created:{'.sv':'timestamp'},seed:1+rnd(2147480000),host:{uid:net.me.uid,name:net.me.name,team:teamData(team)}});return code}
 async function netHost(team){netLeave();bt=null;waitScreen('<p>部屋を作っています…</p>');
- try{await netToken();let code,old;for(let k=0;k<5;k++){code=String(100000+rnd(900000));old=await netReq('GET',`rooms/${code}/created`);if(!old||Date.now()-old>3700000)break;code=null}if(!code)throw new Error('room');
-  await netReq('PUT','rooms/'+code,{v:NETV,created:{'.sv':'timestamp'},seed:1+rnd(2147480000),host:{uid:net.me.uid,name:net.me.name,team:teamData(team)}});
+ try{await netToken();const code=await netMakeRoom(team);
   const r=net.room={code,role:'h',data:null,started:false,done:false};
   waitScreen(`<p>この合言葉を友達に伝えてください</p><div class="ncode">${code}</div><p class="bsub">友達が入ると始まります。このまま待ってね</p>`,'部屋を閉じる');r.stop=netWatch('rooms/'+code,d=>netUpdate(r,d))}
  catch(e){netLeave();bOnline(netError(e))}}
@@ -2249,7 +2253,7 @@ async function netJoin(code,team){netLeave();bt=null;waitScreen('<p>部屋を探
   const r=net.room={code,role:'g',data:null,started:false,done:false};waitScreen('<p>対戦を準備しています…</p>');r.stop=netWatch('rooms/'+code,x=>netUpdate(r,x))}
  catch(e){netLeave();bOnline(netError(e))}}
 function netUpdate(r,d){if(net.room!==r||!d)return;r.data=d;
- if(!r.started){if(d.host&&d.guest&&d.seed){r.started=true;netStart(r,d)}return}
+ if(!r.started){if(d.host&&d.guest&&d.seed){r.started=true;clearTimeout(r.join);netStart(r,d)}return}
  r.check?.();const b=r.bt;if(b&&!b.over&&d.quit?.[r.role==='h'?'g':'h']){r.foeQuit=true;if(r.waiting)r.waiting(null);else if(!b.busy)bEnd(true)}}
 const seeded=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function netStart(r,d){const other=r.role==='h'?d.guest:d.host,mine=r.role==='h'?d.host:d.guest;
@@ -2293,10 +2297,57 @@ async function netFinish(b,won,fled){const r=b.online,m=net.me,left=r.foeQuit;r.
  if(!bLive(b))return;
  b.A.el.querySelector('.afx').append(el('div','bresult '+(won?'win':'lose'),`<h2>${won?'WIN':won===null?'DRAW':'LOSE'}</h2><p class="bsay">🌐 VS ${b.n.name}</p><div class="rs"><span>レート<b>${m.rate}</b></span><span>変化<b>${diff>0?'+':''}${diff}</b></span><span>獲得<b>+${got_}pt</b></span></div>`));
  bMsg(b,'おつかれさま！');bPanel('end',bbtn('ランキング',()=>bRank(),'cmd back'),bbtn('もう一度',()=>bOnline(),'cmd fight'))}
+// ── ランダム対戦: queue/{uid} に並び、相手の queue に部屋の合言葉を書いて知らせる ──
+// 二重ペアを防ぐ仕組み: match は「無い時に作る」ことしかルールが許さない。申し込む側は先に自分の match を埋めて（自分を予約）から相手の match に書く。
+// 互いに申し込み合わないよう、uid が大きい側だけが小さい側に申し込む
+const QCFG={fresh:55000,beat:20000,limit:120000,join:15000};
+const qEntry=()=>{const m=net.me;return{name:m.name,rate:num(m.rate,0,99999,1000),power:num(myPower(),0,999,0),icon:myIcon(),t:{'.sv':'timestamp'}}};
+const qDrop=uid=>netReq('DELETE','queue/'+uid).catch(()=>{});
+const qBeacon=()=>{if(net.tok&&net.me.uid)fetch(`${FB.db}/queue/${net.me.uid}.json?auth=${net.tok}`,{method:'DELETE',keepalive:true}).catch(()=>{})};
+function qStop(s=net.search,drop=true){if(!s||s.dead)return;s.dead=true;if(net.search===s)net.search=null;s.stop?.();clearInterval(s.tick);clearInterval(s.beat);document.removeEventListener('visibilitychange',s.vis);removeEventListener('pagehide',qBeacon);if(drop&&net.me.uid)qDrop(net.me.uid)}
+async function qPut(s){await netReq('PUT','queue/'+net.me.uid,qEntry());s.put=Date.now();if(s.dead&&!net.search)qDrop(net.me.uid)}
+function qScreen(){waitScreen('<p>相手を探しています…</p><p class="bsub" id="qinfo">2分たっても見つからなければ終了します</p>','キャンセル')}
+async function netRandom(team,until,skip){netLeave();bt=null;const s=net.search={team,until:until||Date.now()+QCFG.limit,skip:skip||new Set,dead:false,busy:false,paused:false,q:null,offset:0,swept:new Set};qScreen();
+ try{await netToken();if(s.dead)return;await qPut(s);if(s.dead)return;
+  s.stop=netWatch('queue',d=>{s.q=d||{};qStep(s)});s.tick=setInterval(()=>qStep(s),1000);
+  s.beat=setInterval(()=>{if(!s.paused&&!s.busy&&s.q?.[net.me.uid])netReq('PUT',`queue/${net.me.uid}/t`,{'.sv':'timestamp'}).catch(()=>{})},QCFG.beat);
+  // 画面を閉じた・裏に回した時はすぐ列から抜ける（戻ったら並び直す）
+  s.vis=()=>{if(s.dead)return;s.paused=document.hidden;if(document.hidden)qBeacon();else if(!s.busy)qPut(s).catch(()=>{})};document.addEventListener('visibilitychange',s.vis);addEventListener('pagehide',qBeacon)}
+ catch(e){if(s.dead)return;qStop(s);bOnline(netError(e))}}
+function qNone(s){qStop(s);const box=el('div','nwait','<p class="qnone">相手が見つかりませんでした</p><p class="bsub">時間をおくか、友達と合言葉で対戦してみてね</p>');box.append(bbtn('もう一度探す',()=>netRandom(s.team),'btn netbtn'),bbtn('戻る',()=>bOnline(),'mode'));bShow(box)}
+function qStep(s){if(s.dead||s.busy||s.paused||!s.q)return;if(Date.now()>s.until)return qNone(s);
+ const uid=net.me.uid,mine=s.q[uid];
+ if(!mine||typeof mine.t!=='number'){if(Date.now()-s.put>4000){s.put=Date.now();qPut(s).catch(()=>{})}return}
+ if(mine.t!==s.lastT){s.lastT=mine.t;s.offset=mine.t-Date.now()}// サーバーの時刻との差
+ if(mine.match){if(mine.match.by!==uid&&mine.match.code)qJoin(s,mine.match);else if(mine.match.by===uid){s.busy=true;netReq('DELETE',`queue/${uid}/match`).catch(()=>{}).finally(()=>s.busy=false)}return}
+ const now=Date.now()+s.offset,list=[];
+ for(const [k,v] of Object.entries(s.q)){if(k===uid||!v)continue;const age=now-(+v.t||0);
+  if(age>=60000){if(age>75000&&!s.swept.has(k)){s.swept.add(k);qDrop(k)}continue}// 古い列は相手にせず片付ける
+  if(age<QCFG.fresh&&!v.match&&k<uid&&!s.skip.has(k))list.push([k,v])}
+ if(!list.length)return;const r=num(net.me.rate,0,99999,1000);list.sort((a,b)=>Math.abs((+a[1].rate||0)-r)-Math.abs((+b[1].rate||0)-r)||a[1].t-b[1].t);qClaim(s,list[0][0])}
+async function qClaim(s,target){s.busy=true;const uid=net.me.uid;let code=null,locked=false;
+ const undo=async()=>{if(code)await netReq('DELETE','rooms/'+code).catch(()=>{});if(locked&&!s.dead)await netReq('DELETE',`queue/${uid}/match`).catch(()=>{})};
+ try{await netReq('PUT',`queue/${uid}/match`,{by:uid});locked=true;if(s.dead)return undo();
+  code=await netMakeRoom(s.team);if(s.dead)return undo();
+  await netReq('PUT',`queue/${target}/match`,{by:uid,code});if(s.dead)return undo();
+  qStop(s);netEnter(s,code,'h',target)}
+ catch(e){await undo();if(!s.dead){if(!/db 40[13]/.test(String(e.message)))bMsgQ(netError(e));setTimeout(()=>s.busy=false,300+rnd(500))}}}
+async function qJoin(s,match){s.busy=true;const code=String(match.code),by=String(match.by);
+ try{if(!/^\d{6}$/.test(code))throw new Error('code');const d=await netReq('GET','rooms/'+code);if(s.dead)return;
+  if(!d?.host||d.host.uid!==by||d.guest||d.quit||d.v!==NETV)throw new Error('room');
+  await netReq('PUT',`rooms/${code}/guest`,{uid:net.me.uid,name:net.me.name,team:teamData(s.team)});
+  if(s.dead){netReq('PUT',`rooms/${code}/quit/g`,true).catch(()=>{});return}
+  qStop(s);netEnter(s,code,'g',by)}
+ catch(e){if(s.dead)return;s.skip.add(by);try{await qPut(s)}catch{}s.busy=false}}
+const bMsgQ=t=>{const x=$('qinfo');if(x)x.textContent=t};
+// 部屋に入った後は合言葉対戦と同じ。相手が来なければ列に戻る
+function netEnter(s,code,role,other){const r=net.room={code,role,data:null,started:false,done:false};waitScreen('<p>相手が見つかりました！</p>');
+ r.join=setTimeout(()=>{if(net.room===r&&!r.started){s.skip.add(other);if(Date.now()<s.until)netRandom(s.team,s.until,s.skip);else{netLeave();qNone(s)}}},QCFG.join);
+ r.stop=netWatch('rooms/'+code,d=>netUpdate(r,d))}
 // 上のタブ（開封中は隠れる）
 function setTab(t){document.querySelectorAll('[data-view]').forEach(e=>e.classList.toggle('off',e.dataset.view!==t));
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));scrollTo(0,0)}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{if(ripping&&state!=='done')return;if(b.dataset.tab==='battle'&&!bt&&!net.room)bMenu();if(b.dataset.tab==='set')showSettings();if(b.dataset.tab==='look'){$('lookmsg').textContent='';showLooks()}setTab(b.dataset.tab)});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{if(ripping&&state!=='done')return;if(b.dataset.tab==='battle'&&!bt&&!net.room&&!net.search)bMenu();if(b.dataset.tab==='set')showSettings();if(b.dataset.tab==='look'){$('lookmsg').textContent='';showLooks()}setTab(b.dataset.tab)});
 applyLook();showSkip();bindSettings();build();applyLook();book();rates();setTab('gacha');document.getElementById('boot')?.remove();
 </script><style>
 #gl{position:absolute;left:-95px;top:-60px;width:390px;height:520px;pointer-events:none}
