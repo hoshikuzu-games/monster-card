@@ -1208,7 +1208,7 @@ let bookIO=null;
 function bookCard(i,k){if(!kindCount(k,i))return unknown(i);const d=card(i);kiraSkin(d,k);bookMarks(d,i,k);for(const m of d.querySelectorAll('img'))m.decoding='async';return d}
 function bookFill(ids,k){bookIO?.disconnect();const box=$('book');box.replaceChildren();
  bookIO=new IntersectionObserver(list=>{for(const e of list){const c=e.target;if(e.isIntersecting){if(!c.firstChild){c.append(bookCard(+c.dataset.n,k));c.style.minHeight=''}}
-  else if(c.firstChild){const h=c.offsetHeight;if(h)c.style.minHeight=h+'px';c.replaceChildren()}}},{rootMargin:'350px 0px'});
+  else if(c.firstChild){const h=c.offsetHeight;if(h)c.style.minHeight=h+'px';c.replaceChildren()}}},{rootMargin:'150px 0px'});
  box.append(...ids.map(i=>{const c=el('div','vcell');c.dataset.n=i;return c}));for(const c of box.children)bookIO.observe(c)}
 function book(){achievements();const ids=C.map((c,i)=>i).filter(i=>i!==SECRET||own[i]).sort((a,b)=>DESC.indexOf(C[a][2])-DESC.indexOf(C[b][2])||a-b);
  const k=bookKind();$('num').textContent=ids.filter(i=>kindCount(k,i)).length+'/'+ids.length;bookTabs(ids);
@@ -4311,27 +4311,10 @@ html.ui2 #book .c.unknown{border-style:dashed;background:repeating-linear-gradie
 html.ui2 #book .c[data-r].canup::after{border-radius:0;font-style:italic;transform:skewX(-10deg)}
 </style>
 <style id="bookmem">
-/* 図鑑の一覧は軽くする(約100枚並ぶので、立体・影・常時アニメを付けるとiPhoneでページが落ちる) */
-html #book:not([hidden]){perspective:none}
-html #book .c,html #book .c:nth-child(n){transform:none!important;filter:none!important;content-visibility:auto;contain-intrinsic-size:auto 80px auto 190px;min-width:0}
-html #book .c:active{opacity:.7}
-html #book .c,html #book .c *,html #book .c::before,html #book .c::after,html #book .c *::before,html #book .c *::after{animation:none!important;transition:none!important;will-change:auto!important;mix-blend-mode:normal!important}
-html #book .kfx u{filter:none}html #book .kfx u:nth-of-type(n+4){display:none}
-html.ui2 #book .c[data-r].canup::after{inset:25px 3px auto auto}
-html.ui2 #book:not([hidden]){background:#0b0b0e}
+/* 落ちない工夫: 長い図鑑を丸ごと動かさない(カードの見た目は元のまま。一覧は bookFill が近くの分だけ作る) */
 html.ui2 [data-view=book]:not(.off){animation:none}
 </style>
 <style id="bookvirt">
 #book .vcell{display:grid;min-width:0;min-height:215px}
-html #book .c,html #book .c:nth-child(n){content-visibility:visible;contain-intrinsic-size:none}
-/* 一覧のキラは軽い描き方にする(大きな光や重ねた模様を付けない) */
-html #book .c.kt1{background:linear-gradient(160deg,#ffe98a,#a8740c 55%,#d9a32a)!important;box-shadow:inset 0 0 0 2px #fff8d0!important}
-html #book .c.kt2{background:linear-gradient(160deg,#ff5fa2,#ffb13b 22%,#ffee55 40%,#4ee89a 58%,#3cc4ff 76%,#8f6bff)!important;border:4px solid #fff!important;box-shadow:none!important}
-html #book .kfx{background:none!important;box-shadow:none!important}html #book .kfx::after{display:none}
-html #book .kfx u{filter:none!important}html #book .kfx u:nth-of-type(n+3){display:none}
-html #book .kfx em{box-shadow:none;text-shadow:none}
-html #book .c.god{box-shadow:none!important}
-/* 展示室の映り込みにはキラの飾りを重ねない */
-#gal .grefl .kfx{display:none}#gal .kfx::after{animation:none;mix-blend-mode:normal}#gal .kfx u{filter:none}
 </style>
 </body></html>
