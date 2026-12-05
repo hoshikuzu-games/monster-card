@@ -4551,6 +4551,13 @@ const L=[
  invite:['行こう。約束の丘へ。|s,2,k','何百回目でも、初めてみたいにどきどきする。|y,2,h','今日は流れ星、たくさん見える気がする。|w,1,k'],
  love:['わたしも愛してる。これからも、ずっと。|t,2,h','その言葉で、また一年がんばれる。ううん、一生。|s,2,h','……はい。何度でも「はい」って言うよ。|t,2,h'],
  buy:['ありがとう、{n}。','はい、いつもの笑顔つき。','今日もいい日になりますように。'],poor:'足りなくても大丈夫。また一緒にためよう。'}];
+// 恋人以上で増えるドキドキのセリフ(ユーザー案をもとに追加)
+const MORE={stare:['お会計、……あれ。手が、震えてますね。お客様の視線のせい……だと思います。|y,1,d','近すぎますよ……。レジ越しなのに、ドキドキが伝わっちゃいそうで。|y,1,h'],
+ talk:['そのカード、裏側も見ますか。……わたしの秘密は、まだ内緒ですけど。|w,1,h','ここから先は、お店の外のお話です。……聞きたいなら、耳、貸してください。|f,1,h'],
+ night:['閉店しました。……でも、シャッターを下ろす前に、もう少しだけお話ししませんか？|w,1,h','店内の明かり、落としますね。……ここからは、店員じゃなくて、ミオでいいですか。|f,1,h','戸締まりの確認、手伝ってもらえますか。……もう少し、一緒にいたいだけです。|y,1'],
+ gift:['こんなものいただいたら……お返し、ちゃんと考えさせてくださいね。|f,1,h','ありがとうございます。……今夜は、眠れなくなりそうです。お客様のせいで。|y,1,h'],
+ invite:['明日、休みを取りました。……予定は、まだ空けてあります。誰かさんが誘ってくれるかも、って。|s,1,h']};
+for(const t of [5,6])for(const [k,v] of Object.entries(MORE))L[t][k]=[].concat(L[t][k]||[],v);
 const UPLINE=['','「顔見知り」ですね。お名前……聞いてもいいですか？|g,1','もう立派な常連さんです。|s,0,k','わたしたち、仲良しってことで……いいよね？|y,1','親友って呼んでいい？ えへへ。|s,1,h','あなたは、特別なお客様……ううん、特別な人。|y,2,h','最近、気になって仕方ないの。{n}さんのこと。|y,2,z','{n}さんは、わたしの心の支えです。|t,2,h','これは、ふたりだけの秘密ね。|w,2,h','これって……両想い、なのかな。|y,2,z','{n}は、わたしの大切な人。|t,2,h','今日から、恋人……だね。よろしくお願いします。|t,2,h','代わりなんていないよ。{n}じゃなきゃだめ。|t,2,k','あの星に約束しよう。ずっと一緒って。|s,2,k','永遠に、となりにいさせてください。|t,2,h'];
 const name=()=>{const n=window.net?.me?.name||(typeof net!=='undefined'&&net.me?.name)||'';return n||'あなた'};
 const fill=t=>name()==='あなた'?t.replace(/\{n\}さん/g,'あなた').replace(/\{n\}/g,'あなた'):t.replace(/\{n\}/g,name());
@@ -4609,7 +4616,7 @@ const _enter=storeEnter;storeEnter=function(note){refreshSay();_enter(note);cons
 idleLater=function(){clearTimeout(clerk.idle);clerk.idle=setTimeout(()=>{if(!storeOn())return;react(choose('idle'))},11000+rnd(9000))};
 // 買い物の時はほほえむ
 const _bow=bow;bow=function(){_bow();setTimeout(()=>{const s=scene();if(s&&!s.dataset.face&&!s.dataset.mo)face(tier()>2?'s,1':'g',2200)},0)};
-window.mio={act,give,face,react,level,tier,lines:L};
+window.mio={F,act,give,face,react,level,tier,lines:L};
 })();
 </script>
 
@@ -4660,6 +4667,224 @@ const _detail=showDetail;showDetail=function(i){_detail(i);const dl=document.que
 xpInit();
 // 読み込み直後の画面にも反映する
 try{showModes();if(!document.querySelector('[data-view=book]').classList.contains('off'))book()}catch(e){console.warn(e)}
+})();
+</script>
+<style id=romcss>
+#romentry{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 0;padding:10px 14px;border:2px solid #fff;border-radius:14px;background:linear-gradient(120deg,#ff4f8a,#8a4cf0 60%,#2c2270);color:#fff;text-align:left;box-shadow:0 0 18px #ff4f8a77}#romentry i{font-style:normal;font-size:1.8rem}#romentry span{flex:1;min-width:0}#romentry b{display:block;font-size:1rem}#romentry small{display:block;font-size:.64rem;opacity:.9}#romentry em{font-style:normal}
+#romance{position:fixed;inset:0;z-index:300;background:#080a1c;color:#fff;overflow:hidden;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#romance button{font-family:inherit}
+#romance .rbg{position:absolute;inset:0}#romance .rbg svg{width:100%;height:100%;display:block}
+#romance .tw{animation:rtw 2.6s ease-in-out infinite}@keyframes rtw{50%{opacity:.15}}
+#romance .shoot{opacity:0;animation:rshoot 5.4s ease-in infinite}@keyframes rshoot{0%{opacity:0;transform:translate(40px,-22px)}4%{opacity:1}16%,100%{opacity:0;transform:translate(-90px,49px)}}
+#romance .rain{animation:rrain .55s linear infinite}@keyframes rrain{from{transform:translateY(-34px)}to{transform:translateY(6px)}}
+#romance .rhud{position:relative;z-index:2;display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 8px) 10px 6px;background:linear-gradient(#000a,#0000)}
+#romance .rday{padding:3px 10px;border-radius:99px;background:#ff4f8a;font-size:.76rem;white-space:nowrap}#romance .rst{flex:1;display:flex;gap:4px;min-width:0}#romance .rst i{font-style:normal;font-size:.68rem;background:#000a;border-radius:99px;padding:3px 6px;white-space:nowrap}#romance .rst b{margin-left:2px}
+#romance .rhud button{padding:5px 9px;border:1px solid #fff8;border-radius:99px;background:#000a;color:#fff;font-size:.66rem;font-weight:800;white-space:nowrap}#romance .rskip[aria-pressed=true]{background:#ffd23d;color:#221700}
+#romance .rstage{position:relative;flex:1;min-height:0;z-index:1}
+#romance .rchar{position:absolute;inset:0}#romance .rchar svg{width:100%;height:100%;display:block;overflow:hidden;filter:drop-shadow(0 6px 14px #0007)}
+#romance .rg{transform-origin:180px 150px;transition:transform .55s cubic-bezier(.3,1.25,.5,1);animation:rbr 4s ease-in-out infinite}@keyframes rbr{50%{translate:0 1.2px}}
+#romance .fx,#romance .bl,#romance .pt{opacity:0}#romance .bl{transition:opacity .6s}
+#romance .rchar[data-eye=half] .e-half,#romance .rchar[data-eye=shut] .e-shut,#romance .rchar[data-mouth="1"] .m1,#romance .rchar[data-mouth="2"] .m2{opacity:1}#romance .rchar[data-face] :is(.e-half,.e-shut){opacity:0}
+#romance .rchar[data-face=joy] .f-joy,#romance .rchar[data-face=wink] .f-wink,#romance .rchar[data-face=wide] .f-wide,#romance .rchar[data-face=angry] .f-angry,#romance .rchar[data-face=shy] .f-shy,#romance .rchar[data-face=wet] .f-wet,#romance .rchar[data-face=soft] .f-soft{opacity:1}
+#romance .rchar[data-mo=mSmile]:not([data-mouth="1"]):not([data-mouth="2"]) .mSmile,#romance .rchar[data-mo=mO]:not([data-mouth="2"]) .mO,#romance .rchar[data-mo=mPout]:not([data-mouth="1"]):not([data-mouth="2"]) .mPout{opacity:1}
+#romance .rchar[data-blush="1"] .b1,#romance .rchar[data-blush="2"] .b2{opacity:1}#romance .rchar[data-blush="2"] .rg{transform:scale(1.2)}#romance .rchar[data-blush="2"] .b2{animation:lblush 1.5s ease-in-out infinite}
+#romance .rchar.jump svg{animation:ljump .5s 2}#romance .rchar.shy svg{animation:lshy 2.4s ease-in-out infinite}#romance .rchar.shock svg{animation:lshock .45s}
+#romance .remo{position:absolute;inset:0;pointer-events:none}#romance .remo i{position:absolute;font-style:normal;font-size:1.6rem;color:#ff4f8a;text-shadow:0 0 7px #fff;opacity:0;animation:lemo 1.8s ease-out infinite}
+#romance .rbox{position:relative;z-index:2;margin:0 8px calc(env(safe-area-inset-bottom) + 10px);height:132px;flex:none;border:2px solid #ffb3d0;border-radius:16px;background:linear-gradient(170deg,#2b1440ee,#0d0c26f2);padding:20px 14px 10px}#romance .rbox.off{visibility:hidden}
+#romance .rname{position:absolute;left:12px;top:-12px;padding:2px 16px;border-radius:99px;background:#ff4f8a;font-size:.8rem}#romance .rname:empty{display:none}#romance .rbox[data-who=y] .rname{background:#3d8bff}#romance .rbox[data-who=y]{border-color:#8fc0ff}
+#romance .rbox p{margin:0;font-size:.95rem;line-height:1.65;font-weight:700}#romance .rbox[data-who=n] p{color:#d9d6ff;font-weight:500}
+#romance .rnext{position:absolute;right:12px;bottom:6px;font-style:normal;font-size:.7rem;visibility:hidden;animation:rbob 1s ease-in-out infinite}#romance .done .rnext{visibility:visible}@keyframes rbob{50%{translate:0 3px}}
+#romance .rchoice{position:absolute;z-index:3;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 154px);display:none;flex-direction:column;gap:8px}#romance .rchoice.on{display:flex}
+#romance .rchoice>button{padding:13px 10px;border:2px solid #fff;border-radius:99px;background:linear-gradient(135deg,#ff5c97f2,#8b52f0f2);color:#fff;font-size:.88rem;font-weight:900;box-shadow:0 6px 18px #0008;animation:rin .3s both}#romance .rchoice>button:nth-child(2){animation-delay:.07s}#romance .rchoice>button:nth-child(3){animation-delay:.14s}#romance .rchoice>button:nth-child(4){animation-delay:.21s}@keyframes rin{from{opacity:0;translate:30px 0}}
+#romance .rmini,#romance .rresult{border:2px solid #fff;border-radius:18px;background:#120c2cf2;padding:14px;text-align:center}
+#romance .rbar{position:relative;height:22px;border-radius:99px;background:#ffffff22;margin:4px 0 12px}#romance .rbar s{position:absolute;top:0;bottom:0;border-radius:99px;background:#ff4f8a}#romance .rbar i{position:absolute;top:-5px;width:8px;height:32px;margin-left:-4px;border-radius:99px;background:#fff;box-shadow:0 0 10px #fff}
+#romance .rmini button,#romance .rresult button{width:100%;padding:13px;border:0;border-radius:99px;background:#ffd23d;color:#251a00;font-size:1rem;font-weight:900}#romance .rmini small{display:block;margin-top:6px;font-size:.64rem;opacity:.8}
+#romance .rresult small{display:block;letter-spacing:.2em;font-size:.66rem;color:#ffb3d0}#romance .rresult b{display:block;font-size:1.45rem;margin:2px 0 8px}#romance .rresult span,#romance .rresult em{display:block;font-style:normal;font-size:.8rem;margin-bottom:8px}#romance .rresult em{color:#ffd23d;font-weight:900}
+#romance .rcard{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#07061aee;opacity:0;pointer-events:none;transition:opacity .35s}#romance .rcard.on{opacity:1;pointer-events:auto}#romance .rcard small{letter-spacing:.3em;color:#ffb3d0;font-weight:900}#romance .rcard b{font-size:1.6rem;margin-top:8px;text-align:center;padding:0 16px}
+#romance .rgain{position:absolute;z-index:4;left:50%;translate:-50% 0;top:calc(env(safe-area-inset-top) + 48px);font-style:normal;font-weight:900;font-size:.85rem;white-space:nowrap;background:#fff;color:#c2185b;border-radius:99px;padding:4px 14px;pointer-events:none;animation:lplus 1.7s both}
+#romance u{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle,#0000 45%,#ff4f8a99);animation:rbeat .9s both}@keyframes rbeat{0%,40%{opacity:0}20%,60%{opacity:1}100%{opacity:0}}
+#romance .rtitle{position:relative;flex:1;display:flex;flex-direction:column;min-height:0;padding:calc(env(safe-area-inset-top) + 10px) 0 calc(env(safe-area-inset-bottom) + 14px)}#romance .rtitle .rchar{position:relative;flex:1;min-height:0}
+#romance .rtitle h2{margin:-8px 0 12px;position:relative;text-align:center;font-size:2rem;line-height:1.1;text-shadow:0 0 14px #ff4f8a,0 2px 0 #3a0d4a}#romance .rtitle h2 small{display:block;font-size:.9rem}
+#romance .rmenu{display:flex;flex-direction:column;gap:8px;padding:0 34px;position:relative}#romance .rmenu button{padding:11px;border:2px solid #fff9;border-radius:99px;background:#140f38e6;color:#fff;font-weight:900;font-size:.9rem}#romance .rmenu .main{background:linear-gradient(135deg,#ff4f8a,#8b52f0);border-color:#fff}
+#romance .ralbum{position:relative;flex:1;overflow:auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px)}#romance .ralbum h3{text-align:center;margin:0 0 10px}#romance .ralbum button{display:block;width:100%;text-align:left;margin-bottom:8px;padding:10px 14px;border:2px solid #fff3;border-radius:14px;background:#0f0c2cdd;color:#fff}#romance .ralbum .got{border-color:#ff8ab8;background:#3a1448ee}#romance .ralbum b{display:block}#romance .ralbum small{display:block;font-size:.68rem;opacity:.85}#romance .ralbum em{display:block;font-style:normal;font-size:.64rem;color:#ffd23d}#romance .ralbum .back{text-align:center;font-weight:900}
+@media(max-height:560px){#romance .rbox{height:104px}#romance .rchoice{bottom:12px}#romance .rchoice>button{padding:8px}#romance .rtitle h2{font-size:1.4rem}#romance .rmenu button{padding:7px}}
+html.lite #romance :is(.tw,.rain,.rg,.b2){animation:none!important}
+#romance[data-bg=dark]{background:#000}#romance[data-bg=dark] :is(.rchar,.remo){visibility:hidden}#romance .rchar{transition:opacity .4s}
+html.romon body>:not(#romance,script,style){visibility:hidden!important}
+</style>
+<script id="rom-js">
+// ══ ミオの恋愛シミュレーション「ミオと星降る九日間」。ミオは大人のオリジナルキャラ ══
+(()=>{
+// シナリオ。['b',背景,私服か] ['n',地の文] ['m',セリフ,'顔,赤らみ,しるし'] ['y',自分のセリフ] ['c',[[選択肢,{l:好感,t:信頼,d:ドキドキ,s:星の記憶},続き]]] ['g',説明,成功,失敗] ['f',条件,続きA,続きB]
+const n=t=>['n',t],m=(t,f='g')=>['m',t,f],y=t=>['y',t],b=(k,casual=0)=>['b',k,casual],c=(...a)=>['c',a],o=(t,v,s=[])=>[t,v,s],g=(t,ok,ng)=>['g',t,ok,ng],when=(q,a,z=[])=>['f',q,a,z];
+const DAYS=[
+{t:'閉店まぎわの常連さん',s:[b('store'),n('十二月の夜。いつものコンビニ「ほしくずマート」。'),m('いらっしゃいませ。……あ、また来てくれた。','s,0'),m('こんな時間に珍しいですね。お仕事帰りですか？','g'),
+ c(o('「ミオさんの顔が見たくて」',{l:2,d:2},[m('えっ……！ も、もう。そういう冗談、困ります。','y,2,z'),n('そう言いながら、彼女は少しだけ笑った。')]),
+   o('「寒いから、あったかいものを」',{t:2},[m('じゃあ、このココアがおすすめです。わたしも好きなんです。','s,0,m')]),
+   o('「カードパックを買いに」',{l:1},[m('ふふ、図鑑集め、がんばってますもんね。','w,0,k')])),
+ n('レジ横に、小さなノートが開いたまま置いてある。星座の絵がびっしり描かれていた。'),
+ c(o('「星、好きなの？」',{l:2,t:1,s:1},[m('み、見ました？ ……はい。観察ノートなんです。','o,1,d'),m('笑わないんですね。うれしい。','y,1')]),
+   o('見なかったことにする',{t:2},[m('（そっとノートを閉じた）……ありがとうございます。','g,1')])),
+ m('また、来てくださいね。{n}さん。','s,1,h')]},
+{t:'雨と一本の傘',s:[b('rain'),n('帰り道、急な雨。店の軒下で、ミオが空を見上げていた。'),m('あ、{n}さん。傘、忘れちゃって……。','t,0,d'),
+ c(o('傘に入れてあげる',{l:2,d:2},[m('いいんですか？ ……お、おじゃまします。','y,1'),
+     g('肩がふれそうな距離。ちょうどいいタイミングで、傘をミオのほうへ傾けよう。',[m('{n}さん、肩ぬれてる。……わたしのほうに傾けてくれてたんだ。','y,2,h'),['v',{l:3,t:1}]],[m('わっ、しずくが！ ……ふふ、おそろいでぬれちゃいましたね。','s,1,d'),['v',{l:1}]])]),
+   o('傘を貸して、自分は走る',{t:3},[m('ま、待って！ 風邪ひきますよ！？','o,0,e'),m('……明日、ぜったい返します。ありがとう。','t,1')]),
+   o('一緒に雨宿りする',{l:1,t:2},[m('雨の音、きらいじゃないんです。となりに誰かいると、もっと。','f,1'),
+     c(o('「雨がやんだら星が見えるかも」',{l:2,s:1},[m('……それ、わたしも今言おうとしてました。','o,2,k')]),o('「早くやむといいね」',{},[m('そうですね。……もう少し降ってもいいけど。','w,1')]))])),
+ n('雨上がりの道で、彼女は何度もこちらを振り返った。')]},
+{t:'はじめての寄り道',s:[b('street',1),n('日曜日。駅前で、私服のミオとばったり会った。'),m('制服じゃないと、変な感じですか？','y,1'),
+ c(o('「すごく似合ってる」',{l:3,d:1},[m('……っ。今日この服にしてよかった。','y,2,z')]),o('「一瞬わからなかった」',{l:1},[m('えー、ひどい。ちゃんと覚えてください。','a,0,x')]),o('「どこか行くところ？」',{t:2},[m('お休みなので、ふらっと。……一緒に、ふらっとします？','w,0,m')])),
+ c(o('☕ カフェに行く',{},[b('cafe',1),m('パンケーキ、半分こしませんか。','s,0,k'),
+     c(o('先に大きいほうをあげる',{l:2},[m('やさしい……。じゃあ、いちごはあげます。','s,1,h')]),o('「あーん」してみる',{d:3,l:1},[m('お、お店ですよ！？ ……あー、ん。','y,2,z')]),o('将来の話をする',{t:3},[m('夢ですか？ ……いつか、教えますね。','f,0')]))]),
+   o('🌳 公園を歩く',{},[b('daypark',1),m('昼の公園もいいですね。あ、月が出てる。','s,0,k'),
+     c(o('「昼の月って、得した気分」',{l:2,s:1},[m('わかる！？ わかってくれる人、はじめて。','o,1,e')]),o('ベンチで休む',{t:2},[m('静かなの、{n}さんとなら平気です。','f,1')]),o('手を差し出してみる',{d:3},[m('えっと……段差、ありますもんね。段差。','y,2,d'),['v',{l:2}]]))]),
+   o('📚 本屋に行く',{},[b('books',1),m('この星の図鑑、ずっと欲しいんです。','f,0'),
+     c(o('一緒にページをめくる',{l:1,t:2,s:1},[m('ここの星雲、いつか本物を見てみたいな。','s,1,k')]),o('こっそり買って渡す',{l:3},[m('え！？ う、受け取れません……ううん、一生大事にします。','t,2,h')]),o('「欲しいなら貯金だね」',{t:1},[m('現実的ですね。……でも、そうします。','g')]))])),
+ m('今日は、ありがとうございました。すごく楽しかった。','s,1')]},
+{t:'失敗した日',s:[b('store'),n('その夜のミオは、元気がなかった。レジを打ち間違えて、叱られたらしい。'),m('……いらっしゃいませ。ごめんなさい、ぼーっとしてて。','t,0,d'),
+ c(o('黙ってココアを差し入れる',{t:3,l:1},[m('これ、わたしが勧めたやつ……覚えててくれたんだ。','t,1,h')]),
+   o('「話、聞くよ」',{t:4},[m('じゃあ、少しだけ。……実は、夜遅くまで勉強してて。','f,0'),m('何の勉強かは、まだ内緒です。','w,1')]),
+   o('「元気出して！」と変顔',{l:2},[m('……ぷっ。やめて、お客さん来ちゃう。','s,1,m')]),
+   o('「ミスは誰にでもあるよ」',{t:1},[m('そうですね。……そうなんですけどね。','g,0')])),
+ c(o('頭をぽんとする',{d:3},[when(s=>s.l>=7,[m('……もう少しだけ、そのままで。','f,2,h'),['v',{l:3}]],[m('わっ！？ きゅ、急には、びっくりします！','o,1,e')])]),
+   o('「また来る」と約束する',{t:2},[m('はい。待ってます。……待ってて、いいんですよね。','y,1')])),
+ n('帰りぎわ、レシートの裏に小さな星が描いてあった。')]},
+{t:'秘密の観察会',s:[b('park'),n('シフト終わりの夜の公園。ミオが古い双眼鏡を抱えて待っていた。'),m('呼び出してごめんなさい。今日、空がすごく澄んでるから。','s,0,k'),
+ c(o('「あの明るい星は？」と聞く',{l:2,s:1},[m('シリウス！ 冬の大三角の一つで、それでね、あっちがプロキオンで——','s,1,k'),m('……しゃべりすぎました。','y,2,d'),
+     c(o('「もっと聞きたい」',{l:2,t:2},[m('そんなこと言われたら、朝になっちゃう。','t,2,h')]),o('「くわしいんだね」',{t:1},[m('好きなことだけは、です。','w,1')]))]),
+   o('上着をかけてあげる',{d:3,l:1},[m('{n}さんが寒くなっちゃう。……じゃあ、もっと近くに来てください。','y,2')]),
+   o('星より横顔を見る',{d:2,l:1},[m('……どこ見てるんですか。星はあっち。','a,2'),m('（でも、耳まで赤かった）','y,2,z')])),
+ g('流れ星！ タイミングを合わせて、一緒に願いごとをしよう。',[m('同時に言えた！ ……何を願ったかは、まだ言いません。','s,2,k'),['v',{l:2,t:1,s:1}]],[m('あ、消えちゃった。……次に見えたら、また付き合ってくれます？','w,1'),['v',{t:1}]])]},
+{t:'打ち明けた夢',s:[b('roof',1),n('夕方の屋上。ミオは、一枚の封筒を握っていた。'),m('わたし、プラネタリウムの解説員になりたいんです。','f,0'),m('来週、遠くの街の館で採用試験があって。……受かったら、春から向こうに。','t,0'),
+ c(o('「絶対なれる。応援する」',{t:5,l:1},[m('……{n}さんにそう言ってほしかった。','t,1,h')]),
+   o('「正直、さみしい」',{l:3,t:1},[m('さみしいって、思ってくれるんだ。……わたしも。','t,2')]),
+   o('「ここで解説して。練習台になる」',{t:3,l:2,s:1},[m('ここで？ ……こほん。「みなさま、今夜の空へようこそ」','s,1,k'),n('夕焼けの下の解説は、少し震えて、とてもきれいだった。')]),
+   o('「行かないで」',{d:2,t:-3,l:1},[m('……そんな顔で言うの、ずるいです。','t,2,d'),m('少し、考えさせてください。','f,0')])),
+ m('試験の前の日、また会ってくれますか。','y,1')]},
+{t:'イルミネーションの夜',s:[b('xmas',1),n('駅前の並木が、光でいっぱいになる季節。'),m('わあ……！ きれい。人、多いですね。','s,0,k'),
+ g('はぐれそう！ いちばんいいタイミングで、手をつなごう。',[m('手……。あったかい。はなさないでくださいね。','y,2,h'),['v',{l:3,d:3}]],[m('あれ、袖をつかんじゃいました。……このままでもいいですか。','y,1,d'),['v',{l:1,d:1}]]),
+ c(o('おそろいの星の飾りを買う',{l:3},[m('おそろい……。試験のお守りにします。','t,2,k')]),
+   o('ホットドリンクで乾杯する',{t:2,l:1},[m('乾杯。……明日からも、がんばれそう。','s,1,m')]),
+   o('明かりの少ない道で空を見る',{l:2,s:1},[m('光の中より、わたしはこっちが好き。気づいてくれてたんだ。','f,2,k')]))]},
+{t:'試験の前の日',s:[b('store'),n('閉店後の店内。ミオは参考書を前に、ペンを止めていた。'),m('緊張して、何も入ってこないんです……。','t,0,d'),
+ c(o('問題を出してあげる',{t:3},[y('いちばん明るい恒星は？'),m('シリウス！ ……あ、ちゃんと覚えてた。','o,0,e'),m('ありがとう。自信、出てきました。','s,1')]),
+   o('「深呼吸しよう」',{t:2,l:2},[m('すー……はー……。{n}さんの声、落ち着きます。','f,2')]),
+   o('肩をもんであげる',{d:3,l:1},[when(s=>s.t>=10,[m('んー……そこ。しあわせ……。','f,2,z'),['v',{l:2}]],[m('ひゃっ。く、くすぐったいです！','o,1,e')])]),
+   o('「早く寝たほうがいい」',{t:2},[m('お母さんみたい。……はい、そうします。','w,0')])),
+ c(o('手作りのお守りを渡す',{l:3,t:2},[m('手作り！？ ……これは、受かるしかないですね。','t,2,h')]),
+   o('観察ノートに一言書く',{l:2,t:1,s:1},[m('あとで読みます。今読んだら、泣いちゃうから。','t,2,k')]),
+   o('笑顔で手を振る',{t:1},[m('行ってきます、って明日言いますね。','g,1')]))]},
+{t:'星降る丘で',s:[b('hill',1),n('十二月十四日。ふたご座流星群の夜。試験を終えたミオと、街が見える丘へ。'),m('おまたせ、{n}さん。……結果は、まだです。','g'),
+ when(s=>s.t>=14,[m('でもね、ちゃんと言えました。わたしの言葉で、星の話。{n}さんのおかげ。','s,1,k')],[m('うまく言えたかは、自信ないけど。……でも、やりきりました。','g,0')]),
+ n('頭の上を、光がひとすじ流れていく。'),m('ねえ。今日は、{n}さんの話を聞かせて。','y,2'),
+ c(o('「好きです。付き合ってください」',{e:'love'}),
+   o('「春まで待つ。夢を叶えてから返事して」',{e:'wait'}),
+   o('「これからも、一番の常連でいさせて」',{e:'friend'}))]}];
+const ENDS={
+star:{n:'星の約束',r:20000,h:'星の思い出をたくさん集めて、告白する',b:'hill',s:[m('……ノートの最後のページ、見てください。','t,2'),n('そこには、二つ並んだ新しい星座。名前の欄に「{n}」と「ミオ」。'),m('ずっと前から描いてたんです。あなたが、星の話を笑わなかった日から。','y,2,h'),m('好きです。毎年この日は、ここで一緒に流れ星を数えてください。','t,2,k'),n('空いっぱいの流星が、ふたりの約束を見届けていた。')]},
+true:{n:'となりの解説員',r:10000,h:'好感度と信頼をどちらも高めて、告白する',b:'hill',s:[m('……はい。わたしも、大好きです。','t,2,h'),n('春。合格したミオの最初の解説を、いちばん前の席で聞いた。'),m('「今夜の星は、大切な人に教わった勇気の色です」……なんてね。','w,2,k'),m('遠くても大丈夫。週末は、ぜったい会いに行くから。','s,2,h')]},
+love:{n:'恋人はじめました',r:3000,h:'好感度を高めて、告白する',b:'hill',s:[m('えっと……よろしく、お願いします。','y,2,z'),m('恋人って、何するんでしょう。手、つなぐ？ もうつないでる？','y,2,d'),n('ぎこちない帰り道は、いつもの倍の時間がかかった。'),m('明日も、お店で待ってます。……彼女として。','s,2,h')]},
+wait:{n:'春を待つ約束',r:5000,h:'信頼を高めて、春まで待つ',b:'roof',s:[m('……うん。ちゃんと叶えて、わたしから言います。','t,1'),n('三月。合格通知を握りしめた彼女が、屋上へ駆けてきた。'),m('受かりました！ それと……待たせてごめんなさい。大好きです！','s,2,h'),m('今度は、わたしがあなたを応援する番。','w,2,k')]},
+friend:{n:'いちばんの常連さん',r:1000,h:'常連でいることを選ぶ',b:'store',s:[m('ふふ。一番の座は、そう簡単にゆずりませんよ？','w,1'),n('それからも、店に寄るたびに星の話をした。'),m('いらっしゃいませ。……おかえり、のほうがいいかな。','s,1,m')]},
+bye:{n:'また明日、いらっしゃいませ',r:500,h:'まだ距離があるまま、想いを伝える',b:'store',s:[m('ごめんなさい。うれしいけど、まだ、あなたのことをよく知らなくて。','t,1,d'),m('だから、また来てください。もっと、お話ししたいです。','g,1'),n('次の夜も、いつもの声が迎えてくれた。「いらっしゃいませ」')]}};
+// 恋人になれたエンディングの後日談: 停電のまっくら時間(全年齢のじゃれ合い)
+const BLACKOUT=[n('後日、閉店後の店で、急に停電が起きた。'),b('dark'),m('わっ、まっくら……。{n}さん、どこ？'),y('ここだよ。'),n('袖を、きゅっとつかまれた。'),m('見つけた。……このまま、手をつないでてください。'),y('えっと、これは手？'),m('ふふ、そこはわたしの鼻です。おかえし。ほっぺ、むにー。'),y('くすぐったいって。'),m('あ、笑った。見えなくても、声でわかるんですよ。'),m('じゃあ、頭をなでてください。それで許してあげます。'),n('しばらくのあいだ、くすくす笑う声だけが続いた。'),m('……電気、もう少しつかなくてもいいかも。'),b('store'),m('わっ、まぶしい！ ……今、顔見ないで。ぜったい真っ赤だから。','y,2,z')];
+for(const k of ['star','true','love'])ENDS[k].s.push(...BLACKOUT);
+const judge=(k,s)=>k==='friend'?'friend':k==='wait'?(s.t>=16?'wait':'friend'):s.l<16?'bye':s.s>=5&&s.l>=22&&s.t>=14?'star':s.l>=22&&s.t>=18?'true':'love';
+const F=window.mio.F,R_=()=>stats.romance||={ends:{},cur:null,clear:0};
+const NM=()=>{const v=(typeof net!=='undefined'&&net.me?.name)||'';return v||'あなた'};
+const fill=t=>NM()==='あなた'?t.replace(/\{n\}さん/g,'あなた').replace(/\{n\}/g,'あなた'):t.replace(/\{n\}/g,NM());
+const FC={n:['',''],g:['','mSmile'],s:['joy','mSmile'],w:['wink','mSmile'],o:['wide','mO'],a:['angry','mPout'],y:['shy',''],t:['wet','mSmile'],f:['soft','']};
+const EM={h:'💗',d:'💦',x:'💢',m:'♪',e:'❗',z:'♨️',k:'✨'};
+// 私服: 制服の青紫だけを別の色に塗り替え、名札を消す
+let casualURL='';
+function casual(){if(casualURL)return;const i=new Image;i.onload=()=>{const w=i.width,h=i.height,k=w/360,cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.drawImage(i,0,0);const d=x.getImageData(0,0,w,h),p=d.data;
+ const x0=165*k,x1=197*k,y0=223*k,y1=242*k;
+ for(let q=0;q<p.length;q+=4){const X=q/4%w,Y=q/4/w|0;let r=p[q],g=p[q+1],bl=p[q+2];if(!p[q+3])continue;
+  if(X>x0&&X<x1&&Y>y0&&Y<y1){const e=p.slice(((Y*w)+Math.floor(x0-6))*4,((Y*w)+Math.floor(x0-6))*4+3);r=e[0];g=e[1];bl=e[2];p[q]=r;p[q+1]=g;p[q+2]=bl}
+  if(bl>110&&bl-g>45&&bl-r>25){const v=(r+g+bl)/3/105;p[q]=Math.min(255,196*v);p[q+1]=Math.min(255,98*v);p[q+2]=Math.min(255,118*v)}}
+ x.putImageData(d,0,0);casualURL=cv.toDataURL('image/png');document.querySelectorAll('#romance .rbody').forEach(e=>{if(e.dataset.c==='1')e.setAttribute('href',casualURL)})};i.src=MIO.body}
+function sprite(){const im=(u,x,y,w,h,c)=>`<image href="${u}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" class="${c}"/>`,own=(k,c)=>im(F[k][4],F[k][0],F[k][1],F[k][2],F[k][3],c);
+ return `<svg viewBox="82 34 196 256" preserveAspectRatio="xMidYMax meet"><g class="rg">${im(MIO.body,0,0,360,290,'rbody')}${['half','shut'].map(k=>im(MIO[k],146,104,68,36,'pt e-'+k)).join('')}${['m1','m2'].map(k=>im(MIO[k],166,139,28,28,'pt '+k)).join('')}${['joy','wink','wide','angry','shy','wet','soft'].map(k=>own(k,'fx f-'+k)).join('')}${['mSmile','mO','mPout'].map(k=>own(k,'fx '+k)).join('')}${own('blush1','bl b1')}${own('blush2','bl b2')}</g></svg>`}
+// ── 背景(自作の描画) ──
+const rnd_=(i,n)=>Math.abs(Math.sin(i*91.7+n*13.3)*9973)%1;
+const dots=(n,h,col,r,tw)=>Array.from({length:n},(_,i)=>`<circle cx="${(rnd_(i,1)*360).toFixed(1)}" cy="${(rnd_(i,2)*h).toFixed(1)}" r="${(.4+rnd_(i,3)*r).toFixed(1)}" fill="${col}" opacity="${(.35+rnd_(i,4)*.65).toFixed(2)}"${tw&&i%6===0?' class="tw" style="animation-delay:'+(i%11)*.3+'s"':''}/>`).join('');
+const grad=(id,...s)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${s.map((c,i)=>`<stop offset="${i/(s.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+const skyline=(y,col,lit)=>Array.from({length:12},(_,i)=>{const x=i*31-4,h=40+rnd_(i,7)*90;return `<rect x="${x}" y="${y-h}" width="28" height="${h+200}" fill="${col}"/>`+Array.from({length:8},(_,j)=>rnd_(i*9+j,8)<.45?`<rect x="${x+5+j%2*11}" y="${y-h+8+(j>>1)*14}" width="6" height="7" rx="1" fill="${lit}"/>`:'').join('')}).join('');
+const tree=(x,y,s,col)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="0" width="8" height="40" fill="#2a1b22"/><circle cy="-18" r="30" fill="${col}"/><circle cx="-22" cy="0" r="20" fill="${col}"/><circle cx="22" cy="0" r="20" fill="${col}"/></g>`;
+function bg(k){let s='';
+ if(k==='dark')s='<rect width="360" height="640" fill="#000"/>';
+ else if(k==='store')s=`<rect width="360" height="640" fill="#2b2450"/><image href="${MIO.bg}" x="-130" y="0" width="620" height="575" preserveAspectRatio="none"/><rect y="575" width="360" height="65" fill="#c9b695"/>`;
+ else if(k==='rain')s=`<defs>${grad('rb','#1b2333','#3d4a63','#222a3b')}</defs><rect width="360" height="640" fill="url(#rb)"/>${skyline(420,'#161d2d','#d8c88a')}<rect y="420" width="360" height="220" fill="#1a2132"/><rect y="0" width="360" height="62" fill="#3a2f55"/>${Array.from({length:9},(_,i)=>`<circle cx="${20+i*40}" cy="62" r="20" fill="${i%2?'#3a2f55':'#554580'}"/>`).join('')}<g class="rain">${Array.from({length:90},(_,i)=>`<ellipse cx="${rnd_(i,1)*400-20}" cy="${rnd_(i,2)*640}" rx=".9" ry="${4+rnd_(i,3)*5}" fill="#bcd7ff" opacity=".55" transform="skewX(-4)"/>`).join('')}</g>`;
+ else if(k==='street')s=`<defs>${grad('sb','#7fc4ff','#d8f0ff','#ffeede')}</defs><rect width="360" height="640" fill="url(#sb)"/>${skyline(400,'#b7c3dd','#eef6ff')}<rect y="400" width="360" height="240" fill="#c9bfb4"/><path d="M150 400L60 640H300L210 400Z" fill="#ded6cc"/>${tree(36,380,1.3,'#6fae72')}${tree(330,370,1.4,'#5f9d66')}`;
+ else if(k==='cafe')s=`<defs>${grad('cb','#6b4632','#a8754f','#4a2e22')}</defs><rect width="360" height="640" fill="url(#cb)"/>${[20,190].map(x=>`<rect x="${x}" y="70" width="150" height="250" rx="75" fill="#ffe6bd"/><rect x="${x+72}" y="70" width="6" height="250" fill="#6b4632"/><rect x="${x}" y="200" width="150" height="6" fill="#6b4632"/>`).join('')}${[70,180,290].map(x=>`<rect x="${x-1}" y="0" width="2" height="46" fill="#22150e"/><path d="M${x-22} 66Q${x} 30 ${x+22} 66Z" fill="#22150e"/><circle cx="${x}" cy="72" r="26" fill="#ffd98a" opacity=".35"/>`).join('')}<rect y="430" width="360" height="210" fill="#3b241a"/>`;
+ else if(k==='books')s=`<rect width="360" height="640" fill="#4b3528"/>${[0,1,2,3,4].map(r=>`<rect x="0" y="${110+r*86}" width="360" height="8" fill="#2c1d15"/>`+Array.from({length:26},(_,i)=>{const h=48+rnd_(i+r*30,5)*28;return `<rect x="${i*14}" y="${110+r*86-h}" width="12" height="${h}" rx="1.5" fill="hsl(${rnd_(i+r*30,6)*360|0} 38% ${38+rnd_(i+r,9)*24|0}%)"/>`}).join('')).join('')}<rect y="520" width="360" height="120" fill="#2c1d15"/>`;
+ else if(k==='daypark')s=`<defs>${grad('dp','#6fb8ff','#cfeaff','#f3fbff')}</defs><rect width="360" height="640" fill="url(#dp)"/><circle cx="288" cy="90" r="24" fill="#fff" opacity=".8"/><circle cx="299" cy="83" r="22" fill="#8cc8ff"/>${tree(30,390,1.7,'#6fb06c')}${tree(336,382,1.9,'#5c9f62')}<path d="M0 430Q180 385 360 430V640H0Z" fill="#8fcb78"/><path d="M155 415Q190 500 90 640H280Q240 500 205 415Z" fill="#e5d8bc"/>`;
+ else if(k==='park')s=`<defs>${grad('pb','#050821','#16235a','#2e3a72')}</defs><rect width="360" height="640" fill="url(#pb)"/>${dots(130,400,'#fff',1.2,1)}<circle cx="292" cy="82" r="28" fill="#fff3c4"/><circle cx="304" cy="74" r="25" fill="#0b1036"/>${tree(26,400,1.7,'#10253a')}${tree(338,390,1.9,'#0d2033')}<path d="M0 430Q180 385 360 430V640H0Z" fill="#12273a"/><rect x="48" y="330" width="5" height="130" fill="#555d7a"/><circle cx="50" cy="326" r="11" fill="#ffe9a8"/><circle cx="50" cy="326" r="30" fill="#ffe9a8" opacity=".18"/>`;
+ else if(k==='roof')s=`<defs>${grad('ub','#3b3380','#c2619a','#ff9a63','#ffd79a')}</defs><rect width="360" height="640" fill="url(#ub)"/>${dots(30,150,'#fff',1,1)}<circle cx="270" cy="330" r="46" fill="#ffe3a0"/>${skyline(420,'#4a2e5e','#ffd27a')}<rect y="420" width="360" height="220" fill="#3a2742"/>${Array.from({length:19},(_,i)=>`<rect x="${i*20}" y="368" width="3" height="60" fill="#241830"/>`).join('')}<rect y="366" width="360" height="6" fill="#241830"/>`;
+ else if(k==='xmas')s=`<defs>${grad('xb','#0c0a26','#251a4a','#3a2450')}</defs><rect width="360" height="640" fill="url(#xb)"/>${skyline(430,'#17102f','#ffcf6a')}<rect y="430" width="360" height="210" fill="#221634"/>${[[34,300,1.7],[326,290,1.8],[98,360,1],[264,356,1.05]].map(([x,yy,z],t)=>`<g transform="translate(${x} ${yy}) scale(${z})"><rect x="-3" y="30" width="6" height="55" fill="#1b1230"/>${Array.from({length:46},(_,i)=>`<circle cx="${(rnd_(i+t*50,1)-.5)*70}" cy="${(rnd_(i+t*50,2)-.5)*84-6}" r="${1+rnd_(i,3)*1.6}" fill="${['#ffe27a','#fff4cf','#ff9ac4','#9fe0ff'][i%4]}"${i%5===0?' class="tw" style="animation-delay:'+i%7*.25+'s"':''}/>`).join('')}</g>`).join('')}${dots(40,640,'#fff',1.6)}`;
+ else s=`<defs>${grad('hb','#02030f','#0d1446','#37307a','#7a4f8e')}</defs><rect width="360" height="640" fill="url(#hb)"/>${dots(220,430,'#fff',1.3,1)}<ellipse cx="190" cy="140" rx="260" ry="52" fill="#9fb4ff" opacity=".11" transform="rotate(-28 190 140)"/>${[0,1,2,3,4,5].map(i=>`<g transform="translate(${60+rnd_(i,11)*300} ${30+rnd_(i,12)*220})"><g class="shoot" style="animation-delay:${i*.9}s"><path d="M0 0L62 -34" stroke="url(#mt)" stroke-width="1.6" stroke-linecap="round"/><circle r="1.9" fill="#fff"/></g></g>`).join('')}<defs><linearGradient id="mt" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="62" y2="-34"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M0 405Q90 372 180 398T360 392V640H0Z" fill="#1a1740"/>${dots(60,34,'#ffd98a',1.2).replace(/cy="([\d.]+)"/g,(_,v)=>`cy="${405+ +v}"`)}<path d="M0 470Q130 430 360 492V640H0Z" fill="#0c0b24"/>`;
+ return `<svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMin slice">${s}</svg>`}
+// ── 進行 ──
+let S=null;
+const el_=()=>$('romance');
+const q=s=>el_().querySelector(s);
+function close(){if(!el_())return;clear();el_().remove();S=null;document.documentElement.style.overflow='';document.documentElement.classList.remove('romon');if(typeof idleLater==='function'&&storeOn())idleLater();refreshEntry()}
+function clear(){if(!S)return;clearInterval(S.type);clearInterval(S.blink);cancelAnimationFrame(S.raf);clearTimeout(S.auto);clearTimeout(S.mt)}
+function open(){if(el_())return;clearTimeout(clerk.idle);casual();const d=document.createElement('div');d.id='romance';d.setAttribute('role','dialog');d.setAttribute('aria-label','ミオの恋愛シミュレーション');document.body.append(d);document.documentElement.style.overflow='hidden';document.documentElement.classList.add('romon');title()}
+function title(){clear();const r=R_(),got=Object.keys(r.ends).length;S={};
+ el_().innerHTML=`<div class="rbg">${bg('hill')}</div><div class="rtitle"><div class="rchar">${sprite()}</div><h2><small>ミオと</small>星降る九日間</h2><div class="rmenu">${r.cur?`<button type="button" data-a="cont" class="main">つづきから（${r.cur.day+1}日目）</button>`:''}<button type="button" data-a="new"${r.cur?'':' class="main"'}>はじめから</button><button type="button" data-a="album">エンディング ${got}/${Object.keys(ENDS).length}</button><button type="button" data-a="close">とじる</button></div></div>`;
+ setFace(q('.rchar'),'s,1');
+ el_().querySelector('.rmenu').onclick=e=>{const b_=e.target.closest('button');if(!b_)return;const a=b_.dataset.a;se('pa',1.1);if(a==='close')close();else if(a==='album')album();else if(a==='cont')start(R_().cur);else if(R_().cur)twice(b_,'もう一度押すと最初から',()=>start(null));else start(null)}}
+function album(){const r=R_();el_().innerHTML=`<div class="rbg">${bg('park')}</div><div class="ralbum"><h3>エンディング</h3>${Object.entries(ENDS).map(([k,v])=>`<button type="button" data-e="${k}" class="${r.ends[k]?'got':''}"><b>${r.ends[k]?v.n:'？？？'}</b><small>${r.ends[k]?'タップでもう一度見る':'ヒント：'+v.h}</small><em>初回 ${v.r.toLocaleString('ja-JP')}pt</em></button>`).join('')}<button type="button" data-e="" class="back">もどる</button></div>`;
+ q('.ralbum').onclick=e=>{const b_=e.target.closest('button');if(!b_)return;const k=b_.dataset.e;if(!k){se('pa',1.1);return title()}if(!R_().ends[k])return se('bsel',1.2);se('pa',1.1);playEnd(k,true)}}
+function stage(){clear();S.cur=null;el_().innerHTML=`<div class="rbg"></div><div class="rhud"><b class="rday"></b><span class="rst"></span><button type="button" class="rskip" aria-pressed="false">早送り</button><button type="button" class="rx" aria-label="中断">✕</button></div><div class="rstage"><div class="rchar">${sprite()}</div><div class="remo"></div></div><div class="rbox"><b class="rname"></b><p></p><i class="rnext">▼</i></div><div class="rchoice"></div><div class="rcard"></div>`;
+ el_().onclick=e=>{if(!S||!el_())return;if(e.target.closest('.rx')){se('pa',1.1);e.stopPropagation();el_().onclick=null;return title()}
+  if(e.target.closest('.rskip')){const k=e.target.closest('.rskip');S.skip=!S.skip;k.setAttribute('aria-pressed',S.skip);if(S.skip&&S.wait)tap();return}
+  if(S.cur&&!e.target.closest('.rchoice'))tap()};
+ S.blink=setInterval(()=>{const v=q('.rchar');if(!v||v.dataset.face)return;v.dataset.eye='half';setTimeout(()=>v.dataset.eye='shut',60);setTimeout(()=>v.dataset.eye='half',150);setTimeout(()=>v.dataset.eye='',210)},3300)}
+function start(save){S={skip:false,l:0,t:0,d:0,s:0,day:0};if(save)Object.assign(S,{l:save.l,t:save.t,d:save.d,s:save.s,day:save.day});stage();day()}
+function persist(){R_().cur={day:S.day,l:S.l,t:S.t,d:S.d,s:S.s};saveStats()}
+function hud(){const h=q('.rst');if(h)h.innerHTML=`<i class="l">💗<b>${S.l}</b></i><i class="t">🤝<b>${S.t}</b></i><i class="d">💓<b>${S.d}</b></i><i class="s">⭐<b>${S.s}</b></i>`}
+function day(){persist();const D=DAYS[S.day];q('.rday').textContent=`${S.day+1}日目`;hud();S.queue=D.s.slice();q('.rbox').classList.add('off');
+ card(`<small>${S.day+1}日目</small><b>${D.t}</b>`,step)}
+function card(html,then){const c_=q('.rcard');c_.innerHTML=html;c_.classList.add('on');S.cur=null;S.auto=setTimeout(()=>{c_.classList.remove('on');then()},S.skip?500:1500)}
+function setFace(v,code){if(!v)return;const [f='n',bl='0']=(code||'n').split(','),[eye,mo]=FC[f]||FC.n;v.dataset.face=eye;v.dataset.mo=mo;v.dataset.blush=bl;if(!eye)delete v.dataset.face;if(!mo)delete v.dataset.mo;if(!+bl)delete v.dataset.blush;
+ v.classList.remove('jump','shy','shock');void v.offsetWidth;if(f==='s'||f==='w')v.classList.add('jump');else if(f==='y')v.classList.add('shy');else if(f==='o')v.classList.add('shock')}
+function emo(k){const box=q('.remo');if(!box)return;const e=EM[k];box.replaceChildren(...(e?Array.from({length:isLite()?2:5},(_,i)=>{const x=document.createElement('i');x.textContent=e;x.style.left=(i%2?66:22)+(i*7)%14+'%';x.style.top=12+(i*17)%40+'%';x.style.animationDelay=i*.14+'s';return x}):[]))}
+function text(who,t,voice){const bx=q('.rbox'),p=bx.querySelector('p'),s=fill(t);bx.classList.remove('off');bx.dataset.who=who;bx.querySelector('.rname').textContent=who==='m'?'ミオ':who==='y'?NM():'';clearInterval(S.type);S.full=s;S.wait=true;p.textContent='';bx.classList.remove('done');let k=0;const v=q('.rchar');
+ const done=()=>{clearInterval(S.type);p.textContent=s;bx.classList.add('done');v.dataset.mouth='';S.typing=false;clearTimeout(S.auto);if(S.skip)S.auto=setTimeout(tap,380)};
+ S.done=done;if(S.skip)return done();S.typing=true;S.type=setInterval(()=>{p.textContent=s.slice(0,++k);if(voice)v.dataset.mouth=k%3===0?'':k%3===1?'1':'2';if(k>=s.length)done()},38)}
+function tap(){if(!S?.wait)return;if(S.typing)return S.done();S.wait=false;clearTimeout(S.auto);step()}
+function apply(v){if(!v)return;const gain=[];for(const [k,ic] of [['l','💗'],['t','🤝'],['d','💓'],['s','⭐']])if(v[k]){S[k]=Math.max(0,S[k]+v[k]);gain.push(ic+(v[k]>0?'+':'')+v[k])}hud();if(gain.length){const p=document.createElement('em');p.className='rgain';p.textContent=gain.join('　');el_().append(p);setTimeout(()=>p.remove(),1700)}}
+function step(){if(!S||!el_())return;const a=S.queue.shift();if(!a){S.cur=null;return S.ending?finish():nextDay()}
+ const [k]=a;S.cur=k;
+ if(k==='b'){q('.rbg').innerHTML=bg(a[1]);const im=q('.rbody');im.dataset.c=a[2]?'1':'';im.setAttribute('href',a[2]&&casualURL?casualURL:MIO.body);el_().dataset.bg=a[1];return step()}
+ if(k==='n'){emo('');return text('n',a[1])}
+ if(k==='y')return text('y',a[1]);
+ if(k==='m'){const code=a[2],e=code.split(',')[2];setFace(q('.rchar'),code);emo(e);return text('m',a[1],1)}
+ if(k==='v'){apply(a[1]);return step()}
+ if(k==='f'){S.queue.unshift(...(a[1](S)?a[2]:a[3]));return step()}
+ if(k==='c'){S.skip=false;q('.rskip').setAttribute('aria-pressed',false);const box=q('.rchoice');box.innerHTML=a[1].map((x,i)=>`<button type="button" data-i="${i}">${fill(x[0])}</button>`).join('');box.classList.add('on');S.wait=false;
+  box.onclick=e=>{const b_=e.target.closest('button');if(!b_)return;e.stopPropagation();const x=a[1][+b_.dataset.i];box.classList.remove('on');box.innerHTML='';se('pa',1.1);if(x[1].e)return playEnd(judge(x[1].e,S));apply(x[1]);if(x[1].l>=3||x[1].d>=3)heart();S.queue.unshift(...x[2]);step()};return}
+ if(k==='g')return mini(a)}
+function heart(){const box=q('.remo');if(!box||isLite())return;const f=document.createElement('u');el_().append(f);setTimeout(()=>f.remove(),900)}
+function mini(a){S.skip=false;S.wait=false;q('.rskip').setAttribute('aria-pressed',false);const box=q('.rchoice');text('n',a[1]);S.wait=false;const w=Math.min(34,18+S.d),l=62-w/2;
+ box.innerHTML=`<div class="rmini"><div class="rbar"><s style="left:${l}%;width:${w}%"></s><i></i></div><button type="button">💓 いま！</button><small>ピンクの中で押す（💓が高いほど広い）</small></div>`;box.classList.add('on');
+ const dot=box.querySelector('.rbar i');let x=0,t0=performance.now();const run=now=>{const p=((now-t0)/1500)%2;x=(p<1?p:2-p)*100;dot.style.left=x+'%';S.raf=requestAnimationFrame(run)};S.raf=requestAnimationFrame(run);
+ box.onclick=e=>{e.stopPropagation();if(!e.target.closest('button'))return;cancelAnimationFrame(S.raf);box.onclick=null;const ok=x>=l-1&&x<=l+w+1;S.last=ok;const b_=box.querySelector('button');b_.textContent=ok?'💗 成功！':'おしい…';b_.disabled=true;se(ok?'lvup':'bsel',1.2);if(ok)heart();
+  S.done();S.mt=setTimeout(()=>{box.classList.remove('on');box.innerHTML='';S.queue.unshift(...(ok?a[2]:a[3]));step()},800)}}
+function nextDay(){S.day++;q('.rbox').classList.add('off');emo('');if(S.day>=DAYS.length)S.day=DAYS.length-1;day()}
+function playEnd(k,replay){if(replay){S={skip:false,l:0,t:0,d:0,s:0};stage();q('.rst').innerHTML='';q('.rday').textContent='回想'}const E=ENDS[k];S.ending=k;S.replay=!!replay;S.queue=[b(E.b,1),...E.s];q('.rbox').classList.add('off');q('.rchoice').classList.remove('on');emo('');card(`<small>ENDING</small><b>${E.n}</b>`,step)}
+function finish(){const k=S.ending,E=ENDS[k],r=R_();S.ending='';if(S.replay){clear();el_().onclick=null;return album()}const first=!r.ends[k];r.ends[k]=(r.ends[k]||0)+1;r.clear++;r.cur=null;let fav=0;if(first){stats.pt+=E.r;fav=10;stats.fav=(stats.fav||0)+fav}saveStats();if(typeof upDone==='function')upDone();se('lvup',1.3);
+ q('.rbox').classList.add('off');const box=q('.rchoice');S.cur=null;box.innerHTML=`<div class="rresult"><small>ENDING ${Object.keys(r.ends).length}/${Object.keys(ENDS).length}</small><b>${E.n}</b><span>💗${S.l}　🤝${S.t}　⭐${S.s}</span><em>${first?`初回ごほうび ${E.r.toLocaleString('ja-JP')}pt ＋ 親密度 +${fav}`:'クリア済みのエンディングです'}</em><button type="button" data-a="t">タイトルへ</button></div>`;box.classList.add('on');
+ box.onclick=e=>{e.stopPropagation();if(!e.target.closest('button'))return;se('pa',1.1);el_().onclick=null;title()}}
+// ── 入口(ショップ) ──
+function refreshEntry(){const b_=$('romentry');if(!b_)return;const r=R_(),n=Object.keys(r.ends).length;b_.innerHTML=`<i>💘</i><span><b>ミオと星降る九日間</b><small>恋愛シミュレーション　エンディング ${n}/${Object.keys(ENDS).length}${r.cur?`　／　${r.cur.day+1}日目の続きあり`:''}</small></span><em>▶</em>`}
+const _sb=storeBuild;storeBuild=function(){_sb();if($('romentry'))return;const s=document.querySelector('#store .scene');if(!s)return;const b_=document.createElement('button');b_.type='button';b_.id='romentry';s.after(b_);b_.onclick=()=>{se('pa',1.1);open()};refreshEntry()};
+const _se2=storeEnter;storeEnter=function(note){_se2(note);refreshEntry()};
+window.romance={open,close,start,get S(){return S},DAYS,ENDS,judge};
 })();
 </script>
 <style id="fpscss">
