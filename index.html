@@ -1154,7 +1154,7 @@ function galFill(ids,kind){const q=gal;galBind();q.ids=ids;q.kind=kind;q.els.for
  q.pos=galClamp(q.pos);q.goal=galClamp(q.goal??q.pos);$('galbar').max=galMax();
  $('galjump').replaceChildren(...['SECRET',...DESC].filter(r=>ids.some(i=>C[i][2]===r)).map(r=>{const b=el('button','',r==='SECRET'?'★':r);b.type='button';b.dataset.r=r;if(r==='SECRET')b.setAttribute('aria-label','シークレット');b.style.setProperty('--k',R[r][0]);
   b.onclick=()=>{const n=ids.findIndex(i=>C[i][2]===r);if(Math.abs(n-q.pos)>7)q.pos=n+(n>q.pos?-7:7);q.goal=n;q.v=0;se('pa',1.1);galStart()};return b}));
- bookView();galPlace(performance.now());galStart()}
+ bookView();if(stats.bookGrid){q.els.forEach(e=>e.o.remove());q.els.clear()}else{galPlace(performance.now());galStart()}}
 function galStart(){const q=gal;if(q.raf)return;let last=performance.now();
  const tick=now=>{const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=Math.max(last,now);
   if(!q.held){if(Math.abs(q.v)>.4){q.pos+=q.v*dt;q.v*=Math.exp(-dt*3.6);if(q.pos<0||q.pos>galMax()){q.pos=galClamp(q.pos);q.v=0}q.goal=galClamp(Math.round(q.pos+q.v*.22))}
@@ -1181,7 +1181,7 @@ function galBind(){const q=gal,box=$('gal');if(q.built)return;q.built=true;
  box.addEventListener('wheel',e=>{e.preventDefault();q.goal=galClamp(Math.round(q.goal)+Math.sign(e.deltaY||e.deltaX));galStart()},{passive:false});
  $('galbar').oninput=e=>{q.pos=q.goal=+e.target.value;q.v=0;galStart()};
  $('galprev').onclick=()=>{q.goal=galClamp(Math.round(q.goal)-1);galStart()};$('galnext').onclick=()=>{q.goal=galClamp(Math.round(q.goal)+1);galStart()};
- $('bookmode').onclick=()=>{stats.bookGrid=!stats.bookGrid;saveStats();bookView()}}
+ $('bookmode').onclick=()=>{stats.bookGrid=!stats.bookGrid;saveStats();book()}}
 function bookView(){const grid=!!stats.bookGrid;$('galwrap').hidden=grid;$('book').hidden=!grid;$('bulk').style.display='';$('bookmode').textContent=grid?'🪐 展示室で見る':'▦ 一覧で見る';if(!grid)galStart()}
 // 開封結果は最高ランクから順に並べる
 const sortedGot=()=>got.slice().sort((a,b)=>DESC.indexOf(C[a][2])-DESC.indexOf(C[b][2])||cpow(b)-cpow(a));
@@ -1192,7 +1192,7 @@ function kindCount(k,i){if(!own[i])return 0;if(!k)return own[i];const two=stats.
 function bookTabs(ids){$('booktabs').replaceChildren(...BOOKS.map((name,k)=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('role','tab');b.setAttribute('aria-selected',bookKind()===k);if(bookKind()===k)b.className='on';
   b.innerHTML=`${name}<small>${ids.filter(i=>kindCount(k,i)).length}/${ids.length}</small>`;b.onclick=()=>bookGo(k);return b}))}
 function bookGo(k){const from=bookKind();k=Math.max(0,Math.min(2,k));if(k===from)return;stats.bookKind=k;saveStats();se('pa',1.1);book();bookView();
- const t=$('book').hidden?$('gal'):$('book');t.animate([{transform:`translateX(${k>from?60:-60}px)`,opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'})}
+ const t=$('book').hidden?$('gal'):$('booktabs');t.animate([{transform:`translateX(${k>from?60:-60}px)`,opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'})}
 // 一覧を左右にスライドして切り替える（ラックは指で回すので対象外）
 (()=>{let st=null,swiped=0;const box=()=>document.querySelector('[data-view=book]');
  addEventListener('pointerdown',e=>{st=box()?.contains(e.target)&&!e.target.closest('#gal,#galbar,#detail')?{x:e.clientX,y:e.clientY}:null},true);
@@ -1205,7 +1205,7 @@ function bookMarks(d,i,k){d.querySelector('.pw').textContent=`力${cpow(i)}　×
  if(t&&!m){m=el('small','lv');d.querySelector(':scope>b')?.after(m)}if(m)m.textContent=t;if(k?canMergeV(i,k):canMerge(i)||canAw(i)||canGod(i))d.classList.add('canup');if(!k&&canAw(i))d.classList.add('canaw');if(!k&&canGod(i))d.classList.add('canaw','cangod')}
 function book(){achievements();const ids=C.map((c,i)=>i).filter(i=>i!==SECRET||own[i]).sort((a,b)=>DESC.indexOf(C[a][2])-DESC.indexOf(C[b][2])||a-b);
  const k=bookKind();$('num').textContent=ids.filter(i=>kindCount(k,i)).length+'/'+ids.length;bookTabs(ids);
- $('book').replaceChildren(...ids.map(i=>{const n=kindCount(k,i);if(!n)return unknown(i);const d=card(i);kiraSkin(d,k);bookMarks(d,i,k);return d}));
+ $('book').replaceChildren(...ids.map(i=>{const n=kindCount(k,i);if(!n)return unknown(i);const d=card(i);kiraSkin(d,k);bookMarks(d,i,k);for(const m of d.querySelectorAll('img')){m.loading='lazy';m.decoding='async'}return d}));
  const n=mergeable().length,bk=$('bulk');bk.disabled=!n;bk.textContent=n?`⬆ 一括合成（${n}種類）`:'一括合成（今は合成できるカードがありません）';bk.onclick=bulkOpen;galFill(ids,k)}
 // ちぎれ目のギザギザ（上下の切れ端で同じ線を使う）
 const W=200,H=400,Y=56,TEAR_ZONE=200;
@@ -4302,5 +4302,16 @@ html.ui2 #book:not([hidden]){padding:10px 6px;background:radial-gradient(#ffffff
 html.ui2 #book .c{border-radius:3px 15px 3px 15px}html.ui2 #book .c .nm{display:block;margin:3px -2px 0;background:#000;font-style:italic;font-weight:900;transform:skewX(-8deg)}
 html.ui2 #book .c.unknown{border-style:dashed;background:repeating-linear-gradient(-45deg,#19191f 0 8px,#0f0f13 8px 16px)}
 html.ui2 #book .c[data-r].canup::after{border-radius:0;font-style:italic;transform:skewX(-10deg)}
+</style>
+<style id="bookmem">
+/* 図鑑の一覧は軽くする(約100枚並ぶので、立体・影・常時アニメを付けるとiPhoneでページが落ちる) */
+html #book:not([hidden]){perspective:none}
+html #book .c,html #book .c:nth-child(n){transform:none!important;filter:none!important;content-visibility:auto;contain-intrinsic-size:auto 80px auto 190px;min-width:0}
+html #book .c:active{opacity:.7}
+html #book .c,html #book .c *,html #book .c::before,html #book .c::after,html #book .c *::before,html #book .c *::after{animation:none!important;transition:none!important;will-change:auto!important;mix-blend-mode:normal!important}
+html #book .kfx u{filter:none}html #book .kfx u:nth-of-type(n+4){display:none}
+html.ui2 #book .c[data-r].canup::after{inset:25px 3px auto auto}
+html.ui2 #book:not([hidden]){background:#0b0b0e}
+html.ui2 [data-view=book]:not(.off){animation:none}
 </style>
 </body></html>
