@@ -205,7 +205,7 @@ html{overflow-x:hidden}
 .echip{display:inline-block;font-style:normal;font-weight:900;font-size:.68rem;line-height:1.5;padding:0 7px;border-radius:99px;color:#fff;background:color-mix(in srgb,var(--e) 45%,#0b0920);border:1px solid var(--e);white-space:nowrap}
 .bfoe{margin:12px 0 8px;padding:10px;border-radius:14px;border:2px solid var(--n);background:linear-gradient(120deg,color-mix(in srgb,var(--n) 30%,#151236),#0d0b24)}
 .bfoe .who{display:flex;gap:10px;align-items:center;text-align:left}.bfoe .who>span{font-size:2rem}.bfoe small{display:block;font-size:.7rem;opacity:.85}.bfoe .party{display:flex;gap:6px;margin-top:8px}.bfoe .party>span{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;border-radius:9px;background:#0008;border:1px solid var(--k)}.bfoe .party b{color:var(--k)}
-.bslots{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}#battle .bslot{min-width:0;height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#fff;border:2px dashed #ffffff55;border-radius:12px;background:#ffffff0d;padding:4px}
+.bslots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#battle .bslot{min-width:0;height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#fff;border:2px dashed #ffffff55;border-radius:12px;background:#ffffff0d;padding:4px}
 #battle .bslot.on{border-style:solid;border-color:#ffe27a;background:#2a2160}.bslot span{font-size:.62rem;opacity:.8}.bslot b{font-size:1.5rem;opacity:.5}.bslot .th{width:44px;height:62px}.bslot small{max-width:100%;font-size:.6rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bfilter{display:flex;gap:5px;margin:8px 0 0}#battle .bfilter button{flex:1;padding:7px 0;border-radius:99px;border:1px solid #fff4;background:#ffffff12;color:#fff;font-weight:bold}#battle .bfilter button.on{background:#7b5cff;border-color:#fff}
 #battle .bdeck .c{position:relative;font-size:.7rem}#battle .bdeck .c.picked::before{content:attr(data-n);position:absolute;left:-7px;top:-9px;z-index:5;width:24px;height:24px;border-radius:50%;background:#ffe27a;color:#251a00;font-weight:900;display:grid;place-items:center;font-size:.85rem}
@@ -614,10 +614,11 @@ html.locked :is(#packsel,#hubbtn){visibility:hidden}
 .achcat{margin:16px 0 4px;text-align:left;color:#ffe27a;border-bottom:1px solid #ffffff33}.achcat small{opacity:.8}
 #achtodo{display:block;width:100%;margin:6px 0}
 html.lite #floaty,html.fighting #floaty{display:none}
-#battle .bslots .bslot{padding:3px 1px}
+#battle .bslots .bslot{padding:3px;height:96px}#battle .bslots .bslot .th{width:38px;height:52px}
 .bfoe .party{gap:4px}.bfoe .party>span{min-width:0}.bfoe .party .echip{padding:0 3px;font-size:.58rem}
-.tteam{gap:4px}.tteam>span{padding:3px}.tteam .th{height:56px}
-.bpanel.list.squad{grid-template-columns:1fr 1fr}#battle .squad .cmd.row{gap:4px;padding-left:5px;padding-right:5px;min-width:0}.squad .cmd .ri small{font-size:.55rem;white-space:nowrap}.squad .cmd em{font-size:.58rem}
+.tteam{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.tteam>span{padding:4px}.tteam .th{width:44px;height:60px;margin:0 auto}
+.bpanel.list.squad{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(44px,1fr);gap:4px}#battle .squad .cmd{margin:0;padding-top:2px;padding-bottom:2px;min-height:0}.squad .cmd .th{width:24px;height:34px}.squad .back{grid-column:1/-1;min-height:34px}#battle .squad .cmd.row{gap:4px;padding-left:5px;padding-right:5px;min-width:0}.squad .cmd .ri small{font-size:.55rem;white-space:nowrap}.squad .cmd em{font-size:.58rem}
+.ruki{margin:10px 0;padding:10px;border-radius:12px;border:2px solid #ffd700;background:#ffd70018;text-align:center}.ruki b{display:block;color:#ffd700}.ruki small{display:block;font-size:.7rem;margin:3px 0}.ruki>i{display:block;height:7px;border-radius:5px;background:#0008;overflow:hidden}.ruki>i>i{display:block;height:100%;background:#ffd700}.ruki button{width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;background:#ffd700;color:#251a00;font:inherit;font-weight:900}.ruki button:disabled{opacity:.45}
 </style></head><body>
 <a id="share" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">𝕏で共有</a><button id="mute">🔊</button><div id="flash"></div>
 <div id="boot" style="position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#17142f;color:#fff;font-family:sans-serif"><b style="font-size:1.5rem">ほしくず召喚録</b><span id="bootmsg" style="line-height:1.8;overflow-wrap:anywhere">読み込み中…<br><small>絵と音が多いので、少し時間がかかります</small></span></div>
@@ -743,6 +744,7 @@ const C=[
 ['くどしん（擬人）','83','LR',120],
 ['びくり','84','R',78],
 ['なるとダンス','85','LR',102],
+['瑠紀','62','LR',102],
 ];
 // 友達カード: キーはIMGの番号。x は X(Twitter) のユーザー名（無ければリンクを出さない）
 const FRIEND={'85':{rank:'LR',followers:7060,x:'naruto_dance'},'84':{followers:448,x:'gontu_no'},'83':{rank:'LR',followers:4470,x:'kudsin_1919'},'79':{followers:2029,x:'___lomx'},'80':{followers:3344,x:'nekohana_0427'},'81':{followers:901,x:'kotonemeigen'},'78':{followers:1000,x:'doratopi_mix'},'77':{followers:680,x:'hrlool'},'76':{followers:6918,x:'tenseia1cr'},'62':{x:'ruki0750'},'63':{followers:558,x:'kudsin_1919'},'64':{followers:5084,x:'maruger1_ta'},'65':{followers:144,x:'kudsin_1919'},'66':{followers:214,x:'kawritaino2'},'67':{followers:815,x:'asami_mikel'},'68':{followers:689,x:'puchidayo_hello'},'69':{followers:2871,x:'kou______1012'},'70':{followers:894,x:'fuya_245'},'71':{followers:2000},'72':{followers:988,x:'otogiru2d5n'},'73':{followers:1146,x:'taiasmnm44'},'74':{followers:3536,x:'aoaoao_8787'},'75':{followers:740,x:'s1gumaboy'}};
@@ -750,7 +752,10 @@ const FRIEND={'85':{rank:'LR',followers:7060,x:'naruto_dance'},'84':{followers:4
 const followerRank=n=>n>=5000?'XR':n>=2000?'UR':n>=1000?'SSR':n>=500?'SR':n>=100?'R':'N';
 for(const c of C){const f=FRIEND[c[1]],n=f?.followers;if(n!=null)c[2]=f.rank||followerRank(n)}
 const SECRET=C.findIndex(c=>c[2]==='SECRET'),secretRoll=()=>Math.random()<SECRET_RATE;
-const bookN=()=>C.length-(own[SECRET]?0:1);// 図鑑の総数（シークレットは手に入れるまで数えない）
+// 瑠紀の昇格: N の瑠紀を1万枚持つと LR に昇格。昇格した人は以後ずっと、排出も LR の瑠紀になる
+const RUKI=C.findIndex(c=>c[0]==='瑠紀'&&c[2]==='N'),RUKIL=C.findIndex(c=>c[0]==='瑠紀'&&c[2]==='LR'),RUKI_NEED=10000;
+const inPool=i=>i!==(stats.ruki?RUKI:RUKIL),poolOf=r=>C.map((c,i)=>i).filter(i=>C[i][2]===r&&inPool(i));
+const bookN=()=>C.length-(own[SECRET]?0:1)-(own[RUKIL]?0:1);// 図鑑の総数（シークレットは手に入れるまで数えない）
 const SQUARE=['85','84','81','80','79','78','77','76','62','63','64','65','66','67','68','71','72','73','70','74'];// 正方形の絵（上下に余白を足したもの）は中央を見せる
 // 顔の高さ(%)。横長に切り抜くカットインなどで顔が中心に来るようにする
 const FOCUS={'83':52,'85':18};
@@ -800,7 +805,7 @@ const TINT={N:'#9aa7bb',R:'#398cff',SR:'#b45cff',SSR:'#ffbd4a',UR:'#ff5fd2',XR:'
 let p=0,start=null,state='ready',got=[],at=0,ac=null,last=0;
 const rnd=n=>Math.floor(Math.random()*n);
 function draw(){if(secretRoll())return SECRET;let x=Math.random()*100,r='N';for(const k in R){if(x<R[k][1]){r=k;break}x-=R[k][1]}
- const q=C.map((c,i)=>i).filter(i=>C[i][2]===r);return q[rnd(q.length)]}
+ const q=poolOf(r);return q[rnd(q.length)]}
 // ── 実績 ──
 const STAT_KEY='hoshi2stats';
 const sum=()=>Object.values(own).reduce((a,b)=>a+b,0);
@@ -810,8 +815,8 @@ const saveStats=()=>{try{localStorage.setItem(STAT_KEY,JSON.stringify(stats))}ca
 function countPack(){stats.packs+=got.length;if(got.filter(i=>isHi(C[i][2])).length>=3)stats.lucky++;
  stats.dry=got.some(i=>isTop(C[i][2]))?0:stats.dry+got.length;
  lastGain=got.reduce((a,i)=>a+PT[C[i][2]],0);stats.pt+=lastGain;queueOf(packNow()).splice(0,got.length);stats.maxDry=Math.max(stats.maxDry,stats.dry);saveStats()}
-const kinds=()=>Object.keys(own).filter(i=>+i!==SECRET).length;
-const have=r=>Object.keys(own).filter(i=>C[i]&&C[i][2]===r).length,all=r=>C.filter(c=>c[2]===r).length;
+const kinds=()=>Object.keys(own).filter(i=>+i!==SECRET&&+i!==RUKIL).length;
+const have=r=>Object.keys(own).filter(i=>C[i]&&+i!==RUKIL&&C[i][2]===r).length,all=r=>C.filter((c,i)=>c[2]===r&&i!==RUKIL).length;
 // もらえるpt（カード1枚ごと）と、まとめ引きの解放に必要なpt
 const PT={N:3,R:8,SR:25,SSR:80,UR:250,XR:800,LR:1500,SECRET:3000},ACH_PT=50,COST={1:0,3:50,5:150,10:500,30:1500};
 let lastGain=0;
@@ -853,7 +858,7 @@ const ACH=[
  ['ssr','金色の出会い','SSRを手に入れる',()=>have('SSR'),1],
  ['k10','収集のはじまり','10種類集める',kinds,10],
  ['k25','図鑑の半分','25種類集める',kinds,25],
- ['k50','図鑑コンプリート','全キャラを集める',kinds,C.length-1],
+ ['k50','図鑑コンプリート','全キャラを集める',kinds,C.length-2],
  ['an','村の名簿','Nを全種類集める',()=>have('N'),all('N')],
  ['ar','見習いの集い','Rを全種類集める',()=>have('R'),all('R')],
  ['asr','紫の軍勢','SRを全種類集める',()=>have('SR'),all('SR')],
@@ -887,7 +892,7 @@ addAch('図鑑','urall','虹の支配者','URを全種類集める',()=>have('UR
 tiers('図鑑','xrk',()=>have('XR'),g=>`XRを${g}種類集める`,[[2,'境界を二度越えて']]);
 addAch('図鑑','xrall','境界の王','XRを全種類集める',()=>have('XR'),all('XR'));
 for(const [k,n] of [['fire','炎の使い手'],['water','水の使い手'],['wood','草の使い手'],['light','光の使い手'],['dark','闇の使い手']])addAch('図鑑','el'+k,n,`${n[0]}属性を10種類集める`,()=>ownIds().filter(i=>elemOf(i)===k).length,10);
-const friendIds=C.map((c,i)=>i).filter(i=>FRIEND[C[i][1]]);
+const friendIds=C.map((c,i)=>i).filter(i=>i!==RUKIL&&FRIEND[C[i][1]]);
 tiers('友達カード','fr',()=>friendIds.filter(i=>own[i]).length,g=>`友達カードを${g}種類集める`,[[1,'はじめての友達'],[5,'仲良しグループ'],[10,'大所帯']]);
 addAch('友達カード','frall','全員集合','友達カードを全種類集める',()=>friendIds.filter(i=>own[i]).length,friendIds.length);
 for(const i of friendIds)addAch('友達カード','meet'+i,C[i][0]+'と出会った',C[i][0]+'のカードを手に入れる',()=>own[i]?1:0,1);
@@ -1016,10 +1021,16 @@ function bindShare(i,btn){let blob=null;
  btn.onclick=async()=>{if(!blob)await ready;if(!blob)return;const file=new File([blob],'hoshikuzu-card.png',{type:'image/png'}),url=gameUrl();
   if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],text:cardText(i)+(url?'\n'+url:'')});return}catch(e){if(e.name==='AbortError')return}}
   sharePanel(i,blob)}}
+function rukiBox(i){if(i!==RUKI)return'';if(stats.ruki)return'<div class="ruki"><b>👑 LRに昇格済み</b><small>これからは LR の瑠紀が出ます</small></div>';
+ const n=own[i]||0,ok=n>=RUKI_NEED;return `<div class="ruki"><b>👑 LR昇格</b><small>瑠紀を${RUKI_NEED.toLocaleString('ja-JP')}枚持つと昇格できる（${Math.min(n,RUKI_NEED).toLocaleString('ja-JP')} / ${RUKI_NEED.toLocaleString('ja-JP')}）</small><i><i style="width:${Math.min(100,n/RUKI_NEED*100)}%"></i></i><button type="button" onclick="rukiPromote()"${ok?'':' disabled'}>${ok?'LRに昇格する！':'あと'+(RUKI_NEED-n).toLocaleString('ja-JP')+'枚'}</button></div>`}
+function rukiPromote(){if(stats.ruki||(own[RUKI]||0)<RUKI_NEED)return;stats.ruki=1;own[RUKIL]=own[RUKIL]||1;
+ // 先に決まっていた次のカードの中の N の瑠紀は、別の N に引き直す
+ const swap=q=>(q||[]).map(i=>{if(i!==RUKI)return i;const n=poolOf('N');return n[rnd(n.length)]});stats.queue=swap(stats.queue);for(const k in stats.pq||{})stats.pq[k]=swap(stats.pq[k]);
+ upDone();achievements();book();showDetail(RUKIL);se('lvup',1.4);flash(R.LR[0],.7,700);shake(18)}
 function showDetail(i){const [n,e,r]=C[i],fr=FRIEND[e],o=document.createElement('div');document.getElementById('detail')?.remove();o.id='detail';
  o.innerHTML=`<div class="dbox" style="--k:${R[r][0]}" data-r="${r}" role="dialog" aria-label="${n}の詳細">${card3d(i)}<small class="d3hint">指で回せます・タップで裏返し</small><h3>${n}</h3>
  <dl><div><dt>属性</dt><dd style="color:${EL[elemOf(i)].c}">${EL[elemOf(i)].i}${EL[elemOf(i)].n}</dd></div><div><dt>力</dt><dd>${cpow(i)}</dd></div><div><dt>所持</dt><dd>${own[i]||0}枚</dd></div>${fr&&fr.followers!=null?`<div><dt>フォロワー</dt><dd>${fr.followers.toLocaleString('ja-JP')}</dd></div>`:''}</dl>
- ${fr&&fr.x?`<a class="dx" href="https://x.com/${fr.x}" target="_blank" rel="noopener noreferrer">𝕏 @${fr.x}</a>`:''}<button class="dshare">📤 画像付きで𝕏に共有</button>${mergeBox(i)}${own[i]&&BUY[r]?`<button class="dbuy"${stats.pt<BUY[r]?' disabled':''}>🛒 ${BUY[r]}ptで1枚追加（所持 ${stats.pt}pt）</button>`:''}<button class="dclose">閉じる</button></div>`;
+ ${fr&&fr.x?`<a class="dx" href="https://x.com/${fr.x}" target="_blank" rel="noopener noreferrer">𝕏 @${fr.x}</a>`:''}<button class="dshare">📤 画像付きで𝕏に共有</button>${rukiBox(i)}${mergeBox(i)}${own[i]&&BUY[r]?`<button class="dbuy"${stats.pt<BUY[r]?' disabled':''}>🛒 ${BUY[r]}ptで1枚追加（所持 ${stats.pt}pt）</button>`:''}<button class="dclose">閉じる</button></div>`;
  o.onclick=ev=>{if(ev.target===o||ev.target.closest('.dclose'))return o.remove();
   if(ev.target.closest('.dmerge'))tryMerge(i,o);
   if(ev.target.closest('.daw'))tryAwaken(i,o);
@@ -2278,7 +2289,7 @@ function shareLink(){const top=state==='done'&&got.slice().sort((a,b)=>DESC.inde
 $('again').onclick=()=>{se('papa');build();book()};
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';muted?ac?.suspend():(audio(),bgmStart());showSettings()};
 // 提供割合は抽選と同じ設定(R, C)から計算するので、表示と中身がずれない
-function rates(){const keys=DESC,pk=packNow(),pct=x=>+x.toFixed(2)+'%',count=r=>C.filter(c=>c[2]===r).length;
+function rates(){const keys=DESC,pk=packNow(),pct=x=>+x.toFixed(2)+'%',count=r=>poolOf(r).length;
  const table=(head,rows)=>'<table><tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(v=>`<td>${v}</td>`).join('')+'</tr>').join('')+'</table>';
  const tag=r=>`<b style="color:${R[r][0]}">${r}</b>`;
  const p4=x=>+x.toFixed(4)+'%',kiraTable=(title,rs,[a,b])=>`<small><b>${title}</b></small>`+table(['レア度','ふつう','✨キラ','🌈キラキラ'],[['全体の割合',p4((1-a-b)*100),p4(a*100),p4(b*100)],...keys.map(r=>[tag(r),p4(rs(r)*(1-a-b)),p4(rs(r)*a),p4(rs(r)*b)])]);
@@ -2292,7 +2303,7 @@ function rates(){const keys=DESC,pk=packNow(),pct=x=>+x.toFixed(2)+'%',count=r=>
   +table(['1回の開封で1枚以上','1枚','3連','5連','10連','30連'],[['LR',R.LR[1]],['XR以上',R.XR[1]+R.LR[1]],['UR以上',R.UR[1]+R.XR[1]+R.LR[1]],['SSR以上',R.SSR[1]+R.UR[1]+R.XR[1]+R.LR[1]],['SR以上',R.SR[1]+R.SSR[1]+R.UR[1]+R.XR[1]+R.LR[1]],['R以上',100-R.N[1]]].map(([n,q])=>[n,...[1,3,5,10,30].map(k=>pct((1-(1-q/100)**k)*100))]))
   +table(['もらえるpt',''],[...keys.map(r=>[tag(r)+' 1枚','+'+PT[r]+'pt']),['実績解除 1つ','+'+ACH_PT+'pt'],...NPCS.map(n=>['バトル勝利：'+n.name,'+'+n.win+'pt（初勝利 +'+n.first+'）'])])
   +table(['つかうpt',''],[...[3,5,10,30].map(n=>[n+'連の解放（一度だけ）','−'+COST[n]+'pt']),['開封演出の解放（1つ、一度だけ）','−'+FX_COST+'pt'],...Object.values(LOOKS).filter(l=>l.cost).map(l=>['きせかえ「'+l.label+'」（1つ）','−'+l.cost+'pt']),['きせかえの色：2色グラデーション（1つ）','−200pt'],['きせかえの色：虹','−300pt']])
-  +table(['レア度','キャラ（1枚あたり）','確率'],keys.flatMap(r=>C.filter(c=>c[2]===r).map(c=>[tag(r),c[0],pct(R[r][1]/count(r))])))
+  +table(['レア度','キャラ（1枚あたり）','確率'],keys.flatMap(r=>poolOf(r).map(i=>[tag(r),C[i][0],pct(R[r][1]/count(r))])))
   +(own[SECRET]?table(['シークレット','確率（カード1枚ごと）'],[[tag('SECRET')+' '+C[SECRET][0],'0.00001%']]):'')
   +table(['演出','1回の開封あたり'],[['昇格演出（1枚引き）','毎回'],['昇格演出（3・5・10・30連）','なし']])
   +'<small>昇格演出は見せ方だけで、排出率は変わりません。天井と確定チケット以外、各カードは独立に抽選します。開封前の予告演出は中身のレア度を超える色を出しません。表示は小数第3位を四捨五入しています。</small>'}
@@ -2372,8 +2383,8 @@ function chooseLook(g,k,name,cost,need){if(ripping&&state!=='done')return;
  stats.look={...stats.look,[g]:k};saveStats();applyLook();if(state==='ready'&&p===0)build();showModes();showLooks();$('lookmsg').textContent=name+'に変更しました';achievements();if(g==='space')previewSpace(k)}
 function showSkip(){$('skip').textContent='⏩ 演出スキップ：'+(stats.skip?'ON':'OFF');$('skip').classList.toggle('on',!!stats.skip)}
 $('skip').onclick=()=>{if(ripping)return;stats.skip=!stats.skip;saveStats();showSkip();if(state==='ready'&&p===0)build()};
-// ── NPCバトル：集めたカード5枚のチームでコマンドバトル ──
-const TEAM=5,SLOTN=['先頭','2番手','3番手','4番手','5番手'];
+// ── NPCバトル：集めたカード6枚のチームでコマンドバトル ──
+const TEAM=6,SLOTN=['先頭','2番手','3番手','4番手','5番手','6番手'];
 const NPCS=[
  {id:'popo',icon:'🐣',name:'見習い召喚士ポポ',lv:'初級',say:'お、お手やわらかにお願いします！',pool:['N'],bonus:-2,ai:0,hint:.85,win:15,first:50},
  {id:'marda',icon:'⚔️',name:'傭兵団長マルダ',lv:'中級',say:'腕試しといこうじゃないか。',pool:['R','SR'],bonus:0,ai:1,hint:.7,win:40,first:100},
@@ -2420,11 +2431,11 @@ function buyTicket(min,price){if(stats.pt<price||state!=='ready'||ripping||p>0)r
  // 次のパックの先頭に、指定レア以上の1枚を割り込ませる（元から決まっていたカードはその後ろに残る）
  if(secretRoll()){stats.pt-=price;stats.pack='normal';stats.queue.unshift(SECRET);count('ticket');saveStats();ding();build();$('msg').textContent=min+'以上確定！ このパックを開けよう';return true}
  const ok=RANKS.slice(RANKS.indexOf(min));let x=Math.random()*ok.reduce((a,r)=>a+R[r][1],0),r=min;for(const k of ok){if(x<R[k][1]){r=k;break}x-=R[k][1]}
- const q=C.map((c,i)=>i).filter(i=>C[i][2]===r);stats.pt-=price;stats.pack='normal';stats.queue.unshift(q[rnd(q.length)]);count('ticket');saveStats();ding();build();$('msg').textContent=min+'以上確定！ このパックを開けよう';return true}
+ const q=poolOf(r);stats.pt-=price;stats.pack='normal';stats.queue.unshift(q[rnd(q.length)]);count('ticket');saveStats();ding();build();$('msg').textContent=min+'以上確定！ このパックを開けよう';return true}
 function shopOpen(note=''){const keep=document.querySelector('#detail .shop')?document.getElementById('detail').scrollTop:0;
  document.getElementById('detail')?.remove();const o=el('div');o.id='detail';const bag=stats.bag||{};
  const item=(key,name,sub,price,off)=>`<div class="sitem"><span><b>${name}</b><small>${sub}</small></span><button class="sbuy" data-k="${key}"${off||stats.pt<price?' disabled':''}>${price?price+'pt':off}</button></div>`;
- const aws=C.map((c,i)=>i).filter(canAw),sells=C.map((c,i)=>i).filter(i=>canSell(i)&&(!C[i][3]||(aw[i]||0)>=AWMAX)),gain=sells.reduce((a,i)=>a+spareOf(i)*SELL[C[i][2]],0);
+ const aws=C.map((c,i)=>i).filter(canAw),sells=C.map((c,i)=>i).filter(i=>canSell(i)&&(i!==RUKI||stats.ruki)&&(!C[i][3]||(aw[i]||0)>=AWMAX)),gain=sells.reduce((a,i)=>a+spareOf(i)*SELL[C[i][2]],0);
  o.innerHTML=`<div class="dbox shop" style="--k:#ffd23d" role="dialog" aria-label="ptショップ"><h3>🛒 ptショップ</h3><p class="spt">所持 ${stats.pt}pt</p>${note?`<p class="snote">${note}</p>`:''}
  <h4>確定パック</h4>${TICKETS.map(([r,name,price])=>item('t'+r,name,'次のパックの1枚が'+r+'以上',price)).join('')}
  <h4>合成</h4>${item('charm','合成お守り',`次の合成の成功率+${CHARM}%（所持 ${stats.charm||0}）`,CHARM_COST)}
@@ -2564,7 +2575,7 @@ const bbtn=(text,fn,cls='btn',snd='bsel')=>{const b=el('button',cls,text);b.type
 function bShow(...nodes){$('battle').replaceChildren(...nodes.filter(Boolean));document.documentElement.classList.toggle('fighting',!!$('bfull'))}
 // ── 属性：炎→草→水→炎、光と闇はお互いに弱点 ──
 const EL={fire:{n:'炎',i:'🔥',c:'#ff7a3d'},water:{n:'水',i:'💧',c:'#3db8ff'},wood:{n:'草',i:'🌿',c:'#55d873'},light:{n:'光',i:'🌟',c:'#ffd83d'},dark:{n:'闇',i:'🌙',c:'#b57bff'}};
-const ELK=Object.keys(EL),elemOf=i=>ELK[(i*7+3)%5];
+const ELK=Object.keys(EL),elemOf=i=>ELK[((i===RUKIL?RUKI:i)*7+3)%5];
 const typeMul=(a,d)=>!a?1:{fire:'wood',wood:'water',water:'fire',light:'dark',dark:'light'}[a]===d?1.6:{wood:'fire',water:'wood',fire:'water'}[a]===d?.65:1;
 const echip=k=>`<i class="echip" style="--e:${EL[k].c}">${EL[k].i}${EL[k].n}</i>`;
 // 力からHP・こうげき・すばやさを決める
@@ -2574,7 +2585,7 @@ function movesOf(i){const e=elemOf(i);
  const s={fire:{n:'ほのおまとい',kind:'atkup',d:'こうげきが上がる'},water:{n:'いやしの雫',kind:'heal',d:'HPを4割回復'},wood:{n:'やどりぎ',kind:'seed',d:'3ターンHPを吸い取る'},light:{n:'聖なる盾',kind:'guard',pri:3,d:'このターンの被害を大きく減らす'},dark:{n:'のろい',kind:'atkdown',d:'相手のこうげきを下げる'}}[e];
  return[{n:a[0],e,pow:1,acc:96,pp:99,max:99,d:'安定した属性技'},{n:a[1],e,pow:1.6,acc:78,pp:3,max:3,big:1,...a[2],d:a[3]},{n:'瞬撃',e:null,pow:.6,acc:100,pp:8,max:8,pri:1,d:'必ず先に攻撃できる'},{...s,e,pp:3,max:3}]}
 function fighterOf(i,pw){const s=bStats(i,pw);return{i,pw,e:elemOf(i),...s,max:s.hp,moves:movesOf(i),atkS:0,defS:0,burn:0,seed:0,stun:false,guard:false,guarded:false}}
-function bPickFoes(n){if(n.foes)return n.foes;if(n.boss||n.el)return npcTeam(n);const pool=C.map((c,i)=>i).filter(i=>n.pool.includes(C[i][2])),foes=[];while(foes.length<TEAM){const i=pool[rnd(pool.length)];if(!foes.includes(i))foes.push(i)}return foes}
+function bPickFoes(n){if(n.foes)return n.foes;if(n.boss||n.el)return npcTeam(n);const pool=C.map((c,i)=>i).filter(i=>n.pool.includes(C[i][2])&&(i!==RUKIL||stats.ruki)),foes=[];while(foes.length<TEAM){const i=pool[rnd(pool.length)];if(!foes.includes(i))foes.push(i)}return foes}
 // ══ NPC戦の拡張：新しい召喚士・ボス・難易度・セリフ・ストーリー・勝ち抜きタワー（記録はこの端末だけ。オンラインのデータは変えない） ══
 const line=(start,ko,mid,special,last,win,lose,phase)=>({start,ko,mid,special,last,win,lose,phase});
 const NPC_LINES={
@@ -2599,7 +2610,7 @@ const DIFFS=[{n:'ふつう',bonus:0,ai:0,mul:1,pot:0},{n:'むずかしい',bonus
 const basePot=ai=>[0,0,1,1,1][ai];
 const withDiff=n=>{const k=DIFFS[stats.diff]?stats.diff:0,d=DIFFS[k];return{...n,diff:k,bonus:n.bonus+d.bonus,ai:Math.min(4,n.ai+d.ai),win:Math.round(n.win*d.mul),potion:(n.potion??basePot(n.ai))+d.pot,lv:k?n.lv+'／'+d.n:n.lv}};
 // 属性とレア度を指定してカードを選ぶ（足りなければ属性を問わず補う）
-function pickCards(pool,el,count_,skip=[]){const all_=C.map((c,i)=>i).filter(i=>pool.includes(C[i][2])&&!skip.includes(i)),q=all_.filter(i=>!el||elemOf(i)===el),out=[];
+function pickCards(pool,el,count_,skip=[]){const all_=C.map((c,i)=>i).filter(i=>pool.includes(C[i][2])&&!skip.includes(i)&&(i!==RUKIL||stats.ruki)),q=all_.filter(i=>!el||elemOf(i)===el),out=[];
  while(out.length<count_){let src=q.filter(i=>!out.includes(i));if(!src.length)src=all_.filter(i=>!out.includes(i));out.push(src[rnd(src.length)])}return out}
 function npcTeam(n){if(!n.boss)return pickCards(n.pool,n.el,TEAM);const b=pickCards(n.boss.pool,n.el,1);return[...pickCards(n.pool,n.el,TEAM-1,b),b[0]]}
 // ── 召喚バトルのメニュー ──
@@ -2611,8 +2622,8 @@ function bMenu(){netLeave();bt=null;const w=stats.battle||{},kinds=Object.keys(o
  const story=modeBtn('📖','ストーリー',`${stats.story||0}/${STAGES.length} クリア`,()=>bStory(),'#4aa8ff'),tower=modeBtn('🗼','勝ち抜きタワー',`最高 ${stats.tower?.best||0}階${stats.tower?.run?'・挑戦中':''}`,()=>bTower(),'#ff7a4d');story.disabled=tower.disabled=no;
  const modes=el('div','bmodes');modes.append(story,tower);
  const diff=el('div','bdiff','<span>難易度</span>');diff.append(...DIFFS.map((d,k)=>{const b=bbtn(d.n,()=>{stats.diff=k;saveStats();const y=scrollY;bMenu();scrollTo(0,y)},'mode'+((stats.diff||0)===k?' on':''));return b}),el('small','',(stats.diff||0)?`相手が強くなり、勝利ptが${DIFFS[stats.diff].mul}倍`:'下の対戦とボス戦の強さを変えられます'));
- bShow(el('div','bhero',`<b>召喚バトル</b><small>5体のチームで戦うコマンドバトル</small><div><span><em>${w.w||0}</em>勝</span><span><em>${w.l||0}</em>敗</span><span><em>${total?Math.round((w.w||0)/total*100):0}</em>%</span></div>`),
-  netRow(),no&&el('p','bwarn',`バトルにはカードが5種類必要です（今 ${kinds}種類）。ガチャで集めよう！`),modes,diff,
+ bShow(el('div','bhero',`<b>召喚バトル</b><small>6体のチームで戦うコマンドバトル</small><div><span><em>${w.w||0}</em>勝</span><span><em>${w.l||0}</em>敗</span><span><em>${total?Math.round((w.w||0)/total*100):0}</em>%</span></div>`),
+  netRow(),no&&el('p','bwarn',`バトルにはカードが6種類必要です（今 ${kinds}種類）。ガチャで集めよう！`),modes,diff,
   el('h3','bhead','召喚士と対戦'),...[...NPCS,...NPCS2].map((n,k)=>npcButton(n,[1,2,3,4,3,3,3,4,4,4][k],kinds)),
   el('h3','bhead','ボス戦'),...BOSSES.map((n,k)=>npcButton(n,k<2?4:5,kinds)),
   el('div','bchart',`<b>属性の相性</b><p>${echip('fire')}▶${echip('wood')}▶${echip('water')}▶${echip('fire')}</p><p>${echip('light')}⇄${echip('dark')}</p><small>有利な相手には1.6倍。HPを全部けずられたら次のカードが出ます。技を当てたり受けたりすると必殺ゲージがたまります。力は図鑑の合成で上がります。</small>`))}
@@ -2724,7 +2735,7 @@ function towerPick(k){const run=tw().run;if(!run?.pick?.includes(k))return;
  run.pick=null;saveStats();bTower()}
 function bTower(){netLeave();bt=null;towerGrow();const t=tw(),run=t.run,out=[el('div','bhero tower',`<b>勝ち抜きタワー</b><small>HPと道具を持ち越して、どこまで登れるか</small><div><span>最高<em>${t.best}</em>階</span>${run?`<span>挑戦中<em>${run.floor}</em>階</span>`:''}</div>`)],bar=el('div','bbar bstick');
  bar.append(bbtn('戻る',()=>{bMenu();scrollTo(0,0)},'mode'));
- if(!run){out.push(el('div','bchart','<b>ルール</b><small>最初に選んだ5枚で挑戦。勝つと生き残った仲間のHPが20%回復し、強化を1つ選べます。5階ごとにボスが登場。上の階ほど相手が強く、もらえるptも増えます。全滅か「にげる」で終了。</small>'));bar.append(bbtn('挑戦する',towerBegin,'btn bgo'))}
+ if(!run){out.push(el('div','bchart','<b>ルール</b><small>最初に選んだ6枚で挑戦。勝つと生き残った仲間のHPが20%回復し、強化を1つ選べます。5階ごとにボスが登場。上の階ほど相手が強く、もらえるptも増えます。全滅か「にげる」で終了。</small>'));bar.append(bbtn('挑戦する',towerBegin,'btn bgo'))}
  else{out.push(el('div','tteam',run.team.map((i,k)=>`<span style="--k:${R[C[i][2]][0]}"><div class="th">${IMG[C[i][1]]?`<img src="${IMG[C[i][1]]}" alt="">`:MOB}</div><small>${C[i][0]}</small><i><i style="width:${run.hp[k]*100}%"></i></i><em>${run.hp[k]?Math.round(run.hp[k]*100)+'%':'ひんし'}</em></span>`).join('')),
    el('p','bsub',`きずぐすり×${run.items.potion}　かけら×${run.items.revive}　実×${run.items.power}　／　この挑戦で +${run.earned}pt`));
   if(run.pick){out.push(el('h3','bhead','強化を1つ選ぶ'));for(const k of run.pick){const [ic,n,d]=TBUFF[k],b=bbtn(`<span class="bico">${ic}</span><span class="binfo"><b>${n}</b><small>${d}</small></span><span class="go">▶</span>`,()=>towerPick(k),'npc');b.style.setProperty('--n','#ffd23d');out.push(b)}}
@@ -3157,7 +3168,7 @@ async function bEnd(won,fled){const b=bt;if(!b||b.over)return;b.over=true;b.busy
  if(won){b.A.cheer('me');bse('win')||reveal(first?'SSR':'SR');flash('#ffe27a',.6,500);speedLines('#ffd23d',900)}else{if(!fled)b.A.cheer('foe');bse('lose')}
  await bSay(fled?'うまく にげきった…':won?`<b>${n.name}</b>との勝負に勝った！`:'手持ちのカードが全部たおれた…',900);if(!bLive(b))return;
  const left=alive_('me').length,ex=n.onEnd?.(won,b,first)||{};
- const card_=el('div','bresult '+(won?'win':'lose'),`<h2>${won?'WIN':'LOSE'}</h2><p class="bsay">${n.icon} 「${(won?n.lines?.win:n.lines?.lose)||(won?'まいりました……！':'また挑んでね。')}」</p><div class="rs"><span>ターン<b>${b.turn}</b></span><span>残った仲間<b>${left}/3</b></span><span>獲得<b>+${got_}pt</b></span></div>${first?'<p class="bgain">初勝利ボーナス！</p>':''}${ex.html||''}`);
+ const card_=el('div','bresult '+(won?'win':'lose'),`<h2>${won?'WIN':'LOSE'}</h2><p class="bsay">${n.icon} 「${(won?n.lines?.win:n.lines?.lose)||(won?'まいりました……！':'また挑んでね。')}」</p><div class="rs"><span>ターン<b>${b.turn}</b></span><span>残った仲間<b>${left}/${b.team.me.length}</b></span><span>獲得<b>+${got_}pt</b></span></div>${first?'<p class="bgain">初勝利ボーナス！</p>':''}${ex.html||''}`);
  b.A.el.querySelector('.afx').append(card_);
  bMsg(b,won?`+${got_}pt を手に入れた！`:'編成や属性の相性を見直して、もう一度挑もう');
  bPanel('end',...(ex.buttons||[['相手を選ぶ',()=>{bMenu();scrollTo(0,0)},'cmd back'],['もう一度',()=>{bDeck(n)},'cmd fight']]).map(([t,fn,c])=>bbtn(t,fn,c)));
@@ -3165,7 +3176,7 @@ async function bEnd(won,fled){const b=bt;if(!b||b.over)return;b.over=true;b.busy
 // ── オンライン（Firebase Realtime Database）: ライブラリを読み込まず REST と EventSource だけで通信する ──
 const FB={key:'AIzaSyAfw3zQoY2hgQHkKo--LQhmLEbYCEVZf7k',db:'https://hoshikuzu-bf29e-default-rtdb.asia-southeast1.firebasedatabase.app',
  auth:'https://identitytoolkit.googleapis.com/v1/accounts:signUp',refresh:'https://securetoken.googleapis.com/v1/token'};
-const NETV='b5-'+C.length;// 同じ版どうしでだけ対戦できる
+const NETV='b6-'+C.length;// 同じ版どうしでだけ対戦できる
 const NET_KEY='hoshi_net';
 const net={me:(()=>{try{return JSON.parse(localStorage.getItem(NET_KEY))||{}}catch{return{}}})(),tok:null,exp:0,room:null,rank:{}};
 const netSave=()=>{try{localStorage.setItem(NET_KEY,JSON.stringify(net.me))}catch{}};
@@ -3221,7 +3232,7 @@ function netLeave(quit=true){qStop();const r=net.room;if(!r)return;net.room=null
 addEventListener('pagehide',()=>{const r=net.room;if(r&&!r.done&&net.tok)fetch(`${FB.db}/rooms/${r.code}/quit/${r.role}.json?auth=${net.tok}`,{method:'PUT',body:'true',keepalive:true}).catch(()=>{})});
 function bOnline(note=''){netLeave();bt=null;const m=net.me,kinds=Object.keys(own).filter(i=>C[i]).length,ready=!!m.name&&kinds>=TEAM;
  const code=el('input');code.inputMode='numeric';code.maxLength=6;code.placeholder='6桁の合言葉';
- const msg=el('p','bwarn',note||(!m.name?'まずニックネームを登録してください':kinds<TEAM?'カードが5種類必要です':''));
+ const msg=el('p','bwarn',note||(!m.name?'まずニックネームを登録してください':kinds<TEAM?'カードが6種類必要です':''));
  const make=bbtn('<b>部屋を作る</b><small>合言葉を友達に伝える</small>',()=>pickTeam(team=>netHost(team)),'btn netbtn'),
   join=bbtn('<b>合言葉で入る</b>',()=>{const v=code.value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\D/g,'');if(v.length!==6){msg.textContent='6桁の数字を入れてください';return}pickTeam(team=>netJoin(v,team))},'btn netbtn alt');
  const random=bbtn('<b>🎲 ランダム対戦</b><small>合言葉なしで、待っている人と自動でマッチング</small>',()=>pickTeam(team=>netRandom(team)),'btn netbtn rnd_');
@@ -3361,7 +3372,7 @@ const isFriend=i=>!!FRIEND[C[i][1]];
 // そのパックでのレア度ごとの確率(%)。minは天井の下限
 function packRates(key,min=0){const w=DESC.slice().reverse().map(r=>{const k=RANKS.indexOf(r);return[r,k<min||(key==='premium'&&k<2)?0:R[r][1]]}),sum_=w.reduce((a,x)=>a+x[1],0);return w.map(([r,v])=>[r,v/sum_*100])}
 function drawPack(key,min=0){if(secretRoll())return SECRET;const rt=packRates(key,min);let x=Math.random()*100,r=rt.filter(a=>a[1]).pop()[0];for(const [k,v] of rt){if(x<v){r=k;break}x-=v}
- let q=C.map((c,i)=>i).filter(i=>C[i][2]===r);
+ let q=poolOf(r);
  if(key==='friend'){const f=q.filter(isFriend);if(f.length)q=f}
  else if(key==='pickup'){const f=featured()[r];if(f!=null&&Math.random()<.5)return f}
  else if(ELK.includes(key)){const f=q.filter(i=>elemOf(i)===key);if(f.length&&Math.random()<.8)q=f}
@@ -3438,7 +3449,7 @@ function claim(kind,k){dayCheck();const d=stats.daily;
 // ── 召喚士レベルとコレクションセット ──
 const exp=()=>stats.packs+wins()*3,levelOf=()=>Math.floor(Math.sqrt(exp()/5))+1,expAt=l=>(l-1)*(l-1)*5;
 function claimLevel(){const l=levelOf(),from=stats.lvPaid||1;if(l<=from)return;let pt=0,sr=0,ssr=0;for(let k=from+1;k<=l;k++){pt+=50;if(k%10===0){giveLater('SSR');ssr++}else if(k%5===0){giveLater('SR');sr++}}stats.lvPaid=l;stats.pt+=pt;saveStats();if(!ripping){giftFlush();if(state==='ready'&&p===0)build()}return `+${pt}pt${sr?`・SR確定×${sr}`:''}${ssr?`・SSR確定×${ssr}`:''}`}
-const ids_=f=>C.map((c,i)=>i).filter(f);
+const ids_=f=>C.map((c,i)=>i).filter(i=>i!==RUKIL&&f(i));
 const SETS=[['村人の集い',()=>ids_(i=>C[i][2]==='N'&&/村|屋|飼|おばさん|門番|釣り|旅人|じいさん|親方/.test(C[i][0])),200],['見習いたち',()=>ids_(i=>C[i][0].startsWith('見習い')),200],
  ['草原の仲間',()=>[25,24,47,28],300],['火山の挑戦者',()=>[23,46,22,48],500],['海の歌',()=>[26,21,45],500],['影の都の住人',()=>[49,27,29],700],['星の果て',()=>[59,58,57,60],2000],['物語の主人公',()=>[25,23],150],
  ['竜を従える者',()=>[48,58],600],['女神と星喰い',()=>[57,60],1500],
@@ -3455,7 +3466,7 @@ function hubOpen(note=''){dayCheck();const keep=document.querySelector('#detail 
  if(hubTab==='daily'){const idx=(d.login?n-1:n)%7;body=`<h4>ログインボーナス（通算${n}日）</h4><div class="lcal">${LOGIN.map((x,k)=>`<span class="${k<idx||(k===idx&&d.login)?'done':k===idx?'now':''}"><small>${k+1}日目</small><b>${x[0]}</b></span>`).join('')}</div>${row('今日のボーナス',LOGIN[idx][0],d.login?'受取済':'受け取る','login',d.login)}${row('今日の無料特別チケット','次のほしくずパックの1枚がSR以上',d.free?'受取済':'受け取る','free',d.free)}
   <h4>今日のミッション（0時に入れ替わる）</h4>${d.list.map(k=>{const m=mission(k),v=missionNow(k);return row(m[1],`${v}/${m[3]}　報酬 80pt・しるし10`,d.got[k]?'受取済':'受け取る','m:'+k,d.got[k]||v<m[3],v/m[3])}).join('')}${row('全部達成ボーナス','SR以上確定チケット',d.all?'受取済':'受け取る','all',d.all||!d.list.every(k=>d.got[k]))}`}
  else if(hubTab==='stamp'){const s=stats.stamp||0,inRow=s%STAMP_ROW,card_=Math.floor(s/STAMP_ROW);body=`<h4>星のスタンプカード（${card_+1}枚目）</h4><div class="stamps">${Array.from({length:STAMP_ROW},(_,k)=>`<i class="${k<inRow?'on':''}">★</i>`).join('')}</div><p class="snote">1枚引くとスタンプ1つ。カードが埋まると100pt、5枚目ごとにSSR以上確定チケット。</p>
-  <h4>星のしるし交換所　所持 ${stats.stars||0}</h4><div class="hchips">${Object.keys(STAR_COST).map(r=>`<button class="mode${r===hubRank?' on':''}" data-r="${r}">${r}<small>${STAR_COST[r]}</small></button>`).join('')}</div><div class="exgrid">${ids_(i=>C[i][2]===hubRank).map(i=>`<button class="sbuy ex" data-k="x:${i}"${(stats.stars||0)<STAR_COST[hubRank]?' data-no="1"':''} style="--k:${R[hubRank][0]}">${IMG[C[i][1]]?`<img src="${IMG[C[i][1]]}" alt="" loading="lazy">`:'<span class="mob">👤</span>'}<small>${C[i][0]}</small><em>${own[i]?'×'+own[i]:'未所持'}</em></button>`).join('')}</div>`}
+  <h4>星のしるし交換所　所持 ${stats.stars||0}</h4><div class="hchips">${Object.keys(STAR_COST).map(r=>`<button class="mode${r===hubRank?' on':''}" data-r="${r}">${r}<small>${STAR_COST[r]}</small></button>`).join('')}</div><div class="exgrid">${poolOf(hubRank).map(i=>`<button class="sbuy ex" data-k="x:${i}"${(stats.stars||0)<STAR_COST[hubRank]?' data-no="1"':''} style="--k:${R[hubRank][0]}">${IMG[C[i][1]]?`<img src="${IMG[C[i][1]]}" alt="" loading="lazy">`:'<span class="mob">👤</span>'}<small>${C[i][0]}</small><em>${own[i]?'×'+own[i]:'未所持'}</em></button>`).join('')}</div>`}
  else{const l=levelOf(),can=l>(stats.lvPaid||1),a=expAt(l),b=expAt(l+1),kn=Object.keys(stats.kira||{}).length;body=`<h4>召喚士レベル</h4>${row('Lv.'+l,`次まで ${b-exp()}　（1枚引くと1、勝利で3）　レベルごとに50pt、5ごとに確定チケット`,can?'受け取る':'受取済','level',!can,(exp()-a)/(b-a))}
   <h4>キラカード　${kn}/${bookN()}種</h4><i class="hbar big"><i style="width:${kn/bookN()*100}%"></i></i><p class="snote">引いたカードは3分の1でキラ、7分の1でキラキラに（プレミアムは2分の1と5分の1）。図鑑で光ります。カードごとの初めてのキラ・キラキラで100pt。</p>
   <h4>コレクションセット　${setDone()}/${SETS.length}</h4>${SETS.map(s=>{const t=s[1]().length,h=setHave(s),done=stats.sets?.[s[0]];return row(s[0],`${h}/${t}　報酬 ${s[2]}pt　<span class="setl">${s[1]().slice(0,6).map(i=>own[i]?C[i][0]:'？？？').join('・')}${t>6?' ほか':''}</span>`,done?'完成':'受け取る','s:'+s[0],done||h<t,h/t)}).join('')}`}
