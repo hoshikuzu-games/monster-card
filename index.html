@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8">
+<html lang="ja" class="ui2"><head><meta charset="utf-8">
 <script>
 // 引っ越し: 昔のリンク(hoshikuzu-games)から渡されたセーブを、ゲームが読み込む前に取り込む
 (()=>{const m=location.hash.match(/^#move=(.+)$/);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
@@ -1090,9 +1090,11 @@ function showDetail(i){const [n,e,r]=C[i],fr=FRIEND[e],o=document.createElement(
   if(sb&&!o.dataset.busy)twice(sb,'もう一度で交換',()=>{if(sellDup(i,+sb.dataset.n)){ding();upDone();redetail(i)}});
   if(bb&&!o.dataset.busy)twice(bb,'もう一度押すと購入',()=>buyCopy(i))};{const inBook=!document.querySelector('[data-view=book]').classList.contains('off'),t=inBook?bookKind():stats.kira2?.[i]?2:stats.kira?.[i]?1:0;if(t)kiraSkin(o.querySelector('.d3'),t)}document.body.append(o);spin3d(o.querySelector('.d3'),i);bindShare(i,o.querySelector('.dshare'))}
 // 結果一覧が出た直後は、開封中の連打がカードに当たるので無視する（連打が続く間は延長し、少し手を止めれば押せる）
-let newGuard=0;const guardNew=()=>{newGuard=performance.now()+700};
+// 重い端末では描くのに時間がかかるので、秒数は画面に出てから数える。指を置いた時刻がそれより後のタップだけ通す
+let newReady=0,newDown=null;const guardNew=()=>{newReady=Infinity;newDown=null;realRAF(()=>realRAF(()=>{newReady=realNow()+400}))};
+document.getElementById('new').addEventListener('pointerdown',ev=>{const c=ev.target.closest('.c[data-i]');if(ev.timeStamp>=newReady){newDown=c;return}newDown=null;if(newReady<Infinity)newReady=Math.max(newReady,ev.timeStamp+450)},true);
 for(const id of ['book','new'])document.getElementById(id).addEventListener('click',ev=>{const c=ev.target.closest('.c[data-i]');if(!c)return;
- if(id==='new'&&performance.now()<newGuard){newGuard=Math.max(newGuard,performance.now()+450);return}
+ if(id==='new'&&ev.detail&&newDown!==c)return;
  showDetail(+c.dataset.i)});
 function unknown(i){const r=C[i][2],d=document.createElement('div');d.className='c unknown';d.style.setProperty('--k',R[r][0]);
  d.innerHTML=`<b>${r}</b><div class="art"><span>？</span></div>？？？<br>力？？`;return d}
@@ -3052,8 +3054,8 @@ function arena(){const a=el('div','arena',`<div class="sky"></div><div class="bh
  A.hp=()=>{const b=bt;if(!b)return;for(const side of ['me','foe']){const h=q('.bhp.'+side),i=A.card[side],f=b.team[side].find(x=>x.i===i);
   const balls=b.team[side].map(x=>`<s class="${x.hp<=0?'out':x.i===i?'now':''}"></s>`).join('');
   if(!f){h.innerHTML=`<div class="top"><b>${side==='me'?'あなた':b.n.icon+' '+b.n.name}</b></div><div class="balls">${balls}</div>`;h.dataset.i='';continue}
-  if(h.dataset.i!==String(i)){h.dataset.i=i;h.innerHTML=`<div class="top"><b></b>${echip(f.e)}</div><div class="bar"><i></i></div><div class="num"></div><div class="tags"></div><div class="balls"></div><div class="gauge"><i></i></div>`}
-  const p=Math.max(0,f.hp/f.max*100),bar=h.querySelector('.bar i');h.querySelector('.top b').textContent=bName(i,side==='me');bar.style.width=p+'%';bar.className=p<=22?'red':p<=50?'low':'';
+  if(h.dataset.i!==String(i)){h.dataset.i=i;const [,ek,rk]=C[i];h.style.setProperty('--rk',R[rk][0]);h.innerHTML=`<span class="face">${IMG[ek]&&!(side==='foe'&&bName(i,false).includes('？'))?`<img src="${IMG[ek]}" alt=""${posAttr(ek)}>`:MOB}<em>${rk}</em></span><div class="top"><b></b>${echip(f.e)}</div><div class="bar"><var></var><i></i></div><div class="num"></div><div class="tags"></div><div class="balls"></div><div class="gauge"><i></i></div>`}
+  const p=Math.max(0,f.hp/f.max*100),bar=h.querySelector('.bar i');h.querySelector('.top b').textContent=bName(i,side==='me');bar.style.width=p+'%';h.querySelector('.bar var').style.width=p+'%';bar.className=p<=22?'red':p<=50?'low':'';
   h.querySelector('.num').textContent=side==='me'?`HP ${Math.max(0,f.hp)} / ${f.max}`:`HP ${Math.ceil(p)}%`;
   h.querySelector('.tags').innerHTML=[f.burn&&'<u class="burn">やけど</u>',f.seed&&'<u class="seed">やどりぎ</u>',f.atkS&&`<u class="${f.atkS>0?'up':'dn'}">攻${f.atkS>0?'↑':'↓'}${Math.abs(f.atkS)}</u>`,f.defS&&`<u class="dn">守↓${f.defS}</u>`,f.guard&&'<u class="up">ガード</u>'].filter(Boolean).join('');
   h.querySelector('.balls').innerHTML=balls;const gz=h.querySelector('.gauge');gz.querySelector('i').style.width=b.gauge[side]+'%';gz.classList.toggle('full',b.gauge[side]>=100)}
@@ -3182,11 +3184,11 @@ async function bIntro(b){b.panel.replaceChildren();await bossWarn(b);if(!bLive(b
 function bPanel(cls,...nodes){bt.panel.className='bpanel '+cls;bt.panel.replaceChildren(...nodes.filter(Boolean))}
 const bBack=(fn=bCommand)=>bbtn('◀ もどる',fn,'cmd back');
 function bCommand(){const b=bt;if(!b||b.over)return;if(b.online?.foeQuit)return bEnd(true);b.busy=false;const f=cur('me');b.A.hp();bMsg(b,`<b>${C[f.i][0]}</b>はどうする？`);
- const sp=b.gauge.me>=100&&bbtn('💥 必殺技を放つ！',()=>bTurn({type:'special'}),'cmd special');
- bPanel('main',sp,bbtn('<b>⚔️ たたかう</b>',bMoves,'cmd fight'),bbtn('<b>🔄</b>こうたい',()=>bSwitch(false),'cmd swap'),bbtn('<b>🎒</b>どうぐ',bItems,'cmd item'),bbtn('<b>🏃</b>にげる',bRun,'cmd run'))}
+ const sp=b.gauge.me>=100&&bbtn('必殺技を放つ',()=>bTurn({type:'special'}),'cmd special');
+ bPanel('main',sp,bbtn('<b></b><span>たたかう<small>BATTLE</small></span>',bMoves,'cmd fight'),bbtn('<b></b>こうたい',()=>bSwitch(false),'cmd swap'),bbtn('<b></b>どうぐ',bItems,'cmd item'),bbtn('<b></b>にげる',bRun,'cmd run'))}
 const effText=m=>{if(!m.pow)return'';const x=typeMul(m.e,cur('foe').e);return x>1?'<em class="good">◎ばつぐん</em>':x<1?'<em class="bad">△いまひとつ</em>':''};
 function bMoves(){const f=cur('me');bMsg(bt,`技をえらぼう　<small>相手は ${EL[cur('foe').e].i}${EL[cur('foe').e].n}属性</small>`);
- bPanel('moves',...f.moves.map((m,k)=>{const x=bbtn(`<span class="mn">${m.e?EL[m.e].i:'⚡'} ${m.n}</span><small>${m.d}</small><span class="mi">${m.pow?'威力'+Math.round(m.pow*100)+'・命中'+m.acc:'補助'}<i>${m.max>50?'∞':'残'+m.pp}</i></span>${effText(m)}`,()=>bTurn({type:'move',k}),'cmd move');x.style.setProperty('--e',m.e?EL[m.e].c:'#cfe6ff');x.disabled=m.pp<=0;return x}),bBack())}
+ bPanel('moves',...f.moves.map((m,k)=>{const x=bbtn(`<span class="mn"><u class="gem">${m.e?EL[m.e].n:'瞬'}</u>${m.n}</span><small>${m.d}</small><span class="mi">${m.pow?'威力'+Math.round(m.pow*100)+'・命中'+m.acc:'補助'}<i>${m.max>50?'∞':'残'+m.pp}</i></span>${effText(m)}`,()=>bTurn({type:'move',k}),'cmd move');x.style.setProperty('--e',m.e?EL[m.e].c:'#cfe6ff');x.disabled=m.pp<=0;return x}),bBack())}
 function rowOf(f,right){return `<span class="th" style="--k:${R[C[f.i][2]][0]}">${IMG[C[f.i][1]]?`<img src="${IMG[C[f.i][1]]}" alt="">`:MOB}</span><span class="ri"><b>${C[f.i][0]}</b><span class="bar"><i class="${f.hp/f.max<=.22?'red':f.hp/f.max<=.5?'low':''}" style="width:${Math.max(0,f.hp/f.max*100)}%"></i></span><small>${EL[f.e].i}${EL[f.e].n}　HP ${Math.max(0,f.hp)}/${f.max}</small></span><em>${right}</em>`}
 function bSwitch(forced){const b=bt,foe=cur('foe');b.busy=false;bMsg(b,forced?'次はどのカードを出す？':'どのカードに交代する？');
  bPanel('list',...b.team.me.map((f,k)=>{const now=k===b.at.me&&f.hp>0,x=typeMul(f.e,foe.e),y=typeMul(foe.e,f.e),tag=f.hp<=0?'ひんし':now?'出ている':x>1?'◎有利':y>1?'△不利':'交代';
@@ -3976,5 +3978,209 @@ function frame(now){if(dead)return;if(gl.isContextLost())return lose();requestAn
 requestAnimationFrame(frame);
 }catch(e){console.warn(e);document.getElementById('mode').textContent='3Dを使えないため2D表示（'+e.message+'）';if(pouchTry)lose()}}
 startPouch();
+</script>
+<style id="ui2">
+/* ── UI刷新(2026-12): 見た目と動きの層。すべて html.ui2 の中だけに効く ── */
+html.ui2 body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+html.ui2 body:not([data-bg]),html.ui2 body[data-bg=night]{background:radial-gradient(ellipse 90% 45% at 12% 4%,#5a3fd055,transparent 70%),radial-gradient(ellipse 80% 40% at 96% 30%,#1d8fd044,transparent 70%),radial-gradient(ellipse 90% 45% at 40% 100%,#b23a9a2e,transparent 70%),linear-gradient(#131033,#07060f) fixed;min-height:100vh}
+html.ui2 h1{font-size:1.15rem;letter-spacing:.14em;margin:6px 0 10px;font-weight:900}
+html.ui2 body:not([data-title]) h1{background:linear-gradient(100deg,#fff 20%,#c9baff 45%,#8fe4ff 60%,#fff 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.ui2 h2{font-weight:900;letter-spacing:.08em}
+/* 下のタブバー(親指が届く位置) */
+html.ui2 #tabs{position:fixed;left:50%;translate:-50% 0;bottom:calc(8px + env(safe-area-inset-bottom));width:min(432px,calc(100% - 14px));box-sizing:border-box;margin:0;padding:5px;gap:2px;z-index:7;border-radius:22px;background:linear-gradient(180deg,#2a2458f2,#14112ef7);border:1px solid #ffffff26;box-shadow:0 10px 28px #000a,inset 0 1px 0 #ffffff1f}
+html.ui2 #tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:7px 0 5px;border-radius:17px;font-size:.57rem;letter-spacing:-.03em;color:#b9b4e0;transition:background .25s,color .25s,scale .15s}
+html.ui2 #tabs button::before{content:'';width:22px;height:22px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;transition:translate .25s cubic-bezier(.3,1.8,.5,1)}
+html.ui2 #tabs button.on{color:#fff;background:linear-gradient(160deg,var(--acc,#8b6bff),#4a6dff);box-shadow:0 4px 14px color-mix(in srgb,var(--acc,#7c5cff) 65%,transparent),inset 0 1px 0 #ffffff55}
+html.ui2 #tabs button.on::before{translate:0 -1px}
+html.ui2 #tabs [data-tab=gacha]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203l2.2%205.6L20%2011l-5.8%202.4L12%2019l-2.2-5.6L4%2011l5.8-2.4z%27/%3E%3Cpath%20d%3D%27M19%2017v4M17%2019h4%27/%3E%3C/svg%3E")}
+html.ui2 #tabs [data-tab=battle]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%204h4l10%2010-4%204L4%208z%27/%3E%3Cpath%20d%3D%27M20%204h-4L6%2014l4%204L20%208z%27/%3E%3Cpath%20d%3D%27M4%2020l3-3M20%2020l-3-3%27/%3E%3C/svg%3E")}
+html.ui2 #tabs [data-tab=book]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%206c-2-1.600-5-2-8-1v13c3-1%206-.600%208%201%202-1.600%205-2%208-1V5c-3-1-6-.600-8%201zM12%206v13%27/%3E%3C/svg%3E")}
+html.ui2 #tabs [data-tab=ach]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%204h8v5a4%204%200%2001-8%200zM8%206H4c0%203%202%204.500%204%204.500M16%206h4c0%203-2%204.500-4%204.500M12%2013v4M8%2020h8M9.500%2017h5%27/%3E%3C/svg%3E")}
+html.ui2 #tabs [data-tab=rates]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M18%206L6%2018%27/%3E%3Ccircle%20cx%3D%277.500%27%20cy%3D%277.500%27%20r%3D%272.500%27/%3E%3Ccircle%20cx%3D%2716.500%27%20cy%3D%2716.500%27%20r%3D%272.500%27/%3E%3C/svg%3E")}
+html.ui2 #tabs [data-tab=look]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203a9%209%200%20100%2018c1.500%200%202-1%201.500-2.200-.600-1.500.400-2.800%202-2.800H18a3%203%200%20003-3c0-5.500-4-10-9-10z%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2711%27%20r%3D%271%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%277.500%27%20r%3D%271%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2710%27%20r%3D%271%27/%3E%3C/svg%3E")}
+html.ui2 #tabs [data-tab=set]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273%27/%3E%3Cpath%20d%3D%27M12%202.500v3M12%2018.500v3M2.500%2012h3M18.500%2012h3M5.300%205.300l2.100%202.100M16.600%2016.600l2.100%202.100M18.700%205.300l-2.100%202.100M7.400%2016.600l-2.100%202.100%27/%3E%3C/svg%3E")}
+html.ui2 #battle .bstick,html.ui2 .bstick{bottom:calc(70px + env(safe-area-inset-bottom));padding-bottom:9px}
+html.ui2.fighting #tabs,html.ui2 body.inspace #tabs{display:none}
+html.ui2.fighting body{padding-bottom:0}
+/* 押した時の手ごたえ */
+html.ui2 :is(button,.btn){transition:scale .14s ease,filter .14s ease,background-color .2s,border-color .2s,box-shadow .2s;touch-action:manipulation}
+html.ui2 :is(.btn,.mode,.bmode,.npc,#tabs button,.pchips button,.dbox button):active:not(:disabled):not(.lever){scale:.95;filter:brightness(1.18)}
+/* パネルとボタン */
+html.ui2 .btn{background:linear-gradient(160deg,var(--acc,#8b6bff),#4f63f0);font-weight:800;box-shadow:0 6px 16px #0005,inset 0 1px 0 #ffffff45}
+html.ui2 .btn:disabled{box-shadow:none;filter:saturate(.5)}
+html.ui2 .mode{border-radius:14px;border:1px solid #ffffff24;background:linear-gradient(165deg,#ffffff24,#ffffff0d);box-shadow:inset 0 1px 0 #ffffff1c}
+html.ui2 .mode.on{background:linear-gradient(160deg,var(--acc,#8b6bff),#4a6dff);border-color:#ffffffb0;box-shadow:0 5px 16px color-mix(in srgb,var(--acc,#7c5cff) 55%,transparent),inset 0 1px 0 #ffffff55}
+html.ui2 :is(.vrow,.bchart){border-radius:18px;border:1px solid #ffffff1f;background:linear-gradient(165deg,#ffffff18,#ffffff08);box-shadow:0 8px 22px #0004,inset 0 1px 0 #ffffff14}
+html.ui2 :is(.bmode,.npc){border-radius:18px;box-shadow:0 8px 20px #0005,inset 0 1px 0 #ffffff22}
+html.ui2 .bslot{border-radius:16px}
+html.ui2 .bcost{border-radius:16px;box-shadow:inset 0 1px 0 #ffffff1c}
+html.ui2 .dbox{border-width:2px;border-radius:24px;box-shadow:0 18px 50px #000b,0 0 22px color-mix(in srgb,var(--k,#7c5cff) 55%,transparent)}
+html.ui2 .dbox button{border-radius:999px}
+html.ui2 :is(input:not([type=range]),select,textarea){border-radius:14px;transition:border-color .2s,box-shadow .2s}
+html.ui2 :is(input:not([type=range]),select,textarea):focus{outline:0;border-color:#8fe4ff;box-shadow:0 0 0 3px #4ac8ff40}
+html.ui2 input[type=range]{accent-color:var(--acc,#8b6bff)}
+html.ui2 :is(#share,#mute){background:#1c1840cc;border:1px solid #ffffff2b;box-shadow:0 4px 12px #0006}
+/* 画面の切り替えと表示の動き */
+html.ui2 [data-view]:not(.off){animation:ui2in .26s ease-out}
+html.ui2 :is(#detail,#spanel) .dbox{animation:ui2pop .26s cubic-bezier(.25,1.35,.5,1)}
+html.ui2 #battle :is(.npc,.bmode){animation:ui2in .3s ease-out}
+@keyframes ui2in{from{opacity:0}}
+@keyframes ui2pop{from{opacity:0;scale:.9}}
+html.ui2.lite :is([data-view],.dbox,.npc,.bmode){animation:none!important}
+html.ui2.lite #tabs button::before{transition:none}
+@media (prefers-reduced-motion:reduce){html.ui2 *{transition-duration:0s!important}}
+</style>
+<style id="gui2">
+/* ── GUI刷新: ゲーム画面らしいステータス表示・ガチャ画面・バトル操作盤・一覧。すべて html.ui2 の中だけ ── */
+html.ui2 #hud{display:flex;align-items:stretch;gap:6px;margin:0 0 10px;text-align:left}
+html.ui2 :is(.locked,.fighting) #hud,html.ui2.locked #hud,html.ui2.fighting #hud{visibility:hidden}
+html.ui2 body.inspace #hud{visibility:hidden}
+html.ui2 #hud>div{position:relative;min-width:0;box-sizing:border-box;padding:5px 10px;border-radius:5px 16px 5px 16px;background:linear-gradient(160deg,#2b2562e6,#120f2ee6);border:1px solid #8fa8ff55;box-shadow:inset 0 1px 0 #ffffff22,0 6px 14px #0006}
+html.ui2 #hud small{display:block;font-size:.52rem;font-weight:900;letter-spacing:.06em;color:#9fb4ff;white-space:nowrap;overflow:hidden}
+html.ui2 #hud b{display:block;font-size:.95rem;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+html.ui2 #hud .hlv{flex:1.25;display:flex;align-items:center;gap:8px;padding-left:6px}
+html.ui2 #hud .hhex{flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:40px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#9ff0ff,#6a5cff 55%,#c94fd8);font:900 1rem system-ui;text-shadow:0 1px 3px #000a}
+html.ui2 #hud .hexp{flex:1;min-width:0}
+html.ui2 #hud .hbar_{display:block;height:6px;margin-top:3px;border-radius:4px;background:#000a;overflow:hidden}
+html.ui2 #hud .hbar_ i{display:block;height:100%;background:linear-gradient(90deg,#35d6ff,#b48cff);box-shadow:0 0 8px #6ad8ff;transition:width .5s}
+html.ui2 #hud .hpt{flex:1}html.ui2 #hud .hpt b{color:#ffe27a}
+html.ui2 #hud .hdex{flex:.8}html.ui2 #hud .hdex b{color:#8fffd0}
+html.ui2 #ptline{display:none}
+/* 見出し */
+html.ui2 :is(.bhead,.achcat){position:relative;padding:4px 0 6px 18px;border:0;background:linear-gradient(90deg,#7b6bff44,transparent 80%);border-radius:4px 12px 12px 4px;text-align:left;letter-spacing:.06em}
+html.ui2 :is(.bhead,.achcat)::before{content:'';position:absolute;left:5px;top:50%;width:7px;height:7px;margin-top:-4px;rotate:45deg;background:#8fe4ff;box-shadow:0 0 8px #8fe4ff}
+/* ガチャ画面 */
+html.ui2 .pchip{border-radius:6px 18px 6px 18px;box-shadow:inset 0 1px 0 #ffffff30,0 5px 12px #0006;transition:scale .15s,translate .2s}
+html.ui2 .pchip.on{translate:0 -2px;box-shadow:0 0 0 2px #ffe27a,0 0 18px #ffd23d88,inset 0 1px 0 #ffffff50}
+html.ui2 .pinfo{border-radius:6px 18px 6px 18px;border:1px solid #8fa8ff40}
+html.ui2 #auto{display:block;width:min(270px,86%);margin:10px auto;padding:15px;font-size:1.1rem;letter-spacing:.12em;border-radius:8px 24px 8px 24px;border:2px solid #fff9;background:linear-gradient(105deg,#6a4dff,#c64fe0 55%,#ff8a5a);box-shadow:0 0 22px #a45cff99,0 8px 0 #2c1b72,inset 0 2px 0 #ffffff66;position:relative;overflow:hidden}
+html.ui2 #auto::after{content:'';position:absolute;top:0;bottom:0;width:34%;left:-50%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#ffffff70,transparent);animation:gsweep 2.8s ease-in-out infinite;pointer-events:none}
+html.ui2 #auto:disabled{filter:saturate(.3) brightness(.7)}html.ui2 #auto:disabled::after{display:none}
+@keyframes gsweep{0%,45%{left:-50%}85%,100%{left:130%}}
+html.ui2 :is(#shopbtn,#slotbtn,#hubbtn){border-radius:6px 18px 6px 18px;font-weight:900;letter-spacing:.04em;box-shadow:inset 0 2px 0 #ffffff40,0 5px 0 #0007}
+html.ui2 #modes .mode{border-radius:5px 14px 5px 14px}
+/* バトル */
+html.ui2 .bhp{background:linear-gradient(160deg,#1d2250ee,#090a1eee);border-top:1px solid #aac4ff66;border-bottom:1px solid #aac4ff33;box-shadow:0 8px 18px #000a,inset 0 1px 0 #ffffff20}
+html.ui2 .bhp.foe{border-radius:4px 20px 4px 20px;box-shadow:-4px 0 16px #ff5a7666,0 8px 18px #000a}
+html.ui2 .bhp.me{border-radius:20px 4px 20px 4px;box-shadow:4px 0 16px #4fb6ff66,0 8px 18px #000a}
+html.ui2 .bhp .bar{height:11px;border-radius:2px;transform:skewX(-18deg);border-color:#ffffff80;box-shadow:inset 0 0 5px #000}
+html.ui2 .bhp .gauge{height:6px;border-radius:2px;transform:skewX(-18deg)}
+html.ui2 .bmsg2{position:relative;border-radius:5px 20px 5px 20px;border:1.5px solid #9fc0ffaa;background:linear-gradient(180deg,#222a66f2,#0c0e28f2);box-shadow:inset 0 0 22px #4a6cff40,0 6px 14px #0007}
+html.ui2 .bmsg2::after{content:'▼';position:absolute;right:12px;bottom:3px;font-size:.6rem;color:#8fe4ff;animation:gnext .8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes gnext{to{translate:0 3px;opacity:.3}}
+html.ui2 .cmd{position:relative;border-radius:7px 22px 7px 22px;box-shadow:inset 0 2px 0 #ffffff55,inset 0 -12px 18px #0003,0 5px 0 #0009,0 8px 16px #0007;overflow:hidden}
+html.ui2 .cmd:active:not(:disabled){translate:0 3px;filter:brightness(1.2)}
+html.ui2 .cmd.fight{background:linear-gradient(105deg,#ff8a4a,#f02d52 45%,#a5104a);box-shadow:inset 0 2px 0 #ffffff66,0 0 24px #ff3d6a77,0 6px 0 #5c0724}
+html.ui2 .cmd.fight::after{content:'';position:absolute;top:0;bottom:0;width:30%;left:-50%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#ffffff66,transparent);animation:gsweep 2.4s ease-in-out infinite;pointer-events:none}
+/* 一覧(実績・提供割合) */
+html.ui2 .ach{margin:7px 0;padding:10px 12px;border:1px solid #ffffff1c;border-radius:6px 18px 6px 18px;background:linear-gradient(160deg,#ffffff14,#ffffff06)}
+html.ui2 .ach.ok{border-color:#ffd23d88;background:linear-gradient(160deg,#ffd23d30,#ffffff08);box-shadow:0 0 14px #ffc53d33}
+html.ui2 .ach>span{display:flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:50%;background:#0007;border:1px solid #ffffff30}
+html.ui2 .ach i{height:6px;background:linear-gradient(90deg,#ff9f3d,#ffe27a);box-shadow:0 0 8px #ffc53d}
+html.ui2 #table table{border-collapse:separate;border-spacing:0 3px}
+html.ui2 #table :is(td){background:#ffffff0e}
+html.ui2 #table td:first-child{border-radius:8px 0 0 8px}html.ui2 #table td:last-child{border-radius:0 8px 8px 0}
+html.ui2 .bhero{border-radius:8px 28px 8px 28px;box-shadow:0 12px 26px #0007,inset 0 1px 0 #ffffff33}
+html.ui2 :is(.bmode,.npc){border-radius:8px 22px 8px 22px}
+html.ui2.lite :is(#auto,.cmd.fight)::after,html.ui2.lite .bmsg2::after{animation:none;display:none}
+</style>
+<script>
+// 上部のステータス表示(レベル・経験値・pt・図鑑)。表示するだけで、データは変えない
+(()=>{const h1=document.querySelector('h1');if(!h1)return;const box=document.createElement('div');box.id='hud';
+ box.innerHTML='<div class="hlv"><span class="hhex"></span><span class="hexp"><small>召喚士レベル</small><span class="hbar_"><i></i></span></span></div><div class="hpt"><small>POINT</small><b></b></div><div class="hdex"><small>図鑑</small><b></b></div>';h1.after(box);
+ let last='';function draw(){try{const l=levelOf(),a=expAt(l),b=expAt(l+1),w=Math.round(Math.max(0,Math.min(1,(exp()-a)/(b-a||1)))*100),pt=(stats.pt||0).toLocaleString('ja-JP'),dex=Object.keys(own).filter(i=>C[i]&&own[i]).length+'/'+bookN(),key=[l,w,pt,dex].join();
+  if(key===last)return;last=key;box.querySelector('.hhex').textContent=l;box.querySelector('.hbar_ i').style.width=w+'%';box.querySelector('.hpt b').textContent=pt;box.querySelector('.hdex b').textContent=dex}catch{}}
+ draw();setInterval(draw,700)})();
+</script>
+<style id="bgui">
+/* ── バトル画面: 黒鉄と金の重厚なデザイン。すべて html.ui2 #bfull の中だけ ── */
+html.ui2 #bfull{--gold:#e9c877;--gold2:#8c6a2c;--ink:#0b0c17;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;--cut:polygon(13px 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%,0 13px);gap:8px;background:radial-gradient(ellipse 120% 55% at 50% 0,#252a4e,transparent 70%),linear-gradient(#0c0d19,#040408)}
+html.ui2 #bfull .arena{border:1px solid var(--gold2);border-radius:4px;box-shadow:0 0 0 3px #07070d,0 0 0 4px #e9c87766,0 12px 30px #000c}
+html.ui2 #bfull .arena::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 55px 8px #000c;background:linear-gradient(#000a,transparent 16%,transparent 84%,#000a)}
+html.ui2 #bfull .arena::after{content:'';position:absolute;inset:4px;z-index:3;pointer-events:none;background:linear-gradient(var(--gold),var(--gold)) 100% 0/26px 2px,linear-gradient(var(--gold),var(--gold)) 100% 0/2px 26px,linear-gradient(var(--gold),var(--gold)) 0 100%/26px 2px,linear-gradient(var(--gold),var(--gold)) 0 100%/2px 26px;background-repeat:no-repeat}
+/* HPの札 */
+html.ui2 #bfull .bhp{width:min(236px,68%);min-height:66px;padding:6px 10px 7px 66px;border:0;border-radius:2px;background:linear-gradient(180deg,#1b1d33f5,#08080ff5);box-shadow:0 8px 20px #000c}
+html.ui2 #bfull .bhp::before,html.ui2 #bfull .bhp::after{content:'';position:absolute;left:0;right:0;height:1.5px;background:linear-gradient(90deg,var(--gold),#fff2c6 30%,var(--gold2) 70%,transparent)}
+html.ui2 #bfull .bhp::before{top:0}html.ui2 #bfull .bhp::after{bottom:0}
+html.ui2 #bfull .bhp.me::before,html.ui2 #bfull .bhp.me::after{background:linear-gradient(270deg,var(--gold),#fff2c6 30%,var(--gold2) 70%,transparent)}
+html.ui2 #bfull .bhp.foe{left:9px;top:9px;border-left:3px solid #e0415a}
+html.ui2 #bfull .bhp.me{right:9px;bottom:9px;border-right:3px solid #3f9dff}
+html.ui2 #bfull .bhp[data-i=""]{padding-left:10px;min-height:0}
+html.ui2 #bfull .bhp .face{position:absolute;left:6px;top:7px;bottom:7px;width:52px;border:1.5px solid var(--gold);background:#14152a;box-shadow:0 0 10px color-mix(in srgb,var(--rk) 70%,transparent)}
+html.ui2 #bfull .bhp .face :is(img,.mob){display:block;width:100%;height:100%;object-fit:cover;overflow:hidden}
+html.ui2 #bfull .bhp .face em{position:absolute;left:-1px;right:-1px;bottom:-1px;font:900 .55rem/1.5 var(--serif);text-align:center;color:var(--rk);background:#000d;border-top:1px solid var(--gold2)}
+html.ui2 #bfull .bhp .top b{font-family:var(--serif);font-size:.82rem;color:#fff7e0;letter-spacing:.03em;text-shadow:0 2px 3px #000}
+html.ui2 #bfull .bhp .echip{font-size:.55rem;flex:none}
+html.ui2 #bfull .bhp .bar{position:relative;height:10px;margin:5px 0 1px;transform:none;border-radius:0;border:1px solid var(--gold2);background:#000}
+html.ui2 #bfull .bhp .bar>:is(i,var){position:absolute;left:0;top:0;bottom:0;display:block}
+html.ui2 #bfull .bhp .bar>var{background:#fff1cc;transition:width .9s cubic-bezier(.6,0,.4,1) .35s}
+html.ui2 #bfull .bhp .bar>i{z-index:1;background:linear-gradient(#b8ffd0,#2fd57a 45%,#0f8a52)}
+html.ui2 #bfull .bhp .bar>i.low{background:linear-gradient(#fff0a8,#f5b52a 45%,#a86a08)}
+html.ui2 #bfull .bhp .bar>i.red{background:linear-gradient(#ffb3a8,#f0424e 45%,#8e1024)}
+html.ui2 #bfull .bhp .num{font:900 .72rem var(--serif);color:#f2e6c4;letter-spacing:.04em}
+html.ui2 #bfull .bhp .balls{gap:6px;padding-left:2px}
+html.ui2 #bfull .bhp s{width:7px;height:7px;border-radius:0;rotate:45deg;background:linear-gradient(135deg,#fff3c4,#d9a93a);box-shadow:none}
+html.ui2 #bfull .bhp s.now{background:#fff;box-shadow:0 0 8px 2px #ffd870}
+html.ui2 #bfull .bhp s.out{background:#2c2c36}
+html.ui2 #bfull .bhp .gauge{height:4px;transform:none;border-radius:0;margin-top:5px}
+html.ui2 #bfull .rnd{border-radius:0;padding:3px 14px 3px 10px;font:900 .66rem var(--serif);letter-spacing:.14em;color:#20160a;background:linear-gradient(90deg,#fff0bd,#d2a647);clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%)}
+html.ui2 #bfull .turnhint{opacity:.55}
+/* 台詞の窓 */
+html.ui2 #bfull .bmsg2{border-radius:2px;border:1px solid var(--gold);outline:1px solid #e9c87755;outline-offset:-5px;background:linear-gradient(180deg,#161728fa,#07070cfa);box-shadow:0 8px 20px #000a,inset 0 0 30px #31386e55;font-family:var(--serif);letter-spacing:.04em;color:#fbf4e2}
+html.ui2 #bfull .bmsg2 b{color:#ffe29a}
+html.ui2 #bfull .bmsg2::after{content:'◆';color:var(--gold)}
+/* コマンド */
+html.ui2 #bfull .cmd{--in:linear-gradient(180deg,#2a2d4a,#12131f 55%,#0a0a12);isolation:isolate;overflow:hidden;border:0;border-radius:0;clip-path:var(--cut);background:linear-gradient(160deg,#fff0c0,#a67f35 35%,#5e451a 70%,#d9b260);box-shadow:none;font-family:var(--serif);font-weight:900;letter-spacing:.08em;color:#fbf2d8;text-shadow:0 2px 3px #000}
+html.ui2 #bfull .cmd::before{content:'';position:absolute;inset:1.5px;z-index:-1;clip-path:var(--cut);background:var(--in)}
+html.ui2 #bfull .cmd:disabled{filter:grayscale(.85) brightness(.55)}
+html.ui2 #bfull .cmd.fight{--in:radial-gradient(ellipse 70% 130% at 18% 50%,#c4283e,transparent 70%),linear-gradient(180deg,#6d1020,#2c0610 60%,#160308);display:flex;align-items:center;justify-content:center;gap:18px;font-style:normal;font-size:1.75rem;letter-spacing:.22em}
+html.ui2 #bfull .cmd.fight span small{display:block;font-size:.56rem;letter-spacing:.62em;color:var(--gold);margin-top:2px}
+html.ui2 #bfull .cmd.fight>b{display:flex;align-items:center;justify-content:center;width:62px;height:62px;rotate:45deg;border:1.5px solid var(--gold);background:#12040899;box-shadow:0 0 18px #ff4a5e88}
+html.ui2 #bfull .cmd.fight>b::before{rotate:-45deg;width:38px;height:38px}
+html.ui2 #bfull :is(.swap,.item,.run)>b{display:flex;justify-content:center;margin-bottom:3px}
+html.ui2 #bfull .bpanel.main :is(.swap,.item,.run)>b::before{width:23px;height:23px}
+html.ui2 #bfull .cmd:is(.fight,.swap,.item,.run)>b::before{content:'';display:block;background:linear-gradient(#fff6d6,#e2b552);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+html.ui2 #bfull .bpanel.yesno .run>b{display:none}
+html.ui2 #bfull .cmd.fight>b::before{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%203h4l11%2011-4%204L3%207z%27/%3E%3Cpath%20d%3D%27M21%203h-4L6%2014l4%204L21%207z%27/%3E%3Cpath%20d%3D%27M3.500%2020.500l3.500-3.500M20.500%2020.500L17%2017%27/%3E%3C/svg%3E")}
+html.ui2 #bfull .cmd.swap>b::before{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%208h13l-3.500-3.500M20%2016H7l3.500%203.500%27/%3E%3C/svg%3E")}
+html.ui2 #bfull .cmd.item>b::before{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9.500%203h5M10.500%203v6L5.500%2017.500A2.300%202.300%200%20007.500%2021h9a2.300%202.300%200%20002-3.500L13.500%209V3M8%2015h8%27/%3E%3C/svg%3E")}
+html.ui2 #bfull .cmd.run>b::before{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M14%204h5v16h-5M3%2012h11M10%208l4%204-4%204%27/%3E%3C/svg%3E")}
+html.ui2 #bfull .cmd.swap{--in:linear-gradient(180deg,#15503f,#082119)}
+html.ui2 #bfull .cmd.item{--in:linear-gradient(180deg,#5a3d10,#241705)}
+html.ui2 #bfull .cmd.run{--in:linear-gradient(180deg,#1a3466,#0a142b)}
+html.ui2 #bfull .cmd.special{--in:linear-gradient(90deg,#4a0f63,#a5267a 50%,#4a0f63);font-size:1.05rem;letter-spacing:.3em}
+html.ui2 #bfull .cmd.move{--in:linear-gradient(115deg,color-mix(in srgb,var(--e) 46%,#0b0b14),#12131f 62%,#0a0a12)}
+html.ui2 #bfull .cmd.move .mn{display:flex;align-items:center;gap:8px;font-size:.92rem}
+html.ui2 #bfull .gem{flex:none;display:flex;align-items:center;justify-content:center;width:25px;height:25px;margin:2px;text-decoration:none;font:900 .66rem var(--serif);color:#0a0a12;text-shadow:0 1px 0 #fff8;background:radial-gradient(circle at 35% 28%,#fff,var(--e) 55%,color-mix(in srgb,var(--e) 40%,#000));clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+html.ui2 #bfull .cmd.back{--in:linear-gradient(180deg,#22232f,#0e0e15)}
+html.ui2 #bfull .cmd.row{--in:linear-gradient(180deg,#222540,#0d0e19)}
+html.ui2 #bfull .bresult h2{font-family:var(--serif);filter:drop-shadow(0 0 18px #ffcf5a88)}
+html.ui2 .vsx .vsm{font-family:"Hiragino Mincho ProN",serif}
+html.ui2.lite #bfull .bhp .bar>var{transition:none}
+</style>
+<style id="tutcss">
+#tut{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;background:#04030ce6;animation:fadein .3s}
+#tut .tbox{width:min(340px,100%);padding:22px 18px 16px;box-sizing:border-box;text-align:center;border:1px solid #e9c877;outline:1px solid #e9c87755;outline-offset:-6px;border-radius:6px;background:linear-gradient(180deg,#1d1b3a,#0a0a14);box-shadow:0 20px 60px #000}
+#tut .tic{display:flex;align-items:center;justify-content:center;width:76px;height:76px;margin:0 auto 12px;border-radius:50%;font-size:2.4rem;background:radial-gradient(circle at 50% 35%,#6a54d8,#1b1448 70%);border:1.5px solid #e9c877;box-shadow:0 0 24px #7a5cff88}
+#tut h3{margin:4px 0 10px;font-size:1.2rem;color:#ffe29a;letter-spacing:.08em}#tut p{margin:0;min-height:6.4em;font-size:.9rem;line-height:1.8}
+#tut .tdots{display:flex;justify-content:center;gap:9px;margin:10px 0}#tut .tdots i{width:7px;height:7px;rotate:45deg;background:#ffffff33}#tut .tdots i.on{background:#ffd870;box-shadow:0 0 8px #ffd870}
+#tut .tnav{display:flex;gap:8px}#tut .tnav button{flex:1;margin:0}#tut .tnav .tnext_{flex:1.6}#tut .tskip{margin-top:8px;background:none;color:#fff9;font-size:.76rem;text-decoration:underline}
+</style>
+<script>
+// はじめての人向けの短い案内。初回(カードを1枚も持っていない人)に一度だけ。設定の「あそびかた」でいつでも見られる。記録は別のキー(セーブは変えない)
+(()=>{const KEY='hoshi_tut',PAGES=[
+['🎁','パックを開ける','パックの点線を<b>右へなぞる</b>と開きます。<br>「ボタンで開ける」でもOK。<br>まずは無料の「ほしくずパック」から！'],
+['📖','集めて強くする','引いたカードは<b>図鑑</b>に並びます。<br>カードをタップすると、ダブりを使った<br><b>合成</b>で力を上げられます。'],
+['⚔️','バトル','カードを<b>6種類</b>集めたら挑戦。<br>6枚の<b>コスト合計は40まで</b>。<br>相性は 炎→草→水→炎、光と闇は<br>お互いに強いです。'],
+['💎','ptと引き継ぎ','開封やバトルで<b>pt</b>がたまり、<br>ショップや有料パックに使えます。<br><b>設定</b>でログインすると、<br>機種変更してもデータを引き継げます。']];
+ function open(){if(document.getElementById('tut'))return;let n=0;const o=document.createElement('div');o.id='tut';o.setAttribute('role','dialog');document.body.append(o);
+  const close=()=>{try{localStorage.setItem(KEY,'1')}catch{}o.remove()};
+  function draw(){const [ic,t,d]=PAGES[n],end=n===PAGES.length-1;o.innerHTML=`<div class="tbox"><div class="tic">${ic}</div><h3>${t}</h3><p>${d}</p><div class="tdots">${PAGES.map((_,k)=>`<i class="${k===n?'on':''}"></i>`).join('')}</div><div class="tnav">${n?'<button type="button" class="mode tprev">戻る</button>':''}<button type="button" class="btn tnext_">${end?'はじめる！':'次へ'}</button></div><button type="button" class="tskip">${end?'閉じる':'スキップ'}</button></div>`;
+   o.querySelector('.tnext_').onclick=()=>{if(end)return close();n++;draw()};const b=o.querySelector('.tprev');if(b)b.onclick=()=>{n--;draw()};o.querySelector('.tskip').onclick=close}
+  draw()}
+ window.showTutorial=open;
+ const box=document.getElementById('settings');
+ if(box){const row=document.createElement('div');row.className='vrow';row.innerHTML='<div><b>📘 あそびかた</b></div><div class="vctl"><button type="button" class="mode" id="tutbtn" style="flex:1">説明をもう一度見る</button></div>';box.querySelector('h2').after(row);row.querySelector('button').onclick=open}
+ try{if(!localStorage.getItem(KEY)&&!Object.keys(own).length&&!location.hash)open()}catch{}})();
 </script>
 </body></html>
