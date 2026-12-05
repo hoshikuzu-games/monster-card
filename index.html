@@ -4711,6 +4711,8 @@ try{showModes();if(!document.querySelector('[data-view=book]').classList.contain
 html.lite #romance :is(.tw,.rain,.rg,.b2){animation:none!important}
 #romance[data-bg=dark]{background:#000}#romance[data-bg=dark] :is(.rchar,.remo){visibility:hidden}#romance .rchar{transition:opacity .4s}
 html.romon body>:not(#romance,script,style){visibility:hidden!important}
+#romance .rmood{position:absolute;left:10px;top:2px;z-index:2;font-size:.66rem;padding:2px 10px;border-radius:99px;background:#000a;border:1px solid #ff8ab8}#romance .rmood:empty{display:none}#romance .rmood[data-k="3"],#romance .rmood[data-k="4"]{background:#ff4f8a;border-color:#fff}
+#romance .rpoke{position:absolute;right:10px;bottom:10px;z-index:2;width:58px;height:58px;border-radius:50%;border:2px solid #fff;background:#ff4f8acc;color:#fff;font-size:1.3rem;line-height:1;padding:0}#romance .rpoke small{display:block;font-size:.56rem;font-weight:900}#romance .rpoke:active{scale:.9}#romance[data-bg=dark] :is(.rpoke,.rmood){visibility:hidden}#romance .rcard em{font-style:normal;margin-top:12px;font-size:.76rem;color:#ffd23d;font-weight:900}
 </style>
 <script id="rom-js">
 // ══ ミオの恋愛シミュレーション「ミオと星降る九日間」。ミオは大人のオリジナルキャラ ══
@@ -4826,6 +4828,26 @@ function bg(k){let s='';
  else if(k==='xmas')s=`<defs>${grad('xb','#0c0a26','#251a4a','#3a2450')}</defs><rect width="360" height="640" fill="url(#xb)"/>${skyline(430,'#17102f','#ffcf6a')}<rect y="430" width="360" height="210" fill="#221634"/>${[[34,300,1.7],[326,290,1.8],[98,360,1],[264,356,1.05]].map(([x,yy,z],t)=>`<g transform="translate(${x} ${yy}) scale(${z})"><rect x="-3" y="30" width="6" height="55" fill="#1b1230"/>${Array.from({length:46},(_,i)=>`<circle cx="${(rnd_(i+t*50,1)-.5)*70}" cy="${(rnd_(i+t*50,2)-.5)*84-6}" r="${1+rnd_(i,3)*1.6}" fill="${['#ffe27a','#fff4cf','#ff9ac4','#9fe0ff'][i%4]}"${i%5===0?' class="tw" style="animation-delay:'+i%7*.25+'s"':''}/>`).join('')}</g>`).join('')}${dots(40,640,'#fff',1.6)}`;
  else s=`<defs>${grad('hb','#02030f','#0d1446','#37307a','#7a4f8e')}</defs><rect width="360" height="640" fill="url(#hb)"/>${dots(220,430,'#fff',1.3,1)}<ellipse cx="190" cy="140" rx="260" ry="52" fill="#9fb4ff" opacity=".11" transform="rotate(-28 190 140)"/>${[0,1,2,3,4,5].map(i=>`<g transform="translate(${60+rnd_(i,11)*300} ${30+rnd_(i,12)*220})"><g class="shoot" style="animation-delay:${i*.9}s"><path d="M0 0L62 -34" stroke="url(#mt)" stroke-width="1.6" stroke-linecap="round"/><circle r="1.9" fill="#fff"/></g></g>`).join('')}<defs><linearGradient id="mt" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="62" y2="-34"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M0 405Q90 372 180 398T360 392V640H0Z" fill="#1a1740"/>${dots(60,34,'#ffd98a',1.2).replace(/cy="([\d.]+)"/g,(_,v)=>`cy="${405+ +v}"`)}<path d="M0 470Q130 430 360 492V640H0Z" fill="#0c0b24"/>`;
  return `<svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMin slice">${s}</svg>`}
+// 親密度で変わる反応。いまの距離 = ゲーム中の好感度の段階 + お店の親密度ぶん(0〜4)
+const MOODS=['まだお客さん','顔なじみ','仲良し','気になる人','特別な人'];
+const HI=[['あ、どうも。……{n}さん、でしたよね。|n,0','えっと……こんにちは、で合ってます？|n,0,d'],
+ ['あ、{n}さん。また会えましたね。|s','来てくれたんですね。ふふ。|g'],
+ ['{n}さん！ 会いたいなって思ってたところ。|s,1,m','えへへ、顔を見たら元気が出ました。|s,1'],
+ ['……来てくれた。ずっと、そわそわしてたの。|y,1,h','{n}さん、今日のわたし、どうかな。|y,2'],
+ ['会えただけで、胸がいっぱい。|t,2,h','おそーい。一分でも早く会いたかったのに。|a,2,h']];
+const RE={d:[['そ、そういうのは、まだ早いです……！|o,1,e','び、びっくりした……。|o,0,d'],['……もう。ドキッとするじゃないですか。|y,1,d'],['いまの、わざと？ ……顔が熱いよ。|y,2,z'],['心臓がうるさい……聞こえてないよね？|y,2,h'],['もっと近くにいて。……今日は、離れたくないな。|f,2,h']],
+ l:[['……ありがとうございます。|g','そ、そうですか。|n,0'],['ふふ、うれしいです。|s','覚えておきますね。|g'],['{n}さんって、わたしの喜ぶこと知ってるよね。|s,1,k'],['そういうところ、好き……な、なんでもない！|y,2,d'],['また好きになっちゃった。どうしてくれるの？|w,2,h']],
+ t:[['お気づかい、すみません。|g'],['頼りになりますね。|g'],['{n}さんに話すと、ほっとする。|f,1'],['{n}さんの前だと、素直になれるみたい。|t,1'],['となりにいてくれるだけで、何でもできそう。|t,2,h']]};
+const POKE=[['わっ。……あの、手が。|o,0,e','きゅ、急に何ですか。|a,0,d','そういうのは困ります……。|n,0,d'],
+ ['ん？ どうしました？|g','もう、子どもじゃないですよ。|a,1','びっくりした。……ふふ。|s,1'],
+ ['えへへ、くすぐったい。|s,1,m','なあに？ かまってほしいの？|w,1','じゃあ、わたしもお返し。つん。|w,1,k'],
+ ['……それ、好きかも。もう一回。|y,2,h','ふれられると、言葉が飛んじゃう。|f,2,z','手、あったかいね。|s,2,h'],
+ ['ふにゃ……{n}さんの手、安心する。|f,2,h','えい。ほっぺ、つかまえた。|w,2,h','ずっとこうしてたいな。|t,2,h','そのまま、はなさないで。|y,2,h']];
+const shopTier=()=>window.mio.tier();
+function mood(){const l=S?.l||0,g_=l<7?0:l<13?1:l<19?2:l<25?3:4,t=shopTier(),k=t<2?0:t<4?1:2;return Math.min(4,g_+k)}
+const lineOf=(a,mark)=>{let s=a[Math.random()*a.length|0];if(a.length>1&&s===S.said)s=a[(a.indexOf(s)+1)%a.length];S.said=s;const [t,f]=s.split('|');return ['m',t,f,mark]};
+function poke(){if(!S||!S.wait||!S.step)return;const k=mood();se(k?'pa':'bsel',1.2);if(S.typing)S.done();S.wait=false;clearTimeout(S.auto);if(!S.step[3])S.queue.unshift(S.step);S.queue.unshift(lineOf(POKE[k],1));
+ if(!S.ending&&k&&!(S.poked||={})[S.day]){S.poked[S.day]=1;apply({d:1})}if(k>=3)heart();step()}
 // ── 進行 ──
 let S=null;
 const el_=()=>$('romance');
@@ -4839,16 +4861,16 @@ function title(){clear();const r=R_(),got=Object.keys(r.ends).length;S={};
  el_().querySelector('.rmenu').onclick=e=>{const b_=e.target.closest('button');if(!b_)return;const a=b_.dataset.a;se('pa',1.1);if(a==='close')close();else if(a==='album')album();else if(a==='cont')start(R_().cur);else if(R_().cur)twice(b_,'もう一度押すと最初から',()=>start(null));else start(null)}}
 function album(){const r=R_();el_().innerHTML=`<div class="rbg">${bg('park')}</div><div class="ralbum"><h3>エンディング</h3>${Object.entries(ENDS).map(([k,v])=>`<button type="button" data-e="${k}" class="${r.ends[k]?'got':''}"><b>${r.ends[k]?v.n:'？？？'}</b><small>${r.ends[k]?'タップでもう一度見る':'ヒント：'+v.h}</small><em>初回 ${v.r.toLocaleString('ja-JP')}pt</em></button>`).join('')}<button type="button" data-e="" class="back">もどる</button></div>`;
  q('.ralbum').onclick=e=>{const b_=e.target.closest('button');if(!b_)return;const k=b_.dataset.e;if(!k){se('pa',1.1);return title()}if(!R_().ends[k])return se('bsel',1.2);se('pa',1.1);playEnd(k,true)}}
-function stage(){clear();S.cur=null;el_().innerHTML=`<div class="rbg"></div><div class="rhud"><b class="rday"></b><span class="rst"></span><button type="button" class="rskip" aria-pressed="false">早送り</button><button type="button" class="rx" aria-label="中断">✕</button></div><div class="rstage"><div class="rchar">${sprite()}</div><div class="remo"></div></div><div class="rbox"><b class="rname"></b><p></p><i class="rnext">▼</i></div><div class="rchoice"></div><div class="rcard"></div>`;
+function stage(){clear();S.cur=null;el_().innerHTML=`<div class="rbg"></div><div class="rhud"><b class="rday"></b><span class="rst"></span><button type="button" class="rskip" aria-pressed="false">早送り</button><button type="button" class="rx" aria-label="中断">✕</button></div><div class="rstage"><div class="rchar">${sprite()}</div><div class="remo"></div><b class="rmood"></b><button type="button" class="rpoke">🤚<small>ふれる</small></button></div><div class="rbox"><b class="rname"></b><p></p><i class="rnext">▼</i></div><div class="rchoice"></div><div class="rcard"></div>`;
  el_().onclick=e=>{if(!S||!el_())return;if(e.target.closest('.rx')){se('pa',1.1);e.stopPropagation();el_().onclick=null;return title()}
-  if(e.target.closest('.rskip')){const k=e.target.closest('.rskip');S.skip=!S.skip;k.setAttribute('aria-pressed',S.skip);if(S.skip&&S.wait)tap();return}
+  if(e.target.closest('.rpoke'))return poke();if(e.target.closest('.rskip')){const k=e.target.closest('.rskip');S.skip=!S.skip;k.setAttribute('aria-pressed',S.skip);if(S.skip&&S.wait)tap();return}
   if(S.cur&&!e.target.closest('.rchoice'))tap()};
  S.blink=setInterval(()=>{const v=q('.rchar');if(!v||v.dataset.face)return;v.dataset.eye='half';setTimeout(()=>v.dataset.eye='shut',60);setTimeout(()=>v.dataset.eye='half',150);setTimeout(()=>v.dataset.eye='',210)},3300)}
-function start(save){S={skip:false,l:0,t:0,d:0,s:0,day:0};if(save)Object.assign(S,{l:save.l,t:save.t,d:save.d,s:save.s,day:save.day});stage();day()}
+function start(save){S={skip:false,l:0,t:0,d:0,s:0,day:0};if(save)Object.assign(S,{l:save.l,t:save.t,d:save.d,s:save.s,day:save.day});else{const k=shopTier();S.l=k;S.t=k>>1;S.bonus=k}stage();day()}
 function persist(){R_().cur={day:S.day,l:S.l,t:S.t,d:S.d,s:S.s};saveStats()}
-function hud(){const h=q('.rst');if(h)h.innerHTML=`<i class="l">💗<b>${S.l}</b></i><i class="t">🤝<b>${S.t}</b></i><i class="d">💓<b>${S.d}</b></i><i class="s">⭐<b>${S.s}</b></i>`}
-function day(){persist();const D=DAYS[S.day];q('.rday').textContent=`${S.day+1}日目`;hud();S.queue=D.s.slice();q('.rbox').classList.add('off');
- card(`<small>${S.day+1}日目</small><b>${D.t}</b>`,step)}
+function hud(){const h=q('.rst');if(h)h.innerHTML=`<i class="l">💗<b>${S.l}</b></i><i class="t">🤝<b>${S.t}</b></i><i class="d">💓<b>${S.d}</b></i><i class="s">⭐<b>${S.s}</b></i>`;const mm=q('.rmood');if(mm){const k=mood();mm.textContent='いまの距離：'+MOODS[k];mm.dataset.k=k}}
+function day(){persist();const D=DAYS[S.day];q('.rday').textContent=`${S.day+1}日目`;hud();S.queue=D.s.slice();S.queue.splice(Math.max(0,S.queue.findIndex(a=>a[0]==='m')),0,['hi']);S.step=null;q('.rbox').classList.add('off');
+ card(`<small>${S.day+1}日目</small><b>${D.t}</b>${S.bonus?`<em>お店の親密度ボーナス　💗+${S.bonus}　🤝+${S.bonus>>1}</em>`:''}`,step);S.bonus=0}
 function card(html,then){const c_=q('.rcard');c_.innerHTML=html;c_.classList.add('on');S.cur=null;S.auto=setTimeout(()=>{c_.classList.remove('on');then()},S.skip?500:1500)}
 function setFace(v,code){if(!v)return;const [f='n',bl='0']=(code||'n').split(','),[eye,mo]=FC[f]||FC.n;v.dataset.face=eye;v.dataset.mo=mo;v.dataset.blush=bl;if(!eye)delete v.dataset.face;if(!mo)delete v.dataset.mo;if(!+bl)delete v.dataset.blush;
  v.classList.remove('jump','shy','shock');void v.offsetWidth;if(f==='s'||f==='w')v.classList.add('jump');else if(f==='y')v.classList.add('shy');else if(f==='o')v.classList.add('shock')}
@@ -4859,7 +4881,7 @@ function text(who,t,voice){const bx=q('.rbox'),p=bx.querySelector('p'),s=fill(t)
 function tap(){if(!S?.wait)return;if(S.typing)return S.done();S.wait=false;clearTimeout(S.auto);step()}
 function apply(v){if(!v)return;const gain=[];for(const [k,ic] of [['l','💗'],['t','🤝'],['d','💓'],['s','⭐']])if(v[k]){S[k]=Math.max(0,S[k]+v[k]);gain.push(ic+(v[k]>0?'+':'')+v[k])}hud();if(gain.length){const p=document.createElement('em');p.className='rgain';p.textContent=gain.join('　');el_().append(p);setTimeout(()=>p.remove(),1700)}}
 function step(){if(!S||!el_())return;const a=S.queue.shift();if(!a){S.cur=null;return S.ending?finish():nextDay()}
- const [k]=a;S.cur=k;
+ const [k]=a;if(k==='hi'){S.queue.unshift(lineOf(HI[mood()]));return step()}if(k==='r'){S.queue.unshift(lineOf(RE[a[1]][mood()]));return step()}S.cur=k;S.step=k==='n'||k==='y'||k==='m'?a:null;
  if(k==='b'){q('.rbg').innerHTML=bg(a[1]);const im=q('.rbody');im.dataset.c=a[2]?'1':'';im.setAttribute('href',a[2]&&casualURL?casualURL:MIO.body);el_().dataset.bg=a[1];return step()}
  if(k==='n'){emo('');return text('n',a[1])}
  if(k==='y')return text('y',a[1]);
@@ -4867,7 +4889,7 @@ function step(){if(!S||!el_())return;const a=S.queue.shift();if(!a){S.cur=null;r
  if(k==='v'){apply(a[1]);return step()}
  if(k==='f'){S.queue.unshift(...(a[1](S)?a[2]:a[3]));return step()}
  if(k==='c'){S.skip=false;q('.rskip').setAttribute('aria-pressed',false);const box=q('.rchoice');box.innerHTML=a[1].map((x,i)=>`<button type="button" data-i="${i}">${fill(x[0])}</button>`).join('');box.classList.add('on');S.wait=false;
-  box.onclick=e=>{const b_=e.target.closest('button');if(!b_)return;e.stopPropagation();const x=a[1][+b_.dataset.i];box.classList.remove('on');box.innerHTML='';se('pa',1.1);if(x[1].e)return playEnd(judge(x[1].e,S));apply(x[1]);if(x[1].l>=3||x[1].d>=3)heart();S.queue.unshift(...x[2]);step()};return}
+  box.onclick=e=>{const b_=e.target.closest('button');if(!b_)return;e.stopPropagation();const x=a[1][+b_.dataset.i];box.classList.remove('on');box.innerHTML='';se('pa',1.1);if(x[1].e)return playEnd(judge(x[1].e,S));apply(x[1]);if(x[1].l>=3||x[1].d>=3)heart();const v=x[1],rk=v.t<0?'':v.d>=2?'d':v.l>0?'l':v.t>0?'t':'';S.queue.unshift(...x[2],...(rk?[['r',rk]]:[]));step()};return}
  if(k==='g')return mini(a)}
 function heart(){const box=q('.remo');if(!box||isLite())return;const f=document.createElement('u');el_().append(f);setTimeout(()=>f.remove(),900)}
 function mini(a){S.skip=false;S.wait=false;q('.rskip').setAttribute('aria-pressed',false);const box=q('.rchoice');text('n',a[1]);S.wait=false;const w=Math.min(34,18+S.d),l=62-w/2;
@@ -4876,7 +4898,7 @@ function mini(a){S.skip=false;S.wait=false;q('.rskip').setAttribute('aria-presse
  box.onclick=e=>{e.stopPropagation();if(!e.target.closest('button'))return;cancelAnimationFrame(S.raf);box.onclick=null;const ok=x>=l-1&&x<=l+w+1;S.last=ok;const b_=box.querySelector('button');b_.textContent=ok?'💗 成功！':'おしい…';b_.disabled=true;se(ok?'lvup':'bsel',1.2);if(ok)heart();
   S.done();S.mt=setTimeout(()=>{box.classList.remove('on');box.innerHTML='';S.queue.unshift(...(ok?a[2]:a[3]));step()},800)}}
 function nextDay(){S.day++;q('.rbox').classList.add('off');emo('');if(S.day>=DAYS.length)S.day=DAYS.length-1;day()}
-function playEnd(k,replay){if(replay){S={skip:false,l:0,t:0,d:0,s:0};stage();q('.rst').innerHTML='';q('.rday').textContent='回想'}const E=ENDS[k];S.ending=k;S.replay=!!replay;S.queue=[b(E.b,1),...E.s];q('.rbox').classList.add('off');q('.rchoice').classList.remove('on');emo('');card(`<small>ENDING</small><b>${E.n}</b>`,step)}
+function playEnd(k,replay){if(replay){S={skip:false,l:30,t:20,d:0,s:0};stage();q('.rst').innerHTML='';q('.rday').textContent='回想'}const E=ENDS[k];S.ending=k;S.replay=!!replay;S.queue=[b(E.b,1),...E.s];q('.rbox').classList.add('off');q('.rchoice').classList.remove('on');emo('');card(`<small>ENDING</small><b>${E.n}</b>`,step)}
 function finish(){const k=S.ending,E=ENDS[k],r=R_();S.ending='';if(S.replay){clear();el_().onclick=null;return album()}const first=!r.ends[k];r.ends[k]=(r.ends[k]||0)+1;r.clear++;r.cur=null;let fav=0;if(first){stats.pt+=E.r;fav=10;stats.fav=(stats.fav||0)+fav}saveStats();if(typeof upDone==='function')upDone();se('lvup',1.3);
  q('.rbox').classList.add('off');const box=q('.rchoice');S.cur=null;box.innerHTML=`<div class="rresult"><small>ENDING ${Object.keys(r.ends).length}/${Object.keys(ENDS).length}</small><b>${E.n}</b><span>💗${S.l}　🤝${S.t}　⭐${S.s}</span><em>${first?`初回ごほうび ${E.r.toLocaleString('ja-JP')}pt ＋ 親密度 +${fav}`:'クリア済みのエンディングです'}</em><button type="button" data-a="t">タイトルへ</button></div>`;box.classList.add('on');
  box.onclick=e=>{e.stopPropagation();if(!e.target.closest('button'))return;se('pa',1.1);el_().onclick=null;title()}}
@@ -4884,7 +4906,7 @@ function finish(){const k=S.ending,E=ENDS[k],r=R_();S.ending='';if(S.replay){cle
 function refreshEntry(){const b_=$('romentry');if(!b_)return;const r=R_(),n=Object.keys(r.ends).length;b_.innerHTML=`<i>💘</i><span><b>ミオと星降る九日間</b><small>恋愛シミュレーション　エンディング ${n}/${Object.keys(ENDS).length}${r.cur?`　／　${r.cur.day+1}日目の続きあり`:''}</small></span><em>▶</em>`}
 const _sb=storeBuild;storeBuild=function(){_sb();if($('romentry'))return;const s=document.querySelector('#store .scene');if(!s)return;const b_=document.createElement('button');b_.type='button';b_.id='romentry';s.after(b_);b_.onclick=()=>{se('pa',1.1);open()};refreshEntry()};
 const _se2=storeEnter;storeEnter=function(note){_se2(note);refreshEntry()};
-window.romance={open,close,start,get S(){return S},DAYS,ENDS,judge};
+window.romance={open,close,start,poke,mood,get S(){return S},DAYS,ENDS,judge};
 })();
 </script>
 <style id="fpscss">
