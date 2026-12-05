@@ -1427,7 +1427,9 @@ function shake(n){if(inSpace())return;(document.getElementById('bfull')||documen
 function bits(x,y,n,spread){if(isLite())n=Math.ceil(n*.4);const q=use3d();if(q)return q.emit(q.world(x,y,20),{n,speed:spread*1.25,up:spread*.35,colors:['#fff','#ffe27a','#c9bfff'],life:950,size:5,g:520,flat:true});for(let k=0;k<n;k++){const d=document.createElement('div');d.className='bit';
  d.style.cssText=`left:${x}px;top:${y}px;background:${['#fff','#ffe27a','#c9bfff'][rnd(3)]}`;document.documentElement.append(d);
  d.animate([{transform:'none',opacity:1},{transform:`translate(${rnd(spread)-spread/2}px,${rnd(spread)-spread/3}px) rotate(${rnd(720)}deg)`,opacity:0}],600+rnd(400)).onfinish=()=>d.remove()}}
-async function burst(){if(state!=='ready')return;if(!canPay())return build();state='open';start=null;tear(1);
+async function burst(){try{await burstRun()}catch(e){console.error(e);if(state==='ready')return build();
+ try{endCharge();standing?.remove();clearUr();SPACE.off();unlockView();$('pack').style.opacity='';$('shop').hidden=true;at=got.length;next()}catch(e2){console.error(e2);build()}}}
+async function burstRun(){if(state!=='ready')return;if(!canPay())return build();state='open';start=null;tear(1);
  // 開けた時点で保存
  got.forEach(i=>own[i]=(own[i]||0)+1);gachaOpen();countPack();saveOwn()
  $('book').replaceChildren();$('num').textContent='';
@@ -3385,22 +3387,22 @@ const cloud={meta:(()=>{try{return JSON.parse(localStorage.getItem(CLOUD_KEY))||
 const cloudSave=()=>{try{localStorage.setItem(CLOUD_KEY,JSON.stringify(cloud.meta))}catch{}};
 const acc=()=>net.me.acc||null;
 const hashOf=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)+'.'+s.length};
-function snapshot(raw){const [o,s]=raw||[localStorage.getItem('hoshi2'),localStorage.getItem(STAT_KEY)];return JSON.stringify({o:o||'',s:s||'',p:Object.fromEntries(PROF.filter(k=>net.me[k]!==undefined).map(k=>[k,net.me[k]]))})}
+function cloudData(raw){const [o,s]=raw||[localStorage.getItem('hoshi2'),localStorage.getItem(STAT_KEY)];return JSON.stringify({o:o||'',s:s||'',p:Object.fromEntries(PROF.filter(k=>net.me[k]!==undefined).map(k=>[k,net.me[k]]))})}
 function saveInfo(d){try{const v=JSON.parse(d),o=JSON.parse(v.o||'{}').own||{},s=JSON.parse(v.s||'{}'),n=Object.values(o).reduce((a,b)=>a+(+b||0),0);return{kinds:Object.keys(o).length,cards:n,pt:+s.pt||0,empty:!n&&!(+s.packs)}}catch{return null}}
 const infoText=i=>i?`${i.kinds}種類・${i.cards.toLocaleString('ja-JP')}枚・${i.pt.toLocaleString('ja-JP')}pt`:'読み取れません';
 const timeText=t=>t?new Date(t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'まだ';
-async function cloudPush(d=snapshot()){if(d.length>400000)throw new Error('toobig');const r=await netReq('PUT','saves/'+net.me.uid,{v:1,t:{'.sv':'timestamp'},d});
+async function cloudPush(d=cloudData()){if(d.length>400000)throw new Error('toobig');const r=await netReq('PUT','saves/'+net.me.uid,{v:1,t:{'.sv':'timestamp'},d});
  const t=typeof r?.t==='number'?r.t:await netReq('GET',`saves/${net.me.uid}/t`);cloud.meta={uid:net.me.uid,t,h:hashOf(d)};cloudSave()}
 // クラウドのデータをこの端末に入れて、読み込み直す（直前の端末データは控えを残す）
 function cloudApply(rec){const v=JSON.parse(rec.d);if(v.o)JSON.parse(v.o);if(v.s)JSON.parse(v.s);
- try{localStorage.setItem(BACKUP_KEY,snapshot())}catch{}
+ try{localStorage.setItem(BACKUP_KEY,cloudData())}catch{}
  window.CLOUD_FREEZE=true;
  for(const [k,x] of [['hoshi2',v.o],[STAT_KEY,v.s]])x?localStorage.setItem(k,x):localStorage.removeItem(k);
  for(const k of PROF){if(v.p&&v.p[k]!==undefined)net.me[k]=v.p[k];else delete net.me[k]}netSave();
- cloud.meta={uid:net.me.uid,t:rec.t,h:hashOf(snapshot())};cloudSave();location.reload()}
+ cloud.meta={uid:net.me.uid,t:rec.t,h:hashOf(cloudData())};cloudSave();location.reload()}
 function cloudAsk(rec){document.getElementById('cloudask')?.remove();cloud.hold=true;const o=el('div');o.id='cloudask';
  o.innerHTML=`<div role="dialog" aria-label="どのデータを使うか選ぶ"><h3>どちらのデータを使いますか？</h3>
- <p><b>☁️ クラウド</b><span>${esc(infoText(saveInfo(rec.d)))}</span><small>保存 ${esc(timeText(rec.t))}</small></p><p><b>📱 この端末</b><span>${esc(infoText(saveInfo(snapshot())))}</span></p>
+ <p><b>☁️ クラウド</b><span>${esc(infoText(saveInfo(rec.d)))}</span><small>保存 ${esc(timeText(rec.t))}</small></p><p><b>📱 この端末</b><span>${esc(infoText(saveInfo(cloudData())))}</span></p>
  <button class="mode" data-a="cloud">☁️ クラウドを使う（端末のデータは置きかわる）</button><button class="mode" data-a="local">📱 この端末を使う（クラウドを上書き）</button><button class="mode" data-a="later">あとで決める</button><small class="cmsg"></small></div>`;
  o.onclick=async ev=>{const a=ev.target.closest('button')?.dataset.a;if(!a||o.dataset.busy)return;if(a==='later'){o.remove();accRender();return}o.dataset.busy=1;
   try{if(a==='cloud'){cloudApply(rec);return}await cloudPush();cloud.hold=false;o.remove();cloud.note='クラウドに保存しました';accRender()}catch(e){delete o.dataset.busy;o.querySelector('.cmsg').textContent=accError(e)}};
@@ -3408,7 +3410,7 @@ function cloudAsk(rec){document.getElementById('cloudask')?.remove();cloud.hold=
 const cloudBusyPlay=()=>!!(bt||net.room||net.search||(ripping&&state!=='done'));
 // 同期: 別の端末で新しく保存されていなければ上げる。されていたら、端末に変化がなければ受け取り、あれば選んでもらう
 async function cloudSync({boot=false,force=false}={}){if(!acc()||cloud.busy||window.CLOUD_FREEZE||(!force&&(cloud.hold||cloudBusyPlay())))return false;cloud.busy=true;
- try{await netToken();const uid=net.me.uid,m=cloud.meta.uid===uid?cloud.meta:{},t=await netReq('GET',`saves/${uid}/t`),now=snapshot(),before=boot?snapshot(BOOT_RAW):now;
+ try{await netToken();const uid=net.me.uid,m=cloud.meta.uid===uid?cloud.meta:{},t=await netReq('GET',`saves/${uid}/t`),now=cloudData(),before=boot?cloudData(BOOT_RAW):now;
   const changed=!m.h||hashOf(before)!==m.h,empty=saveInfo(now)?.empty;
   if(t&&(t!==m.t||(empty&&changed))){const rec=await netReq('GET','saves/'+uid);if(!rec?.d)throw new Error('nodata');
    if(cloudBusyPlay())return false;
@@ -3429,7 +3431,7 @@ async function adopt(j,kind,label){
  cloud.hold=false;cloud.note='';
  const rec=await netReq('GET','saves/'+j.localId);
  if(!rec?.d){await cloudPush();cloud.note='クラウドに保存しました';return}
- if(saveInfo(snapshot())?.empty){cloudApply(rec);return}
+ if(saveInfo(cloudData())?.empty){cloudApply(rec);return}
  cloudAsk(rec)}
 async function idLogin(id,pw,make){id=id.trim().toLowerCase();if(!/^[a-z0-9_]{4,20}$/.test(id))throw new Error('badid');if(pw.length<8)throw new Error('badpw');netLeave();
  const body={email:id+ID_DOMAIN,password:pw,returnSecureToken:true};if(make){const t=await linkToken();if(t)body.idToken=t}
