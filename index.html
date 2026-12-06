@@ -2790,7 +2790,7 @@ function bMenu(){netLeave();bt=null;const w=stats.battle||{},kinds=Object.keys(o
  const modes=el('div','bmodes');modes.append(story,tower);
  const diff=el('div','bdiff','<span>難易度</span>');diff.append(...DIFFS.map((d,k)=>{const b=bbtn(d.n,()=>{stats.diff=k;saveStats();const y=scrollY;bMenu();scrollTo(0,y)},'mode'+((stats.diff||0)===k?' on':''));return b}),el('small','',(stats.diff||0)?`相手が強くなり、勝利ptが${DIFFS[stats.diff].mul}倍`:'下の対戦とボス戦の強さを変えられます'));
  bShow(el('div','bhero',`<b>召喚バトル</b><small>6体のチームで戦うコマンドバトル</small><div><span><em>${w.w||0}</em>勝</span><span><em>${w.l||0}</em>敗</span><span><em>${total?Math.round((w.w||0)/total*100):0}</em>%</span></div>`),
-  bbtn('<b>PACK FACTORY（パック工場）</b><small>パックが主役の放置ゲーム・カードが登場して自動化・昇天で無限に遊べる</small>',()=>INC.open(),'fpsbanner'),bbtn('<b>STAR SHOOTER（FPS）</b><small>カードキャラが銃で戦う3対3・銃ガチャ・お絵描き銃</small>',()=>FPS.open(),'fpsbanner'),netRow(),no&&el('p','bwarn',`バトルにはカードが6種類必要です（今 ${kinds}種類）。ガチャで集めよう！`),modes,diff,
+  bbtn('<b>STAR SHOOTER（FPS）</b><small>カードキャラが銃で戦う3対3・銃ガチャ・お絵描き銃</small>',()=>FPS.open(),'fpsbanner'),netRow(),no&&el('p','bwarn',`バトルにはカードが6種類必要です（今 ${kinds}種類）。ガチャで集めよう！`),modes,diff,
   el('h3','bhead','召喚士と対戦'),...[...NPCS,...NPCS2].map((n,k)=>npcButton(n,[1,2,3,4,3,3,3,4,4,4][k],kinds)),
   el('h3','bhead','ボス戦'),...BOSSES.map((n,k)=>npcButton(n,k<2?4:5,kinds)),
   el('div','bchart',`<b>属性の相性</b><p>${echip('fire')}▶${echip('wood')}▶${echip('water')}▶${echip('fire')}</p><p>${echip('light')}⇄${echip('dark')}</p><small>有利な相手には1.6倍。HPを全部けずられたら次のカードが出ます。技を当てたり受けたりすると必殺ゲージがたまります。力は図鑑の合成で上がります。</small>`))}
@@ -5588,6 +5588,7 @@ html.incon,html.incon body{overflow:hidden}
 #inc .icin{text-align:center;animation:icin 1.4s cubic-bezier(.2,1.2,.3,1) forwards}#inc .icth{display:flex;margin:0 auto 8px;width:130px;height:180px;border-radius:14px;overflow:hidden;border:3px solid var(--c);box-shadow:0 0 40px var(--c),0 0 90px var(--c);background:#1a1838;align-items:center;justify-content:center;font-size:3rem}
 #inc .icth img{width:100%;height:100%;object-fit:cover}#inc .icin small{display:block;font-size:.75rem;color:var(--c);font-weight:900;letter-spacing:.1em}#inc .icin b{font-size:1.3rem;text-shadow:0 0 12px #000}
 @keyframes icin{0%{transform:translateY(120px) scale(.5) rotate(-8deg);opacity:0}25%{transform:scale(1.08);opacity:1}40%{transform:scale(1)}85%{opacity:1}100%{transform:translateY(-20px) scale(1);opacity:0}}@keyframes icfade{0%{opacity:0}15%{opacity:1}85%{opacity:1}100%{opacity:0}}
+#tabs [data-tab=inc]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203l8%204v10l-8%204-8-4V7z%27/%3E%3Cpath%20d%3D%27M4%207l8%204%208-4M12%2011v10%27/%3E%3C/svg%3E")}
 </style>
 <script id="inc-js">
 // ══ パック工場（インクリメンタル）══ 主役はパック。生産・強化・自動化は「カード」が登場して担当する。昇天すれば何度でも、ずっと遊べる
@@ -5702,6 +5703,7 @@ function welcome(sec,g){if(!root)return;const h=Math.floor(sec/3600),m=Math.floo
 function spawnGold(){const ar=root.querySelector('.iarena');if(!ar||ar.querySelector('.igold'))return;const g=el('button','igold','<i>★</i>');g.type='button';g.style.top=(8+Math.random()*58)+'%';g.style.animationDuration=(9+Math.random()*4)+'s';ar.append(g);const done=()=>{g.remove()};g.addEventListener('animationend',done);
  const hit=()=>{if(!g.isConnected)return;g.remove();goldHit()};g.onclick=hit;if(S.au.ag)setTimeout(hit,600)}
 function goldHit(){const r=Math.random();se('super',1);let m;if(r<.45){const v=Math.min(S.pk*.15,M.base*900)+13;addPk(v);m=`<b>ラッキーパック！</b><small>+${fmt(v)}</small>`}else if(r<.8){fx.fr=30;m='<b>🔥 フィーバー！</b><small>30秒 生産×7</small>'}else{fx.ck=15;m='<b>👆 連打タイム！</b><small>15秒 タップ×20</small>'}calc();banner(m,1600)}
+{const nv=document.getElementById('tabs');if(nv&&!nv.querySelector('[data-tab=inc]')){const b=document.createElement('button');b.dataset.tab='inc';b.textContent='工場';const bt=nv.querySelector('[data-tab=battle]');bt?bt.after(b):nv.append(b);nv.addEventListener('click',e=>{const t=e.target.closest('[data-tab=inc]');if(t){e.stopImmediatePropagation();e.preventDefault();open()}},true)}}
 window.INC={open,close,get state(){return S},tick,calc,fmt,GEN,UPL,AUL,SHL,buyGen,ascend,goldHit,get M(){return M}};
 })();
 </script>
