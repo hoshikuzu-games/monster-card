@@ -5691,16 +5691,20 @@ function build(){lastSig=visSig();root.querySelectorAll('.itabs button').forEach
 let rkKind='lg';
 const RKB={lg:['総パック数',v=>fmt(Math.pow(10,v.lg)),'個'],asc:['昇天回数',v=>v.asc,'回']};
 const myLg=()=>Math.round(Math.log10(Math.max(1,S.all))*1000)/1000;
-async function pushRank(){if(!net.me?.name)return;await netToken();await netReq('PUT','incRank/'+net.me.uid,{name:net.me.name,lg:Math.min(300,myLg()),asc:Math.min(99999,S.asc||0),icon:myIcon(),t:{'.sv':'timestamp'}});rkCache={}}
+let pushing=false;
+async function pushRank(){if(!net.me?.name||pushing)return;pushing=true;try{await netToken();await netReq('PUT','incRank/'+net.me.uid,{name:net.me.name,lg:Math.min(300,myLg()),asc:Math.min(99999,S.asc||0),icon:myIcon(),t:{'.sv':'timestamp'}})}finally{pushing=false}}
 let rkCache={};
-async function rankTop(k){const c=rkCache[k];if(c&&Date.now()-c.at<45000)return c.list;const j=await netReq('GET','incRank',undefined,`&orderBy=${encodeURIComponent('"'+k+'"')}&limitToLast=50`);
+async function rankTop(k,force){const c=rkCache[k];if(!force&&c&&Date.now()-c.at<45000)return c.list;const j=await netReq('GET','incRank',undefined,`&orderBy=${encodeURIComponent('"'+k+'"')}&limitToLast=50`);
  const list=Object.entries(j||{}).map(([uid,v])=>({uid,name:cleanName(v?.name)||'？',lg:num(v?.lg,0,300),asc:num(v?.asc,0,99999),icon:num(v?.icon,0,C.length-1)})).sort((a,b)=>b[k]-a[k]||b.lg-a.lg);rkCache[k]={at:Date.now(),list};return list}
 function rankView(L){const chips=el('div','ichips');for(const k in RKB){const b=el('button',k===rkKind?'on':'',RKB[k][0]);b.type='button';b.onclick=()=>{rkKind=k;se('pa',.6);build()};chips.append(b)}
  const list=el('div','irank','<p class="inote">読み込み中…</p>');L.append(el('p','inote','あなたの記録を、みんなと比べよう。名前は対戦ランキングと共通です。'),nameForm(()=>build()),chips,list);
- let busy=false;const draw=async(first)=>{if(busy||!list.isConnected)return;busy=true;try{if(first)await pushRank();rkCache={};const top=await rankTop(rkKind);if(!list.isConnected)return;const [,get,unit]=RKB[rkKind];
-  list.replaceChildren(...(top.length?top.map((v,k)=>el('div','rrow'+(v.uid===net.me.uid?' mine':''),`<b class="no n${k+1}">${k+1}</b>${thumb(v.icon)}<span class="ri"><b>${esc(v.name)}</b><small>昇天 ${v.asc}回</small></span><em>${get(v)}<i>${unit}</i></em>`)):[el('p','inote','まだ誰もいません。名前を登録すると一番乗りです')]))}
- catch(e){if(first&&list.isConnected)list.innerHTML=`<p class="inote">${netError(e)}</p>`}finally{busy=false}};
- draw(true);const iv=setInterval(()=>{if(!list.isConnected){clearInterval(iv);return}draw(false)},100)}
+ let busy=false,tmr=0,shown=false;const k0=rkKind,[,get,unit]=RKB[k0];
+ const draw=top=>{list.replaceChildren(...(top.length?top.map((v,k)=>el('div','rrow'+(v.uid===net.me.uid?' mine':''),`<b class="no n${k+1}">${k+1}</b>${thumb(v.icon)}<span class="ri"><b>${esc(v.name)}</b><small>昇天 ${v.asc}回</small></span><em>${get(v)}<i>${unit}</i></em>`)):[el('p','inote','まだ誰もいません。名前を登録すると一番乗りです')]));shown=true};
+ const step=async first=>{if(!list.isConnected){clearInterval(tmr);return}if(busy)return;busy=true;
+  try{if(first)await pushRank();const top=await rankTop(k0,true);if(!list.isConnected){clearInterval(tmr);return}draw(top)}
+  catch(e){if(!shown&&list.isConnected)list.innerHTML=`<p class="inote">${netError(e)}</p>`}
+  finally{busy=false}};
+ step(true);tmr=setInterval(step,100)}
 function doBuy(it){let ok=false;if(it.kind==='gen')ok=buyGen(it.i,buyN);else if(it.kind==='up')ok=buyUp(it.u.id);else if(it.kind==='au')ok=buyAu(it.a.id);else ok=buySh(it.a.id);if(ok){const r=rows[it.key]?.r;if(r){r.classList.remove('buy');void r.offsetWidth;r.classList.add('buy')}paintTop();updRows()}}
 function updRows(){for(const k in rows){const {r,it}=rows[k],b=r.querySelector('.ibtn'),n=r.querySelector('.itx b'),d=r.querySelector('.itx small');let name,desc,cost,can,done=false;
   if(it.kind==='gen'){const g=GEN[it.i],c=S.g[it.i],kk=buyN==='max'?Math.max(1,maxK(it.i)):buyN,ms=MS.filter(m=>c>=m).length,nx=MS.find(m=>c<m);name=`${it.name} <em>×${c}</em>`;const per=g.p*Math.pow(2,ms)*(M.gm?M.gm[it.i]:1)*(M.gmul||0);desc=`${g.t}｜1枚 ${fmt(per)}/秒　合計 ${fmt(c*per)}/秒${nx?`<br>覚醒 ${ms}/${MS.length}　あと${nx-c}枚で生産×2`:'<br>覚醒 MAX'}`;
