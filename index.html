@@ -5210,7 +5210,11 @@ function hero(i,k){const [name,e,r]=C[i],q=info(i,k),pc=q.n/q.max*100,h=el('div'
  h.innerHTML=`<div class="tbig"><span>“${name}”</span><span>${q.en} ${q.en}</span><span>${name.length>7?name.slice(0,7):name}${q.en.split(' ')[0]}”</span></div><div class="tcvw" style="--R:${q.n>=q.max?150:14+pc*.8}%"></div>
  <div class="tnum"><small>${q.mark} ${q.ja}${q.n>=q.max?' MAX':''}</small><b>${String(q.n).padStart(2,'0')}</b><em>/${q.max}</em></div><div class="tpow"><small>力</small>${cpow(i)}</div>`;
  cutout(e).then(c=>{if(h.isConnected&&c)h.querySelector('.tcvw').append(c.gray,c.col)});
+ let tr=0;const tk=()=>{if(!h.isConnected){if(tr++<60)requestAnimationFrame(tk);return}tfit(h)};requestAnimationFrame(tk);
  return h}
+// 名前は「2文字ぶん見切れる」大きさに合わせる
+function tfit(h){const sp=h.querySelector('.tbig span'),W=h.clientWidth,H=h.clientHeight;if(!sp||!W)return;sp.style.animation='none';sp.style.transform='none';sp.style.marginLeft='0';sp.style.fontSize='100px';const w1=sp.offsetWidth/100,d=w1-2;let f=d>.3?W/d:H*.62;f=Math.max(36,Math.min(f,H*.62));sp.style.fontSize=f+'px'}
+
 function levels(i,k){const q=info(i,k);const w=el('div','tlv p'+q.p);w.style.setProperty('--m',q.max>5?5:q.max);
  w.innerHTML=Array.from({length:q.max},(_,c)=>`<span class="${c<q.n?'on':c===q.n?'next':'lock'}"><i></i><b>${String(c+1).padStart(2,'0')}</b><small>${c<q.n?'解放':c===q.n?'NEXT':'LOCK'}</small></span>`).join('');return w}
 function build_(o,i){const box=o.querySelector('.dbox'),k=dk.i===i&&dk.k&&varN(i,dk.k)?dk.k:0,q=info(i,k);o.classList.add('totsu','p'+q.p);o.dataset.totsu=i;
@@ -5225,7 +5229,7 @@ function build_(o,i){const box=o.querySelector('.dbox'),k=dk.i===i&&dk.k&&varN(i
  const L=el('div','tleft'),Rr=el('div','tright');L.append(h);Rr.append(...[...box.children].filter(e=>e.matches('.tbar,.tswitch,.tlv,.tsteps,.merge,.mtabs,.mnote,.dbuy,.dclose')));box.append(L,Rr);
  const g=el('i','tghost','凸');L.prepend(g);fit(o)}
 // 横画面に固定: 縦持ちのときは画面ごと90度回す(iPhoneのブラウザは向きを固定できないため)
-function fit(o){if(!o||!o.classList.contains('totsu'))return;const w=innerWidth,h=innerHeight,port=h>w;o.classList.toggle('rot',port);
+function fit(o){if(!o||!o.classList.contains('totsu'))return;setTimeout(()=>o.querySelectorAll('.thero').forEach(tfit),60);const w=innerWidth,h=innerHeight,port=h>w;o.classList.toggle('rot',port);
  if(port){o.style.cssText=`width:${h}px;height:${w}px;left:${w}px;top:0`}else o.style.cssText='';}
 addEventListener('resize',()=>fit(document.getElementById('detail')));addEventListener('orientationchange',()=>setTimeout(()=>fit(document.getElementById('detail')),200));
 function wipe(){if(isLite())return;document.getElementById('twipe')?.remove();const w=el('div','','<i></i><i></i><i></i><div><b>凸</b><small>LIMIT BREAK LAB</small></div>');w.id='twipe';document.documentElement.append(w);setTimeout(()=>w.remove(),900)}
