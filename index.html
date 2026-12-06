@@ -2528,9 +2528,9 @@ const NPCS=[
  {id:'nebula',icon:'👑',name:'召喚王ネビュラ',lv:'最強',say:'よくぞ来た。全力で来るがいい。',pool:['SSR','UR'],bonus:3,ai:3,hint:.5,win:200,first:500}];
 // 神化: 覚醒◆10の上の段階。✦1つで力+2、最大✦5
 const GODMAX=5,GODUP=2,GODCOST=3,godOf=i=>Math.min(GODMAX,stats?.god?.[i]||0),godTag=i=>godOf(i)?' ✦'+godOf(i):'';
-const CLVUP=2;// カードレベル1つごとの力
+const CLVR={N:1,R:1.5,SR:2,SSR:2.5,UR:3,XR:3.5,SECRET:4,LR:4,GR:5};// カードレベル1つごとの力(レア度が高いほど大きい。HPはこの約2倍)
 function clvOf(i){return Math.max(1,Math.floor((Math.sqrt(8*(stats?.xp?.[i]||0)+1)-1)/2))}
-function lvPow(i){return (clvOf(i)-1)*CLVUP}
+function lvPow(i){return Math.floor((clvOf(i)-1)*(CLVR[C[i][2]]||2))}
 function cpow(i){return (C[i][3]&&C[i][3]+topLv(i)*LVUP+(aw[i]||0)+godOf(i)*GODUP)+lvPow(i)}
 // ── コスト制: コストは合成前の元の力で決まる(1〜10)。6枚の合計が上限まで ──
 const COST_MAX=40,COST_STEP=[20,30,40,60,80,90,97,100,110];// 力がこの値以上になるごとに +1
@@ -3320,7 +3320,7 @@ async function bEnd(won,fled){const b=bt;if(!b||b.over)return;b.over=true;b.busy
 // ── オンライン（Firebase Realtime Database）: ライブラリを読み込まず REST と EventSource だけで通信する ──
 const FB={key:'AIzaSyAfw3zQoY2hgQHkKo--LQhmLEbYCEVZf7k',db:'https://hoshikuzu-bf29e-default-rtdb.asia-southeast1.firebasedatabase.app',
  auth:'https://identitytoolkit.googleapis.com/v1/accounts:signUp',refresh:'https://securetoken.googleapis.com/v1/token'};
-const NETV='b7-'+C.length;// 同じ版どうしでだけ対戦できる
+const NETV='b8-'+C.length;// 同じ版どうしでだけ対戦できる
 const NET_KEY='hoshi_net';
 const net={me:(()=>{try{return JSON.parse(localStorage.getItem(NET_KEY))||{}}catch{return{}}})(),tok:null,exp:0,room:null,rank:{}};
 const netSave=()=>{try{localStorage.setItem(NET_KEY,JSON.stringify(net.me))}catch{}};
@@ -3408,7 +3408,7 @@ function netUpdate(r,d){if(net.room!==r||!d)return;r.data=d;
  r.check?.();const b=r.bt;if(b&&!b.over&&d.quit?.[r.role==='h'?'g':'h']){r.foeQuit=true;if(r.waiting)r.waiting(null);else if(!b.busy)bEnd(true)}}
 const seeded=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function netStart(r,d){const other=r.role==='h'?d.guest:d.host,mine=r.role==='h'?d.host:d.guest;
- const team=x=>{const a=Object.values(x?.team||[]).slice(0,TEAM).map(([i,pw])=>{i=num(i,0,C.length-1);return fighterOf(i,num(pw,0,C[i][3]+LVMAX*LVUP+AWMAX+GODMAX*GODUP+2000))});if(a.length!==TEAM)throw new Error('team');return a};
+ const team=x=>{const a=Object.values(x?.team||[]).slice(0,TEAM).map(([i,pw])=>{i=num(i,0,C.length-1);return fighterOf(i,num(pw,0,C[i][3]+LVMAX*LVUP+AWMAX+GODMAX*GODUP+20000))});if(a.length!==TEAM)throw new Error('team');return a};
  let me,foe;try{me=team(mine);foe=team(other)}catch{return bOnline('相手のデータが読めませんでした')}
  const raw=cleanName(other.name)||'？';
  const b=bt={n:{id:'net'+r.code,icon:'🌐',lv:'オンライン',name:esc(raw),raw,ai:9,win:50},online:r,canon:r.role==='h'?['me','foe']:['foe','me'],rng:seeded(num(d.seed,1,2147480000)),
@@ -4668,7 +4668,7 @@ const _marks=resultMarks;resultMarks=function(){_marks();const done=new Set;for(
 const _card=card;card=function(i){const d=_card(i),L=clvOf(i);if(L>1)d.querySelector('.art')?.insertAdjacentHTML('beforeend',`<i class="clv">Lv.${L}</i>`);return d};
 const _c3=card3d;card3d=function(i){return _c3(i).replace('<small>力 ',`<small>Lv.${clvOf(i)}　力 `)};
 function box(i){const L=clvOf(i),n=stats.xp?.[i]||0,lo=L>1?need(L):1,hi=need(L+1),have=Math.max(n,lo),rest=hi-n,pw=cpow(i);
- return el('div','clvbox',`<div class="ch"><b><small>カードレベル Lv.</small>${L}</b><span>力 <em>${pw}</em>　HP <em>${bStats(i,pw).hp}</em></span></div><i><i style="width:${Math.min(100,Math.max(0,(have-lo)/(hi-lo)*100))}%"></i></i><small>次の Lv.${L+1} まで あと<b>${rest}</b>回引く（通算 ${n}回）　レベルで 力 +${lvPow(i)} / HP +${lvPow(i)*2}</small>`)}
+ return el('div','clvbox',`<div class="ch"><b><small>カードレベル Lv.</small>${L}</b><span>力 <em>${pw}</em>　HP <em>${bStats(i,pw).hp}</em></span></div><i><i style="width:${Math.min(100,Math.max(0,(have-lo)/(hi-lo)*100))}%"></i></i><small>次の Lv.${L+1} まで あと<b>${rest}</b>回引く（通算 ${n}回）　レベルで 力 +${lvPow(i)} / HP +${bStats(i,pw).hp-bStats(i,pw-lvPow(i)).hp}<br>${C[i][2]}は1レベルごとに 力 +${CLVR[C[i][2]]||2}（レア度が高いほど大きい）</small>`)}
 const _detail=showDetail;showDetail=function(i){_detail(i);const dl=document.querySelector('#detail .dbox dl');if(dl&&(own[i]||stats.xp?.[i]))dl.after(box(i))};
 xpInit();
 // 読み込み直後の画面にも反映する
@@ -5261,14 +5261,14 @@ function pageRank(m){const o=O();m.append(el('div','fme',played()?`${tierTag(o.r
  const list=el('div','frank','<p class="fnote">読み込み中…</p>');m.append(list);
  (async()=>{try{await netToken();await pushRank();topCache=null;const top=await fpsTop();if(!list.isConnected)return;list.replaceChildren(...(top.length?top.map((v,i)=>el('div','frow'+(v.uid===net.me.uid?' mine':''),`<b class="no">${i+1}</b><span class="fth" style="--c:${R[C[v.card][2]][0]}">${faceHtml(v.card)}</span><span class="fri"><b>${esc(v.name)} ${tierTag(v.rate)}</b><small>${v.win}勝${v.lose}敗・${v.kill}キル</small></span><em>${v.rate}</em>`)):[el('p','fnote','まだ誰もいません。オンライン対戦で一番乗り！')]))}catch(e){if(list.isConnected)list.innerHTML=`<p class="fnote">${netError(e)}</p>`}})()}
 // ════ オンライン対戦（1対1） fpsRooms / fpsQueue ════
-const FPSV='fps2-'+C.length,WINK=5;
+const FPSV='fps3-'+C.length,WINK=5;
 let N=null;// 部屋・マッチングの状態
 function netStop(drop=true){const n=N;if(!n)return;N=null;n.dead=true;n.stop?.();clearInterval(n.tick);clearInterval(n.beat);clearTimeout(n.join);
  if(n.queued&&drop)netReq('DELETE','fpsQueue/'+net.me.uid).catch(()=>{});
  if(n.code&&!n.started&&drop)netReq(n.role==='h'?'DELETE':'PUT',n.role==='h'?'fpsRooms/'+n.code:`fpsRooms/${n.code}/quit/g`,n.role==='h'?undefined:true).catch(()=>{})}
 addEventListener('pagehide',()=>{if(!net.tok)return;const u=p=>`${FB.db}/${p}.json?auth=${net.tok}`;if(N?.queued)fetch(u('fpsQueue/'+net.me.uid),{method:'DELETE',keepalive:true}).catch(()=>{});if(N?.code)fetch(u(`fpsRooms/${N.code}/quit/${N.role}`),{method:'PUT',body:'true',keepalive:true}).catch(()=>{})});
 function myData(){const me=myCard(),g=G();let guns=g.eq.map(gunById).filter(Boolean);if(!guns.length)guns=[BASE];return{uid:net.me.uid,name:net.me.name,rate:num(O().rate,0,99999,1000),card:me,pw:num(cpow(me),0,99999,0),guns:guns.map(x=>({t:x.t,r:x.r,a:x.a}))}}
-function readFoe(d){const card=num(d?.card,0,C.length-1,0),pw=num(d?.pw,0,C[card][3]+LVMAX*LVUP+AWMAX+GODMAX*GODUP+2000,0);
+function readFoe(d){const card=num(d?.card,0,C.length-1,0),pw=num(d?.pw,0,C[card][3]+LVMAX*LVUP+AWMAX+GODMAX*GODUP+20000,0);
  const guns=Object.values(d?.guns||{}).slice(0,2).map((x,k)=>{const t=TYPE[x?.t]?x.t:'pistol',r=num(x?.r,0,4,0),seen=new Set,a=Object.values(x?.a||{}).slice(0,GAB[r]).filter(q=>AB[q?.[0]]&&!seen.has(q[0])&&seen.add(q[0])).map(q=>[q[0],num(q[1],AB[q[0]][1],AB[q[0]][2])]);return{id:'foe'+t+r+k,t,r,a,n:'相手の銃'}});
  return{card,pw,guns:guns.length?guns:[BASE],name:cleanName(d?.name)||'？',rate:num(d?.rate,0,99999,1000),hp:card===MIOC?Math.round(50+Math.max(0,pw-C[card][3])*.55):Math.round(110+(pw||10)*.55)}}
 function waitBox(html){const m=root.querySelector('main');if(!m)return;m.innerHTML=`<div class="fwait"><div class="fspin"></div>${html}</div>`;const b=el('button','fgo','やめる');b.type='button';b.onclick=()=>{netStop();lobby()};m.append(b)}
