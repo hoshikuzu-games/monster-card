@@ -5699,7 +5699,7 @@ async function rReq(method,path,body,query=''){const t=await netToken(),ac=new A
 const myLg=()=>Math.round(Math.log10(Math.max(1,S.all))*1e6)/1e6;
 async function pushRank(){if(!net.me?.name||pushing)return;pushing=true;try{await rReq('PUT','incRank/'+net.me.uid,{name:net.me.name,lg:Math.min(300,myLg()),asc:Math.min(99999,S.asc||0),icon:myIcon(),t:{'.sv':'timestamp'}});pushErr=''}catch(e){pushErr=netError(e)}finally{pushing=false}}
 async function rankTop(k){const j=await rReq('GET','incRank',undefined,`&orderBy=${encodeURIComponent('"'+k+'"')}&limitToLast=50`);
- return Object.entries(j||{}).map(([uid,v])=>({uid,name:cleanName(v?.name)||'？',lg:num(v?.lg,0,300),asc:num(v?.asc,0,99999),icon:num(v?.icon,0,C.length-1)}))}
+ return Object.entries(j||{}).map(([uid,v])=>({uid,name:cleanName(v?.name)||'？',lg:num(v?.lg,0,300),asc:num(v?.asc,0,99999),icon:num(v?.icon,0,C.length-1)})).filter(v=>Math.abs(v.lg-Math.round(v.lg))>1e-4)}// ちょうど10の累乗の記録(1000・10000・10億など)は手入力・テストの値なので載せない
 function rankView(L){const chips=el('div','ichips');for(const k in RKB){const b=el('button',k===rkKind?'on':'',RKB[k][0]);b.type='button';b.onclick=()=>{rkKind=k;se('pa',.6);build()};chips.append(b)}
  const list=el('div','irank','<p class="inote">読み込み中…</p>');const st=el('p','inote','');L.append(st,nameForm(()=>build()),chips,list);
  let busy=false,tmr=0,shown=false;const k0=rkKind,[,get,unit]=RKB[k0];
