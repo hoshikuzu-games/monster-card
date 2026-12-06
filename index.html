@@ -3578,7 +3578,7 @@ async function adopt(j,kind,label){
  if(!rec?.d){await cloudPush();cloud.note='クラウドに保存しました';return}
  if(saveInfo(cloudData())?.empty){cloudApply(rec);return}
  cloudAsk(rec)}
-async function idLogin(id,pw,make){id=id.trim().toLowerCase();if(!/^[a-z0-9_]{4,20}$/.test(id))throw new Error('badid');if(pw.length<8)throw new Error('badpw');netLeave();
+async function idLogin(id,pw,make){id=id.normalize('NFKC').trim().toLowerCase();if(!/^[a-z0-9_]{4,20}$/.test(id))throw new Error('badid');if(pw.length<8)throw new Error('badpw');netLeave();
  const body={email:id+ID_DOMAIN,password:pw,returnSecureToken:true};if(make){const t=await linkToken();if(t)body.idToken=t}
  const j=await idCall(make?'signUp':'signInWithPassword',body);await adopt(j,'id',id)}
 async function googleLogin(credential){netLeave();const base={postBody:'id_token='+encodeURIComponent(credential)+'&providerId=google.com',requestUri:location.origin,returnSecureToken:true,returnIdpCredential:true},t=await linkToken();
