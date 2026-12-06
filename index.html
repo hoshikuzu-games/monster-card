@@ -857,7 +857,7 @@ const NEED={N:8,R:6,SR:4,SSR:3,UR:2,XR:1,LR:1,GR:1,SECRET:1},LVMAX=10,LVUP=2;
 const RATE=[90,75,60,45,30,25,20,15,12,10];
 // 友達カード（FRIENDにあるもの）は成功率が通常の1/5
 // キラ・キラキラを持っているカードは合成が難しい（持っている中で一番上の段階の倍率。★はカードごとに共通なので、どのページから合成しても同じ）
-const FRIEND_HARD=5,KIRA_HARD=[1,.7,.5],kiraTier=i=>stats.kira2?.[i]?2:stats.kira?.[i]?1:0,rateOf=(i,k=0)=>+(RATE[vlv(i,k)]/(FRIEND[C[i][1]]?FRIEND_HARD:1)*KIRA_HARD[k]).toFixed(1);
+const FRIEND_HARD=5,KIRA_HARD=[1,.7,.5],kiraTier=i=>stats.kira2?.[i]?2:stats.kira?.[i]?1:0,rateOf=(i,k=0)=>Math.min(100,+(RATE[vlv(i,k)]/(FRIEND[C[i][1]]?FRIEND_HARD:1)*KIRA_HARD[k]).toFixed(1)+(window.evMerge?evMerge():0));
 // 合成は ふつう(k=0)・キラ(1)・キラキラ(2) で別々。枚数も★もそれぞれ。力は一番高い★で決まる。ふつうの★は lv、キラ側の★は stats.klv
 const varN=(i,k)=>{const o=own[i]||0,all=stats.kira?.[i]||0,two=Math.min(stats.kira2?.[i]||0,o),one=Math.min(Math.max(0,all-(stats.kira2?.[i]||0)),o-two);return k===2?two:k===1?one:o-two-one},vlv=(i,k)=>Math.min(LVMAX,k?stats.klv?.[i]?.[k-1]||0:lv[i]||0),topLv=i=>Math.max(vlv(i,0),vlv(i,1),vlv(i,2));
 const spent=i=>used[i]??(lv[i]||0)*NEED[C[i][2]];// 合成に使った枚数
@@ -3619,7 +3619,7 @@ const PACKS={normal:{n:'ほしくずパック',i:'🌠',cost:0,d:'いつもの�
 for(const k of ['fire','water','wood','light','dark'])PACKS[k].d=`同じレア度に${PACKS[k].n[0]}属性があれば80%でそれが出る`;
 const CEIL_A=80,CEIL_B=300,KIRA={n:[1/3,1/7],p:[1/2,1/5],kiraup:[.6,.15],kkiraup:[.3,.45]},/* [キラ, キラキラ] */STAMP_ROW=20,STAR_COST={R:30,SR:80,SSR:250,UR:800,XR:2500,LR:5000,GR:12000};
 const packNow=()=>PACKS[stats.pack]?stats.pack:'normal';
-const packCost=(n=got.length)=>PACKS[packNow()].cost*n;
+const packCost=(n=got.length)=>Math.ceil(PACKS[packNow()].cost*n*(window.evSale?evSale():1));
 const canPay=()=>stats.pt>=packCost();
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const seed=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
@@ -3769,7 +3769,7 @@ for(const [x,y,w,h,from] of [[30,622,135,22,592],[525,622,65,22,592],[0,20,700,1
 const sheet=document.createElement('canvas');sheet.width=400;sheet.height=800;
 function paint(tint){const c=sheet.getContext('2d');c.setTransform(2,0,0,2,0,0);
  c.drawImage(clean,175,0,350,700,0,0,200,400);
- dye(c);
+ dye(c);window.packDeco?.(c);
  for(const y of [0,376]){const g=c.createLinearGradient(0,0,200,0);
   [[0,.45],[.22,1],[.4,.6],[.68,.95],[1,.4]].forEach(([at,k])=>g.addColorStop(at,mix(tint,k)));
   c.fillStyle=g;c.fillRect(0,y,200,24);
@@ -5418,6 +5418,126 @@ function tfx(i,kind,ok,n,opt={}){document.getElementById('zfx')?.remove();docume
   raf=requestAnimationFrame(frame)};
  raf=requestAnimationFrame(frame)}
 window.TOTSU_CUT=cutout;window.tfx=tfx;
+})();
+</script>
+<style id=evcss>
+.evbar{position:relative;display:flex;align-items:center;gap:8px;width:calc(100% - 16px);margin:6px 8px;padding:8px 10px;border:2px solid #ffd23d;border-radius:14px;background:linear-gradient(100deg,#2a1a52,#12306a);color:#fff;text-align:left;font-family:inherit;flex-wrap:wrap}
+.evbar.sp{border-color:#ff8ac2;background:linear-gradient(100deg,#5a1a58,#a8265f 55%,#ff9d2e);box-shadow:0 0 18px #ff8ac299;animation:evglow 1.6s ease-in-out infinite alternate}
+@keyframes evglow{to{box-shadow:0 0 30px #ffd23d}}
+.evbar .evi{font-size:1.5rem;font-style:normal}.evbar .evt{flex:1;min-width:120px}.evbar .evt b{display:block;font-size:.86rem;font-weight:900}.evbar .evt small{display:block;font-size:.66rem;opacity:.9;line-height:1.35}
+.evbar .evl{font:italic 900 1rem system-ui,sans-serif;color:#ffe27a;font-style:normal;white-space:nowrap}.evbar .evn{flex-basis:100%;font-size:.62rem;opacity:.8}
+.evth{display:flex}.evth img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--k,#fff);margin-left:-8px;background:#000}.evth img:first-child{margin-left:0}
+.evdlg{position:fixed;inset:0;z-index:100030;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px}
+.evbox{width:min(92vw,420px);max-height:84vh;overflow:auto;padding:16px;border:2px solid #ffd23d;border-radius:16px;background:#101030;color:#fff}.evbox h3{margin:0 0 6px}.evbox p{margin:0 0 10px;font-size:.78rem;opacity:.85}
+.evbox ul{list-style:none;margin:0;padding:0}.evbox li{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid #fff2}.evbox li.now{background:#ffd23d22;border-radius:8px}.evbox li b{width:3.2em;font-size:.8rem;color:#ffe27a}.evbox li i{font-size:1.3rem;font-style:normal}.evbox li span{flex:1;font-size:.84rem;font-weight:800}.evbox li small{display:block;font-size:.66rem;font-weight:500;opacity:.8}
+.evx{display:block;width:100%;margin-top:12px;padding:10px;border:0;border-radius:99px;background:#ffd23d;color:#111;font-weight:900}
+</style>
+<script id="ev-js">
+// ── 1時間ごとのイベント: 毎時0分に切り替わる（全員同じ）。最初の1回だけ「ゆーでぃ＆まん」限定ピックアップ ──
+(()=>{
+const H=3600000,SPECIAL={start:Date.parse('2026-12-06T17:00:00+09:00'),end:Date.parse('2026-12-06T18:00:00+09:00')};
+const ELN={fire:'炎',water:'水',wood:'草',light:'光',dark:'闇'},KINDS=['card','elem','friend','ptx2','merge','kira','sale'];
+const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const kindOf=s=>{const r=mul(s*2654435761>>>0);let k=Math.floor(r()*KINDS.length);const pr=mul((s-1)*2654435761>>>0);if(k===Math.floor(pr()*KINDS.length))k=(k+1)%KINDS.length;return k};
+function slotEv(s){const r=mul((s*2654435761>>>0)^0x9e3779b9),k=KINDS[kindOf(s)],start=s*H,end=start+H,id='h'+s;r();
+ if(k==='card'){const pool=C.map((c,i)=>i).filter(i=>['SSR','UR','XR','LR'].includes(C[i][2])&&inPool(i)),ids=[];while(ids.length<3&&pool.length>ids.length){const i=pool[Math.floor(r()*pool.length)];if(!ids.includes(i))ids.push(i)}
+  return{id,kind:k,icon:'🎯',title:'ピックアップ',desc:'注目の3枚が出やすい（同じレア度の中で50%）',ids,start,end}}
+ if(k==='elem'){const e=ELK[Math.floor(r()*ELK.length)];return{id,kind:k,elem:e,icon:'🔥',title:ELN[e]+'属性ピックアップ',desc:ELN[e]+'属性のカードが出やすい（同じレア度の中で60%）',start,end}}
+ if(k==='friend')return{id,kind:k,icon:'🤝',title:'友達デー',desc:'友達カードが出やすい（同じレア度の中で50%）',start,end};
+ if(k==='ptx2')return{id,kind:k,icon:'💰',title:'ptボーナス2倍',desc:'開封で もらえるptが2倍',start,end};
+ if(k==='merge')return{id,kind:k,icon:'⬆',title:'合成チャンス',desc:'合成の成功率 +15%',start,end};
+ if(k==='kira')return{id,kind:k,icon:'✨',title:'キラ祭り',desc:'キラ・キラキラが出やすい（確率約2倍）',start,end};
+ return{id,kind:k,icon:'🏷',title:'パック半額セール',desc:'有料パックの代金が半額',start,end}}
+let SP=null;const special=()=>SP||=(()=>{const y=C.findIndex(c=>c[0]==='ゆーでぃ'),m=C.findIndex(c=>c[0]==='まん');return{id:'sp-yudiman',kind:'card',icon:'🌟',title:'1時間限定 ゆーでぃ＆まんピックアップ',desc:'ゆーでぃ（シークレット）は約200倍、まん(XR)は約1.2%で出る！',ids:[y,m],direct:[[m,.012]],secret:.002,pw:.6,start:SPECIAL.start,end:SPECIAL.end,sp:1}})();
+const evAt=ms=>ms>=SPECIAL.start&&ms<SPECIAL.end?special():slotEv(Math.floor(ms/H));
+const evNow=()=>evAt(Date.now());
+window.evNow=evNow;window.evAt=evAt;window.evMerge=()=>evNow().kind==='merge'?15:0;window.evSale=()=>evNow().kind==='sale'?.5:1;
+// 抽せんへの反映（レア度は変えないので、天井にも影響しない）
+const _dp=drawPack;drawPack=function(key,min=0){const ev=evNow();if(ev.secret&&Math.random()<ev.secret)return SECRET;if(ev.direct)for(const [i,pp] of ev.direct)if(rankIdx(C[i][2])>=min&&Math.random()<pp)return i;const res=_dp(key,min);
+ if(res===SECRET||['friend','pickup'].includes(key)||ELK.includes(key))return res;const r=C[res][2],pool=poolOf(r);let cand=null,pr=.5;
+ if(ev.kind==='card')cand=ev.ids.filter(i=>C[i][2]===r&&inPool(i)),pr=ev.pw||.5;else if(ev.kind==='elem'){cand=pool.filter(i=>elemOf(i)===ev.elem);pr=.6}else if(ev.kind==='friend')cand=pool.filter(isFriend);
+ if(cand&&cand.length&&!cand.includes(res)&&Math.random()<pr)return cand[Math.floor(Math.random()*cand.length)];return res};
+const _cp=countPack;countPack=function(){_cp();if(evNow().kind==='ptx2'&&lastGain>0){stats.pt+=lastGain;lastGain*=2;saveStats()}};
+const _kr=kiraRoll;kiraRoll=function(key,up){const a=_kr(key,up);return evNow().kind==='kira'?Math.max(a,_kr(key,up)):a};
+// 画面
+const pad=n=>String(n).padStart(2,'0'),hm=ms=>{const d=new Date(ms+9*H);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())};
+const thumbs=ev=>ev.ids?`<span class="evth">${ev.ids.map(i=>`<img src="${IMG[C[i][1]]||''}" alt="${C[i][0]}" style="--k:${R[C[i][2]][0]}">`).join('')}</span>`:'';
+let bar=null,shown='';
+function ensure(){if(bar&&bar.isConnected)return bar;const host=$('pack')?.parentNode;if(!host)return null;bar=el('button','evbar');bar.id='evbar';bar.type='button';host.insertBefore(bar,host.firstChild);bar.onclick=openList;return bar}
+function paint(){const b=ensure();if(!b)return;const ev=evNow(),left=Math.max(0,ev.end-Date.now()),nx=evAt(ev.end);
+ const key=ev.id;if(shown!==key){shown=key;b.className='evbar'+(ev.sp?' sp':'')+' k-'+ev.kind;b.innerHTML=`<i class="evi">${ev.icon}</i>${thumbs(ev)}<span class="evt"><b>${ev.title}</b><small>${ev.desc}</small></span><em class="evl"></em><small class="evn"></small>`;
+  // イベントが変わったら、先に決めてあった「次に出るカード」を引き直す
+  if(stats.evId!==ev.id){stats.evId=ev.id;stats.queue=[];stats.pq={};saveStats();if(state==='ready'&&!ripping&&p===0)build()}}
+ b.querySelector('.evl').textContent='残り '+pad(Math.floor(left/60000))+':'+pad(Math.floor(left/1000)%60);b.querySelector('.evn').textContent='次 '+hm(ev.end)+' '+nx.icon+nx.title.replace('1時間限定 ','')}
+function openList(){document.getElementById('evdlg')?.remove();const o=el('div','evdlg');o.id='evdlg';const now=Date.now(),rows=[];let t=now;for(let k=0;k<7;k++){const ev=evAt(t);rows.push(`<li class="${k?'':'now'}"><b>${k?hm(t):'いま'}</b><i>${ev.icon}</i><span>${ev.title}<small>${ev.desc}</small></span></li>`);t=ev.end}
+ o.innerHTML=`<div class="evbox"><h3>⏰ 毎時イベント</h3><p>毎時0分に、ピックアップやボーナスのイベントが入れ替わります。</p><ul>${rows.join('')}</ul><button type="button" class="evx">とじる</button></div>`;o.onclick=e=>{if(e.target===o||e.target.closest('.evx'))o.remove()};document.body.append(o)}
+window.evRefresh=()=>{shown='';paint()};
+setInterval(paint,1000);paint();
+})();
+</script>
+<style id=packscss>
+#shop{position:relative}
+.pnav{position:absolute;left:0;right:0;height:0;z-index:4;pointer-events:none}.pnav .pn{position:absolute;top:0;width:44px;height:52px;border:2px solid #fff6;border-radius:14px;background:#0009;color:#fff;font:900 1.9rem/1 system-ui,sans-serif;pointer-events:auto;padding:0 0 4px}
+.pnav .pn.l{left:6px}.pnav .pn.r{right:6px}
+.pdots{display:flex;justify-content:center;gap:6px;margin:-6px 0 10px}.pdots i{width:7px;height:7px;border-radius:50%;background:#fff3;transition:.2s}.pdots i.on{width:20px;border-radius:99px;background:var(--c,#7fa6ff);box-shadow:0 0 8px var(--c,#7fa6ff)}
+#pack .pemb{position:absolute;left:0;right:0;top:140px;text-align:center;font-style:normal;font-size:4.2rem;line-height:1;pointer-events:none;filter:drop-shadow(0 0 14px var(--rc));z-index:3}.three #pack .pemb{display:none}
+#pack[data-pk=pickup] .layer::after,#pack[data-pk=kiraup] .layer::after,#pack[data-pk=kkiraup] .layer::after,#pack[data-pk=fire] .layer::after,#pack[data-pk=water] .layer::after,#pack[data-pk=wood] .layer::after,#pack[data-pk=light] .layer::after,#pack[data-pk=dark] .layer::after,#pack[data-pk=friend] .layer::after,#pack[data-pk=premium] .layer::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.55}
+#pack[data-pk=pickup] .layer::after{background:repeating-radial-gradient(circle at 50% 54%,#fff7 0 2px,#0000 2px 22px)}
+#pack[data-pk=kiraup] .layer::after{background:radial-gradient(#fff 1.5px,#0000 2.5px) 0 0/22px 26px}
+#pack[data-pk=kkiraup] .layer::after{background:linear-gradient(135deg,#ff2a2a,#ffd23d,#3dff7a,#3df0ff,#8a5cff,#ff2ad4);mix-blend-mode:soft-light;opacity:.8}
+#pack[data-pk=fire] .layer::after{background:linear-gradient(0deg,#ffd23d,#ff3b1d66 40%,#0000 70%)}
+#pack[data-pk=water] .layer::after{background:repeating-radial-gradient(circle at 20% 110%,#fff5 0 3px,#0000 3px 20px)}
+#pack[data-pk=wood] .layer::after{background:repeating-linear-gradient(60deg,#eaffc055 0 6px,#0000 6px 26px)}
+#pack[data-pk=light] .layer::after{background:repeating-conic-gradient(from 0deg at 50% 54%,#fff7 0 8deg,#0000 8deg 24deg)}
+#pack[data-pk=dark] .layer::after{background:radial-gradient(#e8dcff 1px,#0000 2px) 0 0/19px 23px}
+#pack[data-pk=friend] .layer::after{background:radial-gradient(circle,#fff8 3px,#0000 4px) 0 0/22px 22px}
+#pack[data-pk=premium] .layer::after{background:repeating-linear-gradient(45deg,#ffd23d66 0 1px,#0000 1px 18px),repeating-linear-gradient(-45deg,#ffd23d66 0 1px,#0000 1px 18px)}
+</style>
+<script id="packs-js">
+// ── パックの切り替え（スライド／矢印）と、パックごとの見た目 ──
+(()=>{
+const TH={pickup:{body:['#ff7a18','#ffd23d','#ff4f6d'],c:'#ff9d2e'},kiraup:{body:['#fff3a0','#ffd23d','#ff9ff3'],c:'#ffe45c'},kkiraup:{body:['#ff4fd8','#6a5cff','#3df0ff','#ffe45c'],c:'#ff6ad5'},
+ fire:{body:['#ff3b1d','#ff8a1d','#ffd23d'],c:'#ff5a3c'},water:{body:['#1a6bff','#3ad7ff','#9bf2ff'],c:'#3aa0ff'},wood:{body:['#1f9e4a','#6bd96f','#d8ff7a'],c:'#46d27a'},
+ light:{body:['#fff3a0','#ffffff','#ffe27a'],c:'#ffe66a'},dark:{body:['#2a0f55','#6a2cc4','#1a0838'],c:'#9a5cff'},friend:{body:['#ff8ac2','#ffd0ea','#ff5fa0'],c:'#ff8ac2'},premium:{body:['#0d0d14','#3a3a52','#ffd23d'],c:'#ffd23d'}};
+const _al=applyLook;applyLook=function(){_al();const k=packNow(),t=TH[k];if(t){skinBody=t.body;PACK_COLOR=t.c}};
+// 3Dパックの絵（200x400）に柄とマークを足す
+const rn=(()=>{let a=12345;return()=>{a=(a*1664525+1013904223)>>>0;return a/4294967296}})();
+function star4(c,x,y,s){c.beginPath();c.moveTo(x,y-s);c.quadraticCurveTo(x,y,x+s,y);c.quadraticCurveTo(x,y,x,y+s);c.quadraticCurveTo(x,y,x-s,y);c.quadraticCurveTo(x,y,x,y-s);c.fill()}
+function heart(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.9);c.bezierCurveTo(x-s*1.6,y-s*.2,x-s*.7,y-s*1.3,x,y-s*.4);c.bezierCurveTo(x+s*.7,y-s*1.3,x+s*1.6,y-s*.2,x,y+s*.9);c.fill()}
+window.packDeco=function(c){const k=packNow(),t=TH[k];if(!t)return;c.save();c.setTransform(2,0,0,2,0,0);const col=t.c;c.lineWidth=1.5;c.strokeStyle=col;c.fillStyle=col;
+ const R0=a=>{a=a*7919;return(Math.sin(a)*43758.5453)%1};
+ if(k==='pickup'){c.globalAlpha=.4;c.strokeStyle='#fff';for(let r=22;r<190;r+=22){c.lineWidth=r%44?1.5:3;c.beginPath();c.arc(100,215,r,0,6.283);c.stroke()}c.globalAlpha=.3;c.beginPath();c.moveTo(0,215);c.lineTo(200,215);c.moveTo(100,60);c.lineTo(100,370);c.stroke()}
+ else if(k==='kiraup'||k==='kkiraup'){c.globalAlpha=.85;c.fillStyle='#fff';for(let i=0;i<34;i++){star4(c,12+((i*61.8)%176),70+((i*37.3)%290),2+(i%4)*2.2)}}
+ if(k==='kkiraup'){c.globalCompositeOperation='soft-light';const g=c.createLinearGradient(0,60,200,360);['#ff2a2a','#ffd23d','#3dff7a','#3df0ff','#8a5cff','#ff2ad4'].forEach((v,i)=>g.addColorStop(i/5,v));c.globalAlpha=.7;c.fillStyle=g;c.fillRect(0,50,200,320)}
+ if(k==='fire'){for(let i=0;i<9;i++){const x=i*25-5,h=70+(i*37%60);const g=c.createLinearGradient(0,375,0,375-h);g.addColorStop(0,'#fff6a0');g.addColorStop(.4,'#ff8a1d');g.addColorStop(1,'#ff3b1d00');c.globalAlpha=.8;c.fillStyle=g;c.beginPath();c.moveTo(x,376);c.quadraticCurveTo(x+4,376-h*.5,x+14,376-h);c.quadraticCurveTo(x+22,376-h*.45,x+30,376);c.fill()}}
+ if(k==='water'){c.globalAlpha=.45;c.strokeStyle='#fff';c.lineWidth=2;for(let y=80;y<370;y+=26){c.beginPath();for(let x=0;x<=200;x+=4){const yy=y+Math.sin(x*.07+y*.3)*5;x?c.lineTo(x,yy):c.moveTo(x,yy)}c.stroke()}}
+ if(k==='wood'){c.globalAlpha=.5;c.fillStyle='#eaffc0';for(let i=0;i<16;i++){c.save();c.translate(15+(i*53)%170,75+(i*71)%285);c.rotate(i*1.3);c.beginPath();c.ellipse(0,0,13,5,0,0,6.283);c.fill();c.restore()}}
+ if(k==='light'){c.globalAlpha=.4;c.fillStyle='#fff';c.translate(100,215);for(let i=0;i<14;i++){c.rotate(6.283/14);c.beginPath();c.moveTo(0,0);c.lineTo(240,-16);c.lineTo(240,16);c.closePath();c.fill()}}
+ if(k==='dark'){c.globalAlpha=.75;c.fillStyle='#d9c8ff';for(let i=0;i<40;i++){c.beginPath();c.arc(8+(i*47)%184,64+(i*83)%300,.8+(i%3)*.7,0,6.283);c.fill()}c.globalAlpha=.5;c.fillStyle='#0a0418';c.beginPath();c.arc(100,215,64,0,6.283);c.fill();c.globalAlpha=.9;c.fillStyle='#ffe27a';c.beginPath();c.arc(112,205,40,0,6.283);c.fill();c.globalCompositeOperation='destination-out';c.beginPath();c.arc(128,198,38,0,6.283);c.fill();c.globalCompositeOperation='source-over'}
+ if(k==='friend'){c.globalAlpha=.55;c.fillStyle='#fff';for(let i=0;i<22;i++)heart(c,14+(i*57)%172,80+(i*43)%280,4+(i%3)*2)}
+ if(k==='premium'){c.globalAlpha=.45;c.strokeStyle='#ffd23d';c.lineWidth=1;for(let i=-10;i<24;i++){c.beginPath();c.moveTo(i*18,50);c.lineTo(i*18+260,310);c.moveTo(i*18+260,50);c.lineTo(i*18,310);c.stroke()}c.globalAlpha=1;c.lineWidth=3;c.strokeRect(8,64,184,296);c.lineWidth=1;c.strokeRect(14,70,172,284)}
+ // 中央のマーク
+ c.globalAlpha=1;c.globalCompositeOperation='source-over';c.shadowColor=col;c.shadowBlur=22;c.font='62px "Apple Color Emoji","Noto Color Emoji",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(PACKS[k].i,100,208);c.restore()}
+// build: 色の入れ替え→パックに目印を付ける→矢印と●
+const _b=build;build=function(){applyLook();const r=_b.apply(this,arguments);try{decor()}catch(e){console.error(e)}return r};
+const keys=()=>Object.keys(PACKS);
+let nav=null,dots=null;
+function decor(){const pk=$('pack'),k=packNow(),host=pk.parentNode;pk.dataset.pk=k;const m=$('msg');if(m&&state==='ready'&&!m.textContent.includes('パック切替')&&/開封|ひねる/.test(m.textContent))m.textContent+='／パック切替は左右の矢印か横スライド';pk.querySelector('.pemb')?.remove();if(TH[k]){const e=document.createElement('i');e.className='pemb';e.textContent=PACKS[k].i;pk.append(e)}
+ if(!nav||!nav.isConnected){nav=el('div','pnav','<button type="button" class="pn l" aria-label="前のパック">‹</button><button type="button" class="pn r" aria-label="次のパック">›</button>');host.append(nav);nav.querySelector('.l').onclick=()=>go(-1);nav.querySelector('.r').onclick=()=>go(1)}
+ nav.style.top=(pk.offsetTop+pk.offsetHeight/2-26)+'px';
+ if(!dots||!dots.isConnected){dots=el('div','pdots');pk.after(dots)}
+ dots.innerHTML=keys().map(x=>`<i class="${x===k?'on':''}" style="--c:${(TH[x]||{c:'#7fa6ff'}).c}"></i>`).join('')}
+function go(dir){if(state!=='ready'||ripping||p>0)return;const ks=keys(),i=ks.indexOf(packNow()),n=ks[(i+dir+ks.length)%ks.length];choosePack(n);$('pack').animate([{translate:`${dir*70}px 0`,opacity:0},{translate:'0 0',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'})}
+window.packGo=go;try{decor()}catch(e){console.error(e)}
+// スライド: パックの外側／パックの上半分を左へ→次、外側を右へ→前（上半分の右はちぎる操作のまま）
+let sw=null;
+document.addEventListener('pointerdown',e=>{sw=null;if(state!=='ready'||ripping||p>0)return;if(e.target.closest('button,a,input,select,#packsel,#evbar,#modes,#tabs,#auto,.pnav,#trial,#detail,.evdlg'))return;
+ const r=$('pack').getBoundingClientRect();if(e.clientY<r.top-60||e.clientY>r.bottom+10||r.width===0)return;
+ const inPack=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;if(inPack&&(capsule||e.clientY-r.top>=seam()+39))return;
+ sw={x:e.clientX,y:e.clientY,inPack}},true);
+document.addEventListener('pointermove',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;if(Math.abs(dx)<48||Math.abs(dx)<Math.abs(dy)*1.6)return;if(sw.inPack&&dx>0){return}
+ const d=dx<0?1:-1;sw=null;go(d)},true);
+for(const t of ['pointerup','pointercancel'])document.addEventListener(t,()=>{sw=null},true);
 })();
 </script>
 <style id="fpscss">
