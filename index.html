@@ -5595,6 +5595,8 @@ html.incon,html.incon body{overflow:hidden}
 #inc .rrow .th{flex:none;width:36px;height:46px;border-radius:6px;overflow:hidden;border:2px solid var(--k,#fff6);background:#1a1838;display:flex;align-items:center;justify-content:center}#inc .rrow .th img{width:100%;height:100%;object-fit:cover}
 #inc .rrow .ri{flex:1;min-width:0}#inc .rrow .ri b{display:block;font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#inc .rrow .ri small{font-size:.6rem;opacity:.7}#inc .rrow em{font-style:normal;font-weight:900;font-size:.88rem;color:#ffe27a}#inc .rrow em i{font-style:normal;font-size:.6rem;margin-left:2px;opacity:.8}
 #inc .nform{margin:4px 0 6px}#inc .nform>div{display:flex;gap:6px;justify-content:center}#inc .nform input{flex:1;max-width:220px;padding:9px 10px;border-radius:10px;border:1px solid #fff5;background:#0008;color:#fff;font-size:.8rem}#inc .nform button{padding:9px 14px;border-radius:10px;border:0;background:#ffd23d;color:#201400;font-weight:900;font-size:.78rem}#inc .nform small{display:block;font-size:.6rem;opacity:.7;margin-top:4px}
+#inc .itabs{padding:4px 12px 6px;gap:4px}#inc .itabs button{padding:9px 0;font-size:.7rem;min-width:0;white-space:nowrap;transform:none;border-radius:8px}
+#inc.rk .iarena{height:104px}#inc.rk .ipack{transform:scale(.52)}#inc.rk .ipack:active{transform:scale(.5)}
 </style>
 <script id="inc-js">
 // ══ パック工場（インクリメンタル）══ 主役はパック。生産・強化・自動化は「カード」が登場して担当する。昇天すれば何度でも、ずっと遊べる
@@ -5672,7 +5674,7 @@ function paintTop(){const c=root.querySelector('.icnt');c.querySelector('b').tex
  root.querySelector('.ist').textContent=S.st?`★ ${fmt(S.st)}`:'';const p=root.querySelector('#ipack');p.style.setProperty('--h',(Math.log10(Math.max(1,S.run))*37+250)%360+'deg');p.querySelector('b').textContent=packName(S.run);p.querySelector('small').textContent=`図鑑 ${M.kinds}種 +${Math.round(M.cb*100-100)}%`;
  const tl=Math.floor(Math.log10(Math.max(1,S.run))/3);p.classList.toggle('big',tl>=3);p.dataset.lv=Math.min(tl,9)}
 function visSig(){let n=0;if(tab==='gen'){for(let i=0;i<12;i++)if(S.g[i]>0||S.run>=GEN[i].c*.5||S.all>=GEN[i].c*.5)n++}else if(tab==='up'){for(const u of UPL)if(S.up[u.id]||S.run>=u.c*.5||S.all>=u.c*.5)n++}else if(tab==='au'){for(const a of AUL)if(S.au[a.id]||S.run>=a.un||S.all>=a.un)n++}return tab+n}
-function build(){lastSig=visSig();root.querySelectorAll('.itabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const L=root.querySelector('.ilist'),B=root.querySelector('.ibuy');L.replaceChildren();rows={};
+function build(){lastSig=visSig();root.classList.toggle('rk',tab==='rk');root.querySelectorAll('.itabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const L=root.querySelector('.ilist'),B=root.querySelector('.ibuy');L.replaceChildren();rows={};
  B.innerHTML=tab==='gen'?`<span>まとめ買い</span>${[1,10,100,'max'].map(n=>`<button type="button" data-n="${n}"${n===buyN?' class="on"':''}>${n==='max'?'MAX':'×'+n}</button>`).join('')}`:tab==='sh'?'':'';
  B.querySelectorAll('button').forEach(b=>b.onclick=()=>{buyN=b.dataset.n==='max'?'max':+b.dataset.n;se('pa',.6);B.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
  if(tab==='rk'){rankView(L);return}
@@ -5689,21 +5691,23 @@ function build(){lastSig=visSig();root.querySelectorAll('.itabs button').forEach
  if(tab==='sh'){const h=el('p','inote','★は昇天すると手に入る永久ポイント。強化カードは昇天しても残ります。');L.append(h)}
  updRows()}
 let rkKind='lg';
-const RKB={lg:['総パック数',v=>fmt(Math.pow(10,v.lg)),'個'],asc:['昇天回数',v=>v.asc,'回']};
-const myLg=()=>Math.round(Math.log10(Math.max(1,S.all))*1000)/1000;
-let pushing=false;
-async function pushRank(){if(!net.me?.name||pushing)return;pushing=true;try{await netToken();await netReq('PUT','incRank/'+net.me.uid,{name:net.me.name,lg:Math.min(300,myLg()),asc:Math.min(99999,S.asc||0),icon:myIcon(),t:{'.sv':'timestamp'}})}finally{pushing=false}}
-let rkCache={};
-async function rankTop(k,force){const c=rkCache[k];if(!force&&c&&Date.now()-c.at<45000)return c.list;const j=await netReq('GET','incRank',undefined,`&orderBy=${encodeURIComponent('"'+k+'"')}&limitToLast=50`);
- const list=Object.entries(j||{}).map(([uid,v])=>({uid,name:cleanName(v?.name)||'？',lg:num(v?.lg,0,300),asc:num(v?.asc,0,99999),icon:num(v?.icon,0,C.length-1)})).sort((a,b)=>b[k]-a[k]||b.lg-a.lg);rkCache[k]={at:Date.now(),list};return list}
+const fmtR=lg=>{if(lg<3)return String(Math.floor(Math.pow(10,lg)+1e-9));const e=Math.floor(lg/3),v=Math.pow(10,lg-e*3);return(e<SUF.length?v.toFixed(v<10?3:v<100?2:1)+SUF[e]:Math.pow(10,lg%1).toFixed(2)+'e'+Math.floor(lg))};
+const RKB={lg:['累計パック数',v=>fmtR(v.lg),'個'],asc:['昇天回数',v=>v.asc,'回']};
+let pushing=false,pushErr='';
+async function rReq(method,path,body,query=''){const t=await netToken(),ac=new AbortController(),to=setTimeout(()=>ac.abort(),7000);
+ try{const r=await fetch(`${FB.db}/${path}.json?auth=${t}${query}`,{method,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal:ac.signal});if(!r.ok)throw new Error('db '+r.status);return await r.json()}finally{clearTimeout(to)}}
+const myLg=()=>Math.round(Math.log10(Math.max(1,S.all))*1e6)/1e6;
+async function pushRank(){if(!net.me?.name||pushing)return;pushing=true;try{await rReq('PUT','incRank/'+net.me.uid,{name:net.me.name,lg:Math.min(300,myLg()),asc:Math.min(99999,S.asc||0),icon:myIcon(),t:{'.sv':'timestamp'}});pushErr=''}catch(e){pushErr=netError(e)}finally{pushing=false}}
+async function rankTop(k){const j=await rReq('GET','incRank',undefined,`&orderBy=${encodeURIComponent('"'+k+'"')}&limitToLast=50`);
+ return Object.entries(j||{}).map(([uid,v])=>({uid,name:cleanName(v?.name)||'？',lg:num(v?.lg,0,300),asc:num(v?.asc,0,99999),icon:num(v?.icon,0,C.length-1)}))}
 function rankView(L){const chips=el('div','ichips');for(const k in RKB){const b=el('button',k===rkKind?'on':'',RKB[k][0]);b.type='button';b.onclick=()=>{rkKind=k;se('pa',.6);build()};chips.append(b)}
- const list=el('div','irank','<p class="inote">読み込み中…</p>');L.append(el('p','inote','あなたの記録を、みんなと比べよう。名前は対戦ランキングと共通です。'),nameForm(()=>build()),chips,list);
+ const list=el('div','irank','<p class="inote">読み込み中…</p>');const st=el('p','inote','');L.append(st,nameForm(()=>build()),chips,list);
  let busy=false,tmr=0,shown=false;const k0=rkKind,[,get,unit]=RKB[k0];
- const draw=top=>{list.replaceChildren(...(top.length?top.map((v,k)=>el('div','rrow'+(v.uid===net.me.uid?' mine':''),`<b class="no n${k+1}">${k+1}</b>${thumb(v.icon)}<span class="ri"><b>${esc(v.name)}</b><small>昇天 ${v.asc}回</small></span><em>${get(v)}<i>${unit}</i></em>`)):[el('p','inote','まだ誰もいません。名前を登録すると一番乗りです')]));shown=true};
+ const draw=top=>{top=top.filter(v=>v.uid!==net.me.uid);if(net.me.name)top.push({uid:net.me.uid,name:net.me.name,lg:myLg(),asc:S.asc||0,icon:myIcon()});top.sort((a,b)=>b[k0]-a[k0]||b.lg-a.lg);top=top.slice(0,50);list.replaceChildren(...(top.length?top.map((v,k)=>el('div','rrow'+(v.uid===net.me.uid?' mine':''),`<b class="no n${k+1}">${k+1}</b>${thumb(v.icon)}<span class="ri"><b>${esc(v.name)}</b><small>昇天 ${v.asc}回</small></span><em>${get(v)}<i>${unit}</i></em>`)):[el('p','inote','まだ誰もいません。名前を登録すると一番乗りです')]));shown=true};
  const step=async first=>{if(!list.isConnected){clearInterval(tmr);return}if(busy)return;busy=true;
   try{if(first)await pushRank();const top=await rankTop(k0,true);if(!list.isConnected){clearInterval(tmr);return}draw(top)}
   catch(e){if(!shown&&list.isConnected)list.innerHTML=`<p class="inote">${netError(e)}</p>`}
-  finally{busy=false}};
+  finally{busy=false;if(list.isConnected)st.textContent=pushErr?'送信エラー: '+pushErr:`あなたの累計 ${fmtR(myLg())}個（これが順位の数字です。いまのパック数とは別）`}};
  step(true);tmr=setInterval(step,100)}
 function doBuy(it){let ok=false;if(it.kind==='gen')ok=buyGen(it.i,buyN);else if(it.kind==='up')ok=buyUp(it.u.id);else if(it.kind==='au')ok=buyAu(it.a.id);else ok=buySh(it.a.id);if(ok){const r=rows[it.key]?.r;if(r){r.classList.remove('buy');void r.offsetWidth;r.classList.add('buy')}paintTop();updRows()}}
 function updRows(){for(const k in rows){const {r,it}=rows[k],b=r.querySelector('.ibtn'),n=r.querySelector('.itx b'),d=r.querySelector('.itx small');let name,desc,cost,can,done=false;
@@ -5732,7 +5736,7 @@ window.INC={open,close,get state(){return S},tick,calc,fmt,GEN,UPL,AUL,SHL,buyGe
 })();
 </script>
 <style id="fpscss">
-html.fpson,html.fpson body{overflow:hidden}
+html.fpson,html.fpson body{overflow:hidden;touch-action:none;overscroll-behavior:none}#fps{touch-action:pan-y}html.fpson #fps{width:100%;height:100%}
 #fps{position:fixed;inset:0;z-index:48;background:radial-gradient(120% 70% at 50% 0,#2a1f66,#0a0918 70%);color:#fff;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;text-align:center}
 #fps button{font-family:inherit;color:#fff;cursor:pointer;touch-action:manipulation}
 #fps.lobby{padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 30px)}
@@ -6137,8 +6141,9 @@ function pageNet(m){const o=O(),ready=!!net.me.name&&myCard()!==undefined;
  const me=myCard();m.append(el('p','fnote',`${ready?'':'ニックネームの登録とカードが必要です。<br>'}出撃キャラ：${me===undefined?'なし':esc(C[me][0])}（「出撃」で変更）。装備中の銃を使います。描いた絵は相手には見えません。<br>勝ち +25、負け -15、勝つと80pt。途中で抜けると負けです。`))}
 // ════ ロビー ════
 let root=null,page='go';
-function open(p){close();if(O().pend){applyOnline(-1);saveStats();setTimeout(()=>lobby('前のオンライン対戦は途中で終わったため、負けになりました'),50)}root=el('div');root.id='fps';document.body.append(root);document.documentElement.classList.add('fpson');page=p||'go';lobby()}
-function close(){netStop();stopGame();title();root?.remove();root=null;document.documentElement.classList.remove('fpson')}
+function open(p){close();if(O().pend){applyOnline(-1);saveStats();setTimeout(()=>lobby('前のオンライン対戦は途中で終わったため、負けになりました'),50)}vpLock(true);root=el('div');root.id='fps';document.body.append(root);document.documentElement.classList.add('fpson');page=p||'go';lobby()}
+function vpLock(on){try{const m=document.querySelector('meta[name=viewport]');if(!m)return;if(on){if(m.dataset.o===undefined)m.dataset.o=m.content;m.content='width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover'}else if(m.dataset.o!==undefined){m.content=m.dataset.o;delete m.dataset.o}}catch{}}
+function close(){vpLock(false);netStop();stopGame();title();root?.remove();root=null;document.documentElement.classList.remove('fpson')}
 function lobby(note=''){const y=root.scrollTop;root.className='lobby';const g=G();
  root.innerHTML=`<header><button type="button" class="fx">✕ とじる</button><h2>STAR SHOOTER</h2><span class="fpt">${stats.pt}pt</span></header>
  <nav>${[['go','出撃'],['net','対戦'],['rank','順位'],['gacha','銃ガチャ'],['draw','お絵描き'],['arm','武器庫']].map(([k,n])=>`<button type="button" data-p="${k}"${k===page?' class="on"':''}>${n}</button>`).join('')}</nav>${note?`<p class="fnote">${note}</p>`:''}<main></main>`;
