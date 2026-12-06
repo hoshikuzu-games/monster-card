@@ -768,7 +768,7 @@ const C=[
 ['ほろ','77','SR',84],
 ['ドラトピ','78','SSR',87],
 ['lomx','79','UR',97],['猫花','80','UR',98],['ネストロネーゼ','81','SR',86],
-['ゆーでぃ','82','SECRET',110],
+['ゆーでぃ','82','SECRET',240],
 ['くどしん（擬人）','83','LR',120],
 ['びくり','84','R',78],
 ['なるとダンス','85','LR',102],
@@ -2530,7 +2530,9 @@ const NPCS=[
  {id:'nebula',icon:'👑',name:'召喚王ネビュラ',lv:'最強',say:'よくぞ来た。全力で来るがいい。',pool:['SSR','UR'],bonus:3,ai:3,hint:.5,win:200,first:500}];
 // 神化: 覚醒◆10の上の段階。✦1つで力+2、最大✦5
 const GODMAX=5,GODUP=2,GODCOST=3,godOf=i=>Math.min(GODMAX,stats?.god?.[i]||0),godTag=i=>godOf(i)?' ✦'+godOf(i):'';
-const CLVR={N:1,R:1.5,SR:2,SSR:2.5,UR:3,XR:3.5,SECRET:4,LR:4,GR:5};// カードレベル1つごとの力(レア度が高いほど大きい。HPはこの約2倍)
+const CLVR={N:1,R:1.5,SR:2,SSR:2.5,UR:3,XR:3.5,SECRET:6,LR:4,GR:5};
+/*ゆーでぃ自動最強:他カードの最大基礎力・レベル係数の1.2倍に毎回自動で合わせる(新しい最高ランクが増えても無言で追従)*/
+(()=>{const o=C.filter(c=>c[2]!=='SECRET'),m=Math.max(...o.map(c=>c[3]||0));C[SECRET][3]=Math.ceil(m*1.2);CLVR.SECRET=+(Math.max(...Object.keys(CLVR).filter(k=>k!=='SECRET').map(k=>CLVR[k]))*1.2).toFixed(1)})();// カードレベル1つごとの力(レア度が高いほど大きい。HPはこの約2倍)
 function clvOf(i){return Math.max(1,Math.floor((Math.sqrt(8*(stats?.xp?.[i]||0)+1)-1)/2))}
 function lvPow(i){return Math.floor((clvOf(i)-1)*(CLVR[C[i][2]]||2))}
 function cpow(i){return (C[i][3]&&C[i][3]+topLv(i)*LVUP+(aw[i]||0)+godOf(i)*GODUP)+lvPow(i)}
