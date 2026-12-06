@@ -5650,7 +5650,7 @@ function tick(){if(!S)return;const now=Date.now();let dt=(now-S.last)/1000;S.las
  const atl=S.au.at||0;if(atl){atAcc+=atl*.5*dt;if(atAcc>=1){const n=Math.floor(atAcc);atAcc-=n;addPk(M.tap*n);if(root)pulse()}}
  const abl=S.au.ab||0;if(abl){abT+=dt;if(abT>=Math.max(2,13-1.4*abl)){abT=0;let b=-1,bc=1e300;for(let i=0;i<12;i++){const c=unit(i);if(c<=S.pk&&c<bc&&(i===0||S.g[i-1]>0||S.g[i]>0)){bc=c;b=i}}if(b>=0)buyGen(b,1)}}
  goldT-=dt;if(goldT<=0){goldT=(90+Math.random()*110)*M.gold;if(root&&!document.hidden)spawnGold()}
- if(root){const sg=visSig();if(sg!==lastSig){lastSig=sg;const L=root.querySelector('.ilist'),y=L.scrollTop;build();L.scrollTop=y}paintTop();updRows()}if(now-lastSave>4000){lastSave=now;save()}if(now-lastPush>180000){lastPush=now;pushRank().catch(()=>{})}}
+ if(root){const sg=visSig();if(sg!==lastSig){lastSig=sg;const L=root.querySelector('.ilist'),y=L.scrollTop;build();L.scrollTop=y}paintTop();updRows()}if(now-lastSave>4000){lastSave=now;save()}if(now-lastPush>1000){lastPush=now;pushRank().catch(()=>{})}}
 // ── 画面 ──
 function open(){close();load();calc();root=el('div');root.id='inc';document.body.append(root);document.documentElement.classList.add('incon');
  root.innerHTML=`<header><button type="button" class="ix">✕ とじる</button><h2>PACK FACTORY</h2><span class="ist"></span></header>
@@ -5697,9 +5697,10 @@ async function rankTop(k){const c=rkCache[k];if(c&&Date.now()-c.at<45000)return 
  const list=Object.entries(j||{}).map(([uid,v])=>({uid,name:cleanName(v?.name)||'？',lg:num(v?.lg,0,300),asc:num(v?.asc,0,99999),icon:num(v?.icon,0,C.length-1)})).sort((a,b)=>b[k]-a[k]||b.lg-a.lg);rkCache[k]={at:Date.now(),list};return list}
 function rankView(L){const chips=el('div','ichips');for(const k in RKB){const b=el('button',k===rkKind?'on':'',RKB[k][0]);b.type='button';b.onclick=()=>{rkKind=k;se('pa',.6);build()};chips.append(b)}
  const list=el('div','irank','<p class="inote">読み込み中…</p>');L.append(el('p','inote','あなたの記録を、みんなと比べよう。名前は対戦ランキングと共通です。'),nameForm(()=>build()),chips,list);
- (async()=>{try{await pushRank();const top=await rankTop(rkKind);if(!list.isConnected)return;const [,get,unit]=RKB[rkKind];
+ let busy=false;const draw=async(first)=>{if(busy||!list.isConnected)return;busy=true;try{if(first)await pushRank();rkCache={};const top=await rankTop(rkKind);if(!list.isConnected)return;const [,get,unit]=RKB[rkKind];
   list.replaceChildren(...(top.length?top.map((v,k)=>el('div','rrow'+(v.uid===net.me.uid?' mine':''),`<b class="no n${k+1}">${k+1}</b>${thumb(v.icon)}<span class="ri"><b>${esc(v.name)}</b><small>昇天 ${v.asc}回</small></span><em>${get(v)}<i>${unit}</i></em>`)):[el('p','inote','まだ誰もいません。名前を登録すると一番乗りです')]))}
- catch(e){if(list.isConnected)list.innerHTML=`<p class="inote">${netError(e)}</p>`}})()}
+ catch(e){if(first&&list.isConnected)list.innerHTML=`<p class="inote">${netError(e)}</p>`}finally{busy=false}};
+ draw(true);const iv=setInterval(()=>{if(!list.isConnected){clearInterval(iv);return}draw(false)},100)}
 function doBuy(it){let ok=false;if(it.kind==='gen')ok=buyGen(it.i,buyN);else if(it.kind==='up')ok=buyUp(it.u.id);else if(it.kind==='au')ok=buyAu(it.a.id);else ok=buySh(it.a.id);if(ok){const r=rows[it.key]?.r;if(r){r.classList.remove('buy');void r.offsetWidth;r.classList.add('buy')}paintTop();updRows()}}
 function updRows(){for(const k in rows){const {r,it}=rows[k],b=r.querySelector('.ibtn'),n=r.querySelector('.itx b'),d=r.querySelector('.itx small');let name,desc,cost,can,done=false;
   if(it.kind==='gen'){const g=GEN[it.i],c=S.g[it.i],kk=buyN==='max'?Math.max(1,maxK(it.i)):buyN,ms=MS.filter(m=>c>=m).length,nx=MS.find(m=>c<m);name=`${it.name} <em>×${c}</em>`;const per=g.p*Math.pow(2,ms)*(M.gm?M.gm[it.i]:1)*(M.gmul||0);desc=`${g.t}｜1枚 ${fmt(per)}/秒　合計 ${fmt(c*per)}/秒${nx?`<br>覚醒 ${ms}/${MS.length}　あと${nx-c}枚で生産×2`:'<br>覚醒 MAX'}`;
