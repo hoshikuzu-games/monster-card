@@ -5589,6 +5589,12 @@ html.incon,html.incon body{overflow:hidden}
 #inc .icth img{width:100%;height:100%;object-fit:cover}#inc .icin small{display:block;font-size:.75rem;color:var(--c);font-weight:900;letter-spacing:.1em}#inc .icin b{font-size:1.3rem;text-shadow:0 0 12px #000}
 @keyframes icin{0%{transform:translateY(120px) scale(.5) rotate(-8deg);opacity:0}25%{transform:scale(1.08);opacity:1}40%{transform:scale(1)}85%{opacity:1}100%{transform:translateY(-20px) scale(1);opacity:0}}@keyframes icfade{0%{opacity:0}15%{opacity:1}85%{opacity:1}100%{opacity:0}}
 #tabs [data-tab=inc]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203l8%204v10l-8%204-8-4V7z%27/%3E%3Cpath%20d%3D%27M4%207l8%204%208-4M12%2011v10%27/%3E%3C/svg%3E")}
+#inc .ichips{display:flex;gap:6px;justify-content:center;margin:2px 0 4px}#inc .ichips button{padding:7px 14px;border-radius:99px;border:1px solid #fff4;background:#ffffff12;font-size:.72rem;font-weight:900}#inc .ichips button.on{background:#d8ff2e;color:#10130a;border-color:#d8ff2e}
+#inc .irank{display:flex;flex-direction:column;gap:6px}#inc .rrow{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:12px;background:#ffffff0d;border:1.5px solid #ffffff22;text-align:left}#inc .rrow.mine{border-color:#ffd23d;background:#ffd23d22}
+#inc .rrow .no{flex:none;width:26px;text-align:center;font-size:.95rem}#inc .rrow .n1{color:#ffd23d}#inc .rrow .n2{color:#d6dbe6}#inc .rrow .n3{color:#e0935a}
+#inc .rrow .th{flex:none;width:36px;height:46px;border-radius:6px;overflow:hidden;border:2px solid var(--k,#fff6);background:#1a1838;display:flex;align-items:center;justify-content:center}#inc .rrow .th img{width:100%;height:100%;object-fit:cover}
+#inc .rrow .ri{flex:1;min-width:0}#inc .rrow .ri b{display:block;font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#inc .rrow .ri small{font-size:.6rem;opacity:.7}#inc .rrow em{font-style:normal;font-weight:900;font-size:.88rem;color:#ffe27a}#inc .rrow em i{font-style:normal;font-size:.6rem;margin-left:2px;opacity:.8}
+#inc .nform{margin:4px 0 6px}#inc .nform>div{display:flex;gap:6px;justify-content:center}#inc .nform input{flex:1;max-width:220px;padding:9px 10px;border-radius:10px;border:1px solid #fff5;background:#0008;color:#fff;font-size:.8rem}#inc .nform button{padding:9px 14px;border-radius:10px;border:0;background:#ffd23d;color:#201400;font-weight:900;font-size:.78rem}#inc .nform small{display:block;font-size:.6rem;opacity:.7;margin-top:4px}
 </style>
 <script id="inc-js">
 // ══ パック工場（インクリメンタル）══ 主役はパック。生産・強化・自動化は「カード」が登場して担当する。昇天すれば何度でも、ずっと遊べる
@@ -5618,11 +5624,11 @@ const SHL=[{id:'pm',r:'UR',k:4,max:1e9,c:l=>Math.ceil(2*Math.pow(1.5,l)),t:'星�
  {id:'kp',r:'GR',k:0,max:1,c:()=>25,t:'自動化を引き継ぐ',d:()=>'昇天しても自動化カードのレベルが残る'}];
 const ASC_MIN=1e11;
 const ascGain=()=>S.run<ASC_MIN?0:Math.floor(Math.sqrt(S.run/1e10)*(1+.1*(S.sp.sg||0)));
-let lastSig='',S=null,M={},fx={},root=null,tm=0,tab='gen',buyN=1,lastSave=0,rows={},seen={},snd=0,goldT=0,abT=0,atAcc=0,toastQ=[];
+let lastPush=Date.now(),lastSig='',S=null,M={},fx={},root=null,tm=0,tab='gen',buyN=1,lastSave=0,rows={},seen={},snd=0,goldT=0,abT=0,atAcc=0,toastQ=[];
 const fresh=()=>({v:1,pk:0,run:0,all:0,g:Array(12).fill(0),up:{},au:{},st:0,sp:{},asc:0,last:Date.now(),seen:{}});
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===1){const f=fresh();S={...f,...d,g:[...f.g.map((x,i)=>+d.g?.[i]||0)],up:d.up||{},au:d.au||{},sp:d.sp||{},seen:d.seen||{}}}else S=fresh()}catch{S=fresh()}}
 function save(){try{S.last=Date.now();localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
-const num=v=>Number.isFinite(v)?Math.min(v,CAP):CAP;
+const lim=v=>Number.isFinite(v)?Math.min(v,CAP):CAP;
 function calc(){let all=1,tap=1,cost=1,gold=1,coll=1;const gm=Array(12).fill(1);for(const id in S.up){const u=UPD[id];if(!u)continue;const e=u.eff;if(e.all)all*=e.all;if(e.tap)tap*=e.tap;if(e.cost)cost*=e.cost;if(e.gold)gold*=e.gold;if(e.coll)coll*=e.coll;if(e.gen)gm[e.gen[0]]*=e.gen[1]}
  let kinds=0;try{for(const i in own)if(own[i]>0)kinds++}catch{}
  const cb=1+.01*kinds*coll,star=(1+.02*S.st)*(1+.1*(S.sp.pm||0));let cps=0;
@@ -5636,7 +5642,7 @@ function buyUp(id){const u=UPD[id];if(!u||S.up[id]||S.pk<u.c)return false;S.pk-=
 function buyAu(id){const a=AUL.find(x=>x.id===id),l=S.au[id]||0;if(!a||l>=a.max)return false;const c=a.c(l);if(S.pk<c)return false;S.pk-=c;S.au[id]=l+1;calc();se('lvup',.9);return true}
 function buySh(id){const a=SHL.find(x=>x.id===id),l=S.sp[id]||0;if(!a||l>=a.max)return false;const c=a.c(l);if(S.st<c)return false;S.st-=c;S.sp[id]=l+1;calc();se('super',.8);return true}
 function offlineGain(sec){const lv=S.au.of||0;if(!lv)return 0;const cap=(2+(S.sp.of2||0))*3600;return M.base*Math.min(sec,cap)*(.1+.09*lv)}
-function addPk(v){v=num(v);S.pk=num(S.pk+v);S.run=num(S.run+v);S.all=num(S.all+v)}
+function addPk(v){v=lim(v);S.pk=lim(S.pk+v);S.run=lim(S.run+v);S.all=lim(S.all+v)}
 // ── 1コマ ──
 function tick(){if(!S)return;const now=Date.now();let dt=(now-S.last)/1000;S.last=now;if(dt<=0)return;
  if(dt>5){const g=offlineGain(dt);if(g>0){addPk(g);welcome(dt,g)}dt=.2}
@@ -5644,12 +5650,12 @@ function tick(){if(!S)return;const now=Date.now();let dt=(now-S.last)/1000;S.las
  const atl=S.au.at||0;if(atl){atAcc+=atl*.5*dt;if(atAcc>=1){const n=Math.floor(atAcc);atAcc-=n;addPk(M.tap*n);if(root)pulse()}}
  const abl=S.au.ab||0;if(abl){abT+=dt;if(abT>=Math.max(2,13-1.4*abl)){abT=0;let b=-1,bc=1e300;for(let i=0;i<12;i++){const c=unit(i);if(c<=S.pk&&c<bc&&(i===0||S.g[i-1]>0||S.g[i]>0)){bc=c;b=i}}if(b>=0)buyGen(b,1)}}
  goldT-=dt;if(goldT<=0){goldT=(90+Math.random()*110)*M.gold;if(root&&!document.hidden)spawnGold()}
- if(root){const sg=visSig();if(sg!==lastSig){lastSig=sg;const L=root.querySelector('.ilist'),y=L.scrollTop;build();L.scrollTop=y}paintTop();updRows()}if(now-lastSave>4000){lastSave=now;save()}}
+ if(root){const sg=visSig();if(sg!==lastSig){lastSig=sg;const L=root.querySelector('.ilist'),y=L.scrollTop;build();L.scrollTop=y}paintTop();updRows()}if(now-lastSave>4000){lastSave=now;save()}if(now-lastPush>180000){lastPush=now;pushRank().catch(()=>{})}}
 // ── 画面 ──
 function open(){close();load();calc();root=el('div');root.id='inc';document.body.append(root);document.documentElement.classList.add('incon');
  root.innerHTML=`<header><button type="button" class="ix">✕ とじる</button><h2>PACK FACTORY</h2><span class="ist"></span></header>
  <section class="itop"><div class="icnt"><small>パック</small><b></b><em></em></div><div class="iarena"><div class="ipack" id="ipack"><div class="ptop"></div><div class="pbody"><i>★</i><b></b><small></small></div><div class="pshine"></div></div><div class="ifx"></div></div></section>
- <nav class="itabs">${[['gen','カード'],['up','強化'],['au','自動化'],['sh','★昇天']].map(([k,n])=>`<button type="button" data-t="${k}">${n}</button>`).join('')}</nav><div class="ibuy"></div><div class="ilist"></div>`;
+ <nav class="itabs">${[['gen','カード'],['up','強化'],['au','自動化'],['sh','★昇天'],['rk','🏆順位']].map(([k,n])=>`<button type="button" data-t="${k}">${n}</button>`).join('')}</nav><div class="ibuy"></div><div class="ilist"></div>`;
  root.querySelector('.ix').onclick=close;
  const pk=root.querySelector('#ipack');pk.addEventListener('pointerdown',e=>{e.preventDefault();tap(e)});
  root.querySelectorAll('.itabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;se('pa',.7);build()});
@@ -5669,6 +5675,7 @@ function visSig(){let n=0;if(tab==='gen'){for(let i=0;i<12;i++)if(S.g[i]>0||S.ru
 function build(){lastSig=visSig();root.querySelectorAll('.itabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const L=root.querySelector('.ilist'),B=root.querySelector('.ibuy');L.replaceChildren();rows={};
  B.innerHTML=tab==='gen'?`<span>まとめ買い</span>${[1,10,100,'max'].map(n=>`<button type="button" data-n="${n}"${n===buyN?' class="on"':''}>${n==='max'?'MAX':'×'+n}</button>`).join('')}`:tab==='sh'?'':'';
  B.querySelectorAll('button').forEach(b=>b.onclick=()=>{buyN=b.dataset.n==='max'?'max':+b.dataset.n;se('pa',.6);B.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+ if(tab==='rk'){rankView(L);return}
  if(tab==='sh'){L.append(ascBox())}
  const items=tab==='gen'?GEN.map((g,i)=>({key:'g'+i,card:cardOf(g),name:C[cardOf(g)]?.[0]||'?',rank:g.r,show:()=>S.g[i]>0||S.run>=g.c*.5||S.all>=g.c*.5,next:()=>i>0&&S.g[i-1]===0&&S.run<g.c*.5,kind:'gen',i}))
  :tab==='up'?UPL.map(u=>({key:'u'+u.id,card:pick(u.r,u.k),name:C[pick(u.r,u.k)]?.[0],rank:u.r,show:()=>S.up[u.id]||S.run>=u.c*.5||S.all>=u.c*.5,kind:'up',u}))
@@ -5681,6 +5688,18 @@ function build(){lastSig=visSig();root.querySelectorAll('.itabs button').forEach
   r.querySelector('.ibtn').onclick=()=>doBuy(it);L.append(r);rows[it.key]={r,it}}
  if(tab==='sh'){const h=el('p','inote','★は昇天すると手に入る永久ポイント。強化カードは昇天しても残ります。');L.append(h)}
  updRows()}
+let rkKind='lg';
+const RKB={lg:['総パック数',v=>fmt(Math.pow(10,v.lg)),'個'],asc:['昇天回数',v=>v.asc,'回']};
+const myLg=()=>Math.round(Math.log10(Math.max(1,S.all))*1000)/1000;
+async function pushRank(){if(!net.me?.name)return;await netToken();await netReq('PUT','incRank/'+net.me.uid,{name:net.me.name,lg:Math.min(300,myLg()),asc:Math.min(99999,S.asc||0),icon:myIcon(),t:{'.sv':'timestamp'}});rkCache={}}
+let rkCache={};
+async function rankTop(k){const c=rkCache[k];if(c&&Date.now()-c.at<45000)return c.list;const j=await netReq('GET','incRank',undefined,`&orderBy=${encodeURIComponent('"'+k+'"')}&limitToLast=50`);
+ const list=Object.entries(j||{}).map(([uid,v])=>({uid,name:cleanName(v?.name)||'？',lg:num(v?.lg,0,300),asc:num(v?.asc,0,99999),icon:num(v?.icon,0,C.length-1)})).sort((a,b)=>b[k]-a[k]||b.lg-a.lg);rkCache[k]={at:Date.now(),list};return list}
+function rankView(L){const chips=el('div','ichips');for(const k in RKB){const b=el('button',k===rkKind?'on':'',RKB[k][0]);b.type='button';b.onclick=()=>{rkKind=k;se('pa',.6);build()};chips.append(b)}
+ const list=el('div','irank','<p class="inote">読み込み中…</p>');L.append(el('p','inote','あなたの記録を、みんなと比べよう。名前は対戦ランキングと共通です。'),nameForm(()=>build()),chips,list);
+ (async()=>{try{await pushRank();const top=await rankTop(rkKind);if(!list.isConnected)return;const [,get,unit]=RKB[rkKind];
+  list.replaceChildren(...(top.length?top.map((v,k)=>el('div','rrow'+(v.uid===net.me.uid?' mine':''),`<b class="no n${k+1}">${k+1}</b>${thumb(v.icon)}<span class="ri"><b>${esc(v.name)}</b><small>昇天 ${v.asc}回</small></span><em>${get(v)}<i>${unit}</i></em>`)):[el('p','inote','まだ誰もいません。名前を登録すると一番乗りです')]))}
+ catch(e){if(list.isConnected)list.innerHTML=`<p class="inote">${netError(e)}</p>`}})()}
 function doBuy(it){let ok=false;if(it.kind==='gen')ok=buyGen(it.i,buyN);else if(it.kind==='up')ok=buyUp(it.u.id);else if(it.kind==='au')ok=buyAu(it.a.id);else ok=buySh(it.a.id);if(ok){const r=rows[it.key]?.r;if(r){r.classList.remove('buy');void r.offsetWidth;r.classList.add('buy')}paintTop();updRows()}}
 function updRows(){for(const k in rows){const {r,it}=rows[k],b=r.querySelector('.ibtn'),n=r.querySelector('.itx b'),d=r.querySelector('.itx small');let name,desc,cost,can,done=false;
   if(it.kind==='gen'){const g=GEN[it.i],c=S.g[it.i],kk=buyN==='max'?Math.max(1,maxK(it.i)):buyN,ms=MS.filter(m=>c>=m).length,nx=MS.find(m=>c<m);name=`${it.name} <em>×${c}</em>`;const per=g.p*Math.pow(2,ms)*(M.gm?M.gm[it.i]:1)*(M.gmul||0);desc=`${g.t}｜1枚 ${fmt(per)}/秒　合計 ${fmt(c*per)}/秒${nx?`<br>覚醒 ${ms}/${MS.length}　あと${nx-c}枚で生産×2`:'<br>覚醒 MAX'}`;
