@@ -2444,7 +2444,7 @@ function rates(){const keys=DESC,pk=packNow(),pct=x=>+x.toFixed(2)+'%',count=r=>
   +table(['もらえるpt',''],[...keys.map(r=>[tag(r)+' 1枚','+'+PT[r]+'pt']),['実績解除 1つ','+'+ACH_PT+'pt'],...NPCS.map(n=>['バトル勝利：'+n.name,'+'+n.win+'pt（初勝利 +'+n.first+'）'])])
   +table(['つかうpt',''],[...[3,5,10,30].map(n=>[n+'連の解放（一度だけ）','−'+COST[n]+'pt']),['開封演出の解放（1つ、一度だけ）','−'+FX_COST+'pt'],...Object.values(LOOKS).filter(l=>l.cost).map(l=>['きせかえ「'+l.label+'」（1つ）','−'+l.cost+'pt']),['きせかえの色：2色グラデーション（1つ）','−200pt'],['きせかえの色：虹','−300pt']])
   +table(['レア度','キャラ（1枚あたり）','確率'],keys.flatMap(r=>poolOf(r).map(i=>[tag(r),C[i][0],pct(R[r][1]/count(r))])))
-  +(SECRETS_().some(i=>own[i])?table(['シークレット','確率（カード1枚ごと）'],SECRETS_().filter(i=>own[i]).map(i=>[tag('SECRET')+' '+C[i][0],i===SECRET?'0.001%':'0.0004%'])):'')
+  +table(['シークレット（1枚ごと）','確率'],SECRETS_().map(i=>[tag('SECRET')+' '+C[i][0],i===SECRET?'0.001%':'0.0004%']))
   +table(['演出','1回の開封あたり'],[['昇格演出（1枚引き）','毎回'],['昇格演出（3・5・10・30連）','なし']])
   +'<small>昇格演出は見せ方だけで、排出率は変わりません。天井と確定チケット以外、各カードは独立に抽選します。開封前の予告演出は中身のレア度を超える色を出しません。表示は小数第3位を四捨五入しています。</small>'}
 // きせかえ（各項目の1つ目は無料。ほかはptで一度解放すれば何度でも切り替え）
@@ -2790,7 +2790,7 @@ function bMenu(){netLeave();bt=null;const w=stats.battle||{},kinds=Object.keys(o
  const modes=el('div','bmodes');modes.append(story,tower);
  const diff=el('div','bdiff','<span>難易度</span>');diff.append(...DIFFS.map((d,k)=>{const b=bbtn(d.n,()=>{stats.diff=k;saveStats();const y=scrollY;bMenu();scrollTo(0,y)},'mode'+((stats.diff||0)===k?' on':''));return b}),el('small','',(stats.diff||0)?`相手が強くなり、勝利ptが${DIFFS[stats.diff].mul}倍`:'下の対戦とボス戦の強さを変えられます'));
  bShow(el('div','bhero',`<b>召喚バトル</b><small>6体のチームで戦うコマンドバトル</small><div><span><em>${w.w||0}</em>勝</span><span><em>${w.l||0}</em>敗</span><span><em>${total?Math.round((w.w||0)/total*100):0}</em>%</span></div>`),
-  bbtn('<b>STAR SHOOTER（FPS）</b><small>カードキャラが銃で戦う3対3・銃ガチャ・お絵描き銃</small>',()=>FPS.open(),'fpsbanner'),netRow(),no&&el('p','bwarn',`バトルにはカードが6種類必要です（今 ${kinds}種類）。ガチャで集めよう！`),modes,diff,
+  bbtn('<b>PACK FACTORY（パック工場）</b><small>パックが主役の放置ゲーム・カードが登場して自動化・昇天で無限に遊べる</small>',()=>INC.open(),'fpsbanner'),bbtn('<b>STAR SHOOTER（FPS）</b><small>カードキャラが銃で戦う3対3・銃ガチャ・お絵描き銃</small>',()=>FPS.open(),'fpsbanner'),netRow(),no&&el('p','bwarn',`バトルにはカードが6種類必要です（今 ${kinds}種類）。ガチャで集めよう！`),modes,diff,
   el('h3','bhead','召喚士と対戦'),...[...NPCS,...NPCS2].map((n,k)=>npcButton(n,[1,2,3,4,3,3,3,4,4,4][k],kinds)),
   el('h3','bhead','ボス戦'),...BOSSES.map((n,k)=>npcButton(n,k<2?4:5,kinds)),
   el('div','bchart',`<b>属性の相性</b><p>${echip('fire')}▶${echip('wood')}▶${echip('water')}▶${echip('fire')}</p><p>${echip('light')}⇄${echip('dark')}</p><small>有利な相手には1.6倍。HPを全部けずられたら次のカードが出ます。技を当てたり受けたりすると必殺ゲージがたまります。力は図鑑の合成で上がります。</small>`))}
@@ -5542,6 +5542,167 @@ function openList(){document.getElementById('evdlg')?.remove();const o=el('div',
  o.innerHTML=`<div class="evbox"><h3>⏰ 毎時イベント</h3><p>毎時0分に、ピックアップやボーナスのイベントが入れ替わります。</p><ul>${rows.join('')}</ul><button type="button" class="evx">とじる</button></div>`;o.onclick=e=>{if(e.target===o||e.target.closest('.evx'))o.remove()};document.body.append(o)}
 window.evRefresh=()=>{shown='';paint()};
 setInterval(paint,1000);paint();
+})();
+</script>
+<style id="inccss">
+html.incon,html.incon body{overflow:hidden}
+#inc{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;color:#fff;background:radial-gradient(120% 60% at 50% 0,#33226f,#0c0a1f 70%);font-family:inherit;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#inc button{font-family:inherit;color:#fff;cursor:pointer;touch-action:manipulation}
+#inc>header{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 6px) 12px 4px}
+#inc h2{margin:0;font-size:1rem;font-style:italic;font-weight:900;letter-spacing:.08em;background:linear-gradient(90deg,#ffd23d,#ff8ac2);-webkit-background-clip:text;background-clip:text;color:transparent}
+#inc .ix{padding:7px 11px;border-radius:99px;border:1px solid #fff4;background:#ffffff14;font-size:.72rem}#inc .ist{min-width:70px;text-align:right;font-weight:900;color:#ffe27a;font-size:.85rem}
+#inc .itop{flex:none}#inc .icnt small{display:block;font-size:.7rem;opacity:.7;margin-top:2px}#inc .icnt b{display:block;font-size:2.1rem;line-height:1.1;font-weight:900;text-shadow:0 0 18px #ffd23d99}#inc .icnt em{display:block;font-style:normal;font-size:.72rem;opacity:.85;min-height:1.1em}
+#inc .iarena{position:relative;height:min(30vh,250px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#inc .ipack{--h:260deg;position:relative;width:118px;height:176px;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 10px 18px #000a);transition:transform .08s}
+#inc .ipack:active{transform:scale(.95)}#inc .ipack.big{filter:drop-shadow(0 0 22px hsl(var(--h) 100% 65%)) drop-shadow(0 10px 18px #000a)}
+#inc .ipack::before,#inc .ipack::after{content:"";position:absolute;inset:6px 0 0;border-radius:8px;background:hsl(var(--h) 55% 22%);transform:translate(7px,6px);z-index:-1;opacity:.8}#inc .ipack::after{transform:translate(14px,12px);opacity:.5}
+#inc .pbody{position:absolute;inset:14px 0 0;border-radius:4px 4px 10px 10px;background:linear-gradient(155deg,hsl(var(--h) 85% 62%),hsl(calc(var(--h) + 45deg) 75% 30%));border:2px solid #fff7;box-shadow:inset 0 0 22px #0006;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden}
+#inc .pbody::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,#fff1 0 6px,#0000 6px 14px)}#inc .pbody i{font-style:normal;font-size:3.4rem;color:#fff;text-shadow:0 0 16px #fff9;position:relative}
+#inc .pbody b{font-size:.82rem;position:relative;text-shadow:0 1px 4px #000}#inc .pbody small{font-size:.58rem;opacity:.9;position:relative}
+#inc .ptop{position:absolute;left:-3px;right:-3px;top:0;height:18px;border-radius:4px;background:repeating-linear-gradient(90deg,#f4f7ff 0 4px,#b8c0d8 4px 8px);border:1px solid #fff9;transform-origin:left bottom;z-index:2;box-shadow:0 2px 4px #0006}
+#inc .pshine{position:absolute;inset:14px 0 0;border-radius:inherit;background:linear-gradient(115deg,#0000 30%,#ffffff55 48%,#0000 62%);background-size:260% 100%;animation:ishine 3.2s linear infinite;pointer-events:none;mix-blend-mode:screen}
+@keyframes ishine{from{background-position:130% 0}to{background-position:-30% 0}}
+#inc .ipack.tear .ptop{animation:itear .38s ease-out}#inc .ipack.tear .pbody{animation:ishake .22s}#inc .ipack.auto .pbody{animation:ishake .18s}
+@keyframes itear{0%{transform:none}35%{transform:rotate(-26deg) translateY(-8px)}100%{transform:none}}@keyframes ishake{0%{translate:0 0}30%{translate:2px -3px}60%{translate:-2px 1px}100%{translate:0 0}}
+#inc .ifl{position:absolute;pointer-events:none;font-weight:900;font-size:1.05rem;color:#ffe27a;text-shadow:0 0 6px #000,0 0 3px #000;translate:-50% -50%;animation:iflo .9s ease-out forwards}@keyframes iflo{to{opacity:0;transform:translateY(-52px)}}
+#inc .isp{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);pointer-events:none;animation:isp .6s ease-out forwards}@keyframes isp{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+#inc .itabs{display:flex;gap:5px;padding:4px 10px 6px;flex:none}#inc .itabs button{flex:1;padding:9px 0;border:0;border-radius:6px;background:#ffffff14;font-weight:900;font-size:.74rem;transform:skewX(-8deg)}#inc .itabs button.on{background:#ffd23d;color:#1a1306}
+#inc .ibuy{display:flex;gap:6px;align-items:center;justify-content:center;font-size:.68rem;opacity:.95;padding:0 10px}#inc .ibuy:empty{display:none}#inc .ibuy button{padding:5px 11px;border-radius:99px;border:1px solid #fff4;background:#ffffff12;font-size:.68rem;font-weight:900}#inc .ibuy button.on{background:#d8ff2e;color:#10130a;border-color:#d8ff2e}
+#inc .ilist{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 10px calc(env(safe-area-inset-bottom) + 20px);display:flex;flex-direction:column;gap:7px}
+#inc .irow{--c:#9aa7bb;display:flex;align-items:center;gap:9px;padding:8px;border-radius:12px;background:#ffffff0d;border:1.5px solid #ffffff22;text-align:left;flex:none;transition:border-color .2s,background .2s}
+#inc .irow.can{border-color:var(--c);background:#ffffff16}#inc .irow.done{opacity:.55}#inc .irow.lock{opacity:.5}
+#inc .ith{position:relative;flex:none;width:52px;height:68px;border-radius:8px;overflow:hidden;border:2px solid var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 55%,transparent);background:#1a1838;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+#inc .ith img{width:100%;height:100%;object-fit:cover}#inc .ith u{position:absolute;left:0;right:0;bottom:0;background:#000b;font-size:.5rem;text-decoration:none;text-align:center;font-weight:900;color:var(--c)}
+#inc .itx{flex:1;min-width:0}#inc .itx b{display:block;font-size:.82rem}#inc .itx b em{font-style:normal;color:var(--c);margin-left:4px}#inc .itx small{display:block;font-size:.62rem;line-height:1.45;opacity:.85}
+#inc .ibtn{flex:none;min-width:84px;padding:8px 6px;border-radius:10px;border:0;background:linear-gradient(#ffd23d,#ff9a2e);color:#201400;font-weight:900;font-size:.78rem;line-height:1.15}#inc .ibtn small{display:block;font-size:.55rem;opacity:.75}#inc .ibtn:disabled{background:#ffffff1c;color:#fff8}
+#inc .irow.ent{animation:ient .8s cubic-bezier(.2,1.3,.4,1)}@keyframes ient{from{transform:translateX(60px) scale(.8);opacity:0;box-shadow:0 0 30px var(--c)}to{transform:none;opacity:1}}
+#inc .irow.buy{animation:ibuy .35s}@keyframes ibuy{40%{transform:scale(1.03);box-shadow:0 0 18px var(--c)}}
+#inc .iasc{padding:12px;border-radius:14px;background:linear-gradient(135deg,#3a2a7a,#7a2a6a);border:1.5px solid #ffd23d88}#inc .iasc h3{margin:0 0 6px;font-size:.95rem}#inc .iasc p{margin:0 0 10px;font-size:.7rem;line-height:1.6}
+#inc .igo{padding:11px 18px;border-radius:99px;border:0;background:linear-gradient(90deg,#ffd23d,#ff8ac2);color:#241200;font-weight:900;font-size:.85rem}#inc .igo:disabled{background:#ffffff22;color:#fff8}
+#inc .inote{font-size:.66rem;opacity:.7;margin:4px 0}
+#inc .igold{position:absolute;left:-60px;width:54px;height:54px;border-radius:50%;border:2px solid #fff;background:radial-gradient(circle at 35% 30%,#fff7b0,#ffc92e 55%,#c27a00);box-shadow:0 0 22px #ffd23d;font-size:1.7rem;color:#fff;z-index:3;animation:igold 10s linear forwards}
+@keyframes igold{from{left:-60px;rotate:0deg}to{left:calc(100% + 10px);rotate:720deg}}
+#inc .ibn{position:absolute;left:0;right:0;top:34%;z-index:20;pointer-events:none;font-size:1.5rem;font-weight:900;text-shadow:0 0 14px #000,0 0 8px #ffd23d;animation:ibn 1.5s ease-out forwards}#inc .ibn small{display:block;font-size:.8rem}@keyframes ibn{0%{opacity:0;transform:scale(1.5)}15%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+#inc .idlg{position:absolute;inset:0;z-index:30;background:#000a;display:flex;align-items:center;justify-content:center}#inc .idlg>div{width:min(320px,86vw);padding:18px;border-radius:16px;background:#1d1750;border:2px solid #ffd23d}#inc .idlg h3{margin:0 0 8px}#inc .idlg p{font-size:.78rem;line-height:1.7;margin:0 0 12px}#inc .idlg .ino{margin-left:8px;padding:11px 16px;border-radius:99px;border:1px solid #fff5;background:#ffffff14;font-weight:900}
+#inc .icard{position:absolute;inset:0;z-index:25;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#0000 20%,#0008);animation:icfade 1.4s ease forwards}
+#inc .icin{text-align:center;animation:icin 1.4s cubic-bezier(.2,1.2,.3,1) forwards}#inc .icth{display:flex;margin:0 auto 8px;width:130px;height:180px;border-radius:14px;overflow:hidden;border:3px solid var(--c);box-shadow:0 0 40px var(--c),0 0 90px var(--c);background:#1a1838;align-items:center;justify-content:center;font-size:3rem}
+#inc .icth img{width:100%;height:100%;object-fit:cover}#inc .icin small{display:block;font-size:.75rem;color:var(--c);font-weight:900;letter-spacing:.1em}#inc .icin b{font-size:1.3rem;text-shadow:0 0 12px #000}
+@keyframes icin{0%{transform:translateY(120px) scale(.5) rotate(-8deg);opacity:0}25%{transform:scale(1.08);opacity:1}40%{transform:scale(1)}85%{opacity:1}100%{transform:translateY(-20px) scale(1);opacity:0}}@keyframes icfade{0%{opacity:0}15%{opacity:1}85%{opacity:1}100%{opacity:0}}
+</style>
+<script id="inc-js">
+// ══ パック工場（インクリメンタル）══ 主役はパック。生産・強化・自動化は「カード」が登場して担当する。昇天すれば何度でも、ずっと遊べる
+(()=>{
+const KEY='hoshi_inc',CAP=1e290;
+const SUF=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc','Ud','Dd','Td','Qad','Qid','Sxd','Spd','Ocd','Nod','Vg'];
+function fmt(n){if(!isFinite(n))return'∞';if(n<1000)return n<10?String(Math.round(n*10)/10):String(Math.floor(n));const e=Math.floor(Math.log10(n)/3);if(e<SUF.length){const v=n/Math.pow(1000,e);return(v<10?v.toFixed(2):v<100?v.toFixed(1):v.toFixed(0))+SUF[e]}return n.toExponential(2).replace('e+','e')}
+const byRank=r=>C.map((c,i)=>i).filter(i=>C[i][2]===r),pick=(r,k=0)=>{const a=byRank(r);return a.length?a[k%a.length]:0};
+const TC=r=>(typeof TINT!=='undefined'&&TINT[r])||'#9aa7bb';
+// ── 生産カード（12枚）: [ランク, 何枚目か, 基礎コスト, 1枚あたりの毎秒パック, 役割] ──
+const GEN=[['N',0,15,.1,'パックを仕分け'],['R',0,100,.5,'パックを積み上げ'],['SR',0,1100,4,'パックを大量開封'],['SSR',0,12e3,22,'パック工場長'],['UR',0,130e3,120,'パックを量産'],['XR',0,1.4e6,700,'パックの地下工房'],['XR',1,20e6,4400,'パック輸送船団'],['LR',0,330e6,26e3,'パックの星間工場'],['LR',1,5.1e9,160e3,'パックの時間工場'],['GR',0,75e9,1e6,'パックの創造主'],['SECRET',0,1e12,6.5e6,'無限パック炉'],['SECRET',1,14e12,43e6,'パックの果て']].map((g,i)=>({r:g[0],k:g[1],c:g[2],p:g[3],t:g[4],id:i}));
+const cardOf=g=>g.r==='SECRET'?(g.k?SECRET2:SECRET):g.r==='GR'?MIOC:pick(g.r,g.k+2);
+const MS=[10,25,50,100,150,200,300,400,500,750,1000];// ★（覚醒）の節目で、そのカードの生産が2倍
+// ── 強化カード（1回きり）──
+const UPL=[['R','tap',500,{tap:2},'タップ力 ×2'],['N','g0',1500,{gen:[0,3]},'1枚目の生産 ×3'],['SR','a1',8e3,{all:1.25},'全体の生産 +25%'],['R','g1',25e3,{gen:[1,3]},'2枚目の生産 ×3'],['SR','tap2',1e5,{tap:3},'タップ力 ×3'],['SSR','a2',4e5,{all:1.5},'全体の生産 +50%'],['SR','g2',12e5,{gen:[2,3]},'3枚目の生産 ×3'],['SSR','cs1',5e6,{cost:.95},'生産カードの価格 -5%'],['SSR','g3',15e6,{gen:[3,3]},'4枚目の生産 ×3'],['UR','a3',1e8,{all:2},'全体の生産 ×2'],['UR','g4',4e8,{gen:[4,3]},'5枚目の生産 ×3'],['UR','co1',1e9,{coll:2},'図鑑ボーナス ×2'],['XR','g5',8e9,{gen:[5,3]},'6枚目の生産 ×3'],['XR','a4',5e10,{all:2},'全体の生産 ×2'],['XR','gd1',1e11,{gold:.6},'ゴールデンパックが出やすい'],['LR','g6',6e11,{gen:[6,3]},'7枚目の生産 ×3'],['LR','a5',5e12,{all:3},'全体の生産 ×3'],['LR','g7',2e13,{gen:[7,3]},'8枚目の生産 ×3'],['LR','cs2',1e14,{cost:.9},'生産カードの価格 -10%'],['GR','a6',1e15,{all:5},'全体の生産 ×5'],['GR','g8',1e16,{gen:[8,3]},'9枚目の生産 ×3'],['SECRET','a7',1e18,{all:10},'全体の生産 ×10']].map((u,i)=>({r:u[0],id:u[1],c:u[2],eff:u[3],t:u[4],k:i}));
+const UPD=Object.fromEntries(UPL.map(u=>[u.id,u]));
+// ── 自動化カード（何度でも強化）──
+const AUL=[{id:'at',r:'SSR',k:3,un:100,max:20,c:o=>150*Math.pow(2.5,o),t:'オートタップ',d:l=>`1秒に${(l*.5).toFixed(1)}回、自動でパックを開ける`},
+ {id:'of',r:'SR',k:3,un:2e3,max:10,c:o=>3e3*Math.pow(3.5,o),t:'おるすばん',d:l=>`ゲームを閉じている間も ${Math.round((.1+.09*l)*100)}% で生産`},
+ {id:'ab',r:'UR',k:3,un:1e5,max:8,c:o=>2e5*Math.pow(6,o),t:'自動購入',d:l=>l?`${Math.max(2,13-1.4*l).toFixed(1)}秒ごとに、買える一番安い生産カードを自動購入`:'一番安い生産カードを自動購入'},
+ {id:'ag',r:'XR',k:3,un:1e7,max:1,c:()=>2e7,t:'ゴールデン回収',d:()=>'ゴールデンパックが自動で開く'}].map(a=>a);
+const SHL=[{id:'pm',r:'UR',k:4,max:1e9,c:l=>Math.ceil(2*Math.pow(1.5,l)),t:'星のパック工場',d:l=>`全体の生産 +${l*10}% → +${l*10+10}%`},
+ {id:'sg',r:'XR',k:4,max:1e9,c:l=>Math.ceil(5*Math.pow(1.8,l)),t:'星の欠片',d:l=>`昇天で もらえる★ +${l*10}% → +${l*10+10}%`},
+ {id:'of2',r:'SSR',k:4,max:22,c:l=>Math.ceil(3*Math.pow(1.6,l)),t:'星の宿',d:l=>`おるすばんの上限 ${2+l}時間 → ${3+l}時間`},
+ {id:'gd',r:'SR',k:4,max:8,c:l=>Math.ceil(4*Math.pow(1.7,l)),t:'星の目',d:l=>`ゴールデンパックが出る間隔 -8%（いま -${l*8}%）`},
+ {id:'bs',r:'LR',k:2,max:15,c:l=>Math.ceil(6*Math.pow(2,l)),t:'開幕ブースト',d:l=>`昇天後、パック ${fmt(l?1e3*Math.pow(8,l-1):0)} → ${fmt(1e3*Math.pow(8,l))} で始まる`},
+ {id:'kp',r:'GR',k:0,max:1,c:()=>25,t:'自動化を引き継ぐ',d:()=>'昇天しても自動化カードのレベルが残る'}];
+const ASC_MIN=1e11;
+const ascGain=()=>S.run<ASC_MIN?0:Math.floor(Math.sqrt(S.run/1e10)*(1+.1*(S.sp.sg||0)));
+let lastSig='',S=null,M={},fx={},root=null,tm=0,tab='gen',buyN=1,lastSave=0,rows={},seen={},snd=0,goldT=0,abT=0,atAcc=0,toastQ=[];
+const fresh=()=>({v:1,pk:0,run:0,all:0,g:Array(12).fill(0),up:{},au:{},st:0,sp:{},asc:0,last:Date.now(),seen:{}});
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===1){const f=fresh();S={...f,...d,g:[...f.g.map((x,i)=>+d.g?.[i]||0)],up:d.up||{},au:d.au||{},sp:d.sp||{},seen:d.seen||{}}}else S=fresh()}catch{S=fresh()}}
+function save(){try{S.last=Date.now();localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+const num=v=>Number.isFinite(v)?Math.min(v,CAP):CAP;
+function calc(){let all=1,tap=1,cost=1,gold=1,coll=1;const gm=Array(12).fill(1);for(const id in S.up){const u=UPD[id];if(!u)continue;const e=u.eff;if(e.all)all*=e.all;if(e.tap)tap*=e.tap;if(e.cost)cost*=e.cost;if(e.gold)gold*=e.gold;if(e.coll)coll*=e.coll;if(e.gen)gm[e.gen[0]]*=e.gen[1]}
+ let kinds=0;try{for(const i in own)if(own[i]>0)kinds++}catch{}
+ const cb=1+.01*kinds*coll,star=(1+.02*S.st)*(1+.1*(S.sp.pm||0));let cps=0;
+ for(let i=0;i<12;i++){const n=S.g[i];if(!n)continue;let ms=0;for(const m of MS)if(n>=m)ms++;cps+=n*GEN[i].p*Math.pow(2,ms)*gm[i]}
+ const base=cps*all*star*cb;M={base,gmul:all*star*cb,cps:base*(fx.fr>0?7:1),tap:(1+base*.05)*tap*(fx.ck>0?20:1),cost,gold:gold*(1-.08*(S.sp.gd||0)),cb,star,kinds,gm}}
+const R_=1.15,unit=i=>GEN[i].c*Math.pow(R_,S.g[i])*M.cost;
+const costN=(i,k)=>unit(i)*(Math.pow(R_,k)-1)/(R_-1);
+function maxK(i){const c=unit(i);if(S.pk<c)return 0;return Math.max(1,Math.min(5000,Math.floor(Math.log(1+S.pk*(R_-1)/c)/Math.log(R_)+1e-9)))}
+function buyGen(i,n){const k=n==='max'?maxK(i):n;if(!k)return false;const c=costN(i,k);if(S.pk<c)return false;S.pk-=c;S.g[i]+=k;calc();se('lvup',.6);return true}
+function buyUp(id){const u=UPD[id];if(!u||S.up[id]||S.pk<u.c)return false;S.pk-=u.c;S.up[id]=1;calc();se('lvup',.9);return true}
+function buyAu(id){const a=AUL.find(x=>x.id===id),l=S.au[id]||0;if(!a||l>=a.max)return false;const c=a.c(l);if(S.pk<c)return false;S.pk-=c;S.au[id]=l+1;calc();se('lvup',.9);return true}
+function buySh(id){const a=SHL.find(x=>x.id===id),l=S.sp[id]||0;if(!a||l>=a.max)return false;const c=a.c(l);if(S.st<c)return false;S.st-=c;S.sp[id]=l+1;calc();se('super',.8);return true}
+function offlineGain(sec){const lv=S.au.of||0;if(!lv)return 0;const cap=(2+(S.sp.of2||0))*3600;return M.base*Math.min(sec,cap)*(.1+.09*lv)}
+function addPk(v){v=num(v);S.pk=num(S.pk+v);S.run=num(S.run+v);S.all=num(S.all+v)}
+// ── 1コマ ──
+function tick(){if(!S)return;const now=Date.now();let dt=(now-S.last)/1000;S.last=now;if(dt<=0)return;
+ if(dt>5){const g=offlineGain(dt);if(g>0){addPk(g);welcome(dt,g)}dt=.2}
+ dt=Math.min(dt,1);calc();addPk(M.cps*dt);for(const k in fx){fx[k]-=dt;if(fx[k]<=0)delete fx[k]}
+ const atl=S.au.at||0;if(atl){atAcc+=atl*.5*dt;if(atAcc>=1){const n=Math.floor(atAcc);atAcc-=n;addPk(M.tap*n);if(root)pulse()}}
+ const abl=S.au.ab||0;if(abl){abT+=dt;if(abT>=Math.max(2,13-1.4*abl)){abT=0;let b=-1,bc=1e300;for(let i=0;i<12;i++){const c=unit(i);if(c<=S.pk&&c<bc&&(i===0||S.g[i-1]>0||S.g[i]>0)){bc=c;b=i}}if(b>=0)buyGen(b,1)}}
+ goldT-=dt;if(goldT<=0){goldT=(90+Math.random()*110)*M.gold;if(root&&!document.hidden)spawnGold()}
+ if(root){const sg=visSig();if(sg!==lastSig){lastSig=sg;const L=root.querySelector('.ilist'),y=L.scrollTop;build();L.scrollTop=y}paintTop();updRows()}if(now-lastSave>4000){lastSave=now;save()}}
+// ── 画面 ──
+function open(){close();load();calc();root=el('div');root.id='inc';document.body.append(root);document.documentElement.classList.add('incon');
+ root.innerHTML=`<header><button type="button" class="ix">✕ とじる</button><h2>PACK FACTORY</h2><span class="ist"></span></header>
+ <section class="itop"><div class="icnt"><small>パック</small><b></b><em></em></div><div class="iarena"><div class="ipack" id="ipack"><div class="ptop"></div><div class="pbody"><i>★</i><b></b><small></small></div><div class="pshine"></div></div><div class="ifx"></div></div></section>
+ <nav class="itabs">${[['gen','カード'],['up','強化'],['au','自動化'],['sh','★昇天']].map(([k,n])=>`<button type="button" data-t="${k}">${n}</button>`).join('')}</nav><div class="ibuy"></div><div class="ilist"></div>`;
+ root.querySelector('.ix').onclick=close;
+ const pk=root.querySelector('#ipack');pk.addEventListener('pointerdown',e=>{e.preventDefault();tap(e)});
+ root.querySelectorAll('.itabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;se('pa',.7);build()});
+ S.last=Date.now()-0;build();paintTop();tm=setInterval(tick,100);document.addEventListener('visibilitychange',vis)}
+function vis(){if(document.hidden)save()}
+function close(){if(tm){clearInterval(tm);tm=0}if(S)save();root?.remove();root=null;rows={};document.documentElement.classList.remove('incon');document.removeEventListener('visibilitychange',vis)}
+function pulse(){const p=root.querySelector('#ipack');if(!p)return;p.classList.remove('auto');void p.offsetWidth;p.classList.add('auto')}
+function tap(e){const v=M.tap;addPk(v);const p=root.querySelector('#ipack');p.classList.remove('tear');void p.offsetWidth;p.classList.add('tear');
+ const t=performance.now();if(t-snd>70){snd=t;se('pa',.7+Math.random()*.3)}
+ const ar=root.querySelector('.iarena'),r=ar.getBoundingClientRect(),x=(e?.clientX??r.left+r.width/2)-r.left,y=(e?.clientY??r.top+r.height/2)-r.top,f=el('span','ifl','+'+fmt(v));f.style.left=x+'px';f.style.top=y+'px';ar.append(f);setTimeout(()=>f.remove(),900);
+ for(let k=0;k<7;k++){const s=el('i','isp');const a=Math.random()*Math.PI*2,d=34+Math.random()*60;s.style.cssText=`left:${r.width/2}px;top:${r.height*.3}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-30}px;--c:hsl(${Math.random()*60+40} 100% 70%)`;ar.append(s);setTimeout(()=>s.remove(),650)}}
+const packName=n=>['ほしくずパック','キラパック','キラキラパック','ゴールドパック','プラチナパック','レインボーパック','ギャラクシーパック','ビッグバンパック','アルティメットパック','∞パック'][Math.min(9,Math.max(0,Math.floor(Math.log10(Math.max(1,n))/3)))];
+function paintTop(){const c=root.querySelector('.icnt');c.querySelector('b').textContent=fmt(S.pk);c.querySelector('em').textContent=`毎秒 ${fmt(M.cps)}　タップ +${fmt(M.tap)}`+(fx.fr>0?`　🔥フィーバー×7 ${Math.ceil(fx.fr)}s`:'')+(fx.ck>0?`　👆連打×20 ${Math.ceil(fx.ck)}s`:'');
+ root.querySelector('.ist').textContent=S.st?`★ ${fmt(S.st)}`:'';const p=root.querySelector('#ipack');p.style.setProperty('--h',(Math.log10(Math.max(1,S.run))*37+250)%360+'deg');p.querySelector('b').textContent=packName(S.run);p.querySelector('small').textContent=`図鑑 ${M.kinds}種 +${Math.round(M.cb*100-100)}%`;
+ const tl=Math.floor(Math.log10(Math.max(1,S.run))/3);p.classList.toggle('big',tl>=3);p.dataset.lv=Math.min(tl,9)}
+function visSig(){let n=0;if(tab==='gen'){for(let i=0;i<12;i++)if(S.g[i]>0||S.run>=GEN[i].c*.5||S.all>=GEN[i].c*.5)n++}else if(tab==='up'){for(const u of UPL)if(S.up[u.id]||S.run>=u.c*.5||S.all>=u.c*.5)n++}else if(tab==='au'){for(const a of AUL)if(S.au[a.id]||S.run>=a.un||S.all>=a.un)n++}return tab+n}
+function build(){lastSig=visSig();root.querySelectorAll('.itabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const L=root.querySelector('.ilist'),B=root.querySelector('.ibuy');L.replaceChildren();rows={};
+ B.innerHTML=tab==='gen'?`<span>まとめ買い</span>${[1,10,100,'max'].map(n=>`<button type="button" data-n="${n}"${n===buyN?' class="on"':''}>${n==='max'?'MAX':'×'+n}</button>`).join('')}`:tab==='sh'?'':'';
+ B.querySelectorAll('button').forEach(b=>b.onclick=()=>{buyN=b.dataset.n==='max'?'max':+b.dataset.n;se('pa',.6);B.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+ if(tab==='sh'){L.append(ascBox())}
+ const items=tab==='gen'?GEN.map((g,i)=>({key:'g'+i,card:cardOf(g),name:C[cardOf(g)]?.[0]||'?',rank:g.r,show:()=>S.g[i]>0||S.run>=g.c*.5||S.all>=g.c*.5,next:()=>i>0&&S.g[i-1]===0&&S.run<g.c*.5,kind:'gen',i}))
+ :tab==='up'?UPL.map(u=>({key:'u'+u.id,card:pick(u.r,u.k),name:C[pick(u.r,u.k)]?.[0],rank:u.r,show:()=>S.up[u.id]||S.run>=u.c*.5||S.all>=u.c*.5,kind:'up',u}))
+ :tab==='au'?AUL.map(a=>({key:'a'+a.id,card:pick(a.r,a.k),name:C[pick(a.r,a.k)]?.[0],rank:a.r,show:()=>S.au[a.id]||S.run>=a.un||S.all>=a.un,kind:'au',a}))
+ :SHL.map(a=>({key:'s'+a.id,card:pick(a.r,a.k),name:C[pick(a.r,a.k)]?.[0],rank:a.r,show:()=>true,kind:'sh',a}));
+ for(const it of items){if(!it.show()){if(it.next&&it.next()){const r=el('div','irow lock','<span class="ith"></span><span class="itx"><b>？？？</b><small>もっとパックを集めると、次のカードが登場する</small></span>');L.append(r);break}continue}
+  const art=(()=>{try{return IMG[C[it.card][1]]||null}catch{return null}})(),r=el('div','irow');r.style.setProperty('--c',TC(it.rank));
+  r.innerHTML=`<span class="ith">${art?`<img src="${art}" alt="">`:'<i>★</i>'}<u>${it.rank}</u></span><span class="itx"><b></b><small></small></span><button type="button" class="ibtn"></button>`;
+  const fresh=!seen[it.key]&&!S.seen[it.key];if(fresh){S.seen[it.key]=1;seen[it.key]=1;r.classList.add('ent');if(it.kind!=='sh')toast(it)}
+  r.querySelector('.ibtn').onclick=()=>doBuy(it);L.append(r);rows[it.key]={r,it}}
+ if(tab==='sh'){const h=el('p','inote','★は昇天すると手に入る永久ポイント。強化カードは昇天しても残ります。');L.append(h)}
+ updRows()}
+function doBuy(it){let ok=false;if(it.kind==='gen')ok=buyGen(it.i,buyN);else if(it.kind==='up')ok=buyUp(it.u.id);else if(it.kind==='au')ok=buyAu(it.a.id);else ok=buySh(it.a.id);if(ok){const r=rows[it.key]?.r;if(r){r.classList.remove('buy');void r.offsetWidth;r.classList.add('buy')}paintTop();updRows()}}
+function updRows(){for(const k in rows){const {r,it}=rows[k],b=r.querySelector('.ibtn'),n=r.querySelector('.itx b'),d=r.querySelector('.itx small');let name,desc,cost,can,done=false;
+  if(it.kind==='gen'){const g=GEN[it.i],c=S.g[it.i],kk=buyN==='max'?Math.max(1,maxK(it.i)):buyN,ms=MS.filter(m=>c>=m).length,nx=MS.find(m=>c<m);name=`${it.name} <em>×${c}</em>`;const per=g.p*Math.pow(2,ms)*(M.gm?M.gm[it.i]:1)*(M.gmul||0);desc=`${g.t}｜1枚 ${fmt(per)}/秒　合計 ${fmt(c*per)}/秒${nx?`<br>覚醒 ${ms}/${MS.length}　あと${nx-c}枚で生産×2`:'<br>覚醒 MAX'}`;
+   cost=costN(it.i,kk);can=S.pk>=cost&&maxK(it.i)>0;b.innerHTML=`<small>${buyN==='max'?'MAX ×'+maxK(it.i):'×'+buyN}</small>${fmt(cost)}`}
+  else if(it.kind==='up'){const u=it.u;name=it.name;desc=u.t;done=!!S.up[u.id];cost=u.c;can=!done&&S.pk>=cost;b.innerHTML=done?'済':fmt(cost)}
+  else if(it.kind==='au'){const a=it.a,l=S.au[a.id]||0;name=`${a.t} <em>Lv.${l}${a.max<100?'/'+a.max:''}</em>`;desc=a.d(Math.max(1,l));done=l>=a.max;cost=done?0:a.c(l);can=!done&&S.pk>=cost;b.innerHTML=done?'MAX':fmt(cost)}
+  else{const a=it.a,l=S.sp[a.id]||0;name=`${a.t} <em>Lv.${l}</em>`;desc=a.d(l);done=l>=a.max;cost=done?0:a.c(l);can=!done&&S.st>=cost;b.innerHTML=done?'MAX':`★${fmt(cost)}`}
+  const nh=`${name}`;if(n.dataset.v!==nh){n.dataset.v=nh;n.innerHTML=nh}if(d.dataset.v!==desc){d.dataset.v=desc;d.innerHTML=desc}b.disabled=!can;r.classList.toggle('done',done);r.classList.toggle('can',can)}
+ const ab=root.querySelector('.iasc');if(ab)updAsc(ab)}
+function ascBox(){const b=el('div','iasc');b.innerHTML=`<h3>🌟 昇天</h3><p></p><button type="button" class="igo">昇天する</button>`;b.querySelector('.igo').onclick=ascend;updAsc(b);return b}
+function updAsc(b){const g=ascGain();b.querySelector('p').innerHTML=g?`いまのパック（この周 ${fmt(S.run)}）を★に変える。<br>昇天で <b>★${fmt(g)}</b> もらえる。生産カードと強化カードがリセットされ、★1つにつき全体の生産 +2%。<br>手持ちの★ ${fmt(S.st)}（生産 ×${(1+.02*S.st).toFixed(2)}）／昇天 ${S.asc}回`:`この周のパックが ${fmt(ASC_MIN)} を超えると昇天できます（いま ${fmt(S.run)}）。<br>手持ちの★ ${fmt(S.st)}／昇天 ${S.asc}回`;const go=b.querySelector('.igo');go.disabled=!g;go.textContent=g?`昇天する（★+${fmt(g)}）`:'まだ昇天できない'}
+function ascend(){const g=ascGain();if(!g)return;const o=el('div','idlg');o.innerHTML=`<div><h3>昇天しますか？</h3><p>★ <b>${fmt(g)}</b> を手に入れます。<br>生産カード・強化カードは最初からやり直し（★の強化は残ります）。</p><button type="button" class="igo">昇天する</button><button type="button" class="ino">やめる</button></div>`;root.append(o);
+ o.querySelector('.ino').onclick=()=>o.remove();o.querySelector('.igo').onclick=()=>{o.remove();S.st+=g;S.asc++;S.pk=S.sp.bs?1e3*Math.pow(8,S.sp.bs-1):0;S.run=0;S.g=Array(12).fill(0);S.up={};if(!S.sp.kp)S.au={};fx={};seen={};S.seen={};calc();se('super',1.2);try{flash('#fff',.8,700)}catch{}save();tab='sh';build();paintTop();banner(`<b>昇天！</b><small>★${fmt(g)} 獲得</small>`)}}
+function banner(h,ms=1500){const t=el('div','ibn',h);root.append(t);setTimeout(()=>t.remove(),ms)}
+function toast(it){toastQ.push(it);if(toastQ.length===1)nextToast()}
+function nextToast(){const it=toastQ[0];if(!it||!root){toastQ=[];return}const art=(()=>{try{return IMG[C[it.card][1]]||null}catch{return null}})(),t=el('div','icard');t.style.setProperty('--c',TC(it.rank));
+ const what=it.kind==='gen'?'生産カード':it.kind==='up'?'強化カード':'自動化カード';t.innerHTML=`<div class="icin"><span class="icth">${art?`<img src="${art}" alt="">`:'★'}</span><small>${what}が登場！</small><b>${it.name}</b></div>`;root.append(t);se('open',.9);setTimeout(()=>{t.remove();toastQ.shift();nextToast()},1400)}
+function welcome(sec,g){if(!root)return;const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);const o=el('div','idlg');o.innerHTML=`<div><h3>おかえりなさい</h3><p>${h?h+'時間':''}${m}分のあいだに<br><b>パック ${fmt(g)}</b> を作っていました。</p><button type="button" class="igo">受け取る</button></div>`;root.append(o);o.querySelector('.igo').onclick=()=>o.remove()}
+// ── ゴールデンパック ──
+function spawnGold(){const ar=root.querySelector('.iarena');if(!ar||ar.querySelector('.igold'))return;const g=el('button','igold','<i>★</i>');g.type='button';g.style.top=(8+Math.random()*58)+'%';g.style.animationDuration=(9+Math.random()*4)+'s';ar.append(g);const done=()=>{g.remove()};g.addEventListener('animationend',done);
+ const hit=()=>{if(!g.isConnected)return;g.remove();goldHit()};g.onclick=hit;if(S.au.ag)setTimeout(hit,600)}
+function goldHit(){const r=Math.random();se('super',1);let m;if(r<.45){const v=Math.min(S.pk*.15,M.base*900)+13;addPk(v);m=`<b>ラッキーパック！</b><small>+${fmt(v)}</small>`}else if(r<.8){fx.fr=30;m='<b>🔥 フィーバー！</b><small>30秒 生産×7</small>'}else{fx.ck=15;m='<b>👆 連打タイム！</b><small>15秒 タップ×20</small>'}calc();banner(m,1600)}
+window.INC={open,close,get state(){return S},tick,calc,fmt,GEN,UPL,AUL,SHL,buyGen,ascend,goldHit,get M(){return M}};
 })();
 </script>
 <style id="fpscss">
