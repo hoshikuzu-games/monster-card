@@ -2721,7 +2721,7 @@ const ELK=Object.keys(EL),elemOf=i=>i===MIOC?'light':ELK[((i===RUKIL?RUKI:i)*7+3
 const typeMul=(a,d)=>!a?1:{fire:'wood',wood:'water',water:'fire',light:'dark',dark:'light'}[a]===d?1.6:{wood:'fire',water:'wood',fire:'water'}[a]===d?.65:1;
 const echip=k=>`<i class="echip" style="--e:${EL[k].c}">${EL[k].i}${EL[k].n}</i>`;
 // 力からHP・こうげき・すばやさを決める
-const bStats=(i,pw)=>({hp:Math.round(i===MIOC?50+Math.max(0,pw-C[i][3])*2:80+pw*2),atk:28+pw*.65,spd:Math.round(40+(i*37)%50+pw*.2)});
+const bStats=(i,pw)=>({hp:Math.round(i===MIOC?50+Math.max(0,pw-C[i][3])*2:80+pw*2),atk:28+pw*.65,spd:Math.round(i===MIOC?500+Math.max(0,pw-C[i][3])*.2:40+(i*37)%50+pw*.2)});
 function movesOf(i){const e=elemOf(i);
  const a={fire:['ひのこ弾','紅蓮爆炎',{burn:.35},'3割強でやけど'],water:['水弾','大海嘯',{stun:.25},'ときどき相手がひるむ'],wood:['葉刃','森羅万縛',{drain:.5},'与えた分の半分を回復'],light:['光の矢','天罰',{crit:.4},'急所に当たりやすい'],dark:['影の爪','深淵の顎',{weak:.35},'ときどき相手の守りを下げる']}[e];
  const s={fire:{n:'ほのおまとい',kind:'atkup',d:'こうげきが上がる'},water:{n:'いやしの雫',kind:'heal',d:'HPを4割回復'},wood:{n:'やどりぎ',kind:'seed',d:'3ターンHPを吸い取る'},light:{n:'聖なる盾',kind:'guard',pri:3,d:'このターンの被害を大きく減らす'},dark:{n:'のろい',kind:'atkdown',d:'相手のこうげきを下げる'}}[e];
@@ -3320,7 +3320,7 @@ async function bEnd(won,fled){const b=bt;if(!b||b.over)return;b.over=true;b.busy
 // ── オンライン（Firebase Realtime Database）: ライブラリを読み込まず REST と EventSource だけで通信する ──
 const FB={key:'AIzaSyAfw3zQoY2hgQHkKo--LQhmLEbYCEVZf7k',db:'https://hoshikuzu-bf29e-default-rtdb.asia-southeast1.firebasedatabase.app',
  auth:'https://identitytoolkit.googleapis.com/v1/accounts:signUp',refresh:'https://securetoken.googleapis.com/v1/token'};
-const NETV='b8-'+C.length;// 同じ版どうしでだけ対戦できる
+const NETV='b9-'+C.length;// 同じ版どうしでだけ対戦できる
 const NET_KEY='hoshi_net';
 const net={me:(()=>{try{return JSON.parse(localStorage.getItem(NET_KEY))||{}}catch{return{}}})(),tok:null,exp:0,room:null,rank:{}};
 const netSave=()=>{try{localStorage.setItem(NET_KEY,JSON.stringify(net.me))}catch{}};
