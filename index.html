@@ -2695,16 +2695,30 @@ const mergeable=(k=bookKind())=>C.map((c,i)=>i).filter(i=>canMergeV(i,k)).sort((
 function bulkRun(){const k=bookKind(),list=[];for(const i of mergeable(k)){const row={i,from:vlv(i,k),ok:0,fail:0,cards:0};
   for(let res;(res=mergeOnce(i,0,k));){row[res]++;row.cards+=NEED[C[i][2]]}row.to=vlv(i,k);list.push(row)}
  if(list.length)mergeDone();return list}
+// 一括合成の結果演出: 全部 / 最高ランクだけ / 友達カードだけ / 表示しない（途中スキップあり）
+const BFX=[['all','全て表示'],['top','最高ランクだけ'],['friend','友達カードだけ'],['none','表示しない']];
+function bulkRows(list){const m=stats.bulkfx||'all';if(m==='none')return[];if(m==='friend')return list.filter(r=>isFriend(r.i));
+ if(m==='top'){const b=Math.min(...list.map(r=>DESC.indexOf(C[r.i][2])));return list.filter(r=>DESC.indexOf(C[r.i][2])===b)}return list}
+function bulkReveal(list){const rows=bulkRows(list);if(!rows.length)return Promise.resolve();
+ return new Promise(done=>{let n=0;const o=el('div','bfx');document.documentElement.append(o);
+  const fin=()=>{o.remove();done()},sk=el('button','bfxskip','⏭ 残りをスキップ');sk.type='button';sk.onclick=e=>{e.stopPropagation();fin()};
+  const step=()=>{if(n>=rows.length)return fin();const r=rows[n++],c=C[r.i],up=r.to>r.from,col=up?'#d8ff2e':'#ff4d4d',nm=c[0];
+   o.className='bfx '+(up?'up':'ng');o.style.setProperty('--a',col);
+   o.innerHTML=`<div class="bfxart" style="background-image:url('${IMG[c[1]]||''}')"></div><div class="bfxname" style="font-size:min(${Math.max(9,Math.min(30,88/Math.max(nm.length,2)))}vw,34vh)">${nm}</div><div class="bfxres"><small>${n} / ${rows.length}　${c[2]}</small><b>${up?`★${r.from} → ★${r.to}`:`★${r.to}のまま`}</b><em>成功 ${r.ok}　失敗 ${r.fail}</em></div><i class="bfxtap">タップで次へ</i>`;o.append(sk);
+   if(up){se('lvup',1.2);flash('#ffe27a',.35,300)}else{o.animate([{transform:'translateX(-9px)'},{transform:'translateX(7px)'},{transform:'none'}],420)}};
+  o.onclick=step;step()})}
 function bulkOpen(){const ids=mergeable();if(!ids.length)return;
  // 全部失敗した場合がいちばん多くカードを使う
  const most=ids.reduce((n,i)=>n+Math.floor(vspare(i,bookKind())/NEED[C[i][2]])*NEED[C[i][2]],0);
  document.getElementById('detail')?.remove();const o=document.createElement('div');o.id='detail';
  o.innerHTML=`<div class="dbox bulk" style="--k:#ffd23d" role="dialog" aria-label="一括合成"><h3>一括合成</h3>
  <p>合成できるカード <b>${ids.length}種類</b><br>使う重複 <b>最大${most}枚</b></p><p class="bnote">使える重複がなくなるか★${LVMAX}になるまで続けて合成します。${VNAME[bookKind()]}カードだけを合成します。成功率は1回ずつ★で決まります（友達カードは通常の1/${FRIEND_HARD}、キラは×${KIRA_HARD[1]}、キラキラは×${KIRA_HARD[2]}）。失敗で使ったカードは戻りません。各カード1枚は残ります。</p>
+ <div class="bfxsel"><small>結果の演出</small>${BFX.map(b=>`<button type="button" class="bfxb${(stats.bulkfx||'all')===b[0]?' on':''}" data-m="${b[0]}">${b[1]}</button>`).join('')}</div>
  <button class="dmerge">まとめて合成する</button><button class="dclose">やめる</button></div>`;
- o.onclick=async ev=>{if(o.dataset.busy)return;if(ev.target===o||ev.target.closest('.dclose'))return o.remove();if(!ev.target.closest('.dmerge'))return;
+ o.onclick=async ev=>{if(o.dataset.busy)return;if(ev.target===o||ev.target.closest('.dclose'))return o.remove();const fb=ev.target.closest('.bfxb');if(fb){stats.bulkfx=fb.dataset.m;saveStats();o.querySelectorAll('.bfxb').forEach(x=>x.classList.toggle('on',x===fb));return}
+  if(!ev.target.closest('.dmerge'))return;
   o.dataset.busy=1;kyuiin();const list=bulkRun(),box=o.querySelector('.dbox'),btn=o.querySelector('.dmerge');btn.disabled=true;btn.textContent='合成中…';o.querySelector('.dclose').disabled=true;
-  await charging_(box);if(!o.isConnected)return;delete o.dataset.busy;
+  await charging_(box);if(!o.isConnected)return;await bulkReveal(list);if(!o.isConnected)return;delete o.dataset.busy;
   const ok=list.reduce((n,r)=>n+r.ok,0),fail=list.reduce((n,r)=>n+r.fail,0),cards=list.reduce((n,r)=>n+r.cards,0);
   box.innerHTML=`<h3>${ok?'合成結果':'全部失敗…'}</h3><p><b class="bok_">成功 ${ok}回</b>　<span class="bng">失敗 ${fail}回</span><br><small>使ったカード ${cards}枚</small></p>
   <ul>${list.map(r=>`<li class="${r.to>r.from?'up':''}" style="--k:${R[C[r.i][2]][0]}"><b>${C[r.i][2]}</b><span>${C[r.i][0]}<small>成功${r.ok}・失敗${r.fail}</small></span><em>${r.to>r.from?`★${r.from}→★${r.to}`:`★${r.to}のまま`}</em></li>`).join('')}</ul><button class="dclose">閉じる</button>`;
@@ -5385,6 +5399,12 @@ html.lite #fps .gtape span{animation:none}html.lite #fps .g3b{animation-duration
 #fps .abar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}#fps .abar span{font-size:.66rem;opacity:.85}#fps .abar button{width:52px;padding:8px 0;border:0;border-radius:8px;background:#d8ff2e;color:#10130a;font-weight:900}#fps .abar button:disabled{opacity:.3}
 #fps .adet{padding:10px;border-radius:14px;border:2px solid var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 24%,#12102a),#0e0c22 70%);box-shadow:0 0 16px color-mix(in srgb,var(--c) 45%,transparent)}#fps .adet .g3d{max-width:260px;margin:0 auto}#fps .adet>small{display:block;font-size:.66rem;opacity:.8}#fps .aname{display:block;font-size:.95rem}#fps .aname em{margin-right:6px;color:var(--c)}
 html.lite #fps .awall{transition-duration:.2s}
+.bfxsel{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.bfxsel small{width:100%;font-size:.7rem;opacity:.75}.bfxb{padding:7px 10px;border:2px solid #fff4;border-radius:99px;background:#0003;color:#fff;font:800 .74rem system-ui,sans-serif}.bfxb.on{border-color:#ffd23d;background:#ffd23d;color:#111}
+.bfx{position:fixed;inset:0;z-index:100004;overflow:hidden;background:#050507;color:#fff;--a:#d8ff2e}.bfxart{position:absolute;inset:0;background:center 20%/cover no-repeat;filter:grayscale(1) brightness(.55);opacity:.8}.bfx.up .bfxart{filter:grayscale(.5) brightness(.75)}
+.bfxname{position:absolute;left:4vw;right:4vw;top:16%;font:900 12vw/1.05 "Bodoni 72","Didot","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;color:var(--a);text-shadow:0 4px 24px #000;word-break:break-all}
+.bfxres{position:absolute;left:0;right:0;bottom:12%;text-align:center}.bfxres small{display:block;font:900 .8rem system-ui,sans-serif;letter-spacing:.2em;opacity:.8}.bfxres b{display:block;margin:6px 0;font:italic 900 min(15vw,4.4rem) system-ui,sans-serif;color:var(--a);text-shadow:0 4px 18px #000}.bfxres em{font:800 1rem system-ui,sans-serif;font-style:normal}
+.bfxtap{position:absolute;left:0;right:0;bottom:4%;text-align:center;font:700 .75rem system-ui,sans-serif;opacity:.6;animation:tblink 1.4s infinite}
+.bfxskip{position:absolute;right:10px;top:calc(env(safe-area-inset-top) + 10px);padding:9px 14px;border:2px solid #fff8;border-radius:99px;background:#000b;color:#fff;font:900 .8rem system-ui,sans-serif}
 </style>
 <script id="fps-js">
 // ══ スターシューター(FPS)。CPU対戦のみ。銃は stats.guns、お絵描きの絵はこの端末の hoshi_gunart に保存 ══
