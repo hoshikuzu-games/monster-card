@@ -6173,6 +6173,7 @@ html.incon,html.incon body{overflow:hidden}
 #inc .itabs button{font-size:.62rem;letter-spacing:-.04em}#inc .itabs{gap:3px;padding:4px 8px 6px}
 #inc .icombo{position:absolute;left:0;right:0;bottom:4px;font-weight:900;font-size:.8rem;color:#ffe27a;text-shadow:0 0 6px #000;pointer-events:none}
 #inc .inova{margin-top:10px;background:linear-gradient(135deg,#1b3a7a,#6a2a9a)}
+#inc .iinf{padding:12px;border-radius:14px;background:linear-gradient(135deg,#0d0730,#4a1580 55%,#0b3550);border:1.5px solid #c9a0ffaa;box-shadow:0 0 18px #9a5cff55 inset}#inc .iinf h3{margin:0 0 6px;font-size:.95rem;color:#e6d4ff}#inc .iinf p{margin:0 0 10px;font-size:.7rem;line-height:1.6}#inc .iinf .igo{background:linear-gradient(90deg,#9a5cff,#4fd2ff);color:#fff}#inc .iinf .igo:disabled{background:#ffffff22;color:#fff8}
 #inc .trtop{font-size:.95rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}#inc .trchips{display:flex;gap:4px;overflow-x:auto;padding:2px 0}#inc .trchips button{flex:none;border:0;border-radius:9px;padding:6px 8px;background:#ffffff14;color:#fff;font-size:.7rem;font-weight:800;border-bottom:3px solid var(--c)}#inc .trchips button.lk{opacity:.45}
 #inc .trfull{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom));background:radial-gradient(120% 60% at 50% 0,#33226f,#0c0a1f 70%);text-align:left}#inc .trx{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid #ffffff55;background:#0008;color:#fff;font-size:1.15rem;font-weight:900}#inc .trfull .trinfo{min-height:0;max-height:34vh;overflow-y:auto}#inc .trwrap{flex:1;min-height:0;position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#2b2160,#0c0e24 75%);border:2px solid #ffffff22}#inc .trsvg{width:100%;height:100%;touch-action:none;display:block;cursor:grab;user-select:none}
 #inc .trzoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}#inc .trzoom button{width:38px;height:38px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:1.1rem;font-weight:800}
@@ -6212,10 +6213,28 @@ const SHL=[{id:'pm',r:'UR',k:4,max:1e9,c:l=>Math.ceil(2*Math.pow(1.5,l)),t:'星�
  {id:'cl',r:'UR',k:5,max:1e9,c:l=>Math.ceil(5*Math.pow(1.7,l)),t:'星の図鑑',d:l=>`図鑑ボーナス +${l*10}% → +${l*10+10}%`},
  {id:'ms',r:'XR',k:5,max:5,c:l=>Math.ceil(30*Math.pow(3,l)),t:'星の目覚め',d:l=>`ゴールデンパックの効果時間 +${l*20}% → +${l*20+20}%`}];
 const ASC_MIN=1e11;
-const ascGain=()=>S.run<ASC_MIN?0:Math.floor(Math.sqrt(S.run/1e10)*(1+.1*(S.sp.sg||0))*trEff().star);
-let lastPush=Date.now(),lastSig='',S=null,M={},fx={},root=null,tm=0,tab='gen',buyN=1,lastSave=0,rows={},seen={},snd=0,goldT=0,abT=0,atAcc=0,toastQ=[];
-const fresh=()=>({v:1,pk:0,run:0,all:0,g:Array(GEN.length).fill(0),up:{},au:{},st:0,sp:{},asc:0,taps:0,gold:0,nova:0,sn:0,stAll:0,ach:{},last:Date.now(),seen:{},sk:{},rs:{},ms:{d:'',c:{},k:{}},rsd:0,sku:0,msd:0,tn:Array.from({length:10},()=>Array(100).fill(0))});
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===1){const f=fresh();S={...f,...d,g:[...f.g.map((x,i)=>+d.g?.[i]||0)],up:d.up||{},au:d.au||{},sp:d.sp||{},ach:d.ach||{},seen:d.seen||{},sk:d.sk||{},rs:d.rs||{},ms:d.ms||{d:'',c:{},k:{}},tn:Array.from({length:10},(_,b)=>Array.from({length:100},(_,j)=>d.tn&&d.tn[b]?(d.tn[b][j]?1:0):(d.tr&&j<+d.tr[b]?1:0)))}}else S=fresh()}catch{S=fresh()}}
+// ── ♾ インフィニティ（3段階めの昇天）: パックがカンスト(CAP)すると解放。∞P で永久強化 ──
+const IPL=[{id:'ig',r:'LR',k:6,max:1e9,c:l=>Math.ceil(Math.pow(2,l)),t:'無限の工場',d:l=>`全体の生産 ×${fmt(Math.pow(3,l))} → ×${fmt(Math.pow(3,l+1))}`},
+ {id:'it',r:'XR',k:6,max:1e9,c:l=>Math.ceil(Math.pow(1.5,l)),t:'無限の指先',d:l=>`タップ力 ×${fmt(Math.pow(5,l))} → ×${fmt(Math.pow(5,l+1))}`},
+ {id:'is',r:'UR',k:6,max:1e9,c:l=>Math.ceil(2*Math.pow(1.8,l)),t:'無限の星',d:l=>`昇天でもらえる★ ×${fmt(Math.pow(3,l))} → ×${fmt(Math.pow(3,l+1))}`},
+ {id:'iv',r:'GR',k:1,max:1e9,c:l=>Math.ceil(3*Math.pow(2,l)),t:'無限の超新星',d:l=>`超新星でもらえる✦ ×${fmt(Math.pow(3,l))} → ×${fmt(Math.pow(3,l+1))}`},
+ {id:'ic',r:'SR',k:6,max:30,c:l=>Math.ceil(2*Math.pow(1.7,l)),t:'無限の値札',d:l=>`生産カードの価格 ${l?'1/'+fmt(Math.pow(2,l)):'そのまま'} → 1/${fmt(Math.pow(2,l+1))}`},
+ {id:'ib',r:'SSR',k:6,max:25,c:l=>Math.ceil(2*Math.pow(1.6,l)),t:'無限の開幕',d:l=>`昇天・超新星・∞のあと、パック ${fmt(l?Math.pow(10,6*l):0)} → ${fmt(Math.pow(10,6*l+6))} で始まる`},
+ {id:'ix',r:'GR',k:0,max:40,c:l=>Math.ceil(5*Math.pow(3,l)),t:'無限の欠片',d:l=>`∞でもらえる∞P ×${fmt(Math.pow(2,l))} → ×${fmt(Math.pow(2,l+1))}`},
+ {id:'ia',r:'UR',k:7,max:1,c:()=>1,t:'記憶の自動化',d:()=>'昇天・超新星・∞のあとも、自動化カードのレベルが残る'},
+ {id:'iu',r:'XR',k:7,max:1,c:()=>3,t:'記憶の強化',d:()=>'昇天・超新星のあとも、強化カードが残る'},
+ {id:'ik',r:'LR',k:7,max:1,c:()=>8,t:'記憶の★',d:()=>'超新星・∞のあとも、★の強化が残る'},
+ {id:'aa',r:'SR',k:7,max:1,c:()=>2,t:'自動昇天',d:()=>'昇天でもらえる★が、手持ちの★以上になったら自動で昇天'},
+ {id:'an',r:'SSR',k:7,max:1,c:()=>6,t:'自動超新星',d:()=>'超新星でもらえる✦が、手持ちの✦以上になったら自動で超新星'},
+ {id:'ai',r:'LR',k:8,max:1,c:()=>15,t:'自動インフィニティ',d:()=>'カンストしたら、自動でインフィニティ'}];
+const IU=id=>(S&&S.ipu&&S.ipu[id])||0;
+const startPk=()=>Math.max(S.sp.bs?1e3*Math.pow(8,S.sp.bs-1):0,IU('ib')?Math.pow(10,6*IU('ib')):0);
+const infSpd=()=>S.infT?Math.min(10,Math.max(1,864e5/Math.max(1,Date.now()-S.infT))):1;
+const infGain=()=>S.run<CAP?0:Math.max(1,Math.floor(Math.pow(2,IU('ix'))*infSpd()));
+const ascGain=()=>S.run<ASC_MIN?0:Math.floor(Math.sqrt(S.run/1e10)*(1+.1*(S.sp.sg||0))*trEff().star*Math.pow(3,IU('is')));
+let capB=0,lastPush=Date.now(),lastSig='',S=null,M={},fx={},root=null,tm=0,tab='gen',buyN=1,lastSave=0,rows={},seen={},snd=0,goldT=0,abT=0,atAcc=0,toastQ=[];
+const fresh=()=>({v:1,pk:0,run:0,all:0,g:Array(GEN.length).fill(0),up:{},au:{},st:0,sp:{},asc:0,taps:0,gold:0,nova:0,sn:0,stAll:0,ach:{},last:Date.now(),seen:{},sk:{},rs:{},ms:{d:'',c:{},k:{}},rsd:0,sku:0,msd:0,inf:0,ip:0,ipAll:0,ipu:{},infT:0,tn:Array.from({length:10},()=>Array(100).fill(0))});
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===1){const f=fresh();S={...f,...d,g:[...f.g.map((x,i)=>+d.g?.[i]||0)],up:d.up||{},au:d.au||{},sp:d.sp||{},ach:d.ach||{},seen:d.seen||{},sk:d.sk||{},rs:d.rs||{},ms:d.ms||{d:'',c:{},k:{}},ipu:d.ipu||{},tn:Array.from({length:10},(_,b)=>Array.from({length:100},(_,j)=>d.tn&&d.tn[b]?(d.tn[b][j]?1:0):(d.tr&&j<+d.tr[b]?1:0)))}}else S=fresh()}catch{S=fresh()}}
 function save(){try{S.last=Date.now();localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
 const sumG=()=>S.g.reduce((a,b)=>a+b,0),kindsOwned=()=>{let k=0;try{for(const i in own)if(own[i]>0)k++}catch{}return k};
 const ACH=[...[1e2,1e3,1e6,1e9,1e12,1e15,1e20,1e30,1e50,1e100,1e200].map((v,i)=>({id:'t'+i,n:'累計パック '+fmt(v),d:'いままでに作ったパックが '+fmt(v)+' 個',f:()=>S.all>=v})),
@@ -6227,15 +6246,17 @@ const ACH=[...[1e2,1e3,1e6,1e9,1e12,1e15,1e20,1e30,1e50,1e100,1e200].map((v,i)=>
  ...[1e50,1e100,1e150,1e250].map((v,i)=>({id:'tt'+i,n:'累計パック '+fmt(v),d:'いままでに作ったパックが '+fmt(v)+' 個',f:()=>S.all>=v})),...[20000,100000].map((v,i)=>({id:'cc'+i,n:'カード '+fmt(v)+'枚',d:'生産カードを、合計 '+v+' 枚持つ',f:()=>sumG()>=v})),...[10,50,200].map((v,i)=>({id:'aa'+i,n:'昇天 '+v+'回',d:'昇天を '+v+' 回する',f:()=>S.asc>=v})),...[10,20].map((v,i)=>({id:'nn'+i,n:'超新星 '+v+'回',d:'超新星を '+v+' 回する',f:()=>S.nova>=v})),...[100].map((v,i)=>({id:'kk'+i,n:'図鑑 '+v+'種',d:'ガチャの図鑑に '+v+' 種類そろえる',f:()=>kindsOwned()>=v})),...[500,1000].map((v,i)=>({id:'gg'+i,n:'ゴールデン '+v+'回',d:'ゴールデンパックを '+v+' 回とる',f:()=>S.gold>=v})),...[1e6,1e7].map((v,i)=>({id:'pp'+i,n:'タップ '+fmt(v)+'回',d:'パックを '+v+' 回タップする',f:()=>S.taps>=v})),
  ...[10,50,100,250,500,1000].map((v,i)=>({id:'tr'+i,n:'ツリー '+v+'段',d:'アップグレードツリーを合計 '+v+' 段 強化する',f:()=>trTot()>=v})),
  ...[1,10,30].map((v,i)=>({id:'rs'+i,n:'研究 '+v+'回',d:'研究を '+v+' 回完了する',f:()=>(S.rsd||0)>=v})),...[10,50,200].map((v,i)=>({id:'sk'+i,n:'スキル '+v+'回',d:'スキルを '+v+' 回使う',f:()=>(S.sku||0)>=v})),...[1,7,30].map((v,i)=>({id:'ms'+i,n:'ミッション全達成 '+v+'日',d:'デイリーミッションを全部達成した日が '+v+' 日',f:()=>(S.msd||0)>=v})),
+ ...[1,5,25,100].map((v,i)=>({id:'if'+i,n:'インフィニティ '+v+'回',d:'インフィニティを '+v+' 回する',f:()=>(S.inf||0)>=v})),...[10,100,1000].map((v,i)=>({id:'ip'+i,n:'∞P '+v,d:'∞Pを合計 '+v+' 手に入れる',f:()=>(S.ipAll||0)>=v})),
  ...[1000,10000,100000].map((v,i)=>({id:'p'+i,n:'タップ '+fmt(v)+'回',d:'パックを '+v+' 回タップする',f:()=>S.taps>=v}))];
 const achN=()=>{let n=0;for(const a of ACH)if(S.ach&&S.ach[a.id])n++;return n};
-const novaGain=()=>S.stAll<300?0:Math.floor(Math.sqrt(S.stAll/300));
+const novaGain=()=>S.stAll<300?0:Math.floor(Math.sqrt(S.stAll/300)*Math.pow(3,IU('iv')));
 let combo=0,lastTap=0,achT=0;
 function checkAch(){let got=0;for(const a of ACH)if(!S.ach[a.id]&&a.f()){S.ach[a.id]=1;got++;if(root)banner(`<b>🏅 実績解除</b><small>${a.n}</small>`,1700)}if(got){calc();save()}}
 const lim=v=>Number.isFinite(v)?Math.min(v,CAP):CAP;
 function calc(){let all=1,tap=1,cost=1,gold=1,coll=1;const gm=Array(GEN.length).fill(1);for(const id in S.up){const u=UPD[id];if(!u)continue;const e=u.eff;if(e.all)all*=e.all;if(e.tap)tap*=e.tap;if(e.cost)cost*=e.cost;if(e.gold)gold*=e.gold;if(e.coll)coll*=e.coll;if(e.gen)gm[e.gen[0]]*=e.gen[1]}
  {const T_=trEff();all*=T_.all;tap*=T_.tap;cost*=T_.cost;gold*=T_.gold;for(let i=0;i<GEN.length;i++)gm[i]*=T_.gm[i]}
  {const L_=id=>(S.rs&&S.rs[id]&&S.rs[id].lv)||0;all*=(1+.08*L_('rp'))*Math.pow(1.06,L_('rm'));tap*=1+.1*L_('rt');cost*=Math.pow(.98,L_('rc'));gold*=Math.pow(.97,L_('rg'))}
+ {all*=(1+(S.inf||0))*Math.pow(3,IU('ig'));tap*=Math.pow(5,IU('it'));cost*=Math.pow(.5,IU('ic'))}
  let kinds=0;try{for(const i in own)if(own[i]>0)kinds++}catch{}
  const cb=1+.01*kinds*coll*(1+.1*(S.sp.cl||0)),star=(1+.02*S.st)*Math.min(1e6,Math.pow(1.002,Math.min(S.st,20000)))*(1+.05*Math.pow(Math.max(0,Math.log10(S.all+1)-20),2))*(1+.1*(S.sp.pm||0))*(1+.02*achN())*(1+.3*(S.sn||0));let cps=0;
  for(let i=0;i<GEN.length;i++){const n=S.g[i];if(!n)continue;let ms=0;for(const m of MS)if(n>=m)ms++;cps+=n*GEN[i].p*Math.pow(2,ms)*gm[i]}
@@ -6246,6 +6267,7 @@ function maxK(i){const c=unit(i);if(S.pk<c)return 0;return Math.max(1,Math.min(5
 function buyGen(i,n){const k=n==='max'?maxK(i):n;if(!k)return false;const c=costN(i,k);if(S.pk<c)return false;S.pk-=c;S.g[i]+=k;mc('buy',k);calc();se('lvup',.6);return true}
 function buyUp(id){const u=UPD[id];if(!u||S.up[id]||S.pk<u.c)return false;S.pk-=u.c;S.up[id]=1;calc();se('lvup',.9);return true}
 function buyAu(id){const a=AUL.find(x=>x.id===id),l=S.au[id]||0;if(!a||l>=a.max)return false;const c=a.c(l);if(S.pk<c)return false;S.pk-=c;S.au[id]=l+1;calc();se('lvup',.9);return true}
+function buyIp(id){const a=IPL.find(x=>x.id===id),l=IU(id);if(!a||l>=a.max)return false;const c=a.c(l);if((S.ip||0)<c)return false;S.ip-=c;S.ipu[id]=l+1;calc();se('super',1);return true}
 function buySh(id){const a=SHL.find(x=>x.id===id),l=S.sp[id]||0;if(!a||l>=a.max)return false;const c=a.c(l);if(S.st<c)return false;S.st-=c;S.sp[id]=l+1;calc();se('super',.8);return true}
 function offlineGain(sec){const lv=S.au.of||0;if(!lv)return 0;const cap=(2+(S.sp.of2||0))*3600;return M.base*Math.min(sec,cap)*(.1+.09*lv)*(1+.05*((S.rs&&S.rs.ro&&S.rs.ro.lv)||0))*trEff().off}
 function addPk(v){v=lim(v);S.pk=lim(S.pk+v);S.run=lim(S.run+v);S.all=lim(S.all+v)}
@@ -6255,13 +6277,13 @@ function tick(){if(!S)return;const now=Date.now();let dt=(now-S.last)/1000;S.las
  dt=Math.min(dt,1);calc();addPk(M.cps*dt);for(const k in fx){fx[k]-=dt;if(fx[k]<=0)delete fx[k]}
  const atl=S.au.at||0;if(atl){atAcc+=atl*.5*dt;if(atAcc>=1){const n=Math.floor(atAcc);atAcc-=n;addPk(M.tap*n);if(root)pulse()}}
  const abl=S.au.ab||0;if(abl){abT+=dt;if(abT>=Math.max(2,13-1.4*abl)){abT=0;let b=-1,bc=1e300;for(let i=0;i<GEN.length;i++){const c=unit(i);if(c<=S.pk&&c<bc&&(i===0||S.g[i-1]>0||S.g[i]>0)){bc=c;b=i}}if(b>=0)buyGen(b,1)}}
- achT+=dt;if(achT>=1){achT=0;checkAch();labTick()}goldT-=dt;if(goldT<=0){goldT=(90+Math.random()*110)*M.gold;if(root&&!document.hidden)spawnGold()}
+ achT+=dt;if(achT>=1){achT=0;checkAch();labTick();autoP()}goldT-=dt;if(goldT<=0){goldT=(90+Math.random()*110)*M.gold;if(root&&!document.hidden)spawnGold()}
  if(root){const sg=visSig();if(sg!==lastSig){lastSig=sg;const L=root.querySelector('.ilist'),y=L.scrollTop;build();L.scrollTop=y}paintTop();updRows()}if(now-lastSave>4000){lastSave=now;save()}if(now-lastPush>1000){lastPush=now;pushRank().catch(()=>{})}}
 // ── 画面 ──
 function open(){close();load();calc();root=el('div');root.id='inc';document.body.append(root);document.documentElement.classList.add('incon');
  root.innerHTML=`<header><button type="button" class="ix">✕ とじる</button><h2>PACK FACTORY</h2><div class="ihr"><span class="ist"></span><button type="button" class="ihelp">？あそびかた</button></div></header>
  <section class="itop"><div class="icnt"><small>パック</small><b></b><em></em></div><div class="iarena"><div class="ipack" id="ipack"><div class="ptop"></div><div class="pbody"><i>★</i><b></b><small></small></div><div class="pshine"></div></div><div class="ifx"></div><div class="icombo"></div></div></section>
- <nav class="itabs">${[['gen','カード'],['up','強化'],['au','自動化'],['sh','★昇天'],['lab','🧪ラボ'],['tree','🌳ツリー'],['ach','🏅実績'],['rk','🏆順位']].map(([k,n])=>`<button type="button" data-t="${k}">${n}</button>`).join('')}</nav><div class="ibuy"></div><div class="ilist"></div>`;
+ <nav class="itabs">${[['gen','カード'],['up','強化'],['au','自動化'],['sh','★昇天'],['inf','♾無限'],['lab','🧪ラボ'],['tree','🌳ツリー'],['ach','🏅実績'],['rk','🏆順位']].map(([k,n])=>`<button type="button" data-t="${k}">${n}</button>`).join('')}</nav><div class="ibuy"></div><div class="ilist"></div>`;
  root.querySelector('.ix').onclick=close;root.querySelector('.ihelp').onclick=help;
  const pk=root.querySelector('#ipack');pk.addEventListener('pointerdown',e=>{e.preventDefault();tap(e)});
  root.querySelectorAll('.itabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;se('pa',.7);build()});
@@ -6274,8 +6296,8 @@ function tap(e){const tn=performance.now();combo=tn-lastTap<500?Math.min(60,comb
  const ar=root.querySelector('.iarena'),r=ar.getBoundingClientRect(),x=(e?.clientX??r.left+r.width/2)-r.left,y=(e?.clientY??r.top+r.height/2)-r.top,f=el('span','ifl','+'+fmt(v));f.style.left=x+'px';f.style.top=y+'px';ar.append(f);setTimeout(()=>f.remove(),900);
  for(let k=0;k<7;k++){const s=el('i','isp');const a=Math.random()*Math.PI*2,d=34+Math.random()*60;s.style.cssText=`left:${r.width/2}px;top:${r.height*.3}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-30}px;--c:hsl(${Math.random()*60+40} 100% 70%)`;ar.append(s);setTimeout(()=>s.remove(),650)}}
 const packName=n=>['ほしくずパック','キラパック','キラキラパック','ゴールドパック','プラチナパック','レインボーパック','ギャラクシーパック','ビッグバンパック','アルティメットパック','∞パック'][Math.min(9,Math.max(0,Math.floor(Math.log10(Math.max(1,n))/3)))];
-function paintTop(){const c=root.querySelector('.icnt');c.querySelector('b').textContent=fmt(S.pk);c.querySelector('em').textContent=`毎秒 ${fmt(M.cps)}　タップ +${fmt(M.tap)}`+(fx.fr>0?`　🔥フィーバー×7 ${Math.ceil(fx.fr)}s`:'')+(fx.ck>0?`　👆連打×20 ${Math.ceil(fx.ck)}s`:'');
- root.querySelector('.ist').textContent=(S.sn?`✦${fmt(S.sn)} `:'')+(S.st?`★${fmt(S.st)}`:'');const p=root.querySelector('#ipack');p.style.setProperty('--h',(Math.log10(Math.max(1,S.run))*37+250)%360+'deg');p.querySelector('b').textContent=packName(S.run);p.querySelector('small').textContent=`図鑑 ${M.kinds}種 +${Math.round(M.cb*100-100)}%`;
+function paintTop(){const c=root.querySelector('.icnt');c.querySelector('b').textContent=fmt(S.pk);c.querySelector('em').textContent=`毎秒 ${fmt(M.cps)}　タップ +${fmt(M.tap)}`+(fx.fr>0?`　🔥フィーバー×7 ${Math.ceil(fx.fr)}s`:'')+(fx.ck>0?`　👆連打×20 ${Math.ceil(fx.ck)}s`:'')+(S.run>=CAP?'　♾カンスト！「♾無限」タブへ':'');
+ root.querySelector('.ist').textContent=(S.inf?`♾${fmt(S.inf)} `:'')+(S.sn?`✦${fmt(S.sn)} `:'')+(S.st?`★${fmt(S.st)}`:'');const p=root.querySelector('#ipack');p.style.setProperty('--h',(Math.log10(Math.max(1,S.run))*37+250)%360+'deg');p.querySelector('b').textContent=packName(S.run);p.querySelector('small').textContent=`図鑑 ${M.kinds}種 +${Math.round(M.cb*100-100)}%`;
  const cb2=root.querySelector('.icombo');if(cb2){const on=combo>=5&&performance.now()-lastTap<700;cb2.textContent=on?`COMBO ${combo}　タップ ×${(1+combo/60).toFixed(2)}`:'';}
  const tl=Math.floor(Math.log10(Math.max(1,S.run))/3);p.classList.toggle('big',tl>=3);p.dataset.lv=Math.min(tl,9)}
 function visSig(){let n=0;if(tab==='gen'){for(let i=0;i<GEN.length;i++)if(S.g[i]>0||S.run>=GEN[i].c*.5||S.all>=GEN[i].c*.5)n++}else if(tab==='up'){for(const u of UPL)if(S.up[u.id]||S.run>=u.c*.5||S.all>=u.c*.5)n++}else if(tab==='au'){for(const a of AUL)if(S.au[a.id]||S.run>=a.un||S.all>=a.un)n++}return tab+n}
@@ -6287,16 +6309,19 @@ function build(){lastSig=visSig();root.classList.toggle('rk',tab==='rk');root.qu
  if(tab==='tree'){trView(L);return}
  if(tab==='ach'){achView(L);return}
  if(tab==='sh'){L.append(ascBox());if((S.stAll||0)>=100||S.nova>0)L.append(novaBox())}
+ if(tab==='inf')L.append(infBox());
  const items=tab==='gen'?GEN.map((g,i)=>({key:'g'+i,card:cardOf(g),name:C[cardOf(g)]?.[0]||'?',rank:g.r,show:()=>S.g[i]>0||S.run>=g.c*.5||S.all>=g.c*.5,next:()=>i>0&&S.g[i-1]===0&&S.run<g.c*.5,kind:'gen',i}))
  :tab==='up'?UPL.map(u=>({key:'u'+u.id,card:pick(u.r,u.k),name:C[pick(u.r,u.k)]?.[0],rank:u.r,show:()=>S.up[u.id]||S.run>=u.c*.5||S.all>=u.c*.5,kind:'up',u}))
  :tab==='au'?AUL.map(a=>({key:'a'+a.id,card:pick(a.r,a.k),name:C[pick(a.r,a.k)]?.[0],rank:a.r,show:()=>S.au[a.id]||S.run>=a.un||S.all>=a.un,kind:'au',a}))
+ :tab==='inf'?IPL.map(a=>({key:'i'+a.id,card:pick(a.r,a.k),name:C[pick(a.r,a.k)]?.[0],rank:a.r,show:()=>(S.inf||0)>0||(S.ip||0)>0,kind:'ip',a}))
  :SHL.map(a=>({key:'s'+a.id,card:pick(a.r,a.k),name:C[pick(a.r,a.k)]?.[0],rank:a.r,show:()=>true,kind:'sh',a}));
  for(const it of items){if(!it.show()){if(it.next&&it.next()){const r=el('div','irow lock','<span class="ith"></span><span class="itx"><b>？？？</b><small>もっとパックを集めると、次のカードが登場する</small></span>');L.append(r);break}continue}
   const art=(()=>{try{return IMG[C[it.card][1]]||null}catch{return null}})(),r=el('div','irow');r.style.setProperty('--c',TC(it.rank));
   r.innerHTML=`<span class="ith">${art?`<img src="${art}" alt="">`:'<i>★</i>'}<u>${it.rank}</u></span><span class="itx"><b></b><small></small></span><button type="button" class="ibtn"></button>`;
-  const fresh=!seen[it.key]&&!S.seen[it.key];if(fresh){S.seen[it.key]=1;seen[it.key]=1;r.classList.add('ent');if(it.kind!=='sh')toast(it)}
+  const fresh=!seen[it.key]&&!S.seen[it.key];if(fresh){S.seen[it.key]=1;seen[it.key]=1;r.classList.add('ent');if(it.kind!=='sh'&&it.kind!=='ip')toast(it)}
   r.querySelector('.ibtn').onclick=()=>doBuy(it);L.append(r);rows[it.key]={r,it}}
  if(tab==='sh'){const h=el('p','inote','★は昇天すると手に入る永久ポイント。強化カードは昇天しても残ります。');L.append(h)}
+ if(tab==='inf'){L.append(el('p','inote','∞P（インフィニティポイント）は、インフィニティすると手に入る永久ポイント。ここの強化は、なにをしても消えません。'))}
  updRows()}
 let rkKind='lg';
 const fmtR=lg=>{if(lg<3)return String(Math.floor(Math.pow(10,lg)+1e-9));const e=Math.floor(lg/3),v=Math.pow(10,lg-e*3);return(e<SUF.length?v.toFixed(v<10?3:v<100?2:1)+SUF[e]:Math.pow(10,lg%1).toFixed(2)+'e'+Math.floor(lg))};
@@ -6323,24 +6348,39 @@ function rankView(L){const chips=el('div','ichips');for(const k in RKB){const b=
  step(true);tmr=setInterval(step,100)}
 function achView(L){const n=achN();L.append(el('p','inote',`実績を達成するたびに、全体の生産が +2% ずつ増えます。（いま ${n}/${ACH.length}個 → 生産 ×${(1+.02*n).toFixed(2)}）`));
  for(const a of ACH){const ok=!!S.ach[a.id],r=el('div','irow'+(ok?' can':' lock'));r.style.setProperty('--c',ok?'#ffd23d':'#8a93aa');r.innerHTML=`<span class="ith" style="width:40px;height:40px;border-radius:50%;font-size:1.2rem">${ok?'🏅':'🔒'}</span><span class="itx"><b>${a.n}</b><small>${a.d}</small></span>`;L.append(r)}}
-function doBuy(it){let ok=false;if(it.kind==='gen')ok=buyGen(it.i,buyN);else if(it.kind==='up')ok=buyUp(it.u.id);else if(it.kind==='au')ok=buyAu(it.a.id);else ok=buySh(it.a.id);if(ok){const r=rows[it.key]?.r;if(r){r.classList.remove('buy');void r.offsetWidth;r.classList.add('buy')}paintTop();updRows()}}
+function doBuy(it){let ok=false;if(it.kind==='gen')ok=buyGen(it.i,buyN);else if(it.kind==='up')ok=buyUp(it.u.id);else if(it.kind==='au')ok=buyAu(it.a.id);else if(it.kind==='ip')ok=buyIp(it.a.id);else ok=buySh(it.a.id);if(ok){const r=rows[it.key]?.r;if(r){r.classList.remove('buy');void r.offsetWidth;r.classList.add('buy')}paintTop();updRows()}}
 function updRows(){for(const k in rows){const {r,it}=rows[k],b=r.querySelector('.ibtn'),n=r.querySelector('.itx b'),d=r.querySelector('.itx small');let name,desc,cost,can,done=false;
   if(it.kind==='gen'){const g=GEN[it.i],c=S.g[it.i],kk=buyN==='max'?Math.max(1,maxK(it.i)):buyN,ms=MS.filter(m=>c>=m).length,nx=MS.find(m=>c<m);name=`${it.name} <em>×${c}</em>`;const per=g.p*Math.pow(2,ms)*(M.gm?M.gm[it.i]:1)*(M.gmul||0);desc=`${g.t}｜1枚 ${fmt(per)}/秒　合計 ${fmt(c*per)}/秒${nx?`<br>覚醒 ${ms}/${MS.length}　あと${nx-c}枚で生産×2`:'<br>覚醒 MAX'}`;
    cost=costN(it.i,kk);can=S.pk>=cost&&maxK(it.i)>0;b.innerHTML=`<small>${buyN==='max'?'MAX ×'+maxK(it.i):'×'+buyN}</small>${fmt(cost)}`}
   else if(it.kind==='up'){const u=it.u;name=it.name;desc=u.t;done=!!S.up[u.id];cost=u.c;can=!done&&S.pk>=cost;b.innerHTML=done?'済':fmt(cost)}
   else if(it.kind==='au'){const a=it.a,l=S.au[a.id]||0;name=`${a.t} <em>Lv.${l}${a.max<100?'/'+a.max:''}</em>`;desc=a.d(Math.max(1,l));done=l>=a.max;cost=done?0:a.c(l);can=!done&&S.pk>=cost;b.innerHTML=done?'MAX':fmt(cost)}
+  else if(it.kind==='ip'){const a=it.a,l=IU(a.id);name=`${a.t}${a.max===1?'':` <em>Lv.${l}</em>`}`;desc=a.d(l);done=l>=a.max;cost=done?0:a.c(l);can=!done&&(S.ip||0)>=cost;b.innerHTML=done?(a.max===1?'済':'MAX'):`∞${fmt(cost)}`}
   else{const a=it.a,l=S.sp[a.id]||0;name=`${a.t} <em>Lv.${l}</em>`;desc=a.d(l);done=l>=a.max;cost=done?0:a.c(l);can=!done&&S.st>=cost;b.innerHTML=done?'MAX':`★${fmt(cost)}`}
   const nh=`${name}`;if(n.dataset.v!==nh){n.dataset.v=nh;n.innerHTML=nh}if(d.dataset.v!==desc){d.dataset.v=desc;d.innerHTML=desc}b.disabled=!can;r.classList.toggle('done',done);r.classList.toggle('can',can)}
- const ab=root.querySelector('.iasc');if(ab)updAsc(ab);const nb=root.querySelector('.inova');if(nb)updNova(nb)}
+ const ab=root.querySelector('.iasc');if(ab)updAsc(ab);const nb=root.querySelector('.inova');if(nb)updNova(nb);const ib=root.querySelector('.iinf');if(ib)updInf(ib)}
 function ascBox(){const b=el('div','iasc');b.innerHTML=`<h3>🌟 昇天</h3><p></p><button type="button" class="igo">昇天する</button>`;b.querySelector('.igo').onclick=ascend;updAsc(b);return b}
 function updAsc(b){const g=ascGain();b.querySelector('p').innerHTML=g?`いまのパック（この周 ${fmt(S.run)}）を★に変える。<br>昇天で <b>★${fmt(g)}</b> もらえる。生産カードと強化カードがリセットされ、★1つにつき全体の生産 +2%。<br>手持ちの★ ${fmt(S.st)}（生産 ×${(1+.02*S.st).toFixed(2)}）／昇天 ${S.asc}回`:`この周のパックが ${fmt(ASC_MIN)} を超えると昇天できます（いま ${fmt(S.run)}）。<br>手持ちの★ ${fmt(S.st)}／昇天 ${S.asc}回`;const go=b.querySelector('.igo');go.disabled=!g;go.textContent=g?`昇天する（★+${fmt(g)}）`:'まだ昇天できない'}
 function novaBox(){const b=el('div','iasc inova');b.innerHTML=`<h3>💫 超新星（2段階めの昇天）</h3><p></p><button type="button" class="igo">超新星にする</button>`;b.querySelector('.igo').onclick=nova;updNova(b);return b}
 function updNova(b){const g=novaGain(),p=b.querySelector('p'),h=`<br>手持ちの✦ ${fmt(S.sn)}（生産 ×${(1+.3*S.sn).toFixed(2)}）／超新星 ${S.nova}回`;
  p.innerHTML=g?`この周に集めた★の合計（${fmt(S.stAll)}）を、✦に変える。<br><b>✦${fmt(g)}</b> もらえる。★も★の強化も、生産カードも、すべて最初から。✦は永遠に残り、✦1つにつき全体の生産 +30%。${h}`:`昇天で集めた★の合計が 300 を超えると、超新星にできます（いま ★${fmt(S.stAll||0)}）。${h}`;const go=b.querySelector('.igo');go.disabled=!g;go.textContent=g?`超新星にする（✦+${fmt(g)}）`:'まだ超新星にできない'}
 function nova(){const g=novaGain();if(!g)return;const o=el('div','idlg');o.innerHTML=`<div><h3>超新星にしますか？</h3><p>✦ <b>${fmt(g)}</b> を手に入れます。<br><b>★・★の強化・生産カード・強化カード・自動化</b>がすべて最初に戻ります。<br>✦・実績・累計は残ります。</p><button type="button" class="igo">超新星にする</button><button type="button" class="ino">やめる</button></div>`;root.append(o);
- o.querySelector('.ino').onclick=()=>o.remove();o.querySelector('.igo').onclick=()=>{o.remove();S.sn=(S.sn||0)+g;S.nova=(S.nova||0)+1;S.st=0;S.stAll=0;S.sp={};S.pk=0;S.run=0;S.g=Array(GEN.length).fill(0);S.up={};S.au={};fx={};seen={};S.seen={};calc();se('super',1.4);try{flash('#fff',.9,900)}catch{}save();tab='sh';build();paintTop();banner(`<b>💫 超新星！</b><small>✦${fmt(g)} 獲得</small>`,1900)}}
+ o.querySelector('.ino').onclick=()=>o.remove();o.querySelector('.igo').onclick=()=>{o.remove();doNova(0)}}
+function doNova(q){const g=novaGain();if(!g)return;S.sn=(S.sn||0)+g;S.nova=(S.nova||0)+1;S.st=0;S.stAll=0;if(!IU('ik'))S.sp={};S.pk=startPk();S.run=0;S.g=Array(GEN.length).fill(0);if(!IU('iu'))S.up={};if(!IU('ia'))S.au={};fx={};if(!q){seen={};S.seen={}}calc();save();
+ if(q){if(root){paintTop();banner(`<b>自動超新星</b><small>✦${fmt(g)}</small>`,1100)}return}se('super',1.4);try{flash('#fff',.9,900)}catch{}tab='sh';build();paintTop();banner(`<b>💫 超新星！</b><small>✦${fmt(g)} 獲得</small>`,1900)}
+function infBox(){const b=el('div','iinf');b.innerHTML=`<h3>♾ インフィニティ（3段階めの昇天）</h3><p></p><button type="button" class="igo">インフィニティ</button>`;b.querySelector('.igo').onclick=infinity;updInf(b);return b}
+function updInf(b){const g=infGain(),p=b.querySelector('p'),sp=infSpd(),h=`<br>手持ちの∞P <b>${fmt(S.ip||0)}</b>／インフィニティ ${S.inf||0}回（生産 ×${fmt(1+(S.inf||0))}）`;
+ p.innerHTML=g?`パックがカンスト（${fmt(CAP)}）しました！<br>インフィニティすると <b>∞P ${fmt(g)}</b> もらえる${sp>1.01?`（速さボーナス ×${sp.toFixed(1)}）`:''}。<br>★・✦・★の強化・カード・自動化は最初から。<b>ツリー・研究・実績・累計</b>は残ります。${h}`:`この周のパックが上限の <b>${fmt(CAP)}</b>（カンスト）に届くと、インフィニティできます（いま ${fmt(S.run)}）。<br>1回ごとに全体の生産 +100%。前回から24時間より早いほど∞Pが増えます（最大×10）。${h}`;
+ const go=b.querySelector('.igo');go.disabled=!g;go.textContent=g?`インフィニティ（∞P+${fmt(g)}）`:'まだできない'}
+function infinity(){const g=infGain();if(!g)return;const o=el('div','idlg');o.innerHTML=`<div><h3>インフィニティしますか？</h3><p>∞P <b>${fmt(g)}</b> を手に入れます。<br><b>★・✦・★の強化・生産カード・強化カード・自動化</b>がすべて最初に戻ります（∞Pの強化で残せるものもあります）。<br>ツリー・研究・実績・累計・∞Pは残ります。</p><button type="button" class="igo">インフィニティ</button><button type="button" class="ino">やめる</button></div>`;root.append(o);
+ o.querySelector('.ino').onclick=()=>o.remove();o.querySelector('.igo').onclick=()=>{o.remove();doInf(0)}}
+function doInf(q){const g=infGain();if(!g)return;S.ip=(S.ip||0)+g;S.ipAll=(S.ipAll||0)+g;S.inf=(S.inf||0)+1;S.infT=Date.now();capB=0;S.st=0;S.stAll=0;S.sn=0;if(!IU('ik'))S.sp={};S.pk=startPk();S.run=0;S.g=Array(GEN.length).fill(0);S.up={};if(!IU('ia'))S.au={};fx={};if(!q){seen={};S.seen={}}calc();save();
+ if(q){if(root){paintTop();banner(`<b>♾ 自動インフィニティ</b><small>∞P+${fmt(g)}</small>`,1500)}return}se('super',1.6);try{flash('#c9a0ff',1,1400)}catch{}tab='inf';build();paintTop();banner(`<b>♾ INFINITY</b><small>∞P ${fmt(g)} 獲得／${S.inf}回め</small>`,2400)}
+function autoP(){if(!S)return;if(S.run>=CAP&&!capB){capB=1;if(root&&!IU('ai'))banner(`<b>♾ カンスト！</b><small>「♾無限」タブでインフィニティできます</small>`,2600)}
+ if(IU('ai')&&S.run>=CAP){doInf(1);return}if(IU('an')){const g=novaGain();if(g&&g>=Math.max(1,S.sn||0)){doNova(1);return}}if(IU('aa')){const g=ascGain();if(g&&g>=Math.max(1,S.st))doAsc(1)}}
 function ascend(){const g=ascGain();if(!g)return;const o=el('div','idlg');o.innerHTML=`<div><h3>昇天しますか？</h3><p>★ <b>${fmt(g)}</b> を手に入れます。<br>生産カード・強化カードは最初からやり直し（★の強化は残ります）。</p><button type="button" class="igo">昇天する</button><button type="button" class="ino">やめる</button></div>`;root.append(o);
- o.querySelector('.ino').onclick=()=>o.remove();o.querySelector('.igo').onclick=()=>{o.remove();S.st+=g;S.stAll=(S.stAll||0)+g;S.asc++;S.pk=S.sp.bs?1e3*Math.pow(8,S.sp.bs-1):0;S.run=0;S.g=Array(GEN.length).fill(0);S.up={};if(!S.sp.kp)S.au={};fx={};seen={};S.seen={};calc();se('super',1.2);try{flash('#fff',.8,700)}catch{}save();tab='sh';build();paintTop();banner(`<b>昇天！</b><small>★${fmt(g)} 獲得</small>`)}}
+ o.querySelector('.ino').onclick=()=>o.remove();o.querySelector('.igo').onclick=()=>{o.remove();doAsc(0)}}
+function doAsc(q){const g=ascGain();if(!g)return;S.st+=g;S.stAll=(S.stAll||0)+g;S.asc++;S.pk=startPk();S.run=0;S.g=Array(GEN.length).fill(0);if(!IU('iu'))S.up={};if(!S.sp.kp&&!IU('ia'))S.au={};fx={};if(!q){seen={};S.seen={}}calc();save();
+ if(q){if(root){paintTop();banner(`<b>自動昇天</b><small>★${fmt(g)}</small>`,900)}return}se('super',1.2);try{flash('#fff',.8,700)}catch{}tab='sh';build();paintTop();banner(`<b>昇天！</b><small>★${fmt(g)} 獲得</small>`)}
 function help(){se('pa',.7);const o=el('div','idlg ihelpd');o.innerHTML=`<div><h3>パック工場の遊びかた</h3><div class="ihb">
 <h4>これは何のゲーム？</h4>
 <p>「パックを増やす」ゲームです。パックの数が、ずっと増え続けるのが目的です。最初は手でタップして増やし、そのうちカードが勝手に増やしてくれるようになります。パックを使って買い物をして、もっと増やす…をくり返します。</p>
@@ -6371,6 +6411,8 @@ function help(){se('pa',.7);const o=el('div','idlg ihelpd');o.innerHTML=`<div><h
 <p>「🏅実績」タブには、達成すると解除されるものが並んでいます（累計パック、カードの枚数、昇天の回数、タップの回数など）。解除するたびに、全体の生産が +2% ずつ、ずっと増えます。</p>
 <h4>💫 超新星（新・2段階めの昇天）</h4>
 <p>昇天をくり返して、手に入れた★の合計が300をこえると、「★昇天」タブの下に「超新星」が出ます。超新星にすると、★も★の強化もカードも全部最初に戻りますが、かわりに<b>✦</b>がもらえます。✦は永久に残り、✦1つにつき全体の生産が +30% です。昇天よりずっと大きな伸びになります。</p>
+<h4>♾ インフィニティ（新・3段階めの昇天）</h4>
+<p>この周のパックが上限（カンスト）に届くと、「♾無限」タブでインフィニティできます。★・✦・カードなどは最初に戻りますが、ツリー・研究・実績は残り、<b>∞P</b>がもらえます。∞Pは「♾無限」タブで、生産×3・タップ×5・★×3などの強化や、自動昇天・自動超新星・自動インフィニティに使えます。1回ごとに全体の生産も +100%。前回のインフィニティから早いほど∞Pが増えます（最大×10）。</p>
 <h4>👆 コンボ（新）</h4>
 <p>パックを連続でタップすると「COMBO」がたまって、最大で1タップのパックが2倍になります。タップをやめると、0.5秒でリセットされます。</p>
 <h4>ほかに知っておくこと</h4>

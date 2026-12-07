@@ -483,3 +483,12 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 ## 召喚録II v2: UIを全面刷新(ネオン/ルーレットLED+結果演出/特訓カード+まとめ特訓/収集リング/今週ヒーロー/称号バッジ/流れ星の尾+火花)。big_v1.js, mart_prev_big1.cssに旧版
 
 ## ツリーを全画面化: trOpen()で#inc内にabsolute全画面オーバーレイ(.trfull)、✕で閉じる。ツリータブを押すと自動で開く。pre_before_treefull.html
+
+## パック工場 ♾インフィニティ(3段階めの昇天) (pre_before_inf.htmlにバックアップ)
+- カンスト者対策。CAP=1e290 は据え置き(数値をbig number化はしない)。S.run>=CAP で「♾無限」タブ(tab='inf')からインフィニティ可能。
+- 新state: inf(回数) ip(∞P) ipAll ipu{} infT(前回時刻)。∞Pの獲得 infGain=max(1,floor(2^ix × 速さボーナス))、速さ=24h/前回からの経過(1〜10倍)。
+- ∞でリセット: ★/stAll/✦/sp(ik無しなら)/pk/run/生産/強化/自動化(ia無しなら)。残る: ツリー・研究・実績・累計(all)・昇天/超新星回数。
+- IPL 13種: ig生産×3^l, it タップ×5^l, is ★×3^l, iv ✦×3^l, ic 価格×0.5^l, ib 開幕パック1e(6l), ix ∞P×2^l, ia自動化保持, iu強化保持(昇天/超新星), ik★強化保持(超新星/∞), aa自動昇天(★獲得>=手持ち★), an自動超新星, ai自動∞。
+- 全体生産 ×(1+inf)。実績+7(∞1/5/25/100回, ∞P 10/100/1000)。昇天/超新星は doAsc(q)/doNova(q) に分離(q=自動時は静かに)。autoP() を1秒ごとに実行。
+- ランキング(incRank)は変更なし(カンスト者は lg=290 で並ぶ。∞回数で並べるなら rules に inf を追加が必要)。
+- テスト: wtest/inf2.py (python playwright、executable_path=/opt/pw-browsers/chromium)
