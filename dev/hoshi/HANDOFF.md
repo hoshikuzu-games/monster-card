@@ -606,3 +606,8 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - 横画面(orientation:landscape & max-height:520px)用CSS: 会話ウィンドウを左下へ(右はボタン領域を避ける)、クエスト表示をミニマップの左、ボタンを0.88倍、ボスバー上寄せ
 - ミニマップ: 132px、地図を384px高解像度化(陰影・砂浜・水深)、色管理で暗かった(linear→sRGB変換)のを修正、視線の扇形・大きな自分の矢印・縁取り付き敵/宝箱/祠アイコン、Nを強調
 - ダブルタップ拡大: touch-action:manipulation(#adv全体)、touchendのダブルタップをpreventDefault(会話/モーダル以外)、gesturestart等も抑止(zoomGuard)
+
+## 冒険記: ミオ立ち絵・タイプライター会話
+- adv.js: PORT マップ(名前→webp data URI。現在 'よろず屋ミオ' のみ)。showTalk で .aport 画像を名前の上に表示、34ms/文字のタイプライター。タップでスキップ(finishType)、選択肢はタイプ終了後に表示。
+- adv.css: .atalk.typing .aport = ピコピコ(apk .36s)、.settle = 終了時のぽんと跳ね(apn)。横画面は .atalk の overflow を外して立ち絵が切れないようにした。
+- ワールド内の3Dミオは変更なし。他NPCは立ち絵なし(PORTに追加すれば出る)。
