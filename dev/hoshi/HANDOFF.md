@@ -521,3 +521,6 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - 時刻ベース: stats.autoT から経過/500ms 枚を引く。ゲーム内の他タブでも動く。ブラウザが止まっていた間(別アプリ・閉じていた間)は戻った時にまとめて引き、20枚以上ならポップアップ(.autopop)で結果。2万枚ずつsetTimeoutで分割(1週間=約120万枚で約13秒)。
 - 1枚ごと: own++、pt(PT+新キラ100)、キラ判定(kiraRoll normal)、stats.packs/autoN。天井・スタンプ・ほしくず・表示中パックのキューには触らない。achievements()は10回に1回とまとめ引き後。
 - 告知 vid/tweet_auto.png。テスト wtest/auto.py, auto2.py
+
+## フレンド追加(pre_before_friends9.html)
+- 117五等分のソルベ(SSR,1018,力87,x:vaniraaa118) 118いがったね(R,305,力57,x:enattagi_)。C=119、図鑑117。告知 vid/tweet_friends9.png

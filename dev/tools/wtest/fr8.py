@@ -10,9 +10,9 @@ with sync_playwright() as p:
     pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
     pg.goto(base+'index.html');pg.wait_for_timeout(3500);J=pg.evaluate
     J("document.getElementById('tut')?.remove()")
-    print(J("(()=>{const r=[];for(const k of ['115','116']){const i=C.findIndex(c=>c[1]===k);r.push([i,C[i],!!IMG[k],FRIEND[k]])}return [C.length,r]})()"),errs)
+    print(J("(()=>{const r=[];for(const k of ['117','118']){const i=C.findIndex(c=>c[1]===k);r.push([i,C[i],!!IMG[k],FRIEND[k]])}return [C.length,r]})()"),errs)
     O='/tmp/claude-0/s/329869043495/scratchpad/shots/'
-    for k in ['115','116']:
+    for k in ['117','118']:
         J("(()=>{const i=C.findIndex(c=>c[1]==='%s');own[i]=(own[i]||0)+1;showDetail(i)})()"%k);pg.wait_for_timeout(1200)
         pg.screenshot(path=O+'fr_'+k+'.png')
         J("document.querySelectorAll('.close,.dclose,[data-close]').forEach(b=>b.click())");J("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))");pg.wait_for_timeout(500)
