@@ -30,7 +30,7 @@ tools/wtest の playwright スクリプト(viewport 393x852)。#tut を消して
 
 ## 毎回のルール
 - 更新ごとにツイート文(大型は140字以内)と告知画像を出す
-- 本番と試し版を両方公開、index.htmlを渡し、GitHub Pagesへのアップロードを促す
+- 本番と試し版を両方公開、index.htmlを渡す。GitHub Pages(main)へはClaudeがindex.htmlをpushする(ユーザー依頼 2026-12-07)
 - 新Firebaseパスを使ったら database.rules.json 更新とMuse AI依頼文
 - チート対策はユーザーが不要と回答済み
 - 変更ごとに hoshi/HANDOFF.md に追記
