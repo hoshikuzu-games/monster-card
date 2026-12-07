@@ -6173,7 +6173,7 @@ html.incon,html.incon body{overflow:hidden}
 #inc .itabs button{font-size:.62rem;letter-spacing:-.04em}#inc .itabs{gap:3px;padding:4px 8px 6px}
 #inc .icombo{position:absolute;left:0;right:0;bottom:4px;font-weight:900;font-size:.8rem;color:#ffe27a;text-shadow:0 0 6px #000;pointer-events:none}
 #inc .inova{margin-top:10px;background:linear-gradient(135deg,#1b3a7a,#6a2a9a)}
-#inc .iinf{padding:12px;border-radius:14px;background:linear-gradient(135deg,#0d0730,#4a1580 55%,#0b3550);border:1.5px solid #c9a0ffaa;box-shadow:0 0 18px #9a5cff55 inset}#inc .iinf h3{margin:0 0 6px;font-size:.95rem;color:#e6d4ff}#inc .iinf p{margin:0 0 10px;font-size:.7rem;line-height:1.6}#inc .iinf .igo{background:linear-gradient(90deg,#9a5cff,#4fd2ff);color:#fff}#inc .iinf .igo:disabled{background:#ffffff22;color:#fff8}
+#inc .iinf{padding:12px;border-radius:14px;background:linear-gradient(135deg,#0d0730,#4a1580 55%,#0b3550);border:1.5px solid #c9a0ffaa;box-shadow:0 0 18px #9a5cff55 inset}#inc .iinf h3{margin:0 0 6px;font-size:.95rem;color:#e6d4ff}#inc .iinf p{margin:0 0 10px;font-size:.7rem;line-height:1.6}#inc .iinf .igo{background:linear-gradient(90deg,#9a5cff,#4fd2ff);color:#fff}#inc .itree .trcore{fill:#3a1470;stroke:#c9a0ff}#inc .iinf .igo:disabled{background:#ffffff22;color:#fff8}
 #inc .trtop{font-size:.95rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}#inc .trchips{display:flex;gap:4px;overflow-x:auto;padding:2px 0}#inc .trchips button{flex:none;border:0;border-radius:9px;padding:6px 8px;background:#ffffff14;color:#fff;font-size:.7rem;font-weight:800;border-bottom:3px solid var(--c)}#inc .trchips button.lk{opacity:.45}
 #inc .trfull{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom));background:radial-gradient(120% 60% at 50% 0,#33226f,#0c0a1f 70%);text-align:left}#inc .trx{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid #ffffff55;background:#0008;color:#fff;font-size:1.15rem;font-weight:900}#inc .trfull .trinfo{min-height:0;max-height:34vh;overflow-y:auto}#inc .trwrap{flex:1;min-height:0;position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#2b2160,#0c0e24 75%);border:2px solid #ffffff22}#inc .trsvg{width:100%;height:100%;touch-action:none;display:block;cursor:grab;user-select:none}
 #inc .trzoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}#inc .trzoom button{width:38px;height:38px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:1.1rem;font-weight:800}
@@ -6214,27 +6214,13 @@ const SHL=[{id:'pm',r:'UR',k:4,max:1e9,c:l=>Math.ceil(2*Math.pow(1.5,l)),t:'星�
  {id:'ms',r:'XR',k:5,max:5,c:l=>Math.ceil(30*Math.pow(3,l)),t:'星の目覚め',d:l=>`ゴールデンパックの効果時間 +${l*20}% → +${l*20+20}%`}];
 const ASC_MIN=1e11;
 // ── ♾ インフィニティ（3段階めの昇天）: パックがカンスト(CAP)すると解放。∞P で永久強化 ──
-const IPL=[{id:'ig',r:'LR',k:6,max:1e9,c:l=>Math.ceil(Math.pow(2,l)),t:'無限の工場',d:l=>`全体の生産 ×${fmt(Math.pow(3,l))} → ×${fmt(Math.pow(3,l+1))}`},
- {id:'it',r:'XR',k:6,max:1e9,c:l=>Math.ceil(Math.pow(1.5,l)),t:'無限の指先',d:l=>`タップ力 ×${fmt(Math.pow(5,l))} → ×${fmt(Math.pow(5,l+1))}`},
- {id:'is',r:'UR',k:6,max:1e9,c:l=>Math.ceil(2*Math.pow(1.8,l)),t:'無限の星',d:l=>`昇天でもらえる★ ×${fmt(Math.pow(3,l))} → ×${fmt(Math.pow(3,l+1))}`},
- {id:'iv',r:'GR',k:1,max:1e9,c:l=>Math.ceil(3*Math.pow(2,l)),t:'無限の超新星',d:l=>`超新星でもらえる✦ ×${fmt(Math.pow(3,l))} → ×${fmt(Math.pow(3,l+1))}`},
- {id:'ic',r:'SR',k:6,max:30,c:l=>Math.ceil(2*Math.pow(1.7,l)),t:'無限の値札',d:l=>`生産カードの価格 ${l?'1/'+fmt(Math.pow(2,l)):'そのまま'} → 1/${fmt(Math.pow(2,l+1))}`},
- {id:'ib',r:'SSR',k:6,max:25,c:l=>Math.ceil(2*Math.pow(1.6,l)),t:'無限の開幕',d:l=>`昇天・超新星・∞のあと、パック ${fmt(l?Math.pow(10,6*l):0)} → ${fmt(Math.pow(10,6*l+6))} で始まる`},
- {id:'ix',r:'GR',k:0,max:40,c:l=>Math.ceil(5*Math.pow(3,l)),t:'無限の欠片',d:l=>`∞でもらえる∞P ×${fmt(Math.pow(2,l))} → ×${fmt(Math.pow(2,l+1))}`},
- {id:'ia',r:'UR',k:7,max:1,c:()=>1,t:'記憶の自動化',d:()=>'昇天・超新星・∞のあとも、自動化カードのレベルが残る'},
- {id:'iu',r:'XR',k:7,max:1,c:()=>3,t:'記憶の強化',d:()=>'昇天・超新星のあとも、強化カードが残る'},
- {id:'ik',r:'LR',k:7,max:1,c:()=>8,t:'記憶の★',d:()=>'超新星・∞のあとも、★の強化が残る'},
- {id:'aa',r:'SR',k:7,max:1,c:()=>2,t:'自動昇天',d:()=>'昇天でもらえる★が、手持ちの★以上になったら自動で昇天'},
- {id:'an',r:'SSR',k:7,max:1,c:()=>6,t:'自動超新星',d:()=>'超新星でもらえる✦が、手持ちの✦以上になったら自動で超新星'},
- {id:'ai',r:'LR',k:8,max:1,c:()=>15,t:'自動インフィニティ',d:()=>'カンストしたら、自動でインフィニティ'}];
-const IU=id=>(S&&S.ipu&&S.ipu[id])||0;
-const startPk=()=>Math.max(S.sp.bs?1e3*Math.pow(8,S.sp.bs-1):0,IU('ib')?Math.pow(10,6*IU('ib')):0);
+const startPk=()=>Math.max(S.sp.bs?1e3*Math.pow(8,S.sp.bs-1):0,itEff().start);
 const infSpd=()=>S.infT?Math.min(10,Math.max(1,864e5/Math.max(1,Date.now()-S.infT))):1;
-const infGain=()=>S.run<CAP?0:Math.max(1,Math.floor(Math.pow(2,IU('ix'))*infSpd()));
-const ascGain=()=>S.run<ASC_MIN?0:Math.floor(Math.sqrt(S.run/1e10)*(1+.1*(S.sp.sg||0))*trEff().star*Math.pow(3,IU('is')));
+const infGain=()=>S.run<CAP?0:Math.max(1,Math.floor(itEff().ip*infSpd()));
+const ascGain=()=>S.run<ASC_MIN?0:Math.floor(Math.sqrt(S.run/1e10)*(1+.1*(S.sp.sg||0))*trEff().star*itEff().star);
 let capB=0,lastPush=Date.now(),lastSig='',S=null,M={},fx={},root=null,tm=0,tab='gen',buyN=1,lastSave=0,rows={},seen={},snd=0,goldT=0,abT=0,atAcc=0,toastQ=[];
-const fresh=()=>({v:1,pk:0,run:0,all:0,g:Array(GEN.length).fill(0),up:{},au:{},st:0,sp:{},asc:0,taps:0,gold:0,nova:0,sn:0,stAll:0,ach:{},last:Date.now(),seen:{},sk:{},rs:{},ms:{d:'',c:{},k:{}},rsd:0,sku:0,msd:0,inf:0,ip:0,ipAll:0,ipu:{},infT:0,tn:Array.from({length:10},()=>Array(100).fill(0))});
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===1){const f=fresh();S={...f,...d,g:[...f.g.map((x,i)=>+d.g?.[i]||0)],up:d.up||{},au:d.au||{},sp:d.sp||{},ach:d.ach||{},seen:d.seen||{},sk:d.sk||{},rs:d.rs||{},ms:d.ms||{d:'',c:{},k:{}},ipu:d.ipu||{},tn:Array.from({length:10},(_,b)=>Array.from({length:100},(_,j)=>d.tn&&d.tn[b]?(d.tn[b][j]?1:0):(d.tr&&j<+d.tr[b]?1:0)))}}else S=fresh()}catch{S=fresh()}}
+const fresh=()=>({v:1,pk:0,run:0,all:0,g:Array(GEN.length).fill(0),up:{},au:{},st:0,sp:{},asc:0,taps:0,gold:0,nova:0,sn:0,stAll:0,ach:{},last:Date.now(),seen:{},sk:{},rs:{},ms:{d:'',c:{},k:{}},rsd:0,sku:0,msd:0,inf:0,ip:0,ipAll:0,ipu:{},infT:0,itn:Array.from({length:10},()=>Array(30).fill(0)),tn:Array.from({length:10},()=>Array(100).fill(0))});
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===1){const f=fresh();S={...f,...d,g:[...f.g.map((x,i)=>+d.g?.[i]||0)],up:d.up||{},au:d.au||{},sp:d.sp||{},ach:d.ach||{},seen:d.seen||{},sk:d.sk||{},rs:d.rs||{},ms:d.ms||{d:'',c:{},k:{}},ipu:d.ipu||{},tn:Array.from({length:10},(_,b)=>Array.from({length:100},(_,j)=>d.tn&&d.tn[b]?(d.tn[b][j]?1:0):(d.tr&&j<+d.tr[b]?1:0)))}}else S=fresh()}catch{S=fresh()}itMig()}
 function save(){try{S.last=Date.now();localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
 const sumG=()=>S.g.reduce((a,b)=>a+b,0),kindsOwned=()=>{let k=0;try{for(const i in own)if(own[i]>0)k++}catch{}return k};
 const ACH=[...[1e2,1e3,1e6,1e9,1e12,1e15,1e20,1e30,1e50,1e100,1e200].map((v,i)=>({id:'t'+i,n:'累計パック '+fmt(v),d:'いままでに作ったパックが '+fmt(v)+' 個',f:()=>S.all>=v})),
@@ -6246,19 +6232,19 @@ const ACH=[...[1e2,1e3,1e6,1e9,1e12,1e15,1e20,1e30,1e50,1e100,1e200].map((v,i)=>
  ...[1e50,1e100,1e150,1e250].map((v,i)=>({id:'tt'+i,n:'累計パック '+fmt(v),d:'いままでに作ったパックが '+fmt(v)+' 個',f:()=>S.all>=v})),...[20000,100000].map((v,i)=>({id:'cc'+i,n:'カード '+fmt(v)+'枚',d:'生産カードを、合計 '+v+' 枚持つ',f:()=>sumG()>=v})),...[10,50,200].map((v,i)=>({id:'aa'+i,n:'昇天 '+v+'回',d:'昇天を '+v+' 回する',f:()=>S.asc>=v})),...[10,20].map((v,i)=>({id:'nn'+i,n:'超新星 '+v+'回',d:'超新星を '+v+' 回する',f:()=>S.nova>=v})),...[100].map((v,i)=>({id:'kk'+i,n:'図鑑 '+v+'種',d:'ガチャの図鑑に '+v+' 種類そろえる',f:()=>kindsOwned()>=v})),...[500,1000].map((v,i)=>({id:'gg'+i,n:'ゴールデン '+v+'回',d:'ゴールデンパックを '+v+' 回とる',f:()=>S.gold>=v})),...[1e6,1e7].map((v,i)=>({id:'pp'+i,n:'タップ '+fmt(v)+'回',d:'パックを '+v+' 回タップする',f:()=>S.taps>=v})),
  ...[10,50,100,250,500,1000].map((v,i)=>({id:'tr'+i,n:'ツリー '+v+'段',d:'アップグレードツリーを合計 '+v+' 段 強化する',f:()=>trTot()>=v})),
  ...[1,10,30].map((v,i)=>({id:'rs'+i,n:'研究 '+v+'回',d:'研究を '+v+' 回完了する',f:()=>(S.rsd||0)>=v})),...[10,50,200].map((v,i)=>({id:'sk'+i,n:'スキル '+v+'回',d:'スキルを '+v+' 回使う',f:()=>(S.sku||0)>=v})),...[1,7,30].map((v,i)=>({id:'ms'+i,n:'ミッション全達成 '+v+'日',d:'デイリーミッションを全部達成した日が '+v+' 日',f:()=>(S.msd||0)>=v})),
- ...[1,5,25,100].map((v,i)=>({id:'if'+i,n:'インフィニティ '+v+'回',d:'インフィニティを '+v+' 回する',f:()=>(S.inf||0)>=v})),...[10,100,1000].map((v,i)=>({id:'ip'+i,n:'∞P '+v,d:'∞Pを合計 '+v+' 手に入れる',f:()=>(S.ipAll||0)>=v})),
+ ...[1,5,25,100].map((v,i)=>({id:'if'+i,n:'インフィニティ '+v+'回',d:'インフィニティを '+v+' 回する',f:()=>(S.inf||0)>=v})),...[10,50,150].map((v,i)=>({id:'it'+i,n:'∞ツリー '+v+'個',d:'∞ツリーを合計 '+v+'個 強化する',f:()=>itTot()>=v})),...[10,100,1000].map((v,i)=>({id:'ip'+i,n:'∞P '+v,d:'∞Pを合計 '+v+' 手に入れる',f:()=>(S.ipAll||0)>=v})),
  ...[1000,10000,100000].map((v,i)=>({id:'p'+i,n:'タップ '+fmt(v)+'回',d:'パックを '+v+' 回タップする',f:()=>S.taps>=v}))];
 const achN=()=>{let n=0;for(const a of ACH)if(S.ach&&S.ach[a.id])n++;return n};
-const novaGain=()=>S.stAll<300?0:Math.floor(Math.sqrt(S.stAll/300)*Math.pow(3,IU('iv')));
+const novaGain=()=>S.stAll<300?0:Math.floor(Math.sqrt(S.stAll/300)*itEff().nova);
 let combo=0,lastTap=0,achT=0;
 function checkAch(){let got=0;for(const a of ACH)if(!S.ach[a.id]&&a.f()){S.ach[a.id]=1;got++;if(root)banner(`<b>🏅 実績解除</b><small>${a.n}</small>`,1700)}if(got){calc();save()}}
 const lim=v=>Number.isFinite(v)?Math.min(v,CAP):CAP;
 function calc(){let all=1,tap=1,cost=1,gold=1,coll=1;const gm=Array(GEN.length).fill(1);for(const id in S.up){const u=UPD[id];if(!u)continue;const e=u.eff;if(e.all)all*=e.all;if(e.tap)tap*=e.tap;if(e.cost)cost*=e.cost;if(e.gold)gold*=e.gold;if(e.coll)coll*=e.coll;if(e.gen)gm[e.gen[0]]*=e.gen[1]}
  {const T_=trEff();all*=T_.all;tap*=T_.tap;cost*=T_.cost;gold*=T_.gold;for(let i=0;i<GEN.length;i++)gm[i]*=T_.gm[i]}
  {const L_=id=>(S.rs&&S.rs[id]&&S.rs[id].lv)||0;all*=(1+.08*L_('rp'))*Math.pow(1.06,L_('rm'));tap*=1+.1*L_('rt');cost*=Math.pow(.98,L_('rc'));gold*=Math.pow(.97,L_('rg'))}
- {all*=(1+(S.inf||0))*Math.pow(3,IU('ig'));tap*=Math.pow(5,IU('it'));cost*=Math.pow(.5,IU('ic'))}
+ {const I_=itEff();all*=(1+(S.inf||0))*I_.all;tap*=I_.tap;cost*=I_.cost}
  let kinds=0;try{for(const i in own)if(own[i]>0)kinds++}catch{}
- const cb=1+.01*kinds*coll*(1+.1*(S.sp.cl||0)),star=(1+.02*S.st)*Math.min(1e6,Math.pow(1.002,Math.min(S.st,20000)))*(1+.05*Math.pow(Math.max(0,Math.log10(S.all+1)-20),2))*(1+.1*(S.sp.pm||0))*(1+.02*achN())*(1+.3*(S.sn||0));let cps=0;
+ const cb=1+.01*kinds*coll*(1+.1*(S.sp.cl||0)),star=(1+.02*S.st)*Math.min(1e6,Math.pow(1.002,Math.min(S.st,20000)))*(1+.05*Math.pow(Math.max(0,Math.log10(S.ia+1)-20),2))*(1+.1*(S.sp.pm||0))*(1+.02*achN())*(1+.3*(S.sn||0));let cps=0;
  for(let i=0;i<GEN.length;i++){const n=S.g[i];if(!n)continue;let ms=0;for(const m of MS)if(n>=m)ms++;cps+=n*GEN[i].p*Math.pow(2,ms)*gm[i]}
  const base=cps*all*star*cb;M={base,gmul:all*star*cb,cps:base*(fx.fr>0?7:1),tap:(1+base*.05)*tap*(1+.15*(S.sp.tp||0))*(fx.ck>0?20:1),cost:cost*Math.pow(.97,S.sp.cd||0),gold:gold*(1-.08*(S.sp.gd||0)),cb,star,kinds,gm}}
 const R_=1.15,unit=i=>GEN[i].c*Math.pow(R_,S.g[i])*M.cost;
@@ -6267,10 +6253,9 @@ function maxK(i){const c=unit(i);if(S.pk<c)return 0;return Math.max(1,Math.min(5
 function buyGen(i,n){const k=n==='max'?maxK(i):n;if(!k)return false;const c=costN(i,k);if(S.pk<c)return false;S.pk-=c;S.g[i]+=k;mc('buy',k);calc();se('lvup',.6);return true}
 function buyUp(id){const u=UPD[id];if(!u||S.up[id]||S.pk<u.c)return false;S.pk-=u.c;S.up[id]=1;calc();se('lvup',.9);return true}
 function buyAu(id){const a=AUL.find(x=>x.id===id),l=S.au[id]||0;if(!a||l>=a.max)return false;const c=a.c(l);if(S.pk<c)return false;S.pk-=c;S.au[id]=l+1;calc();se('lvup',.9);return true}
-function buyIp(id){const a=IPL.find(x=>x.id===id),l=IU(id);if(!a||l>=a.max)return false;const c=a.c(l);if((S.ip||0)<c)return false;S.ip-=c;S.ipu[id]=l+1;calc();se('super',1);return true}
 function buySh(id){const a=SHL.find(x=>x.id===id),l=S.sp[id]||0;if(!a||l>=a.max)return false;const c=a.c(l);if(S.st<c)return false;S.st-=c;S.sp[id]=l+1;calc();se('super',.8);return true}
 function offlineGain(sec){const lv=S.au.of||0;if(!lv)return 0;const cap=(2+(S.sp.of2||0))*3600;return M.base*Math.min(sec,cap)*(.1+.09*lv)*(1+.05*((S.rs&&S.rs.ro&&S.rs.ro.lv)||0))*trEff().off}
-function addPk(v){v=lim(v);S.pk=lim(S.pk+v);S.run=lim(S.run+v);S.all=lim(S.all+v)}
+function addPk(v){v=lim(v);S.pk=lim(S.pk+v);S.ia=lim((S.ia||0)+v);S.run=lim(S.run+v);S.ia=lim(S.ia+v)}
 // ── 1コマ ──
 function tick(){if(!S)return;const now=Date.now();let dt=(now-S.last)/1000;S.last=now;if(dt<=0)return;
  if(dt>5){const g=offlineGain(dt);if(g>0){addPk(g);welcome(dt,g)}dt=.2}
@@ -6300,7 +6285,7 @@ function paintTop(){const c=root.querySelector('.icnt');c.querySelector('b').tex
  root.querySelector('.ist').textContent=(S.inf?`♾${fmt(S.inf)} `:'')+(S.sn?`✦${fmt(S.sn)} `:'')+(S.st?`★${fmt(S.st)}`:'');const p=root.querySelector('#ipack');p.style.setProperty('--h',(Math.log10(Math.max(1,S.run))*37+250)%360+'deg');p.querySelector('b').textContent=packName(S.run);p.querySelector('small').textContent=`図鑑 ${M.kinds}種 +${Math.round(M.cb*100-100)}%`;
  const cb2=root.querySelector('.icombo');if(cb2){const on=combo>=5&&performance.now()-lastTap<700;cb2.textContent=on?`COMBO ${combo}　タップ ×${(1+combo/60).toFixed(2)}`:'';}
  const tl=Math.floor(Math.log10(Math.max(1,S.run))/3);p.classList.toggle('big',tl>=3);p.dataset.lv=Math.min(tl,9)}
-function visSig(){let n=0;if(tab==='gen'){for(let i=0;i<GEN.length;i++)if(S.g[i]>0||S.run>=GEN[i].c*.5||S.all>=GEN[i].c*.5)n++}else if(tab==='up'){for(const u of UPL)if(S.up[u.id]||S.run>=u.c*.5||S.all>=u.c*.5)n++}else if(tab==='au'){for(const a of AUL)if(S.au[a.id]||S.run>=a.un||S.all>=a.un)n++}return tab+n}
+function visSig(){let n=0;if(tab==='gen'){for(let i=0;i<GEN.length;i++)if(S.g[i]>0||S.run>=GEN[i].c*.5||S.ia>=GEN[i].c*.5)n++}else if(tab==='up'){for(const u of UPL)if(S.up[u.id]||S.run>=u.c*.5||S.ia>=u.c*.5)n++}else if(tab==='au'){for(const a of AUL)if(S.au[a.id]||S.run>=a.un||S.ia>=a.un)n++}return tab+n}
 function build(){lastSig=visSig();root.classList.toggle('rk',tab==='rk');root.querySelectorAll('.itabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const L=root.querySelector('.ilist'),B=root.querySelector('.ibuy');L.replaceChildren();rows={};
  B.innerHTML=tab==='gen'?`<span>まとめ買い</span>${[1,10,100,'max'].map(n=>`<button type="button" data-n="${n}"${n===buyN?' class="on"':''}>${n==='max'?'MAX':'×'+n}</button>`).join('')}`:tab==='sh'?'':'';
  B.querySelectorAll('button').forEach(b=>b.onclick=()=>{buyN=b.dataset.n==='max'?'max':+b.dataset.n;se('pa',.6);B.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
@@ -6309,11 +6294,11 @@ function build(){lastSig=visSig();root.classList.toggle('rk',tab==='rk');root.qu
  if(tab==='tree'){trView(L);return}
  if(tab==='ach'){achView(L);return}
  if(tab==='sh'){L.append(ascBox());if((S.stAll||0)>=100||S.nova>0)L.append(novaBox())}
- if(tab==='inf')L.append(infBox());
- const items=tab==='gen'?GEN.map((g,i)=>({key:'g'+i,card:cardOf(g),name:C[cardOf(g)]?.[0]||'?',rank:g.r,show:()=>S.g[i]>0||S.run>=g.c*.5||S.all>=g.c*.5,next:()=>i>0&&S.g[i-1]===0&&S.run<g.c*.5,kind:'gen',i}))
- :tab==='up'?UPL.map(u=>({key:'u'+u.id,card:pick(u.r,u.k),name:C[pick(u.r,u.k)]?.[0],rank:u.r,show:()=>S.up[u.id]||S.run>=u.c*.5||S.all>=u.c*.5,kind:'up',u}))
- :tab==='au'?AUL.map(a=>({key:'a'+a.id,card:pick(a.r,a.k),name:C[pick(a.r,a.k)]?.[0],rank:a.r,show:()=>S.au[a.id]||S.run>=a.un||S.all>=a.un,kind:'au',a}))
- :tab==='inf'?IPL.map(a=>({key:'i'+a.id,card:pick(a.r,a.k),name:C[pick(a.r,a.k)]?.[0],rank:a.r,show:()=>(S.inf||0)>0||(S.ip||0)>0,kind:'ip',a}))
+ if(tab==='inf'){L.append(infBox());itView(L)}
+ const items=tab==='gen'?GEN.map((g,i)=>({key:'g'+i,card:cardOf(g),name:C[cardOf(g)]?.[0]||'?',rank:g.r,show:()=>S.g[i]>0||S.run>=g.c*.5||S.ia>=g.c*.5,next:()=>i>0&&S.g[i-1]===0&&S.run<g.c*.5,kind:'gen',i}))
+ :tab==='up'?UPL.map(u=>({key:'u'+u.id,card:pick(u.r,u.k),name:C[pick(u.r,u.k)]?.[0],rank:u.r,show:()=>S.up[u.id]||S.run>=u.c*.5||S.ia>=u.c*.5,kind:'up',u}))
+ :tab==='au'?AUL.map(a=>({key:'a'+a.id,card:pick(a.r,a.k),name:C[pick(a.r,a.k)]?.[0],rank:a.r,show:()=>S.au[a.id]||S.run>=a.un||S.ia>=a.un,kind:'au',a}))
+ :tab==='inf'?[]
  :SHL.map(a=>({key:'s'+a.id,card:pick(a.r,a.k),name:C[pick(a.r,a.k)]?.[0],rank:a.r,show:()=>true,kind:'sh',a}));
  for(const it of items){if(!it.show()){if(it.next&&it.next()){const r=el('div','irow lock','<span class="ith"></span><span class="itx"><b>？？？</b><small>もっとパックを集めると、次のカードが登場する</small></span>');L.append(r);break}continue}
   const art=(()=>{try{return IMG[C[it.card][1]]||null}catch{return null}})(),r=el('div','irow');r.style.setProperty('--c',TC(it.rank));
@@ -6321,7 +6306,7 @@ function build(){lastSig=visSig();root.classList.toggle('rk',tab==='rk');root.qu
   const fresh=!seen[it.key]&&!S.seen[it.key];if(fresh){S.seen[it.key]=1;seen[it.key]=1;r.classList.add('ent');if(it.kind!=='sh'&&it.kind!=='ip')toast(it)}
   r.querySelector('.ibtn').onclick=()=>doBuy(it);L.append(r);rows[it.key]={r,it}}
  if(tab==='sh'){const h=el('p','inote','★は昇天すると手に入る永久ポイント。強化カードは昇天しても残ります。');L.append(h)}
- if(tab==='inf'){L.append(el('p','inote','∞P（インフィニティポイント）は、インフィニティすると手に入る永久ポイント。ここの強化は、なにをしても消えません。'))}
+ if(tab==='inf'){L.append(el('p','inote','∞P（インフィニティポイント）は、インフィニティでだけ手に入るポイント。∞Pで買える「∞ツリー」の強化は、インフィニティしても消えません。'))}
  updRows()}
 let rkKind='lg';
 const fmtR=lg=>{if(lg<3)return String(Math.floor(Math.pow(10,lg)+1e-9));const e=Math.floor(lg/3),v=Math.pow(10,lg-e*3);return(e<SUF.length?v.toFixed(v<10?3:v<100?2:1)+SUF[e]:Math.pow(10,lg%1).toFixed(2)+'e'+Math.floor(lg))};
@@ -6348,13 +6333,12 @@ function rankView(L){const chips=el('div','ichips');for(const k in RKB){const b=
  step(true);tmr=setInterval(step,100)}
 function achView(L){const n=achN();L.append(el('p','inote',`実績を達成するたびに、全体の生産が +2% ずつ増えます。（いま ${n}/${ACH.length}個 → 生産 ×${(1+.02*n).toFixed(2)}）`));
  for(const a of ACH){const ok=!!S.ach[a.id],r=el('div','irow'+(ok?' can':' lock'));r.style.setProperty('--c',ok?'#ffd23d':'#8a93aa');r.innerHTML=`<span class="ith" style="width:40px;height:40px;border-radius:50%;font-size:1.2rem">${ok?'🏅':'🔒'}</span><span class="itx"><b>${a.n}</b><small>${a.d}</small></span>`;L.append(r)}}
-function doBuy(it){let ok=false;if(it.kind==='gen')ok=buyGen(it.i,buyN);else if(it.kind==='up')ok=buyUp(it.u.id);else if(it.kind==='au')ok=buyAu(it.a.id);else if(it.kind==='ip')ok=buyIp(it.a.id);else ok=buySh(it.a.id);if(ok){const r=rows[it.key]?.r;if(r){r.classList.remove('buy');void r.offsetWidth;r.classList.add('buy')}paintTop();updRows()}}
+function doBuy(it){let ok=false;if(it.kind==='gen')ok=buyGen(it.i,buyN);else if(it.kind==='up')ok=buyUp(it.u.id);else if(it.kind==='au')ok=buyAu(it.a.id);else ok=buySh(it.a.id);if(ok){const r=rows[it.key]?.r;if(r){r.classList.remove('buy');void r.offsetWidth;r.classList.add('buy')}paintTop();updRows()}}
 function updRows(){for(const k in rows){const {r,it}=rows[k],b=r.querySelector('.ibtn'),n=r.querySelector('.itx b'),d=r.querySelector('.itx small');let name,desc,cost,can,done=false;
   if(it.kind==='gen'){const g=GEN[it.i],c=S.g[it.i],kk=buyN==='max'?Math.max(1,maxK(it.i)):buyN,ms=MS.filter(m=>c>=m).length,nx=MS.find(m=>c<m);name=`${it.name} <em>×${c}</em>`;const per=g.p*Math.pow(2,ms)*(M.gm?M.gm[it.i]:1)*(M.gmul||0);desc=`${g.t}｜1枚 ${fmt(per)}/秒　合計 ${fmt(c*per)}/秒${nx?`<br>覚醒 ${ms}/${MS.length}　あと${nx-c}枚で生産×2`:'<br>覚醒 MAX'}`;
    cost=costN(it.i,kk);can=S.pk>=cost&&maxK(it.i)>0;b.innerHTML=`<small>${buyN==='max'?'MAX ×'+maxK(it.i):'×'+buyN}</small>${fmt(cost)}`}
   else if(it.kind==='up'){const u=it.u;name=it.name;desc=u.t;done=!!S.up[u.id];cost=u.c;can=!done&&S.pk>=cost;b.innerHTML=done?'済':fmt(cost)}
   else if(it.kind==='au'){const a=it.a,l=S.au[a.id]||0;name=`${a.t} <em>Lv.${l}${a.max<100?'/'+a.max:''}</em>`;desc=a.d(Math.max(1,l));done=l>=a.max;cost=done?0:a.c(l);can=!done&&S.pk>=cost;b.innerHTML=done?'MAX':fmt(cost)}
-  else if(it.kind==='ip'){const a=it.a,l=IU(a.id);name=`${a.t}${a.max===1?'':` <em>Lv.${l}</em>`}`;desc=a.d(l);done=l>=a.max;cost=done?0:a.c(l);can=!done&&(S.ip||0)>=cost;b.innerHTML=done?(a.max===1?'済':'MAX'):`∞${fmt(cost)}`}
   else{const a=it.a,l=S.sp[a.id]||0;name=`${a.t} <em>Lv.${l}</em>`;desc=a.d(l);done=l>=a.max;cost=done?0:a.c(l);can=!done&&S.st>=cost;b.innerHTML=done?'MAX':`★${fmt(cost)}`}
   const nh=`${name}`;if(n.dataset.v!==nh){n.dataset.v=nh;n.innerHTML=nh}if(d.dataset.v!==desc){d.dataset.v=desc;d.innerHTML=desc}b.disabled=!can;r.classList.toggle('done',done);r.classList.toggle('can',can)}
  const ab=root.querySelector('.iasc');if(ab)updAsc(ab);const nb=root.querySelector('.inova');if(nb)updNova(nb);const ib=root.querySelector('.iinf');if(ib)updInf(ib)}
@@ -6365,21 +6349,21 @@ function updNova(b){const g=novaGain(),p=b.querySelector('p'),h=`<br>手持ち�
  p.innerHTML=g?`この周に集めた★の合計（${fmt(S.stAll)}）を、✦に変える。<br><b>✦${fmt(g)}</b> もらえる。★も★の強化も、生産カードも、すべて最初から。✦は永遠に残り、✦1つにつき全体の生産 +30%。${h}`:`昇天で集めた★の合計が 300 を超えると、超新星にできます（いま ★${fmt(S.stAll||0)}）。${h}`;const go=b.querySelector('.igo');go.disabled=!g;go.textContent=g?`超新星にする（✦+${fmt(g)}）`:'まだ超新星にできない'}
 function nova(){const g=novaGain();if(!g)return;const o=el('div','idlg');o.innerHTML=`<div><h3>超新星にしますか？</h3><p>✦ <b>${fmt(g)}</b> を手に入れます。<br><b>★・★の強化・生産カード・強化カード・自動化</b>がすべて最初に戻ります。<br>✦・実績・累計は残ります。</p><button type="button" class="igo">超新星にする</button><button type="button" class="ino">やめる</button></div>`;root.append(o);
  o.querySelector('.ino').onclick=()=>o.remove();o.querySelector('.igo').onclick=()=>{o.remove();doNova(0)}}
-function doNova(q){const g=novaGain();if(!g)return;S.sn=(S.sn||0)+g;S.nova=(S.nova||0)+1;S.st=0;S.stAll=0;if(!IU('ik'))S.sp={};S.pk=startPk();S.run=0;S.g=Array(GEN.length).fill(0);if(!IU('iu'))S.up={};if(!IU('ia'))S.au={};fx={};if(!q){seen={};S.seen={}}calc();save();
+function doNova(q){const g=novaGain();if(!g)return;S.sn=(S.sn||0)+g;S.nova=(S.nova||0)+1;S.st=0;S.stAll=0;if(!IM(2))S.sp={};S.pk=startPk();S.run=0;S.g=Array(GEN.length).fill(0);if(!IM(1))S.up={};if(!IM(0))S.au={};fx={};if(!q){seen={};S.seen={}}calc();save();
  if(q){if(root){paintTop();banner(`<b>自動超新星</b><small>✦${fmt(g)}</small>`,1100)}return}se('super',1.4);try{flash('#fff',.9,900)}catch{}tab='sh';build();paintTop();banner(`<b>💫 超新星！</b><small>✦${fmt(g)} 獲得</small>`,1900)}
 function infBox(){const b=el('div','iinf');b.innerHTML=`<h3>♾ インフィニティ（3段階めの昇天）</h3><p></p><button type="button" class="igo">インフィニティ</button>`;b.querySelector('.igo').onclick=infinity;updInf(b);return b}
 function updInf(b){const g=infGain(),p=b.querySelector('p'),sp=infSpd(),h=`<br>手持ちの∞P <b>${fmt(S.ip||0)}</b>／インフィニティ ${S.inf||0}回（生産 ×${fmt(1+(S.inf||0))}）`;
- p.innerHTML=g?`パックがカンスト（${fmt(CAP)}）しました！<br>インフィニティすると <b>∞P ${fmt(g)}</b> もらえる${sp>1.01?`（速さボーナス ×${sp.toFixed(1)}）`:''}。<br>★・✦・★の強化・カード・自動化は最初から。<b>ツリー・研究・実績・累計</b>は残ります。${h}`:`この周のパックが上限の <b>${fmt(CAP)}</b>（カンスト）に届くと、インフィニティできます（いま ${fmt(S.run)}）。<br>1回ごとに全体の生産 +100%。前回から24時間より早いほど∞Pが増えます（最大×10）。${h}`;
+ p.innerHTML=g?`パックがカンスト（${fmt(CAP)}）しました！<br>インフィニティすると <b>∞P ${fmt(g)}</b> もらえる${sp>1.01?`（速さボーナス ×${sp.toFixed(1)}）`:''}。<br><b>∞P と ∞ツリー</b>以外は、★・✦・カード・🌳ツリー・研究まで、すべて最初から（∞ツリーの「記憶」で残せます）。${h}`:`この周のパックが上限の <b>${fmt(CAP)}</b>（カンスト）に届くと、インフィニティできます（いま ${fmt(S.run)}）。<br>∞Pは∞ツリーに使えます。1回ごとに全体の生産 +100%。前回から24時間より早いほど∞Pが増えます（最大×10）。${h}`;
  const go=b.querySelector('.igo');go.disabled=!g;go.textContent=g?`インフィニティ（∞P+${fmt(g)}）`:'まだできない'}
-function infinity(){const g=infGain();if(!g)return;const o=el('div','idlg');o.innerHTML=`<div><h3>インフィニティしますか？</h3><p>∞P <b>${fmt(g)}</b> を手に入れます。<br><b>★・✦・★の強化・生産カード・強化カード・自動化</b>がすべて最初に戻ります（∞Pの強化で残せるものもあります）。<br>ツリー・研究・実績・累計・∞Pは残ります。</p><button type="button" class="igo">インフィニティ</button><button type="button" class="ino">やめる</button></div>`;root.append(o);
+function infinity(){const g=infGain();if(!g)return;const o=el('div','idlg');o.innerHTML=`<div><h3>インフィニティしますか？</h3><p>∞P <b>${fmt(g)}</b> を手に入れます。<br><b>∞P と ∞ツリー</b>以外は、★・✦・カード・自動化・🌳ツリー・研究まで<b>すべて消えます</b>（∞ツリーの「記憶」で買ったものは残ります）。<br>実績と順位の記録は残ります。</p><button type="button" class="igo">インフィニティ</button><button type="button" class="ino">やめる</button></div>`;root.append(o);
  o.querySelector('.ino').onclick=()=>o.remove();o.querySelector('.igo').onclick=()=>{o.remove();doInf(0)}}
-function doInf(q){const g=infGain();if(!g)return;S.ip=(S.ip||0)+g;S.ipAll=(S.ipAll||0)+g;S.inf=(S.inf||0)+1;S.infT=Date.now();capB=0;S.st=0;S.stAll=0;S.sn=0;if(!IU('ik'))S.sp={};S.pk=startPk();S.run=0;S.g=Array(GEN.length).fill(0);S.up={};if(!IU('ia'))S.au={};fx={};if(!q){seen={};S.seen={}}calc();save();
+function doInf(q){const g=infGain();if(!g)return;S.ip=(S.ip||0)+g;S.ipAll=(S.ipAll||0)+g;S.inf=(S.inf||0)+1;S.infT=Date.now();capB=0;S.st=0;S.stAll=0;S.sn=0;if(!IM(2))S.sp={};S.run=0;S.ia=0;S.g=Array(GEN.length).fill(0);if(!IM(1))S.up={};if(!IM(0))S.au={};if(!IM(3)){S.tn=Array.from({length:10},()=>Array(100).fill(0));trV++}if(!IM(4))S.rs={};S.sk={};S.pk=startPk();fx={};if(!q){seen={};S.seen={}}calc();save();
  if(q){if(root){paintTop();banner(`<b>♾ 自動インフィニティ</b><small>∞P+${fmt(g)}</small>`,1500)}return}se('super',1.6);try{flash('#c9a0ff',1,1400)}catch{}tab='inf';build();paintTop();banner(`<b>♾ INFINITY</b><small>∞P ${fmt(g)} 獲得／${S.inf}回め</small>`,2400)}
-function autoP(){if(!S)return;if(S.run>=CAP&&!capB){capB=1;if(root&&!IU('ai'))banner(`<b>♾ カンスト！</b><small>「♾無限」タブでインフィニティできます</small>`,2600)}
- if(IU('ai')&&S.run>=CAP){doInf(1);return}if(IU('an')){const g=novaGain();if(g&&g>=Math.max(1,S.sn||0)){doNova(1);return}}if(IU('aa')){const g=ascGain();if(g&&g>=Math.max(1,S.st))doAsc(1)}}
+function autoP(){if(!S)return;if(S.run>=CAP&&!capB){capB=1;if(root&&!IA(2))banner(`<b>♾ カンスト！</b><small>「♾無限」タブでインフィニティできます</small>`,2600)}
+ if(IA(2)&&S.run>=CAP){doInf(1);return}if(IA(1)){const g=novaGain();if(g&&g>=Math.max(1,S.sn||0)){doNova(1);return}}if(IA(0)){const g=ascGain();if(g&&g>=Math.max(1,S.st)){doAsc(1);return}}if(IA(3)&&trBuyAll()&&root)paintTop()}
 function ascend(){const g=ascGain();if(!g)return;const o=el('div','idlg');o.innerHTML=`<div><h3>昇天しますか？</h3><p>★ <b>${fmt(g)}</b> を手に入れます。<br>生産カード・強化カードは最初からやり直し（★の強化は残ります）。</p><button type="button" class="igo">昇天する</button><button type="button" class="ino">やめる</button></div>`;root.append(o);
  o.querySelector('.ino').onclick=()=>o.remove();o.querySelector('.igo').onclick=()=>{o.remove();doAsc(0)}}
-function doAsc(q){const g=ascGain();if(!g)return;S.st+=g;S.stAll=(S.stAll||0)+g;S.asc++;S.pk=startPk();S.run=0;S.g=Array(GEN.length).fill(0);if(!IU('iu'))S.up={};if(!S.sp.kp&&!IU('ia'))S.au={};fx={};if(!q){seen={};S.seen={}}calc();save();
+function doAsc(q){const g=ascGain();if(!g)return;S.st+=g;S.stAll=(S.stAll||0)+g;S.asc++;S.pk=startPk();S.run=0;S.g=Array(GEN.length).fill(0);if(!IM(1))S.up={};if(!S.sp.kp&&!IM(0))S.au={};fx={};if(!q){seen={};S.seen={}}calc();save();
  if(q){if(root){paintTop();banner(`<b>自動昇天</b><small>★${fmt(g)}</small>`,900)}return}se('super',1.2);try{flash('#fff',.8,700)}catch{}tab='sh';build();paintTop();banner(`<b>昇天！</b><small>★${fmt(g)} 獲得</small>`)}
 function help(){se('pa',.7);const o=el('div','idlg ihelpd');o.innerHTML=`<div><h3>パック工場の遊びかた</h3><div class="ihb">
 <h4>これは何のゲーム？</h4>
@@ -6412,7 +6396,7 @@ function help(){se('pa',.7);const o=el('div','idlg ihelpd');o.innerHTML=`<div><h
 <h4>💫 超新星（新・2段階めの昇天）</h4>
 <p>昇天をくり返して、手に入れた★の合計が300をこえると、「★昇天」タブの下に「超新星」が出ます。超新星にすると、★も★の強化もカードも全部最初に戻りますが、かわりに<b>✦</b>がもらえます。✦は永久に残り、✦1つにつき全体の生産が +30% です。昇天よりずっと大きな伸びになります。</p>
 <h4>♾ インフィニティ（新・3段階めの昇天）</h4>
-<p>この周のパックが上限（カンスト）に届くと、「♾無限」タブでインフィニティできます。★・✦・カードなどは最初に戻りますが、ツリー・研究・実績は残り、<b>∞P</b>がもらえます。∞Pは「♾無限」タブで、生産×3・タップ×5・★×3などの強化や、自動昇天・自動超新星・自動インフィニティに使えます。1回ごとに全体の生産も +100%。前回のインフィニティから早いほど∞Pが増えます（最大×10）。</p>
+<p>この周のパックが上限（カンスト）に届くと、「♾無限」タブでインフィニティできます。<b>∞P</b>と<b>∞ツリー</b>以外は、★・✦・カード・🌳ツリー・研究まですべて最初に戻ります（実績と順位の記録は残ります）。∞Pはインフィニティでだけ手に入り、「♾無限」タブの<b>∞ツリー</b>（10本の枝×30）に使えます。生産×3・タップ×5・★×2などの強化、「記憶」の枝で🌳ツリーや研究を残す、「自動」の枝で自動昇天・自動超新星・自動インフィニティなど。1回ごとに全体の生産も +100%。前回のインフィニティから早いほど∞Pが増えます（最大×10）。</p>
 <h4>👆 コンボ（新）</h4>
 <p>パックを連続でタップすると「COMBO」がたまって、最大で1タップのパックが2倍になります。タップをやめると、0.5秒でリセットされます。</p>
 <h4>ほかに知っておくこと</h4>
@@ -6445,19 +6429,19 @@ const RS=[
  {id:'rk',n:'⏱ スキル研究',un:1e12,max:15,base:5e12,r:4.4,t:300,tr:1.25,d:l=>`スキルの待ち時間 -${l*4}% → -${l*4+4}%`},
  {id:'rm',n:'🔥 倍々研究',un:1e20,max:100,base:1e22,r:3.3,t:600,tr:1.12,d:l=>`全体の生産 ×${Math.pow(1.06,l).toFixed(2)} → ×${Math.pow(1.06,l+1).toFixed(2)}`},
  {id:'ro',n:'🌙 おるすばん研究',un:1e12,max:10,base:1e13,r:5,t:300,tr:1.3,d:l=>`おるすばんの生産 +${l*5}% → +${l*5+5}%`}];
-const rsCost=(r,l)=>r.base*Math.pow(r.r,l),rsTime=(r,l)=>Math.min(21600,r.t*Math.pow(r.tr,l))*trEff().rs;
+const rsCost=(r,l)=>r.base*Math.pow(r.r,l),rsTime=(r,l)=>Math.min(21600,r.t*Math.pow(r.tr,l))*trEff().rs*itEff().rs;
 const MSN=[['tap','パックを300回タップする',300,3],['buy','生産カードを50枚買う',50,3],['gold','ゴールデンパックを3個とる',3,4],['sk','スキルを3回使う',3,3],['rs','研究を1つ完了する',1,4]];
 const fmtT=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}時間${m}分`:m?`${m}分${s%60}秒`:`${s}秒`};
 function labTick(){if(!S||!S.rs)return;for(const r of RS){const o=S.rs[r.id];if(o&&o.end&&Date.now()>=o.end){o.end=0;o.lv=(o.lv||0)+1;S.rsd=(S.rsd||0)+1;mc('rs',1);calc();save();if(root)banner(`<b>🔬 研究完了</b><small>${r.n} Lv.${o.lv}</small>`,1800);se('super',.8)}}}
-function useSk(id){const k=SK.find(x=>x.id===id);if(!k||S.all<k.un)return;const now=Date.now();if((S.sk[id]||0)>now)return;S.sk[id]=now+skCd(k.cd)*1000;S.sku=(S.sku||0)+1;mc('sk',1);calc();const m=k.f();calc();if(m)banner(m,1700);se('super',1);paintTop()}
-function startRs(id){const r=RS.find(x=>x.id===id),o=S.rs[id]||(S.rs[id]={lv:0,end:0});if(o.end||o.lv>=r.max)return;const slots=1+(S.all>=1e15?1:0)+(S.all>=1e30?1:0);if(RS.filter(x=>S.rs[x.id]&&S.rs[x.id].end).length>=slots)return;const c=rsCost(r,o.lv);if(S.pk<c)return;S.pk-=c;o.end=Date.now()+rsTime(r,o.lv)*1000;se('lvup',.9);save()}
+function useSk(id){const k=SK.find(x=>x.id===id);if(!k||S.ia<k.un)return;const now=Date.now();if((S.sk[id]||0)>now)return;S.sk[id]=now+skCd(k.cd)*1000;S.sku=(S.sku||0)+1;mc('sk',1);calc();const m=k.f();calc();if(m)banner(m,1700);se('super',1);paintTop()}
+function startRs(id){const r=RS.find(x=>x.id===id),o=S.rs[id]||(S.rs[id]={lv:0,end:0});if(o.end||o.lv>=r.max)return;const slots=1+(S.ia>=1e15?1:0)+(S.ia>=1e30?1:0);if(RS.filter(x=>S.rs[x.id]&&S.rs[x.id].end).length>=slots)return;const c=rsCost(r,o.lv);if(S.pk<c)return;S.pk-=c;o.end=Date.now()+rsTime(r,o.lv)*1000;se('lvup',.9);save()}
 function claimMs(i){const day=S.ms&&S.ms.d===today()?S.ms:null;if(!day)return;const m=MSN[i];if((day.c[m[0]]||0)<m[2]||day.k[m[0]])return;day.k[m[0]]=1;S.st=(S.st||0)+m[3];banner(`<b>📋 ミッション達成</b><small>★ +${m[3]}</small>`,1700);se('lvup',1.2);if(MSN.every(x=>day.k[x[0]])&&!day.all){day.all=1;S.st+=10;S.msd=(S.msd||0)+1;setTimeout(()=>banner('<b>🎉 全ミッション達成</b><small>ボーナス ★ +10</small>',1900),1800)}calc();save()}
 function labView(L){const box=el('div','ilab');L.append(box);let last='';
- const draw=()=>{if(!box.isConnected)return;mc('x',0);const now=Date.now(),day=S.ms,slots=1+(S.all>=1e15?1:0)+(S.all>=1e30?1:0),busy=RS.filter(x=>S.rs[x.id]&&S.rs[x.id].end).length;let h='';
+ const draw=()=>{if(!box.isConnected)return;mc('x',0);const now=Date.now(),day=S.ms,slots=1+(S.ia>=1e15?1:0)+(S.ia>=1e30?1:0),busy=RS.filter(x=>S.rs[x.id]&&S.rs[x.id].end).length;let h='';
   h+=`<h4 class="lh">⚡ スキル<small>ボタンで発動。待ち時間のあいだは使えません</small></h4>`;
-  for(const k of SK){const un=S.all>=k.un,cd=Math.max(0,((S.sk[k.id]||0)-now)/1000);h+=`<div class="irow${un&&!cd?' can':''}${un?'':' lock'}" style="--c:#7ad7ff"><span class="itx"><b>${un?k.n:'？？？'}</b><small>${un?k.d+`（待ち時間 ${fmtT(skCd(k.cd))}）`:'もっとパックを集めると解放'}</small></span><button type="button" class="ibtn" data-sk="${k.id}"${un&&!cd?'':' disabled'}>${un?(cd?fmtT(cd):'発動'):'🔒'}</button></div>`}
+  for(const k of SK){const un=S.ia>=k.un,cd=Math.max(0,((S.sk[k.id]||0)-now)/1000);h+=`<div class="irow${un&&!cd?' can':''}${un?'':' lock'}" style="--c:#7ad7ff"><span class="itx"><b>${un?k.n:'？？？'}</b><small>${un?k.d+`（待ち時間 ${fmtT(skCd(k.cd))}）`:'もっとパックを集めると解放'}</small></span><button type="button" class="ibtn" data-sk="${k.id}"${un&&!cd?'':' disabled'}>${un?(cd?fmtT(cd):'発動'):'🔒'}</button></div>`}
   h+=`<h4 class="lh">🔬 研究<small>パックを払って時間をかけると、永久に強くなる。アプリを閉じていても進みます（いま ${busy}/${slots}件）</small></h4>`;
-  for(const r of RS){const o=S.rs[r.id]||{lv:0,end:0},un=S.all>=r.un||o.lv>0;if(!un){h+=`<div class="irow lock"><span class="itx"><b>？？？</b><small>もっとパックを集めると解放</small></span></div>`;continue}
+  for(const r of RS){const o=S.rs[r.id]||{lv:0,end:0},un=S.ia>=r.un||o.lv>0;if(!un){h+=`<div class="irow lock"><span class="itx"><b>？？？</b><small>もっとパックを集めると解放</small></span></div>`;continue}
    const done=o.lv>=r.max,c=done?0:rsCost(r,o.lv),can=!done&&!o.end&&busy<slots&&S.pk>=c;
    h+=`<div class="irow${can?' can':''}${done?' done':''}" style="--c:#c7a3ff"><span class="itx"><b>${r.n} <em>Lv.${o.lv}/${r.max}</em></b><small>${done?'MAX':r.d(o.lv)}${o.end?`<br>研究中… 残り ${fmtT((o.end-now)/1000)}`:(done?'':`<br>所要 ${fmtT(rsTime(r,o.lv))}`)}</small>${o.end?`<div class="lbar"><i style="width:${Math.min(100,100-(o.end-now)/10/rsTime(r,o.lv))}%"></i></div>`:''}</span><button type="button" class="ibtn" data-rs="${r.id}"${can?'':' disabled'}>${done?'MAX':o.end?'研究中':fmt(c)}</button></div>`}
   const dd=day&&day.d===today()?day:{c:{},k:{}};h+=`<h4 class="lh">📋 デイリーミッション<small>毎日0時にリセット。達成で★がもらえます</small></h4>`;
@@ -6486,26 +6470,26 @@ function trEff(){if(trCh&&trCh.S===S&&trCh.v===trV)return trCh.e;
 const trCost=(b,j)=>Math.min(1e290,Math.pow(10,3+2.2*j*.62+b*.15+j*.3));
 const trName=(b,j)=>ADJ[j%20]+TB[b][0];
 const trDesc=(b,j)=>[`全体の生産 ×${(1.08+.0015*j).toFixed(3)}`,`タップ力 ×${(1.12+.002*j).toFixed(3)}`,`${C[pick(GEN[j%GEN.length].r,GEN[j%GEN.length].k+2)]?.[0]||'カード'}（${j%GEN.length+1}枚目）の生産 ×1.6`,'生産カードの価格 -0.8%','ゴールデンパックが出る間隔 -1.5%','昇天で もらえる★ +3%','おるすばんの生産 +4%','スキルの待ち時間 -1.2%','研究にかかる時間 -1.2%',`全体の生産 ×${(1.22+.001*j).toFixed(3)}`][b];
-function trGate(b,j){const P=trPar(j);if(P>=0&&!trOwn(b,P))return 'つながる前の強化を先に買う';if(j===0&&S.all<TB[b][2])return `累計パック ${fmt(TB[b][2])} で解放`;if(b===9){const o=trTot()-trN(9);if(o<trN(9)*6)return `ほかの枝を合計 ${trN(9)*6}個 買うと解放（いま ${o}）`}return ''}
+function trGate(b,j){const P=trPar(j);if(P>=0&&!trOwn(b,P))return 'つながる前の強化を先に買う';if(j===0&&S.ia<TB[b][2])return `累計パック ${fmt(TB[b][2])} で解放`;if(b===9){const o=trTot()-trN(9);if(o<trN(9)*6)return `ほかの枝を合計 ${trN(9)*6}個 買うと解放（いま ${o}）`}return ''}
 function trBuy(b,j){if(trOwn(b,j)||trGate(b,j))return false;const c=trCost(b,j);if(S.pk<c)return false;S.pk-=c;S.tn[b][j]=1;trV++;return true}
 function trBuyAll(){let n=0;for(;;){let best=null,bc=Infinity;for(let b=0;b<10;b++)for(let j=0;j<TN;j++){if(trOwn(b,j)||trGate(b,j))continue;const c=trCost(b,j);if(c<=S.pk&&c<bc){bc=c;best=[b,j]}}if(!best)break;if(!trBuy(best[0],best[1]))break;n++}if(n)calc();return n}
 function trView(L){const w=el('div','ilab',`<p class="inote">🌳 アップグレードツリー　<b>${trTot()}/${TB.length*TN}</b></p><button type="button" class="ibtn" data-open="1" style="align-self:center;padding:14px 26px;font-size:.95rem">🌳 ツリーを開く（全画面）</button>`);L.append(w);w.querySelector('[data-open]').onclick=()=>trOpen()}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#inc .itabs [data-t="tree"]');if(t)setTimeout(trOpen,30)});
-function trOpen(){if(document.querySelector('#inc .trfull'))return;const root=document.getElementById('inc')||document.body,box=el('div','ilab trmap trfull');root.append(box);
+function trOpen(T){T=T&&T.own?T:NT;if(document.querySelector('#inc .trfull'))return;const root=document.getElementById('inc')||document.body,box=el('div','ilab trmap trfull'+(T.cls?' '+T.cls:''));root.append(box);
  box.innerHTML=`<div class="trtop"></div><div class="trchips"></div><div class="trwrap"><svg class="trsvg" xmlns="http://www.w3.org/2000/svg"></svg><div class="trzoom"><button type="button" data-z="in">＋</button><button type="button" data-z="out">－</button><button type="button" data-z="home">◎</button></div></div><div class="trinfo"><small>ノードをタップすると くわしく出ます。ドラッグで動かす・つまんで拡大</small></div>`;
  const svg=box.querySelector('svg'),NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
  const gE=mk('g',{}),gN=mk('g',{}),gT=mk('g',{});svg.append(gE,gN,gT);
- const core=mk('circle',{cx:0,cy:0,r:30,class:'trcore'});gN.append(core);const ct=mk('text',{x:0,y:8,'text-anchor':'middle',class:'trct'});ct.textContent='🌳';gN.append(ct);
+ const core=mk('circle',{cx:0,cy:0,r:30,class:'trcore'});gN.append(core);const ct=mk('text',{x:0,y:8,'text-anchor':'middle',class:'trct'});ct.textContent=T.icon;gN.append(ct);
  const nodes=[],edges=[];let sel=null;
- for(let b=0;b<10;b++){const col=TRC[b];nodes[b]=[];edges[b]=[];
-  for(let j=0;j<TN;j++){const[x,y]=trXY(b,j),P=trPar(j),[px,py]=P<0?[0,0]:trXY(b,P);
+ for(let b=0;b<T.br.length;b++){const col=T.col[b];nodes[b]=[];edges[b]=[];
+  for(let j=0;j<T.n;j++){const[x,y]=trXY(b,j),P=trPar(j),[px,py]=P<0?[0,0]:trXY(b,P);
    const ln=mk('line',{x1:px,y1:py,x2:x,y2:y,class:'tre',style:`--c:${col}`});gE.append(ln);edges[b][j]=ln;
    const c=mk('circle',{cx:x,cy:y,r:11,class:'trn',style:`--c:${col}`,'data-b':b,'data-j':j});gN.append(c);nodes[b][j]=c}
-  const[lx,ly]=trXY(b,0),a=Math.atan2(ly,lx),t=mk('text',{x:Math.cos(a)*50,y:Math.sin(a)*50+5,'text-anchor':'middle',class:'trlb',style:`--c:${col}`});t.textContent=TB[b][1];gT.append(t)}
+  const[lx,ly]=trXY(b,0),a=Math.atan2(ly,lx),t=mk('text',{x:Math.cos(a)*50,y:Math.sin(a)*50+5,'text-anchor':'middle',class:'trlb',style:`--c:${col}`});t.textContent=T.br[b][1];gT.append(t)}
  const vb={x:-380,y:-380,w:760,h:760},fit=()=>{const r=svg.getBoundingClientRect();if(r.width>0)vb.h=vb.w*r.height/r.width},setVB=()=>svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
  const home=()=>{vb.w=520;fit();vb.x=-vb.w/2;vb.y=-vb.h/2;setVB()};
  const zoom=(f,cx,cy)=>{const nw=Math.max(150,Math.min(2200,vb.w*f));f=nw/vb.w;const r=svg.getBoundingClientRect();const fx=cx==null?.5:(cx-r.left)/r.width,fy=cy==null?.5:(cy-r.top)/r.height;const ox=vb.x+vb.w*fx,oy=vb.y+vb.h*fy;vb.w=nw;fit();vb.x=ox-vb.w*fx;vb.y=oy-vb.h*fy;setVB()};
- const focus=b=>{const[x,y]=trXY(b,Math.min(TN-1,12));vb.w=520;fit();vb.x=x-vb.w/2;vb.y=y-vb.h/2;setVB()};
+ const focus=b=>{const[x,y]=trXY(b,Math.min(T.n-1,12));vb.w=520;fit();vb.x=x-vb.w/2;vb.y=y-vb.h/2;setVB()};
  requestAnimationFrame(()=>requestAnimationFrame(home));
  const ptr=new Map();let moved=0,downN=null,pd=0;
  svg.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===1){moved=0;downN=e.target.closest&&e.target.closest('circle[data-j]')}else{moved=99;pd=0}});
@@ -6515,22 +6499,47 @@ function trOpen(){if(document.querySelector('#inc .trfull'))return;const root=do
  const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(ptr.size===0){if(moved<=8&&downN)pick_(+downN.dataset.b,+downN.dataset.j);downN=null}pd=0};
  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);pd=0});
  svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
- function st(b,j){if(trOwn(b,j))return 'own';const g=trGate(b,j);if(g)return 'lock';return S.pk>=trCost(b,j)?'ok':'av'}
+ function st(b,j){if(T.own(b,j))return 'own';const g=T.gate(b,j);if(g)return 'lock';return T.have()>=T.cost(b,j)?'ok':'av'}
  function pick_(b,j){sel=[b,j];se('pa',.5);info();paint()}
- function info(){const I=box.querySelector('.trinfo');if(!sel){return}const[b,j]=sel,s=st(b,j),g=trGate(b,j);
-  I.innerHTML=`<div class="trih" style="--c:${TRC[b]}"><b>${TB[b][1]} ${trName(b,j)}</b><em>${TB[b][0]}の枝 ${j+1}/${TN}</em></div><p>${trDesc(b,j)}</p>`+(s==='own'?'<p class="tro">✔ 強化ずみ</p>':`<button type="button" class="ibtn" data-buy="1"${s==='ok'?'':' disabled'}>${fmt(trCost(b,j))} パックで強化</button>${g?`<p class="trg">🔒 ${g}</p>`:''}`)}
+ function info(){const I=box.querySelector('.trinfo');if(!sel){return}const[b,j]=sel,s=st(b,j),g=T.gate(b,j);
+  I.innerHTML=`<div class="trih" style="--c:${T.col[b]}"><b>${T.br[b][1]} ${T.name(b,j)}</b><em>${T.br[b][0]}の枝 ${j+1}/${T.n}</em></div><p>${T.desc(b,j)}</p>`+(s==='own'?'<p class="tro">✔ 強化ずみ</p>':`<button type="button" class="ibtn" data-buy="1"${s==='ok'?'':' disabled'}>${T.cur(T.cost(b,j))}で強化</button>${g?`<p class="trg">🔒 ${g}</p>`:''}`)}
  function paint(){if(!box.isConnected)return;let tot=0;
-  for(let b=0;b<10;b++)for(let j=0;j<TN;j++){const s=st(b,j),k=`trn ${s}${sel&&sel[0]===b&&sel[1]===j?' sel':''}`;if(nodes[b][j].getAttribute('class')!==k)nodes[b][j].setAttribute('class',k);const e=s==='own'?'tre on':'tre';if(edges[b][j].getAttribute('class')!==e)edges[b][j].setAttribute('class',e)}
-  tot=trTot();const tp=box.querySelector('.trtop'),th=`<button type="button" class="trx" data-x="1" aria-label="閉じる">✕</button><span style="flex:1;text-align:left">🌳 <b>${tot}/${TB.length*TN}</b></span><button type="button" class="ibtn" data-all="1">買えるだけ買う</button>`;if(tp.dataset.h!==th){tp.dataset.h=th;tp.innerHTML=th}
-  const tc=box.querySelector('.trchips'),ch=TB.map((t,b)=>{const lk=S.all<t[2]&&!trOwn(b,0);return `<button type="button" data-f="${b}" class="${lk?'lk':''}" style="--c:${TRC[b]}">${t[1]}${trN(b)}</button>`}).join('');if(tc.dataset.h!==ch){tc.dataset.h=ch;tc.innerHTML=ch}
+  for(let b=0;b<T.br.length;b++)for(let j=0;j<T.n;j++){const s=st(b,j),k=`trn ${s}${sel&&sel[0]===b&&sel[1]===j?' sel':''}`;if(nodes[b][j].getAttribute('class')!==k)nodes[b][j].setAttribute('class',k);const e=s==='own'?'tre on':'tre';if(edges[b][j].getAttribute('class')!==e)edges[b][j].setAttribute('class',e)}
+  tot=T.tot();const tp=box.querySelector('.trtop'),th=`<button type="button" class="trx" data-x="1" aria-label="閉じる">✕</button><span style="flex:1;text-align:left">${T.icon} <b>${tot}/${T.br.length*T.n}</b></span><button type="button" class="ibtn" data-all="1">買えるだけ買う</button>`;if(tp.dataset.h!==th){tp.dataset.h=th;tp.innerHTML=th}
+  const tc=box.querySelector('.trchips'),ch=T.br.map((t,b)=>{const lk=!!T.gate(b,0)&&!T.own(b,0);return `<button type="button" data-f="${b}" class="${lk?'lk':''}" style="--c:${T.col[b]}">${t[1]}${T.cnt(b)}</button>`}).join('');if(tc.dataset.h!==ch){tc.dataset.h=ch;tc.innerHTML=ch}
   if(sel){const b=box.querySelector('.trinfo [data-buy]');if(b){const s=st(sel[0],sel[1]);b.disabled=s!=='ok'}}}
  box.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.x){box.remove();return}
   if(t.dataset.z){if(t.dataset.z==='home')home();else zoom(t.dataset.z==='in'?1/1.35:1.35);return}
   if(t.dataset.f!=null){focus(+t.dataset.f);return}
-  if(t.dataset.all){const n=trBuyAll();if(n){se('lvup',1);banner(`<b>🌳 ツリー</b><small>${n}個 強化</small>`,1500)}paintTop();info();paint();return}
-  if(t.dataset.buy&&sel){if(trBuy(sel[0],sel[1])){calc();se('lvup',.9);paintTop()}info();paint()}});
+  if(t.dataset.all){const n=T.buyAll();if(n){se('lvup',1);banner(`<b>${T.icon} ${T.title}</b><small>${n}個 強化</small>`,1500)}paintTop();info();paint();return}
+  if(t.dataset.buy&&sel){if(T.buy(sel[0],sel[1])){calc();se('lvup',.9);paintTop()}info();paint()}});
  paint();const iv=setInterval(()=>{if(!box.isConnected){clearInterval(iv);return}paint()},500)}
+const NT={icon:'🌳',title:'ツリー',n:TN,br:TB,col:TRC,own:trOwn,cnt:trN,tot:trTot,cost:trCost,name:trName,desc:trDesc,gate:trGate,buy:trBuy,buyAll:trBuyAll,have:()=>S.pk,cur:c=>fmt(c)+' パック'};
+// ── ♾ インフィニティ・ツリー（∞Pで買う。インフィニティしても消えない）──
+const ITB=[['生産','🌌',1],['タップ','👆',1],['★','⭐',1],['✦','💫',2],['値札','🏷',2],['開幕','🚀',3],['∞P','💎',3],['記憶','🧠',1],['自動','🤖',2],['無限','♾',5]];
+const ITN=30,ITC=['#b48cff','#ffb347','#ffd23d','#7ad9ff','#ff7aa8','#ff8a5c','#4de0c0','#e0a0ff','#9aa8ff','#ffffff'];
+const MEM=[['自動化カードのレベル','昇天・超新星・∞'],['強化カード','昇天・超新星・∞'],['★の強化','超新星・∞'],['🌳ツリー','∞'],['研究','∞']],AUT=['自動昇天','自動超新星','自動インフィニティ','🌳ツリーを自動で買う'];
+const itOwn=(b,j)=>!!(S.itn&&S.itn[b]&&S.itn[b][j]);
+const itN=b=>S.itn&&S.itn[b]?S.itn[b].reduce((a,x)=>a+(x?1:0),0):0;
+const itTot=()=>{let t=0;for(let b=0;b<10;b++)t+=itN(b);return t};
+let itV=0,itCh=null;
+function itEff(){if(itCh&&itCh.S===S&&itCh.v===itV)return itCh.e;const n=[];for(let b=0;b<10;b++)n[b]=itN(b);let m7=0,a8=0;for(let j=0;j<ITN;j++){if(j>=MEM.length&&itOwn(7,j))m7++;if(j>=AUT.length&&itOwn(8,j))a8++}
+ const e={all:Math.pow(3,n[0])*Math.pow(1.5,a8)*Math.pow(10,n[9]),tap:Math.pow(5,n[1]),star:Math.pow(2,n[2]),nova:Math.pow(2,n[3]),cost:Math.pow(.6,n[4]),start:n[5]?Math.pow(10,5*n[5]):0,ip:Math.pow(1.5,n[6]),rs:Math.max(.3,Math.pow(.97,m7))};
+ itCh={S,v:itV,e};return e}
+const IM=j=>itOwn(7,j),IA=j=>itOwn(8,j);
+const itCost=(b,j)=>Math.ceil((1+.25*b)*Math.pow(1.6,j));
+const itName=(b,j)=>b===7&&j<MEM.length?'記憶：'+MEM[j][0]:b===8&&j<AUT.length?AUT[j]:ADJ[j%20]+ITB[b][0];
+const itDesc=(b,j)=>b===7&&j<MEM.length?`${MEM[j][1]}のあとも、${MEM[j][0]}が残る`:b===7?'研究にかかる時間 -3%':b===8&&j<AUT.length?['昇天でもらえる★が、手持ちの★以上になったら自動で昇天','超新星でもらえる✦が、手持ちの✦以上になったら自動で超新星','カンストしたら自動でインフィニティ','1秒ごとに🌳ツリーを買えるだけ買う'][j]:b===8?'全体の生産 ×1.5'
+ :['全体の生産 ×3','タップ力 ×5','昇天でもらえる★ ×2','超新星でもらえる✦ ×2','生産カードの価格 ×0.6','昇天・超新星・∞のあとに始まるパック ×10万（1つめは 100K から）','インフィニティでもらえる∞P ×1.5','','','全体の生産 ×10'][b];
+function itGate(b,j){const P=trPar(j);if(P>=0&&!itOwn(b,P))return 'つながる前の強化を先に買う';if(j===0&&(S.inf||0)<ITB[b][2])return `インフィニティ ${ITB[b][2]}回で解放`;if(b===9){const o=itTot()-itN(9);if(o<(itN(9)+1)*4)return `ほかの枝を合計 ${(itN(9)+1)*4}個 買うと解放（いま ${o}）`}return ''}
+function itBuy(b,j){if(itOwn(b,j)||itGate(b,j))return false;const c=itCost(b,j);if((S.ip||0)<c)return false;S.ip-=c;S.itn[b][j]=1;itV++;return true}
+function itBuyAll(){let n=0;for(;;){let best=null,bc=Infinity;for(let b=0;b<10;b++)for(let j=0;j<ITN;j++){if(itOwn(b,j)||itGate(b,j))continue;const c=itCost(b,j);if(c<=(S.ip||0)&&c<bc){bc=c;best=[b,j]}}if(!best)break;if(!itBuy(best[0],best[1]))break;n++}if(n){calc();save()}return n}
+const IT={icon:'♾',title:'∞ツリー',cls:'itree',n:ITN,br:ITB,col:ITC,own:itOwn,cnt:itN,tot:itTot,cost:itCost,name:itName,desc:itDesc,gate:itGate,buy:(b,j)=>{const ok=itBuy(b,j);if(ok)save();return ok},buyAll:itBuyAll,have:()=>S.ip||0,cur:c=>'∞P '+fmt(c)};
+function itView(L){const w=el('div','ilab',`<p class="inote">♾ インフィニティ・ツリー　<b>${itTot()}/${ITB.length*ITN}</b>　手持ち ∞P <b>${fmt(S.ip||0)}</b></p><button type="button" class="ibtn" data-open="1" style="align-self:center;padding:14px 26px;font-size:.95rem">♾ ∞ツリーを開く（全画面）</button>`);L.append(w);w.querySelector('[data-open]').onclick=()=>trOpen(IT)}
+const OLDC={ig:l=>Math.ceil(Math.pow(2,l)),it:l=>Math.ceil(Math.pow(1.5,l)),is:l=>Math.ceil(2*Math.pow(1.8,l)),iv:l=>Math.ceil(3*Math.pow(2,l)),ic:l=>Math.ceil(2*Math.pow(1.7,l)),ib:l=>Math.ceil(2*Math.pow(1.6,l)),ix:l=>Math.ceil(5*Math.pow(3,l)),ia:()=>1,iu:()=>3,ik:()=>8,aa:()=>2,an:()=>6,ai:()=>15};
+function itMig(){if(!S)return;if(S.ia==null)S.ia=S.all||0;S.itn=Array.from({length:10},(_,b)=>Array.from({length:ITN},(_,j)=>S.itn&&S.itn[b]&&S.itn[b][j]?1:0));
+ if(S.ipu&&Object.keys(S.ipu).length){let r=0;for(const k in S.ipu){const f=OLDC[k],l=+S.ipu[k]||0;if(f)for(let x=0;x<l;x++)r+=f(x)}S.ip=(S.ip||0)+r;S.ipAll=Math.max(S.ipAll||0,S.ip)}S.ipu={};itV++}
 {const nv=document.getElementById('tabs');if(nv&&!nv.querySelector('[data-tab=inc]')){const b=document.createElement('button');b.dataset.tab='inc';b.textContent='工場';const bt=nv.querySelector('[data-tab=battle]');bt?bt.after(b):nv.append(b);nv.addEventListener('click',e=>{const t=e.target.closest('[data-tab=inc]');if(t){e.stopImmediatePropagation();e.preventDefault();open()}},true)}}
 window.INC={open,close,get state(){return S},tick,calc,fmt,GEN,UPL,AUL,SHL,buyGen,ascend,goldHit,get M(){return M}};
 })();
