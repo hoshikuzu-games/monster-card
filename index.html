@@ -6181,9 +6181,9 @@ html.incon,html.incon body{overflow:hidden}
 #inc .trtop{font-size:.95rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}#inc .trchips{display:flex;gap:4px;overflow-x:auto;padding:2px 0}#inc .trchips button{flex:none;border:0;border-radius:9px;padding:6px 8px;background:#ffffff14;color:#fff;font-size:.7rem;font-weight:800;border-bottom:3px solid var(--c)}#inc .trchips button.lk{opacity:.45}
 #inc .trfull{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom));background:radial-gradient(120% 60% at 50% 0,#33226f,#0c0a1f 70%);text-align:left}#inc .trx{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid #ffffff55;background:#0008;color:#fff;font-size:1.15rem;font-weight:900}#inc .trfull .trinfo{min-height:0;max-height:34vh;overflow-y:auto}#inc .trwrap{flex:1;min-height:0;position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#2b2160,#0c0e24 75%);border:2px solid #ffffff22}#inc .trsvg{width:100%;height:100%;touch-action:none;display:block;cursor:grab;user-select:none}
 #inc .trzoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}#inc .trzoom button{width:38px;height:38px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:1.1rem;font-weight:800}
-#inc .tre{stroke:var(--c);stroke-width:2;opacity:.22}#inc .tre.on{opacity:.95;stroke-width:3.2}#inc .trcore{fill:#1d1850;stroke:#ffd23d;stroke-width:3}#inc .trct{font-size:26px}#inc .trlb{font-size:22px;fill:var(--c)}
+#inc .tre{stroke:var(--c);stroke-width:2;opacity:.22}#inc .tre.on{opacity:.95;stroke-width:3.2}#inc .trcore{fill:#1d1850;stroke:#ffd23d;stroke-width:3;pointer-events:none}#inc .trct{font-size:24px;pointer-events:none}#inc .trlb{font-size:12px;fill:var(--c);pointer-events:none}
 #inc .trn{fill:#161a3a;stroke:var(--c);stroke-width:2;cursor:pointer}#inc .trn.lock{opacity:.3}#inc .trn.av{opacity:.75}#inc .trn.ok{fill:#2a2f62;stroke-width:3.4;animation:trp 1.2s ease-in-out infinite}#inc .trn.own{fill:var(--c);stroke:#fff8;opacity:1}#inc .trn.sel{stroke:#fff;stroke-width:4}@keyframes trp{50%{opacity:.6}}
-#inc .trinfo{background:#ffffff10;border-radius:14px;padding:10px 12px;min-height:76px;font-size:.78rem}#inc .trinfo p{margin:4px 0}#inc .trih{display:flex;justify-content:space-between;gap:8px;align-items:baseline;border-left:4px solid var(--c);padding-left:8px}#inc .trih em{font-style:normal;font-size:.62rem;opacity:.7}#inc .tro{color:#9fe}#inc .trg{color:#ffb4b4;font-size:.7rem}
+#inc .trinfo{background:#ffffff10;border-radius:14px;padding:10px 12px;min-height:76px;font-size:.78rem}#inc .trinfo p{margin:4px 0}#inc .trih{display:flex;justify-content:space-between;gap:8px;align-items:baseline;border-left:4px solid var(--c);padding-left:8px}#inc .trih em{font-style:normal;font-size:.62rem;opacity:.7}#inc .tro{color:#9fe}#inc .trg{color:#ffb4b4;font-size:.7rem}#inc .trs{font-size:.7rem;opacity:.85}
 #inc .ilab{display:flex;flex-direction:column;gap:7px}#inc .ilab .ichips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}#inc .ilab .ichips button{flex:none;width:auto;height:auto;writing-mode:horizontal-tb;padding:7px 10px;border:0;border-radius:9px;background:#ffffff14;font-size:.72rem;font-weight:800;color:#fff;white-space:nowrap}#inc .ilab .ichips button.on{background:#7fd88a;color:#10230f}#inc .lh{margin:10px 0 2px;font-size:.9rem;color:#ffe27a}#inc .lh small{display:block;font-size:.62rem;color:#cfe;font-weight:600;opacity:.8;margin-top:2px}#inc .lbar{height:6px;border-radius:4px;background:#ffffff22;margin-top:5px;overflow:hidden}#inc .lbar i{display:block;height:100%;background:linear-gradient(90deg,#9b6dff,#7ad7ff)}
 </style>
 <script id="inc-js">
@@ -6483,30 +6483,31 @@ function trOpen(T){T=T&&T.own?T:NT;if(document.querySelector('#inc .trfull'))ret
  box.innerHTML=`<div class="trtop"></div><div class="trchips"></div><div class="trwrap"><svg class="trsvg" xmlns="http://www.w3.org/2000/svg"></svg><div class="trzoom"><button type="button" data-z="in">＋</button><button type="button" data-z="out">－</button><button type="button" data-z="home">◎</button></div></div><div class="trinfo"><small>ノードをタップすると くわしく出ます。ドラッグで動かす・つまんで拡大</small></div>`;
  const svg=box.querySelector('svg'),NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
  const gE=mk('g',{}),gN=mk('g',{}),gT=mk('g',{});svg.append(gE,gN,gT);
- const core=mk('circle',{cx:0,cy:0,r:30,class:'trcore'});gN.append(core);const ct=mk('text',{x:0,y:8,'text-anchor':'middle',class:'trct'});ct.textContent=T.icon;gN.append(ct);
+ const core=mk('circle',{cx:0,cy:0,r:30,class:'trcore'});gN.append(core);const ct=mk('text',{x:0,y:0,'text-anchor':'middle','dominant-baseline':'central',class:'trct'});ct.textContent=T.icon;gN.append(ct);
  const nodes=[],edges=[];let sel=null;
  for(let b=0;b<T.br.length;b++){const col=T.col[b];nodes[b]=[];edges[b]=[];
   for(let j=0;j<T.n;j++){const[x,y]=trXY(b,j),P=trPar(j),[px,py]=P<0?[0,0]:trXY(b,P);
    const ln=mk('line',{x1:px,y1:py,x2:x,y2:y,class:'tre',style:`--c:${col}`});gE.append(ln);edges[b][j]=ln;
    const c=mk('circle',{cx:x,cy:y,r:11,class:'trn',style:`--c:${col}`,'data-b':b,'data-j':j});gN.append(c);nodes[b][j]=c}
-  const[lx,ly]=trXY(b,0),a=Math.atan2(ly,lx),t=mk('text',{x:Math.cos(a)*50,y:Math.sin(a)*50+5,'text-anchor':'middle',class:'trlb',style:`--c:${col}`});t.textContent=T.br[b][1];gT.append(t)}
+  const[lx,ly]=trXY(b,0),a=Math.atan2(ly,lx),t=mk('text',{x:Math.cos(a)*45,y:Math.sin(a)*45,'text-anchor':'middle','dominant-baseline':'central',class:'trlb',style:`--c:${col}`});t.textContent=T.br[b][1];gT.append(t)}
  const vb={x:-380,y:-380,w:760,h:760},fit=()=>{const r=svg.getBoundingClientRect();if(r.width>0)vb.h=vb.w*r.height/r.width},setVB=()=>svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
  const home=()=>{vb.w=520;fit();vb.x=-vb.w/2;vb.y=-vb.h/2;setVB()};
  const zoom=(f,cx,cy)=>{const nw=Math.max(150,Math.min(2200,vb.w*f));f=nw/vb.w;const r=svg.getBoundingClientRect();const fx=cx==null?.5:(cx-r.left)/r.width,fy=cy==null?.5:(cy-r.top)/r.height;const ox=vb.x+vb.w*fx,oy=vb.y+vb.h*fy;vb.w=nw;fit();vb.x=ox-vb.w*fx;vb.y=oy-vb.h*fy;setVB()};
  const focus=b=>{const[x,y]=trXY(b,Math.min(T.n-1,12));vb.w=520;fit();vb.x=x-vb.w/2;vb.y=y-vb.h/2;setVB()};
  requestAnimationFrame(()=>requestAnimationFrame(home));
- const ptr=new Map();let moved=0,downN=null,pd=0;
- svg.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===1){moved=0;downN=e.target.closest&&e.target.closest('circle[data-j]')}else{moved=99;pd=0}});
+ const ptr=new Map();let moved=0,downN=null,pd=0,downP=null;
+ const near=(cx,cy)=>{const r=svg.getBoundingClientRect();if(!r.width)return null;const sx=vb.x+(cx-r.left)/r.width*vb.w,sy=vb.y+(cy-r.top)/r.height*vb.h,tol=Math.max(14,30*vb.w/r.width);let best=null,bd=tol*tol;for(let b=0;b<T.br.length;b++)for(let j=0;j<T.n;j++){const[x,y]=trXY(b,j),d=(x-sx)*(x-sx)+(y-sy)*(y-sy);if(d<bd){bd=d;best=[b,j]}}return best};
+ svg.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===1){moved=0;downP=[e.clientX,e.clientY];downN=e.target.closest&&e.target.closest('circle[data-j]')}else{moved=99;pd=0}});
  svg.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId),r=svg.getBoundingClientRect();
-  if(ptr.size===1){const dx=e.clientX-o[0],dy=e.clientY-o[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved>8){vb.x-=dx*vb.w/r.width;vb.y-=dy*vb.w/r.width;setVB()}ptr.set(e.pointerId,[e.clientX,e.clientY])}
+  if(ptr.size===1){const dx=e.clientX-o[0],dy=e.clientY-o[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved>12){vb.x-=dx*vb.w/r.width;vb.y-=dy*vb.w/r.width;setVB()}ptr.set(e.pointerId,[e.clientX,e.clientY])}
   else if(ptr.size===2){ptr.set(e.pointerId,[e.clientX,e.clientY]);const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(pd/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pd=d}});
- const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(ptr.size===0){if(moved<=8&&downN)pick_(+downN.dataset.b,+downN.dataset.j);downN=null}pd=0};
+ const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(ptr.size===0){if(moved<=12){if(downN)pick_(+downN.dataset.b,+downN.dataset.j);else if(downP){const h=near(downP[0],downP[1]);if(h)pick_(h[0],h[1])}}downN=null;downP=null}pd=0};
  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);pd=0});
  svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
  function st(b,j){if(T.own(b,j))return 'own';const g=T.gate(b,j);if(g)return 'lock';return T.have()>=T.cost(b,j)?'ok':'av'}
  function pick_(b,j){sel=[b,j];se('pa',.5);info();paint()}
  function info(){const I=box.querySelector('.trinfo');if(!sel){return}const[b,j]=sel,s=st(b,j),g=T.gate(b,j);
-  I.innerHTML=`<div class="trih" style="--c:${T.col[b]}"><b>${T.br[b][1]} ${T.name(b,j)}</b><em>${T.br[b][0]}の枝 ${j+1}/${T.n}</em></div><p>${T.desc(b,j)}</p>`+(s==='own'?'<p class="tro">✔ 強化ずみ</p>':`<button type="button" class="ibtn" data-buy="1"${s==='ok'?'':' disabled'}>${T.cur(T.cost(b,j))}で強化</button>${g?`<p class="trg">🔒 ${g}</p>`:''}`)}
+  I.innerHTML=`<div class="trih" style="--c:${T.col[b]}"><b>${T.br[b][1]} ${T.name(b,j)}</b><em>${T.br[b][0]}の枝 ${j+1}/${T.n}</em></div><p>買うと：<b>${T.desc(b,j)}</b></p>${T.sum?`<p class="trs">${T.sum(b)}</p>`:''}<p class="trs">ねだん：${T.cur(T.cost(b,j))}（手持ち ${T.cur(T.have())}）</p>`+(s==='own'?'<p class="tro">✔ 強化ずみ</p>':`<button type="button" class="ibtn" data-buy="1"${s==='ok'?'':' disabled'}>${T.cur(T.cost(b,j))}で強化</button>${g?`<p class="trg">🔒 ${g}</p>`:''}`)}
  function paint(){if(!box.isConnected)return;let tot=0;
   for(let b=0;b<T.br.length;b++)for(let j=0;j<T.n;j++){const s=st(b,j),k=`trn ${s}${sel&&sel[0]===b&&sel[1]===j?' sel':''}`;if(nodes[b][j].getAttribute('class')!==k)nodes[b][j].setAttribute('class',k);const e=s==='own'?'tre on':'tre';if(edges[b][j].getAttribute('class')!==e)edges[b][j].setAttribute('class',e)}
   tot=T.tot();const tp=box.querySelector('.trtop'),th=`<button type="button" class="trx" data-x="1" aria-label="閉じる">✕</button><span style="flex:1;text-align:left">${T.icon} <b>${tot}/${T.br.length*T.n}</b></span><button type="button" class="ibtn" data-all="1">買えるだけ買う</button>`;if(tp.dataset.h!==th){tp.dataset.h=th;tp.innerHTML=th}
@@ -6521,7 +6522,7 @@ function trOpen(T){T=T&&T.own?T:NT;if(document.querySelector('#inc .trfull'))ret
  paint();const iv=setInterval(()=>{if(!box.isConnected){clearInterval(iv);return}paint()},500)}
 const NT={icon:'🌳',title:'ツリー',n:TN,br:TB,col:TRC,own:trOwn,cnt:trN,tot:trTot,cost:trCost,name:trName,desc:trDesc,gate:trGate,buy:trBuy,buyAll:trBuyAll,have:()=>S.pk,cur:c=>fmt(c)+' パック'};
 // ── ♾ インフィニティ・ツリー（∞Pで買う。インフィニティしても消えない）──
-const ITB=[['生産','🌌',1],['タップ','👆',1],['★','⭐',1],['✦','💫',2],['値札','🏷',2],['開幕','🚀',3],['∞P','💎',3],['記憶','🧠',1],['自動','🤖',2],['無限','♾',5]];
+const ITB=[['生産','🌌',1],['タップ','👆',1],['★','⭐',1],['✦','💫',2],['値札','🏷',2],['開幕','🚀',3],['∞P','💎',3],['記憶','🧠',1],['自動','🤖',2],['無限','♾️',5]];
 const ITN=30,ITC=['#b48cff','#ffb347','#ffd23d','#7ad9ff','#ff7aa8','#ff8a5c','#4de0c0','#e0a0ff','#9aa8ff','#ffffff'];
 const MEM=[['自動化カードのレベル','昇天・超新星・∞'],['強化カード','昇天・超新星・∞'],['★の強化','超新星・∞'],['🌳ツリー','∞'],['研究','∞']],AUT=['自動昇天','自動超新星','自動インフィニティ','🌳ツリーを自動で買う'];
 const itOwn=(b,j)=>!!(S.itn&&S.itn[b]&&S.itn[b][j]);
@@ -6539,7 +6540,11 @@ const itDesc=(b,j)=>b===7&&j<MEM.length?`${MEM[j][1]}のあとも、${MEM[j][0]}
 function itGate(b,j){const P=trPar(j);if(P>=0&&!itOwn(b,P))return 'つながる前の強化を先に買う';if(j===0&&(S.inf||0)<ITB[b][2])return `インフィニティ ${ITB[b][2]}回で解放`;if(b===9){const o=itTot()-itN(9);if(o<(itN(9)+1)*4)return `ほかの枝を合計 ${(itN(9)+1)*4}個 買うと解放（いま ${o}）`}return ''}
 function itBuy(b,j){if(itOwn(b,j)||itGate(b,j))return false;const c=itCost(b,j);if((S.ip||0)<c)return false;S.ip-=c;S.itn[b][j]=1;itV++;return true}
 function itBuyAll(){let n=0;for(;;){let best=null,bc=Infinity;for(let b=0;b<10;b++)for(let j=0;j<ITN;j++){if(itOwn(b,j)||itGate(b,j))continue;const c=itCost(b,j);if(c<=(S.ip||0)&&c<bc){bc=c;best=[b,j]}}if(!best)break;if(!itBuy(best[0],best[1]))break;n++}if(n){calc();save()}return n}
-const IT={icon:'♾',title:'∞ツリー',cls:'itree',n:ITN,br:ITB,col:ITC,own:itOwn,cnt:itN,tot:itTot,cost:itCost,name:itName,desc:itDesc,gate:itGate,buy:(b,j)=>{const ok=itBuy(b,j);if(ok)save();return ok},buyAll:itBuyAll,have:()=>S.ip||0,cur:c=>'∞P '+fmt(c)};
+const IT={icon:'♾️',title:'∞ツリー',cls:'itree',n:ITN,br:ITB,col:ITC,own:itOwn,cnt:itN,tot:itTot,cost:itCost,name:itName,desc:itDesc,gate:itGate,buy:(b,j)=>{const ok=itBuy(b,j);if(ok)save();return ok},buyAll:itBuyAll,have:()=>S.ip||0,cur:c=>'∞P '+fmt(c)};
+const itSum=b=>{const n=itN(b),E=itEff();if(b===7){const k=MEM.filter((_,j)=>itOwn(7,j)).map(m=>m[0]);return `この枝でいま残せるもの：${k.length?k.join('・'):'まだなし'}（研究の時間 ×${E.rs.toFixed(2)}）`}
+ if(b===8){const k=AUT.filter((_,j)=>itOwn(8,j));return `この枝でいま動いている自動：${k.length?k.join('・'):'まだなし'}`}
+ return 'この枝の合計（いま）：'+[`全体の生産 ×${fmt(Math.pow(3,n))}`,`タップ力 ×${fmt(Math.pow(5,n))}`,`昇天の★ ×${fmt(Math.pow(2,n))}`,`超新星の✦ ×${fmt(Math.pow(2,n))}`,`カードの価格 ×${Math.pow(.6,n).toPrecision(2)}`,`始まりのパック ${fmt(E.start)}`,`∞P ×${fmt(Math.pow(1.5,n))}`,'','',`全体の生産 ×${fmt(Math.pow(10,n))}`][b]};
+IT.sum=itSum;
 function itView(L){const w=el('div','ilab',`<p class="inote">♾ インフィニティ・ツリー　<b>${itTot()}/${ITB.length*ITN}</b>　手持ち ∞P <b>${fmt(S.ip||0)}</b></p><button type="button" class="ibtn" data-open="1" style="align-self:center;padding:14px 26px;font-size:.95rem">♾ ∞ツリーを開く（全画面）</button>`);L.append(w);w.querySelector('[data-open]').onclick=()=>trOpen(IT)}
 const OLDC={ig:l=>Math.ceil(Math.pow(2,l)),it:l=>Math.ceil(Math.pow(1.5,l)),is:l=>Math.ceil(2*Math.pow(1.8,l)),iv:l=>Math.ceil(3*Math.pow(2,l)),ic:l=>Math.ceil(2*Math.pow(1.7,l)),ib:l=>Math.ceil(2*Math.pow(1.6,l)),ix:l=>Math.ceil(5*Math.pow(3,l)),ia:()=>1,iu:()=>3,ik:()=>8,aa:()=>2,an:()=>6,ai:()=>15};
 function itMig(){if(!S)return;if(S.ia==null)S.ia=S.all||0;S.itn=Array.from({length:10},(_,b)=>Array.from({length:ITN},(_,j)=>S.itn&&S.itn[b]&&S.itn[b][j]?1:0));
