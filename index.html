@@ -299,7 +299,7 @@ html.fighting,html.fighting body{overflow:hidden}html.fighting #share{visibility
 .cband .ctext{padding:0 8px}#cutin .ctext b.long{font-size:min(1.45rem,6vw)}
 .mres{position:fixed;left:50%;top:40%;z-index:16;transform:translate(-50%,-50%);white-space:nowrap;font-size:2.4rem;font-weight:900;pointer-events:none;color:#ffe27a;text-shadow:0 0 20px #ffb800,0 4px 0 #5a3500}
 .mres.fail{color:#aab4d8;text-shadow:0 4px 0 #151a33}.rate{color:#9fffb0;font-size:.95rem}
-#bulk{display:block;width:100%;margin:10px 0 2px;padding:12px;border:0;border-radius:99px;background:#ffd23d;color:#251a00;font-weight:bold;font-size:.95rem}#bulk:disabled{background:#ffffff18;color:#fff8;font-size:.8rem}
+#bulk{display:block;width:100%;margin:10px 0 2px;padding:12px;border:0;border-radius:99px;background:#ffd23d;color:#251a00;font-weight:bold;font-size:.95rem}#bulk:disabled{background:#ffffff18;color:#fff8;font-size:.8rem}.bmode{display:flex;flex-wrap:wrap;gap:6px}.bmode .bmb{flex:1 1 45%;padding:8px 4px;border:1px solid #fff4;border-radius:10px;background:#ffffff10;color:#fff;font-weight:bold;font-size:.8rem;line-height:1.25}.bmode .bmb small{display:block;font-weight:normal;opacity:.75;font-size:.7rem}.bmode .bmb.on{background:var(--k,#ffd23d);color:#1a1200;border-color:transparent}.bmode .bmb:disabled{opacity:.35}
 .dbox.bulk h3{color:#ffe27a;font-size:1.4rem}.dbox.bulk p{margin:8px 0;line-height:1.7}.dbox.bulk .bnote{font-size:.75rem;opacity:.8;text-align:left}.bok_{color:#ffe27a;font-size:1.15rem}.bng{color:#aab4d8}
 .dbox ul{list-style:none;margin:8px 0;padding:0;max-height:46vh;overflow-y:auto;overscroll-behavior:contain;text-align:left}.dbox li{display:flex;align-items:center;gap:8px;margin:5px 0;padding:7px 9px;border-radius:10px;border-left:4px solid var(--k);background:#ffffff10;font-size:.82rem}
 .dbox li>b{color:var(--k);width:2.4em;flex:none}.dbox li>span{flex:1;min-width:0}.dbox li small{display:block;opacity:.65;font-size:.68rem}.dbox li em{font-style:normal;color:#aab4d8;white-space:nowrap}.dbox li.up{background:#ffd23d22}.dbox li.up em{color:#ffe27a;font-weight:bold}
@@ -1265,7 +1265,7 @@ function bookFill(ids,k){bookIO?.disconnect();const box=$('book');box.replaceChi
 function book(){achievements();const ids=C.map((c,i)=>i).filter(i=>!isSec(i)||own[i]).sort((a,b)=>DESC.indexOf(C[a][2])-DESC.indexOf(C[b][2])||a-b);
  const k=bookKind();$('num').textContent=ids.filter(i=>kindCount(k,i)).length+'/'+ids.length;bookTabs(ids);
  bookFill(ids,k);
- const n=mergeable().length,bk=$('bulk');bk.disabled=!n;bk.textContent=n?`⬆ 一括合成（${n}種類）`:'一括合成（今は合成できるカードがありません）';bk.onclick=bulkOpen;galFill(ids,k)}
+ const nm=bulkTargets('all').length,na=bulkTargets('aw').length,ng=bulkTargets('god').length,bk=$('bulk');bk.disabled=!(nm+na+ng);bk.textContent=nm+na+ng?`⬆ 一括強化（合成${nm}・覚醒${na}・神化${ng}）`:'一括強化（今は合成・覚醒・神化できるカードがありません）';bk.onclick=bulkOpen;galFill(ids,k)}
 // ちぎれ目のギザギザ（上下の切れ端で同じ線を使う）
 const W=200,H=400,Y=56,TEAR_ZONE=200;
 // 入れもの（パック／カプセル）。カプセルは中央の継ぎ目(y=200)を横になぞってひねる
@@ -2732,9 +2732,22 @@ function mergeWin(box){se('lvup',1.4);flash('#ffe27a',.6,500);const q=box.getBou
  box.animate([{filter:'brightness(2.6)',transform:'scale(1.07)'},{filter:'none',transform:'none'}],500);try{navigator.vibrate?.([40,40,90])}catch{}}
 // ── 一括合成: 合成できるカードを、使える重複がなくなるか★最大になるまで繰り返す ──
 const mergeable=(k=bookKind())=>C.map((c,i)=>i).filter(i=>canMergeV(i,k)).sort((a,b)=>DESC.indexOf(C[a][2])-DESC.indexOf(C[b][2])||a-b);
-function bulkRun(){const k=bookKind(),list=[];for(const i of mergeable(k)){const row={i,from:vlv(i,k),ok:0,fail:0,cards:0};
-  for(let res;(res=mergeOnce(i,0,k));){row[res]++;row.cards+=NEED[C[i][2]]}row.to=vlv(i,k);list.push(row)}
- if(list.length)mergeDone();return list}
+// 一括の種類: 3種まとめて合成 / 今の種類だけ合成 / 覚醒 / 神化
+const BMK={lb:'★',aw:'◆',god:'✦'},BMODE=[['all','合成（ふつう・キラ・キラキラ）'],['one','合成（今の種類だけ）'],['aw','覚醒◆'],['god','神化✦']];
+const bsort=(a,b)=>DESC.indexOf(C[a][2])-DESC.indexOf(C[b][2])||a-b;
+function bulkTargets(m){if(m==='aw')return C.map((c,i)=>i).filter(canAw).sort(bsort).map(i=>[i,0]);if(m==='god')return C.map((c,i)=>i).filter(canGod).sort(bsort).map(i=>[i,0]);
+ if(m==='one'){const k=bookKind();return mergeable(k).map(i=>[i,k])}return [0,1,2].flatMap(k=>mergeable(k).map(i=>[i,k])).sort((x,y)=>bsort(x[0],y[0])||x[1]-y[1])}
+function bulkMost(m){return bulkTargets(m).reduce((n,[i,k])=>{const need=NEED[C[i][2]];
+ if(m==='aw')return n+Math.min(Math.floor(spareOf(i)/need),AWMAX-(aw[i]||0))*need;
+ if(m==='god'){const g=need*GODCOST;return n+Math.min(Math.floor(spareOf(i)/g),GODMAX-godOf(i))*g}
+ return n+Math.floor(vspare(i,k)/need)*need},0)}
+function bulkMode(){let m=stats.bulkm||'all';if(!BMODE.some(b=>b[0]===m))m='all';if(!bulkTargets(m).length){const f=BMODE.find(b=>bulkTargets(b[0]).length);if(f)m=f[0]}return m}
+function bulkRun(m=bulkMode()){const list=[];
+ for(const [i,k] of bulkTargets(m)){const need=NEED[C[i][2]];
+  if(m==='aw'){const row={i,k:0,kind:'aw',from:aw[i]||0,ok:0,fail:0,cards:0};for(let r;(r=awakenOnce(i));){row[r]++;row.cards+=need}row.to=aw[i]||0;list.push(row)}
+  else if(m==='god'){const row={i,k:0,kind:'god',from:godOf(i),ok:0,fail:0,cards:0};for(let r;(r=godOnce(i));){row[r]++;row.cards+=need*GODCOST}row.to=godOf(i);list.push(row)}
+  else{const row={i,k,kind:'lb',from:vlv(i,k),ok:0,fail:0,cards:0};for(let r;(r=mergeOnce(i,0,k));){row[r]++;row.cards+=need}row.to=vlv(i,k);list.push(row)}}
+ if(list.length)upDone();return list}
 // 一括合成の結果演出: 全部 / 最高ランクだけ / 友達カードだけ / 表示しない（途中スキップあり）
 const BFX=[['all','全て表示'],['top','最高ランクだけ'],['friend','友達カードだけ'],['none','表示しない']];
 function bulkRows(list){const m=stats.bulkfx||'all';if(m==='none')return[];if(m==='friend')return list.filter(r=>isFriend(r.i));
@@ -2742,31 +2755,37 @@ function bulkRows(list){const m=stats.bulkfx||'all';if(m==='none')return[];if(m=
 function bulkReveal(list){const rows=bulkRows(list);if(!rows.length)return Promise.resolve();if(!window.tfx||isLite())return bulkRevealOld(rows);
  return new Promise(done=>{let n=0,off=0;const sk=el('button','bfxskip','⏭ 残りをスキップ');sk.type='button';sk.style.cssText='position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 10px);z-index:100020';
   const fin=()=>{off=1;sk.remove();document.getElementById('tfx')?.remove();done()};sk.onclick=e=>{e.stopPropagation();fin()};
-  const step=()=>{if(off)return;if(n>=rows.length)return fin();const r=rows[n++];zturnNext=null;tfx(r.i,'lb',r.to>r.from,r.to,{from:r.from,fast:1,tag:`${n} / ${rows.length}　成功${r.ok}・失敗${r.fail}`,cb:step})};
+  const step=()=>{if(off)return;if(n>=rows.length)return fin();const r=rows[n++];zturnNext=null;tfx(r.i,r.kind||'lb',r.to>r.from,r.to,{from:r.from,fast:1,tag:`${n} / ${rows.length}${r.k?'　'+VNAME[r.k]:''}　成功${r.ok}・失敗${r.fail}`,cb:step})};
   document.body.append(sk);step()})}
 function bulkRevealOld(rows){
  return new Promise(done=>{let n=0;const o=el('div','bfx');document.documentElement.append(o);
   const fin=()=>{o.remove();done()},sk=el('button','bfxskip','⏭ 残りをスキップ');sk.type='button';sk.onclick=e=>{e.stopPropagation();fin()};
   const step=()=>{if(n>=rows.length)return fin();const r=rows[n++],c=C[r.i],up=r.to>r.from,col=up?'#d8ff2e':'#ff4d4d',nm=c[0];
    o.className='bfx '+(up?'up':'ng');o.style.setProperty('--a',col);
-   o.innerHTML=`<div class="bfxart" style="background-image:url('${IMG[c[1]]||''}')"></div><div class="bfxname" style="font-size:min(${Math.max(9,Math.min(30,88/Math.max(nm.length,2)))}vw,34vh)">${nm}</div><div class="bfxres"><small>${n} / ${rows.length}　${c[2]}</small><b>${up?`★${r.from} → ★${r.to}`:`★${r.to}のまま`}</b><em>成功 ${r.ok}　失敗 ${r.fail}</em></div><i class="bfxtap">タップで次へ</i>`;o.append(sk);
+   o.innerHTML=`<div class="bfxart" style="background-image:url('${IMG[c[1]]||''}')"></div><div class="bfxname" style="font-size:min(${Math.max(9,Math.min(30,88/Math.max(nm.length,2)))}vw,34vh)">${nm}</div><div class="bfxres"><small>${n} / ${rows.length}　${c[2]}</small><b>${up?`${BMK[r.kind||'lb']}${r.from} → ${BMK[r.kind||'lb']}${r.to}`:`${BMK[r.kind||'lb']}${r.to}のまま`}</b><em>成功 ${r.ok}　失敗 ${r.fail}</em></div><i class="bfxtap">タップで次へ</i>`;o.append(sk);
    if(up){se('lvup',1.2);flash('#ffe27a',.35,300)}else{o.animate([{transform:'translateX(-9px)'},{transform:'translateX(7px)'},{transform:'none'}],420)}};
   o.onclick=step;step()})}
-function bulkOpen(){const ids=mergeable();if(!ids.length)return;
- // 全部失敗した場合がいちばん多くカードを使う
- const most=ids.reduce((n,i)=>n+Math.floor(vspare(i,bookKind())/NEED[C[i][2]])*NEED[C[i][2]],0);
+function bulkOpen(){if(!BMODE.some(b=>bulkTargets(b[0]).length))return;
  document.getElementById('detail')?.remove();const o=document.createElement('div');o.id='detail';
- o.innerHTML=`<div class="dbox bulk" style="--k:#ffd23d" role="dialog" aria-label="一括合成"><h3>一括合成</h3>
- <p>合成できるカード <b>${ids.length}種類</b><br>使う重複 <b>最大${most}枚</b></p><p class="bnote">使える重複がなくなるか★${LVMAX}になるまで続けて合成します。${VNAME[bookKind()]}カードだけを合成します。成功率は1回ずつ★で決まります（友達カードは通常の1/${FRIEND_HARD}、キラは×${KIRA_HARD[1]}、キラキラは×${KIRA_HARD[2]}）。失敗で使ったカードは戻りません。各カード1枚は残ります。</p>
- <div class="bfxsel"><small>結果の演出</small>${BFX.map(b=>`<button type="button" class="bfxb${(stats.bulkfx||'all')===b[0]?' on':''}" data-m="${b[0]}">${b[1]}</button>`).join('')}</div>
- <button class="dmerge">まとめて合成する</button><button class="dclose">やめる</button></div>`;
+ const NOTE={all:`ふつう・キラ・キラキラを全部まとめて、使える重複がなくなるか★${LVMAX}になるまで合成します。成功率は1回ずつ★で決まります（友達カードは通常の1/${FRIEND_HARD}、キラは×${KIRA_HARD[1]}、キラキラは×${KIRA_HARD[2]}）。`,
+  one:`${VNAME[bookKind()]}カードだけを、使える重複がなくなるか★${LVMAX}になるまで合成します。`,
+  aw:`★${LVMAX}のカードを、使える重複がなくなるか◆${AWMAX}になるまで覚醒します（1回で合成と同じ枚数を使う・成功率は◆が上がるほど下がる）。覚醒お守りがあれば1回ごとに使います。`,
+  god:`◆${AWMAX}のカードを、使える重複がなくなるか✦${GODMAX}になるまで神化します（1回で覚醒の${GODCOST}倍の枚数・成功率は低め）。覚醒お守りがあれば1回ごとに使います。`};
+ const draw=()=>{const m=bulkMode(),ids=bulkTargets(m),kinds=new Set(ids.map(x=>x[0])).size;
+  o.innerHTML=`<div class="dbox bulk" style="--k:${m==='aw'?'#ff2a3c':m==='god'?'#ffb81c':'#ffd23d'}" role="dialog" aria-label="一括強化"><h3>一括強化</h3>
+  <div class="bfxsel bmode"><small>やること</small>${BMODE.map(b=>{const n=bulkTargets(b[0]).length;return `<button type="button" class="bmb${m===b[0]?' on':''}" data-m="${b[0]}"${n?'':' disabled'}>${b[1]}<small>${n?n+'件':'なし'}</small></button>`}).join('')}</div>
+  <p>対象 <b>${kinds}種類${m==='all'&&ids.length>kinds?`（${ids.length}件）`:''}</b><br>使う重複 <b>最大${bulkMost(m)}枚</b></p><p class="bnote">${NOTE[m]}失敗で使ったカードは戻りません。各カード1枚は残ります。</p>
+  <div class="bfxsel"><small>結果の演出</small>${BFX.map(b=>`<button type="button" class="bfxb${(stats.bulkfx||'all')===b[0]?' on':''}" data-m="${b[0]}">${b[1]}</button>`).join('')}</div>
+  <button class="dmerge">${m==='aw'?'まとめて覚醒する':m==='god'?'まとめて神化する':'まとめて合成する'}</button><button class="dclose">やめる</button></div>`};
+ draw();
  o.onclick=async ev=>{if(o.dataset.busy)return;if(ev.target===o||ev.target.closest('.dclose'))return o.remove();const fb=ev.target.closest('.bfxb');if(fb){stats.bulkfx=fb.dataset.m;saveStats();o.querySelectorAll('.bfxb').forEach(x=>x.classList.toggle('on',x===fb));return}
-  if(!ev.target.closest('.dmerge'))return;
-  o.dataset.busy=1;kyuiin();const list=bulkRun(),box=o.querySelector('.dbox'),btn=o.querySelector('.dmerge');btn.disabled=true;btn.textContent='合成中…';o.querySelector('.dclose').disabled=true;
+  const mb=ev.target.closest('.bmb');if(mb&&!mb.disabled){stats.bulkm=mb.dataset.m;saveStats();return draw()}
+  if(!ev.target.closest('.dmerge'))return;const m=bulkMode(),word=m==='aw'?'覚醒':m==='god'?'神化':'合成';
+  o.dataset.busy=1;kyuiin();const list=bulkRun(m),box=o.querySelector('.dbox'),btn=o.querySelector('.dmerge');btn.disabled=true;btn.textContent=word+'中…';o.querySelector('.dclose').disabled=true;
   await charging_(box);if(!o.isConnected)return;await bulkReveal(list);if(!o.isConnected)return;delete o.dataset.busy;
   const ok=list.reduce((n,r)=>n+r.ok,0),fail=list.reduce((n,r)=>n+r.fail,0),cards=list.reduce((n,r)=>n+r.cards,0);
-  box.innerHTML=`<h3>${ok?'合成結果':'全部失敗…'}</h3><p><b class="bok_">成功 ${ok}回</b>　<span class="bng">失敗 ${fail}回</span><br><small>使ったカード ${cards}枚</small></p>
-  <ul>${list.map(r=>`<li class="${r.to>r.from?'up':''}" style="--k:${R[C[r.i][2]][0]}"><b>${C[r.i][2]}</b><span>${C[r.i][0]}<small>成功${r.ok}・失敗${r.fail}</small></span><em>${r.to>r.from?`★${r.from}→★${r.to}`:`★${r.to}のまま`}</em></li>`).join('')}</ul><button class="dclose">閉じる</button>`;
+  box.innerHTML=`<h3>${ok?word+'結果':'全部失敗…'}</h3><p><b class="bok_">成功 ${ok}回</b>　<span class="bng">失敗 ${fail}回</span><br><small>使ったカード ${cards}枚</small></p>
+  <ul>${list.map(r=>{const mk=BMK[r.kind];return `<li class="${r.to>r.from?'up':''}" style="--k:${R[C[r.i][2]][0]}"><b>${C[r.i][2]}</b><span>${C[r.i][0]}${r.k?' '+VNAME[r.k]:''}<small>成功${r.ok}・失敗${r.fail}</small></span><em>${r.to>r.from?`${mk}${r.from}→${mk}${r.to}`:`${mk}${r.to}のまま`}</em></li>`}).join('')}</ul><button class="dclose">閉じる</button>`;
   if(ok)mergeWin(box);else{box.animate([{filter:'grayscale(1) brightness(.5)',transform:'translateX(-9px)'},{filter:'grayscale(1) brightness(.6)',transform:'translateX(7px)'},{filter:'none',transform:'none'}],600);try{navigator.vibrate?.(180)}catch{}}};
  document.body.append(o)}
 

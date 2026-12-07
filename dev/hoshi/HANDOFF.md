@@ -533,3 +533,12 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
   - 拾う処理: else → else if(l.g)
   - loop(): update/render/hud を try/catch、例外でも realRAF を続ける
 - テスト: wtest/brfreeze.py / brfreeze2.py（own を与えてから FPS.open → mode=2 → start）
+
+## 2026-12-07 一括強化 (bulk3)
+- 図鑑の一括合成ボタン → 「⬆ 一括強化（合成n・覚醒a・神化g）」。ダイアログで「やること」を選ぶ: BMODE
+  - all: ふつう・キラ・キラキラ全部まとめて合成（[i,k] の組で mergeable(0/1/2)）
+  - one: 今の図鑑タブの種類だけ（従来）
+  - aw: canAw を awakenOnce で◆10/重複切れまで。god: canGod を godOnce で✦5/重複切れまで（覚醒お守りは1回ごと消費）
+- bulkTargets/bulkMost/bulkMode/bulkRun(m)。行は {i,k,kind:'lb'|'aw'|'god',from,to,ok,fail,cards}。演出 tfx に kind を渡す
+- stats.bulkm に最後のモード保存。BMK で★◆✦（TT は別スコープで参照不可）
+- テスト: wtest/bulk3.py、告知画像 vid/tweet_bulk.png
