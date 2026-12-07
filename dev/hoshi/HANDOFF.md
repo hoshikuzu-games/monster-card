@@ -515,3 +515,9 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - RKB に inf。incRank/$uid に inf(数値0〜1e9)を送る。database.rules.json: incRank に inf の validate と .indexOn に inf を追加(公開は Muse AI に依頼)。
 - ルール未公開でも壊れないように: inf 付きPUTが 401/403 なら noInf=true で inf なしで送り直す。inf順の取得が400(インデックス無し)なら「準備中」と表示。
 - テスト wtest/rkinf.py new|old
+
+## 自動ガチャ(pre_before_autodraw.html)
+- ガチャ画面のまとめ引きボタンの下 #autodraw。100万ptで解放(stats.autoBuy)、ON/OFF(stats.autoOn)。無料ほしくずパックを0.5秒に1枚(drawPack('normal',0))。
+- 時刻ベース: stats.autoT から経過/500ms 枚を引く。ゲーム内の他タブでも動く。ブラウザが止まっていた間(別アプリ・閉じていた間)は戻った時にまとめて引き、20枚以上ならポップアップ(.autopop)で結果。2万枚ずつsetTimeoutで分割(1週間=約120万枚で約13秒)。
+- 1枚ごと: own++、pt(PT+新キラ100)、キラ判定(kiraRoll normal)、stats.packs/autoN。天井・スタンプ・ほしくず・表示中パックのキューには触らない。achievements()は10回に1回とまとめ引き後。
+- 告知 vid/tweet_auto.png。テスト wtest/auto.py, auto2.py

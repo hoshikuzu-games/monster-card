@@ -70,6 +70,8 @@ h1{font-size:1.4rem;margin:4px}
 #rates td:last-child,#rates th:last-child{text-align:right}
 #ptline{font-weight:bold;margin:6px}
 #modes{display:flex;gap:6px;justify-content:center}
+#autodraw{margin-top:6px;display:flex;flex-direction:column;gap:4px;align-items:stretch}#autodraw .abtn{padding:9px 6px;border-radius:12px;border:2px solid #7ad9ff66;background:linear-gradient(90deg,#1d2a5a,#3a1f6a);color:#fff;font-weight:900;font-size:.82rem}#autodraw .abtn.on{border-color:#7ad9ff;box-shadow:0 0 12px #7ad9ff66}#autodraw .abtn.lock{opacity:.75}#autodraw small{display:block;font-size:.68rem;opacity:.85;font-weight:700}#autodraw .alog{font-size:.7rem;opacity:.9;text-align:center;min-height:1em}
+.autopop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;width:min(86vw,340px);padding:16px;border-radius:16px;background:#141a3a;border:2px solid #7ad9ff;color:#fff;text-align:center;box-shadow:0 10px 40px #000a}.autopop h3{margin:0 0 8px;font-size:1rem}.autopop p{margin:4px 0;font-size:.8rem;line-height:1.5}.autopop button{margin-top:10px;padding:9px 22px;border:0;border-radius:99px;background:#7ad9ff;color:#0b1030;font-weight:900}
 .mode{flex:1;padding:8px 2px;border-radius:12px;background:#ffffff1c;border:2px solid transparent;font-weight:bold}
 .mode small{display:block;font-size:.65rem;font-weight:normal}.mode.on{background:#7c5cff;border-color:#fff}.mode.lock{opacity:.65}
 .grid.single{grid-template-columns:minmax(0,160px);justify-content:center}
@@ -663,7 +665,7 @@ addEventListener('load',()=>{if(document.getElementById('boot'))say('読み込�
 <div id="shop">
 <div id="pack"></div>
 <button class="btn" id="auto">ボタンで開ける</button>
-<button id="skip" class="mode"></button><div id="ptline"></div><div class="shoprow"><button id="shopbtn" class="mode">🛒 ptショップ</button><button id="slotbtn" class="mode">🎰 スロット</button></div><div id="modes"></div>
+<button id="skip" class="mode"></button><div id="ptline"></div><div class="shoprow"><button id="shopbtn" class="mode">🛒 ptショップ</button><button id="slotbtn" class="mode">🎰 スロット</button></div><div id="modes"></div><div id="autodraw"></div>
 <div class="fxhead">開封演出</div><div id="fxs"></div></div>
 <div id="show" hidden></div>
 <div id="result" hidden><div id="new" class="grid"></div></div>
@@ -913,7 +915,7 @@ const PT={N:3,R:8,SR:25,SSR:80,UR:250,XR:800,LR:1500,GR:3000,SECRET:3000},ACH_PT
 let lastGain=0;
 const open_=n=>n===1||stats.unlocked[n];
 const label=n=>n===1?'1枚':n+'連';
-function showModes(){$('ptline').textContent='所持 '+stats.pt+'pt';renderPacks();
+function showModes(){$('ptline').textContent='所持 '+stats.pt+'pt';renderPacks();autoUI();
  $('modes').replaceChildren(...Object.keys(COST).map(Number).map(n=>{const b=document.createElement('button');
   b.className='mode'+(stats.mode===n?' on':'')+(open_(n)?'':' lock');
   b.innerHTML=open_(n)?label(n):'🔒'+label(n)+'<small>'+COST[n]+'ptで解放</small>';b.onclick=()=>choose(n);return b}));showFx()}
@@ -3707,6 +3709,31 @@ const rollMin=min=>drawPack('normal',RANKS.indexOf(min));
 function giveLater(min){stats.gifts=[...(stats.gifts||[]),min]}
 function giftFlush(){if(!stats.gifts?.length)return;for(const m of stats.gifts)stats.queue.unshift(rollMin(m));stats.gifts=[];saveStats()}
 function giveTicket(min){giveLater(min);saveStats();if(!ripping&&state!=='open'){giftFlush();if(state==='ready'&&p===0)build()}}
+// ── 自動ガチャ: 100万ptで解放。ONの間は0.5秒に1枚、無料の「ほしくずパック」を自動で引く。
+// ブラウザが止まっていた間(別アプリ・別タブ・閉じていた間)の分は、戻ってきた時にまとめて引く。
+const AUTO_COST=1000000,AUTO_MS=500;let autoBusy=false,autoK=0,autoMsg='';
+function autoPull(n,sum){let kn=0;const kk={...(stats.kira||{})},k2={...(stats.kira2||{})};
+ for(let k=0;k<n;k++){const i=drawPack('normal',0),r=C[i][2];own[i]=(own[i]||0)+1;let g=PT[r]||0;const t=kiraRoll('normal',false);
+  if(t){if(!kk[i])g+=100;kk[i]=(kk[i]||0)+1;if(t===2)k2[i]=(k2[i]||0)+1;kn++}
+  stats.pt+=g;sum.pt+=g;sum.n++;if(t)sum.kira++;if(sum.best<0||rankIdx(r)>rankIdx(C[sum.best][2]))sum.best=i;sum.last=i;sum.lastK=t}
+ stats.kira=kk;stats.kira2=k2;stats.packs+=n;stats.autoN=(stats.autoN||0)+n;if(kn)count('kira',kn)}
+function autoTick(){if(!stats.autoBuy||!stats.autoOn||autoBusy||window.CLOUD_FREEZE||document.hidden)return;const now=Date.now();if(!stats.autoT||stats.autoT>now)stats.autoT=now;
+ let n=Math.floor((now-stats.autoT)/AUTO_MS);if(n<1)return;stats.autoT+=n*AUTO_MS;const big=n>=20,sum={n:0,pt:0,kira:0,best:-1,last:-1,lastK:0},total=n;autoBusy=true;
+ const step=()=>{const m=Math.min(n,20000);try{autoPull(m,sum)}catch(e){console.error(e);n=m}n-=m;if(n>0)return setTimeout(step,0);
+  autoBusy=false;saveOwn();saveStats();if(big||++autoK%10===0)try{achievements()}catch{}
+  const l=sum.last;autoMsg=l>=0?`🤖 ${C[l][0]}（${C[l][2]}）${sum.lastK?(sum.lastK===2?'🌈キラキラ':'✨キラ'):''} +${sum.pt}pt`:'';
+  try{$('ptline').textContent='所持 '+stats.pt+'pt'}catch{}autoUI();if(big)autoPop(total,sum)};step()}
+function autoPop(n,sum){const b=sum.best,o=document.createElement('div');o.className='autopop';
+ o.innerHTML=`<h3>🤖 自動ガチャ</h3><p>離れていた間に <b>${n.toLocaleString('ja-JP')}枚</b> 引きました</p><p>+${sum.pt.toLocaleString('ja-JP')}pt　キラ ${sum.kira.toLocaleString('ja-JP')}枚</p>${b>=0?`<p>いちばん良かったカード：<b>${C[b][0]}</b>（${C[b][2]}）</p>`:''}<button type="button">OK</button>`;
+ o.querySelector('button').onclick=()=>o.remove();document.body.append(o)}
+function autoUI(){const box=document.getElementById('autodraw');if(!box)return;
+ if(!stats.autoBuy){const ok=stats.pt>=AUTO_COST,h=`<button type="button" class="abtn lock">🤖 自動ガチャ（0.5秒に1枚・ずっと引く）<small>${AUTO_COST.toLocaleString('ja-JP')}ptで解放${ok?'':'（あと '+(AUTO_COST-stats.pt).toLocaleString('ja-JP')+'pt）'}</small></button>`;if(box.dataset.h!==h){box.dataset.h=h;box.innerHTML=h;box.querySelector('button').onclick=autoBuy}return}
+ const h=`<button type="button" class="abtn${stats.autoOn?' on':''}">🤖 自動ガチャ：${stats.autoOn?'ON（タップで止める）':'OFF（タップで動かす）'}<small>0.5秒に1枚・ほかの画面でも・離れていた間の分も引く／合計 ${(stats.autoN||0).toLocaleString('ja-JP')}枚</small></button><div class="alog"></div>`;
+ if(box.dataset.h!==h){box.dataset.h=h;box.innerHTML=h;box.querySelector('button').onclick=autoToggle}const lg=box.querySelector('.alog');if(lg&&lg.textContent!==autoMsg)lg.textContent=stats.autoOn?autoMsg:''}
+function autoBuy(){if(stats.autoBuy)return;if(stats.pt<AUTO_COST){$('msg').textContent=`自動ガチャの解放まで あと${(AUTO_COST-stats.pt).toLocaleString('ja-JP')}pt`;return}
+ stats.pt-=AUTO_COST;stats.autoBuy=1;stats.autoOn=1;stats.autoT=Date.now();saveStats();try{ding()}catch{}showModes()}
+function autoToggle(){stats.autoOn=stats.autoOn?0:1;stats.autoT=Date.now();autoMsg='';saveStats();autoUI()}
+setInterval(autoTick,AUTO_MS);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(autoTick,300)});
 // ── ガチャ画面の上: パックの切り替えと天井の残り ──
 function renderPacks(){const box=document.getElementById('packsel');if(!box)return;const key=packNow(),a=pity().a,b=pity().b,keep=box.firstChild?.scrollLeft||0;
  const chips=el('div','pchips');chips.append(...Object.entries(PACKS).map(([k,v])=>{const x=document.createElement('button');x.type='button';x.className='pchip '+k+(k===key?' on':'');x.innerHTML=`<i>${v.i}</i><b>${v.n.replace('パック','')}</b><small>${v.cost?v.cost+'pt/枚':'無料'}</small>`;x.onclick=()=>choosePack(k);return x}));
