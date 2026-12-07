@@ -163,7 +163,8 @@
       ".read": "auth != null",
       ".indexOn": [
         "lg",
-        "asc"
+        "asc",
+        "inf"
       ],
       "$uid": {
         ".write": "auth != null && auth.uid === $uid",
@@ -176,6 +177,9 @@
         },
         "asc": {
           ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999"
+        },
+        "inf": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000"
         },
         "icon": {
           ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999"

@@ -6314,14 +6314,15 @@ function build(){lastSig=visSig();root.classList.toggle('rk',tab==='rk');root.qu
  updRows()}
 let rkKind='lg';
 const fmtR=lg=>{if(lg<3)return String(Math.floor(Math.pow(10,lg)+1e-9));const e=Math.floor(lg/3),v=Math.pow(10,lg-e*3);return(e<SUF.length?v.toFixed(v<10?3:v<100?2:1)+SUF[e]:Math.pow(10,lg%1).toFixed(2)+'e'+Math.floor(lg))};
-const RKB={lg:['累計パック数',v=>fmtR(v.lg),'個'],asc:['昇天回数',v=>v.asc,'回']};
-let pushing=false,pushErr='';
+const RKB={lg:['累計パック数',v=>fmtR(v.lg),'個'],asc:['昇天回数',v=>v.asc,'回'],inf:['♾️インフィニティ回数',v=>v.inf||0,'回']};
+let pushing=false,pushErr='',noInf=false;
 async function rReq(method,path,body,query=''){const t=await netToken(),ac=new AbortController(),to=setTimeout(()=>ac.abort(),7000);
  try{const r=await fetch(`${FB.db}/${path}.json?auth=${t}${query}`,{method,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal:ac.signal});if(!r.ok)throw new Error('db '+r.status);return await r.json()}finally{clearTimeout(to)}}
 const myLg=()=>Math.round(Math.log10(Math.max(1,S.all))*1e6)/1e6;
-async function pushRank(){if(!net.me?.name||pushing)return;pushing=true;try{await rReq('PUT','incRank/'+net.me.uid,{name:net.me.name,lg:Math.min(300,myLg()),asc:Math.min(99999,S.asc||0),icon:myIcon(),t:{'.sv':'timestamp'}});pushErr=''}catch(e){pushErr=netError(e)}finally{pushing=false}}
+async function pushRank(){if(!net.me?.name||pushing)return;pushing=true;const body={name:net.me.name,lg:Math.min(300,myLg()),asc:Math.min(99999,S.asc||0),icon:myIcon(),t:{'.sv':'timestamp'}};
+ try{if(!noInf){try{await rReq('PUT','incRank/'+net.me.uid,{...body,inf:Math.min(1e9,S.inf||0)});pushErr='';return}catch(e){if(/db 40[13]/.test(String(e&&e.message)))noInf=true;else throw e}}await rReq('PUT','incRank/'+net.me.uid,body);pushErr=''}catch(e){pushErr=netError(e)}finally{pushing=false}}
 async function rankTop(k){const j=await rReq('GET','incRank',undefined,`&orderBy=${encodeURIComponent('"'+k+'"')}&limitToLast=50`);
- return Object.entries(j||{}).map(([uid,v])=>({uid,name:cleanName(v?.name)||'？',lg:Number.isFinite(+v?.lg)?Math.min(300,Math.max(0,+v.lg)):0,asc:num(v?.asc,0,99999),icon:num(v?.icon,0,C.length-1),t:Number.isFinite(+v?.t)?+v.t:0}))}
+ return Object.entries(j||{}).map(([uid,v])=>({uid,name:cleanName(v?.name)||'？',lg:Number.isFinite(+v?.lg)?Math.min(300,Math.max(0,+v.lg)):0,asc:num(v?.asc,0,99999),inf:num(v?.inf,0,1e9),icon:num(v?.icon,0,C.length-1),t:Number.isFinite(+v?.t)?+v.t:0}))}
 const rkObs=new Map();// uid → {lg0,t0,tL,rate} : 連続する送信から増加速度(lg/秒)を推定
 function observe(list){for(const v of list){let o=rkObs.get(v.uid);if(!o){rkObs.set(v.uid,{lg0:v.lg,t0:v.t,tL:v.t,rate:0});continue}
  if(v.t===o.tL)continue;o.tL=v.t;const dt=(v.t-o.t0)/1000;if(dt>=20){o.rate=Math.min(.05,Math.max(0,(v.lg-o.lg0)/dt));o.lg0=v.lg;o.t0=v.t}}}
@@ -6329,10 +6330,10 @@ const dispLg=v=>{const o=rkObs.get(v.uid);return o&&v.t?v.lg+o.rate*Math.min(Mat
 function rankView(L){const chips=el('div','ichips');for(const k in RKB){const b=el('button',k===rkKind?'on':'',RKB[k][0]);b.type='button';b.onclick=()=>{rkKind=k;se('pa',.6);build()};chips.append(b)}
  const list=el('div','irank','<p class="inote">読み込み中…</p>');const st=el('p','inote','');L.append(st,nameForm(()=>build()),chips,list);
  let busy=false,tmr=0,shown=false;const k0=rkKind,[,get,unit]=RKB[k0];
- const draw=top=>{top=top.filter(v=>v.uid!==net.me.uid).map(v=>({...v,lg:dispLg(v)}));if(net.me.name)top.push({uid:net.me.uid,name:net.me.name,lg:myLg(),asc:S.asc||0,icon:myIcon()});top.sort((a,b)=>b[k0]-a[k0]||b.lg-a.lg);top=top.slice(0,50);list.replaceChildren(...(top.length?top.map((v,k)=>el('div','rrow'+(v.uid===net.me.uid?' mine':''),`<b class="no n${k+1}">${k+1}</b>${thumb(v.icon)}<span class="ri"><b>${esc(v.name)}</b><small>昇天 ${v.asc}回</small></span><em>${get(v)}<i>${unit}</i></em>`)):[el('p','inote','まだ誰もいません。名前を登録すると一番乗りです')]));shown=true};
+ const draw=top=>{top=top.filter(v=>v.uid!==net.me.uid).map(v=>({...v,lg:dispLg(v)}));if(net.me.name)top.push({uid:net.me.uid,name:net.me.name,lg:myLg(),asc:S.asc||0,inf:S.inf||0,icon:myIcon()});top.sort((a,b)=>b[k0]-a[k0]||b.lg-a.lg);top=top.slice(0,50);list.replaceChildren(...(top.length?top.map((v,k)=>el('div','rrow'+(v.uid===net.me.uid?' mine':''),`<b class="no n${k+1}">${k+1}</b>${thumb(v.icon)}<span class="ri"><b>${esc(v.name)}</b><small>昇天 ${v.asc}回${v.inf?`　♾️${v.inf}回`:''}</small></span><em>${get(v)}<i>${unit}</i></em>`)):[el('p','inote','まだ誰もいません。名前を登録すると一番乗りです')]));shown=true};
  const step=async first=>{if(!list.isConnected){clearInterval(tmr);return}if(busy)return;busy=true;
   try{if(first)await pushRank();const top=await rankTop(k0,true);observe(top);if(!list.isConnected){clearInterval(tmr);return}draw(top)}
-  catch(e){if(!shown&&list.isConnected)list.innerHTML=`<p class="inote">${netError(e)}</p>`}
+  catch(e){if(!shown&&list.isConnected)list.innerHTML=`<p class="inote">${k0==='inf'&&/400/.test(String(e&&e.message))?'インフィニティ回数のランキングは準備中です（サーバーの設定待ち）':netError(e)}</p>`}
   finally{busy=false;if(list.isConnected)st.textContent=pushErr?'送信エラー: '+pushErr:`あなたの累計 ${fmtR(myLg())}個（これが順位の数字です。いまのパック数とは別）`}};
  step(true);tmr=setInterval(step,100)}
 function achView(L){const n=achN();L.append(el('p','inote',`実績を達成するたびに、全体の生産が +2% ずつ増えます。（いま ${n}/${ACH.length}個 → 生産 ×${(1+.02*n).toFixed(2)}）`));

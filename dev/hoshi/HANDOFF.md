@@ -510,3 +510,8 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - 枝ラベル絵文字を小さく(12px)・半径45・pointer-events:none(iPhoneで大きく描かれ最初のノードを隠していた)。中心アイコンも同様。♾ は '♾️'(VS16)。
 - タップ判定: 指の位置から一番近いノード(画面で約30px以内)を選ぶ near()。ドラッグ判定 12px。
 - ノード詳細: どの状態でも「買うと：効果」「この枝の合計(いま)」(T.sum、∞ツリーのみ)「ねだん(手持ち)」を表示。テスト wtest/itap.py
+
+## パック工場ランキング: インフィニティ回数を追加(pre_before_rkinf.html)
+- RKB に inf。incRank/$uid に inf(数値0〜1e9)を送る。database.rules.json: incRank に inf の validate と .indexOn に inf を追加(公開は Muse AI に依頼)。
+- ルール未公開でも壊れないように: inf 付きPUTが 401/403 なら noInf=true で inf なしで送り直す。inf順の取得が400(インデックス無し)なら「準備中」と表示。
+- テスト wtest/rkinf.py new|old
