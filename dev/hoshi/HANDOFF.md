@@ -611,3 +611,4 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - adv.js: PORT マップ(名前→webp data URI。現在 'よろず屋ミオ' のみ)。showTalk で .aport 画像を名前の上に表示、34ms/文字のタイプライター。タップでスキップ(finishType)、選択肢はタイプ終了後に表示。
 - adv.css: .atalk.typing .aport = ピコピコ(apk .36s)、.settle = 終了時のぽんと跳ね(apn)。横画面は .atalk の overflow を外して立ち絵が切れないようにした。
 - ワールド内の3Dミオは変更なし。他NPCは立ち絵なし(PORTに追加すれば出る)。
+- 立ち絵サイズ調整: 縦 height min(27vh,230px)、下半分(約4.5rem)を会話ウィンドウの背面に。.atalk の背景/枠を ::before(z-index:-1)に移し、.aport は z-index:-2。横画面は 150px。
