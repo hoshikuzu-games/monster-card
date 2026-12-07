@@ -600,3 +600,9 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - 剣の効果音: ユーザー提供mp3(0.52秒に切出し・mono32kHz)を base64 で adv.js に埋め込み(SWB64)。swLoad()/swPlay()、open()で読み込み。読めない時は従来の合成音
 - 怯み弱体化: 怯み0.28→0.14秒、怯み後1.1秒は再び怯まない(stagCD)、ノックバック7→4.5
 - スタミナ: 剣1〜2撃目13、3撃目22消費(前は4)。使用後0.55秒は回復停止(回避は0.5秒)。8未満では攻撃不可で「スタミナ切れ」表示
+
+## 2026-12-07 冒険記 横画面・ミニマップ・ダブルタップ拡大
+- 横画面バグの原因: メインCSSの `.npc`(NPC一覧: display:flex;width:100%;背景)が冒険記のNPCラベルに当たっていた。`.abar/.ach/.arow` も同名衝突 → advnpc/advbar/advch/advrow にリネーム。**冒険記のクラス名は a〜 でもメイン側と衝突しないか確認すること**
+- 横画面(orientation:landscape & max-height:520px)用CSS: 会話ウィンドウを左下へ(右はボタン領域を避ける)、クエスト表示をミニマップの左、ボタンを0.88倍、ボスバー上寄せ
+- ミニマップ: 132px、地図を384px高解像度化(陰影・砂浜・水深)、色管理で暗かった(linear→sRGB変換)のを修正、視線の扇形・大きな自分の矢印・縁取り付き敵/宝箱/祠アイコン、Nを強調
+- ダブルタップ拡大: touch-action:manipulation(#adv全体)、touchendのダブルタップをpreventDefault(会話/モーダル以外)、gesturestart等も抑止(zoomGuard)

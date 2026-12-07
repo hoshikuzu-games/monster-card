@@ -458,7 +458,7 @@ function moveVec(){let x=joy.x,y=joy.y;if(keys.KeyA||keys.ArrowLeft)x-=1;if(keys
 function nearAct(){let b=null,bd=9;for(const a of world.acts){if(a.hide?.())continue;const d=Math.hypot(a.x-P.x,a.z-P.z);if(d<a.r&&d<bd){bd=d;b=a}}return b}
 // ── 会話 ──
 function talk(lines,choices){talkQ={lines:[...lines],choices};showTalk()}
-function showTalk(){const q=talkQ;if(!q)return;const l=q.lines[0];ui.talk.hidden=false;ui.talk.querySelector('b').textContent=l[0];ui.talk.querySelector('b').hidden=!l[0];ui.talk.querySelector('p').textContent=l[1];const ch=ui.talk.querySelector('.ach');ch.replaceChildren();
+function showTalk(){const q=talkQ;if(!q)return;const l=q.lines[0];ui.talk.hidden=false;ui.talk.querySelector('b').textContent=l[0];ui.talk.querySelector('b').hidden=!l[0];ui.talk.querySelector('p').textContent=l[1];const ch=ui.talk.querySelector('.advch');ch.replaceChildren();
  if(q.lines.length===1&&q.choices){for(const[t,fn]of q.choices){const b=document.createElement('button');b.type='button';b.innerHTML=t;b.onclick=ev=>{ev.stopPropagation();talkQ=null;ui.talk.hidden=true;fn?.()};ch.append(b)}}}
 function nextTalk(){if(!talkQ)return;if(talkQ.lines.length===1&&talkQ.choices)return;talkQ.lines.shift();if(!talkQ.lines.length){talkQ=null;ui.talk.hidden=true;return}showTalk()}
 function talkElder(){const n='長老ポラリス';if(!A.q){A.q=1;save();return talk([[n,'おお、よく来たね。召喚士さん。'],[n,'この大地には、空から落ちた4つの「星のかけら」が眠っておる。'],[n,'だが、かけらの力に引き寄せられて、祠には守護者が棲みついてしまった…'],[n,'4つの祠の守護者を倒して、かけらを取り戻しておくれ。'],[n,'そろえば、中央の「星見の山」の封印が解けるはずじゃ。'],[n,'祠は空へ伸びる光の柱が目印じゃ。☰の地図でも確かめられるよ。'],[n,'おすすめは 花畑→深緑→砂塵→氷晶 の順。夜は魔物が強くなるから気をつけての。']])}
@@ -567,17 +567,20 @@ function labelsUpd(){const v=new T.Vector3(),W=R.domElement.clientWidth,Hh=R.dom
  for(const e of ens){const show=e.st!=='dead'&&!e.boss&&Math.hypot(e.x-P.x,e.z-P.z)<22;if(!show){if(e.lab){e.lab.remove();e.lab=null}continue}
   if(!e.lab){e.lab=document.createElement('div');e.lab.className='alab';e.lab.innerHTML=`<small>Lv${e.lv} ${e.name}</small><i><i></i></i>`;ui.hud.append(e.lab)}v.set(e.x,e.y+(e.g.userData.h||1.5)*e.sc+.4,e.z).project(cam);if(v.z>1){e.lab.style.display='none';continue}
   e.lab.style.display='';e.lab.style.transform=`translate(${(v.x*.5+.5)*W}px,${(-v.y*.5+.5)*Hh}px) translate(-50%,-100%)`;e.lab.firstChild.style.color=e.lv>A.lv+4?'#ff6b6b':e.lv<A.lv-4?'#aaa':'#fff';e.lab.querySelector('i i').style.width=e.hp/e.max*100+'%';e.lab.classList.toggle('full',e.hp>=e.max)}
- for(const n of world.npcs){if(!n.lab){n.lab=document.createElement('div');n.lab.className='alab npc';n.lab.innerHTML=`<small>${n.name}</small>`;ui.hud.append(n.lab)}const d=Math.hypot(n.x-P.x,n.z-P.z);v.set(n.x,n.y,n.z).project(cam);if(d>26||v.z>1){n.lab.style.display='none';continue}n.lab.style.display='';n.lab.style.transform=`translate(${(v.x*.5+.5)*W}px,${(-v.y*.5+.5)*Hh}px) translate(-50%,-100%)`}}
-let mapImg=null;function mkMap(){const c=document.createElement('canvas'),S=240;c.width=c.height=S;const g=c.getContext('2d'),im=g.createImageData(S,S),col=new T.Color();for(let j=0;j<S;j++)for(let i=0;i<S;i++){const x=-HALF+(i+.5)*SZ/S,z=-HALF+(j+.5)*SZ/S,h=gh(x,z);tcol(x,z,h,0,col);if(h<-.05)col.setHex(0x3f87c8);const sh=cl(1+(gh(x-2,z-2)-h)*-.08,.7,1.2),k=(j*S+i)*4;im.data[k]=cl(col.r*255*sh,0,255);im.data[k+1]=cl(col.g*255*sh,0,255);im.data[k+2]=cl(col.b*255*sh,0,255);im.data[k+3]=255}g.putImageData(im,0,0);mapImg=c}
+ for(const n of world.npcs){if(!n.lab){n.lab=document.createElement('div');n.lab.className='alab advnpc';n.lab.innerHTML=`<small>${n.name}</small>`;ui.hud.append(n.lab)}const d=Math.hypot(n.x-P.x,n.z-P.z);v.set(n.x,n.y,n.z).project(cam);if(d>26||v.z>1){n.lab.style.display='none';continue}n.lab.style.display='';n.lab.style.transform=`translate(${(v.x*.5+.5)*W}px,${(-v.y*.5+.5)*Hh}px) translate(-50%,-100%)`}}
+let mapImg=null;function mkMap(){const c=document.createElement('canvas'),S=384;c.width=c.height=S;const g=c.getContext('2d'),im=g.createImageData(S,S),col=new T.Color();for(let j=0;j<S;j++)for(let i=0;i<S;i++){const x=-HALF+(i+.5)*SZ/S,z=-HALF+(j+.5)*SZ/S,h=gh(x,z);tcol(x,z,h,0,col);
+  if(h<-.05)col.setHex(h<-1.6?0x1d5a9c:0x2f82c8);else if(h<.35)col.lerp(new T.Color(0xf2e2a8),.6);
+  col.convertLinearToSRGB();const dh=gh(x+1.6,z+1.6)-gh(x-1.6,z-1.6),sh=cl(1+dh*.16,.62,1.4),k=(j*S+i)*4,v=h<-.05?1:sh;im.data[k]=cl(col.r*255*v*1.08,0,255);im.data[k+1]=cl(col.g*255*v*1.08,0,255);im.data[k+2]=cl(col.b*255*v*1.08,0,255);im.data[k+3]=255}g.putImageData(im,0,0);mapImg=c}
 const w2m=(v,S)=>(v+HALF)/SZ*S;
-function marks(g,S,ox,oy,sc){const M=(x,z)=>[ox+w2m(x,S)*sc,oy+w2m(z,S)*sc];g.font=`bold ${Math.max(10,S*sc/26)}px sans-serif`;g.textAlign='center';g.textBaseline='middle';
- let[x,y]=M(VIL.x,VIL.z);g.fillText('🏠',x,y);SHR.forEach((s,i)=>{[x,y]=M(s.x,s.z);g.globalAlpha=A.sh[i]?.45:1;g.fillText(A.sh[i]?'✅':'⛩️',x,y);g.globalAlpha=1});[x,y]=M(0,0);g.fillText(A.clear?'⭐':frags()>=4?'🌟':'🔒',x,y)}
-function drawMini(){const c=ui.mini,g=c.getContext('2d'),S=c.width,span=110,sc=SZ/span;g.save();g.clearRect(0,0,S,S);g.beginPath();g.arc(S/2,S/2,S/2-2,0,7);g.clip();g.fillStyle='#123';g.fillRect(0,0,S,S);
- const ox=S/2-w2m(P.x,S*sc),oy=S/2-w2m(P.z,S*sc);g.imageSmoothingEnabled=false;g.drawImage(mapImg,ox,oy,S*sc,S*sc);marks(g,S,ox,oy,sc);
- for(const ch of world.chests){if(A.ch.includes(ch.id)||Math.hypot(ch.x-P.x,ch.z-P.z)>30)continue;g.fillStyle='#ffd23d';g.fillRect(ox+w2m(ch.x,S*sc)-3,oy+w2m(ch.z,S*sc)-3,6,6)}
- for(const e of ens){if(e.st==='dead')continue;g.fillStyle=e.boss?'#ff2a3c':'#ff6b6b';g.beginPath();g.arc(ox+w2m(e.x,S*sc),oy+w2m(e.z,S*sc),e.boss?6:3,0,7);g.fill()}
- g.translate(S/2,S/2);g.rotate(-P.face+Math.PI);g.fillStyle='#fff';g.strokeStyle='#000';g.lineWidth=2;g.beginPath();g.moveTo(0,-9);g.lineTo(6,7);g.lineTo(0,3);g.lineTo(-6,7);g.closePath();g.stroke();g.fill();g.restore();
- g.save();g.translate(S/2,S/2);g.strokeStyle='#ffffff88';g.lineWidth=2;g.beginPath();g.arc(0,0,S/2-2,0,7);g.stroke();const a=-camYaw;g.fillStyle='#ffffffaa';g.font='bold 18px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('N',0,-S/2+14);g.restore()}
+function marks(g,S,ox,oy,sc,mini){const M=(x,z)=>[ox+w2m(x,S)*sc,oy+w2m(z,S)*sc],fs=mini?26:Math.max(10,S*sc/26),pin=(x,y,t,al=1,ring)=>{g.globalAlpha=al;if(mini){g.fillStyle='#000a';g.strokeStyle=ring||'#fff';g.lineWidth=3;g.beginPath();g.arc(x,y,fs*.72,0,7);g.fill();g.stroke()}g.fillText(t,x,y+1);g.globalAlpha=1};g.font=`bold ${fs}px sans-serif`;g.textAlign='center';g.textBaseline='middle';
+ let[x,y]=M(VIL.x,VIL.z);pin(x,y,'🏠',1,'#ffd23d');SHR.forEach((s,i)=>{[x,y]=M(s.x,s.z);pin(x,y,A.sh[i]?'✅':'⛩️',A.sh[i]?.55:1,'#'+s.col.toString(16).padStart(6,'0'))});[x,y]=M(0,0);pin(x,y,A.clear?'⭐':frags()>=4?'🌟':'🔒',1,'#c59bff')}
+function drawMini(){const c=ui.mini,g=c.getContext('2d'),S=c.width,span=100,sc=SZ/span;g.save();g.clearRect(0,0,S,S);g.beginPath();g.arc(S/2,S/2,S/2-3,0,7);g.clip();g.fillStyle='#16324a';g.fillRect(0,0,S,S);
+ const ox=S/2-w2m(P.x,S*sc),oy=S/2-w2m(P.z,S*sc);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(mapImg,ox,oy,S*sc,S*sc);marks(g,S,ox,oy,sc,1);
+ for(const ch of world.chests){if(A.ch.includes(ch.id)||Math.hypot(ch.x-P.x,ch.z-P.z)>34)continue;g.fillStyle='#ffd23d';g.strokeStyle='#000';g.lineWidth=2.5;const X=ox+w2m(ch.x,S*sc),Y=oy+w2m(ch.z,S*sc);g.beginPath();g.rect(X-6,Y-5,12,10);g.fill();g.stroke()}
+ for(const e of ens){if(e.st==='dead')continue;g.fillStyle=e.boss?'#ff2a3c':'#ff5050';g.strokeStyle='#fff';g.lineWidth=e.boss?3:2.5;g.beginPath();g.arc(ox+w2m(e.x,S*sc),oy+w2m(e.z,S*sc),e.boss?10:6,0,7);g.fill();g.stroke()}
+ g.translate(S/2,S/2);const ly=-camYaw;g.save();g.rotate(ly);g.fillStyle='#ffffff30';g.beginPath();g.moveTo(0,0);g.arc(0,0,S*.42,-Math.PI/2-.62,-Math.PI/2+.62);g.closePath();g.fill();g.restore();
+ g.rotate(-P.face+Math.PI);g.fillStyle='#fff';g.strokeStyle='#000';g.lineWidth=3.5;g.lineJoin='round';g.shadowColor='#000';g.shadowBlur=6;g.beginPath();g.moveTo(0,-17);g.lineTo(12,13);g.lineTo(0,6);g.lineTo(-12,13);g.closePath();g.stroke();g.fill();g.restore();
+ g.save();g.translate(S/2,S/2);g.strokeStyle='#fff';g.lineWidth=5;g.beginPath();g.arc(0,0,S/2-3,0,7);g.stroke();g.strokeStyle='#0008';g.lineWidth=2;g.beginPath();g.arc(0,0,S/2-6,0,7);g.stroke();g.fillStyle='#ffd23d';g.strokeStyle='#000';g.lineWidth=3;g.font='bold 24px sans-serif';g.textAlign='center';g.textBaseline='middle';g.strokeText('N',0,-S/2+20);g.fillText('N',0,-S/2+20);g.restore()}
 function hud(){const mh=pHp();ui.hp.style.width=P.hp/mh*100+'%';ui.hpt.textContent=`${Math.ceil(P.hp)} / ${Math.round(mh)}`;ui.mp.style.width=P.mp+'%';ui.stb.style.width=P.st+'%';ui.lv.textContent='Lv '+A.lv;ui.xp.style.width=A.xp/need(A.lv)*100+'%';ui.pot.innerHTML=`🧪<small>${A.pot}</small>`;ui.mag.classList.toggle('off',P.mp<35);ui.dodge.classList.toggle('off',P.st<22);
  const f=frags(),nx=SHR.findIndex((s,i)=>!A.sh[i]);ui.quest.innerHTML=!A.q?'📜 村の<b>長老</b>に話しかけよう':A.clear?`⭐ クリア！ 宝箱 ${A.ch.length}/${world.chests.length}`+(A.bt&&A.bt.d===today()&&!A.bt.got?`<br>📋 ${ET[A.bt.t].n} ${A.bt.n}/${A.bt.g}`:''):f>=4?'🌟 <b>星見の山</b>の頂上へ':`💠 星のかけら ${f}/4<br><small>次: ${SHR[nx].n}（推奨Lv${SHR[nx].lv}）</small>`;
  const b=ens.find(e=>e.boss&&e.st!=='dead'&&Math.hypot(e.x-P.x,e.z-P.z)<45);ui.boss.hidden=!b;if(b){ui.bossN.textContent=`${b.name}　Lv${b.lv}`;ui.bossB.style.width=b.hp/b.max*100+'%'}
@@ -590,13 +593,13 @@ function loop(){if(!run)return;raf=requestAnimationFrame(loop);try{let dt=Math.m
  if(world?.chunks&&fcnt%8===0&&P){for(const m of world.chunks){const d=Math.hypot(m.c[0]-P.x,m.c[1]-P.z),near=d<105;m.hi.visible=near;if(m.lo)m.lo.visible=!near&&d<260;else m.hi.visible=d<260}}if(hitStop>0){hitStop-=dt;dt*=.1}if(!paused)step(dt);updCam(dt);labelsUpd();updDnum(dt);if(fcnt<8||fcnt%3===0)hud();R.render(scene,cam)}catch(e){console.error('adv',e)}}
 // ── UI ──
 function mkUI(){root.innerHTML=`<canvas class="avc"></canvas><div class="ahud"><div class="avig"></div><div class="aflash"></div>
- <div class="atop"><div class="abars"><div class="alv"><b>Lv 1</b><i><i></i></i></div><div class="abar hp"><i></i><span></span></div><div class="abar mp"><i></i></div><div class="abar st"><i></i></div></div>
+ <div class="atop"><div class="abars"><div class="alv"><b>Lv 1</b><i><i></i></i></div><div class="advbar hp"><i></i><span></span></div><div class="advbar mp"><i></i></div><div class="advbar st"><i></i></div></div>
  <div class="aright"><canvas class="amini" width="240" height="240"></canvas><div class="aclock"></div></div></div>
  <div class="aquest"></div><button class="amenu" type="button">☰</button>
  <div class="aboss" hidden><b></b><div><i></i></div></div>
  <div class="ajoy"><i></i></div>
  <div class="abtns"><button data-b="atk" class="b-atk">⚔️</button><button data-b="dodge" class="b-dodge">回避</button><button data-b="mag" class="b-mag"></button><button data-b="jump" class="b-jump">⤒</button><button data-b="pot" class="b-pot"></button><button data-b="act" class="b-act" hidden>調べる</button></div>
- <div class="atalk" hidden><b></b><p></p><div class="ach"></div><small>▼ タップ</small></div>
+ <div class="atalk" hidden><b></b><p></p><div class="advch"></div><small>▼ タップ</small></div>
  <div class="adead" hidden><b>力尽きた…</b><small>村のたき火で目を覚ます</small></div></div>`;
  const q=s=>root.querySelector(s);ui={hud:q('.ahud'),hp:q('.hp i'),hpt:q('.hp span'),mp:q('.mp i'),stb:q('.st i'),lv:q('.alv b'),xp:q('.alv i i'),mini:q('.amini'),quest:q('.aquest'),boss:q('.aboss'),bossN:q('.aboss b'),bossB:q('.aboss i'),talk:q('.atalk'),act:q('.b-act'),pot:q('.b-pot'),mag:q('.b-mag'),dodge:q('.b-dodge'),vig:q('.avig'),flash:q('.aflash'),dead:q('.adead'),clock:q('.aclock'),joy:q('.ajoy')};
  ui.mag.innerHTML=`${MAGIC[P.el]?.[1]||'✨'}<small>魔法</small>`;
@@ -613,8 +616,8 @@ function modal(html){root.querySelector('.amodal')?.remove();const o=document.cr
 function menu(){if(talkQ)return;paused=true;const ws=[['村（たき火）',VIL.x+2,VIL.z+6,1],...SHR.map((s,i)=>[s.n,s.x+3,s.z+12,A.sh[i]])].filter(w=>w[3]);
  const o=modal(`<h3>☰ メニュー</h3><canvas class="amap" width="480" height="480"></canvas><p class="asmall">⛩️ 祠　✅ 取り戻した祠　🔒/🌟 星見の山　🏠 村</p>
  <div class="awarp"><small>ワープ（訪れた場所）</small>${ws.map((w,k)=>`<button type="button" data-w="${k}">${w[0]}</button>`).join('')}</div>
- <div class="arow"><button type="button" data-a="char">🎴 キャラ変更</button><button type="button" data-a="help">❓ 操作</button></div>
- <div class="arow"><small>画質</small>${[[1,'軽い（影なし）'],[1.5,'ふつう（影・草）'],[2,'きれい（高画質）']].map(q=>`<button type="button" data-q="${q[0]}" class="${A.qual==q[0]?'on':''}">${q[1]}</button>`).join('')}</div>
+ <div class="advrow"><button type="button" data-a="char">🎴 キャラ変更</button><button type="button" data-a="help">❓ 操作</button></div>
+ <div class="advrow"><small>画質</small>${[[1,'軽い（影なし）'],[1.5,'ふつう（影・草）'],[2,'きれい（高画質）']].map(q=>`<button type="button" data-q="${q[0]}" class="${A.qual==q[0]?'on':''}">${q[1]}</button>`).join('')}</div>
  <p class="asmall">Lv ${A.lv}　EXP ${A.xp}/${need(A.lv)}　攻撃 ${Math.round(pAtk())}　HP ${Math.round(pHp())}　たおした数 ${A.kills}　所持 ${(stats.pt||0).toLocaleString()}pt</p>
  <button type="button" class="abig" data-a="back">▶ 冒険にもどる</button><button type="button" class="aquit" data-a="quit">セーブして終わる</button>`);
  const mc=o.querySelector('.amap'),g=mc.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(mapImg,0,0,480,480);marks(g,480,0,0,1);for(const ch of world.chests)if(A.ch.includes(ch.id)){g.fillStyle='#8886';g.fillRect(w2m(ch.x,480)-2,w2m(ch.z,480)-2,4,4)}
@@ -630,7 +633,10 @@ function title(){paused=true;const ci=card(),e=elOf(ci),has=!!(A.q||A.lv>1);cons
  <button type="button" class="abig" data-a="go">${has?'▶ 冒険のつづき':'▶ 冒険をはじめる'}</button><button type="button" data-a="help2" class="aquit">❓ 操作</button><button type="button" class="aquit" data-a="quit">もどる</button>`);
  o.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='go'){o.remove();paused=false;if(!A.q)setTimeout(()=>banner('<b>ほしくず村</b><small>まずは村の長老に話しかけよう</small>','#ffd23d',3200),400)}else if(a==='quit')close();else if(a==='char')pickChar(title);else if(a==='help2'){o.remove();menu();root.querySelector('[data-a=help]')?.click()}}}
 // ── 開く・閉じる ──
-function open(){swLoad();try{audio?.state==='suspended'&&audio.resume()}catch{}if(root)close();initSave();const noCard=!ownedCards().length;
+let lastTE=0;
+const noZoom=ev=>{if(!root)return;const n=Date.now(),t=ev.target;if(ev.type==='touchend'){const dbl=n-lastTE<450;lastTE=n;if(dbl&&ev.cancelable&&t.closest&&root.contains(t)&&!t.closest('.amodal,.atalk'))ev.preventDefault()}else if(ev.cancelable)ev.preventDefault()};
+function zoomGuard(on){const f=on?'addEventListener':'removeEventListener';for(const k of['touchend','gesturestart','gesturechange','gestureend'])document[f](k,noZoom,{passive:false,capture:true})}
+function open(){zoomGuard(true);swLoad();try{audio?.state==='suspended'&&audio.resume()}catch{}if(root)close();initSave();const noCard=!ownedCards().length;
  root=document.createElement('div');root.id='adv';document.body.append(root);document.documentElement.classList.add('advon');try{const m=document.querySelector('meta[name=viewport]');if(m){m.dataset.ao=m.content;m.content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover'}}catch{}
  if(noCard){root.innerHTML='<div class="aload"><b>カードが必要です</b><small>カードを1枚以上持つと冒険できます</small><button type="button" onclick="ADV.close()">もどる</button></div>';return}
  root.innerHTML='<div class="aload"><b>ほしくず冒険記</b><small>大地とキャラクターを生成中…（初回は少し時間がかかります）</small></div>';
@@ -642,7 +648,7 @@ function start(){T.ColorManagement.enabled=true;scene=new T.Scene();scene.fog=ne
  addEventListener('resize',resize);addEventListener('keydown',onKey);addEventListener('keyup',onKey);document.addEventListener('visibilitychange',vis);run=true;clock.getDelta();loop();title()}
 function vis(){if(document.hidden&&run)save()}
 function resize(){if(!R||!root)return;const w=root.clientWidth||innerWidth,h=root.clientHeight||innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?72:58;cam.updateProjectionMatrix()}
-function close(){if(A&&P)save();run=false;cancelAnimationFrame(raf);removeEventListener('resize',resize);removeEventListener('keydown',onKey);removeEventListener('keyup',onKey);document.removeEventListener('visibilitychange',vis);
+function close(){zoomGuard(false);if(A&&P)save();run=false;cancelAnimationFrame(raf);removeEventListener('resize',resize);removeEventListener('keydown',onKey);removeEventListener('keyup',onKey);document.removeEventListener('visibilitychange',vis);
  try{envRT?.dispose();pmrem?.dispose();envRT=pmrem=null;grass=null;R?.dispose();R?.forceContextLoss?.()}catch{}R=null;scene?.traverse(o=>{o.geometry?.dispose?.()});scene=null;world=null;P=null;ens.length=0;SHR.forEach(s=>{s.boss=null});root?.remove();root=null;document.documentElement.classList.remove('advon');
  try{const m=document.querySelector('meta[name=viewport]');if(m&&m.dataset.ao!==undefined){m.content=m.dataset.ao;delete m.dataset.ao}}catch{}try{showModes?.()}catch{}}
 window.ADV={open,close,get state(){return{P,A,ens,world,tod,paused,talkQ}},set tod(v){tod=v},debug:{get sw(){return !!swBuf},get R(){return R},get scene(){return scene},get rs(){return rsc},spawnEnemy,gh,hurt,kill,press,SHR,frags,set dist(v){camDist=v},set yaw(v){camYaw=v},set pitch(v){camPitch=v}}};
