@@ -8024,7 +8024,7 @@ html.advon,html.advon body{overflow:hidden;touch-action:none;overscroll-behavior
 #adv .b-pot{right:150px;bottom:72px;width:46px;height:46px;font-size:1.1rem!important}
 #adv .b-act{right:94px;bottom:136px;width:auto!important;height:44px!important;padding:0 16px!important;border-radius:99px!important;background:#ffd23d!important;color:#241a00!important;border-color:#fff!important;font-size:.9rem!important;white-space:nowrap;animation:aact 1s infinite alternate}
 @keyframes aact{to{transform:translateY(-3px)}}
-#adv .atalk{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 220px);width:min(92vw,560px);padding:12px 14px 22px;background:#0b0f2aee;border:2px solid #ffffffaa;border-radius:14px;text-align:left;z-index:5}
+#adv .atalk{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 220px);width:min(92vw,560px);padding:12px 14px 22px;text-align:left;z-index:5}#adv .atalk::before{content:'';position:absolute;inset:0;z-index:-1;background:#0b0f2aee;border:2px solid #ffffffaa;border-radius:14px}
 #adv .atalk>b{display:inline-block;margin-bottom:4px;padding:2px 10px;border-radius:99px;background:#ffd23d;color:#241a00;font-size:.75rem}
 #adv .atalk p{margin:0;font-size:.95rem;line-height:1.6}#adv .atalk>small{position:absolute;right:12px;bottom:6px;font-size:.65rem;opacity:.6}
 #adv .advch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#adv .advch:empty{display:none}#adv .advch button{flex:1 1 40%;padding:10px;border:1px solid #fff6;border-radius:10px;background:#ffffff18;color:#fff;font-weight:bold;font-size:.85rem}
@@ -8073,13 +8073,13 @@ html.advon,html.advon body{overflow:hidden;touch-action:none;overscroll-behavior
 #adv .atitle h2{font-size:1.5rem}
 }
 
-#adv .aport{position:absolute;left:6px;bottom:calc(100% - 3px);height:min(40vh,300px);width:auto;pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 3px 8px #000b);-webkit-user-drag:none}
+#adv .aport{position:absolute;left:6px;bottom:calc(100% - 4.5rem);z-index:-2;height:min(27vh,230px);width:auto;pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 3px 8px #000b);-webkit-user-drag:none}
 #adv .aport[hidden]{display:none}
 #adv .atalk.typing .aport{animation:apk .36s ease-in-out infinite}
 #adv .atalk.settle .aport{animation:apn .5s ease-out 1}
 @keyframes apk{0%,100%{transform:translateY(0) scale(1,1)}25%{transform:translateY(-8px) scale(.985,1.025)}55%{transform:translateY(0) scale(1.025,.975)}}
 @keyframes apn{0%{transform:translateY(0)}35%{transform:translateY(-12px) scale(.98,1.04)}70%{transform:translateY(0) scale(1.02,.98)}100%{transform:none}}
-@media (orientation:landscape) and (max-height:520px){#adv .aport{height:min(44vh,180px)}}
+@media (orientation:landscape) and (max-height:520px){#adv .aport{height:min(40vh,150px);bottom:calc(100% - 2.6rem)}}
 </style>
 <script id="adv-js">
 // ══ ほしくず冒険記: オープンワールド・アクションアドベンチャー（three.js r150）══
