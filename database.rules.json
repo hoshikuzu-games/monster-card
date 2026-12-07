@@ -1,0 +1,283 @@
+{
+  "rules": {
+    "saves": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider !== 'anonymous'",
+        ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider !== 'anonymous'",
+        ".validate": "newData.hasChildren(['v','t','d'])",
+        "v": {
+          ".validate": "newData.isNumber()"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "d": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "rank": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "rate",
+        "power",
+        "npc"
+      ],
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['name','rate','power','npc','win','lose','icon','t'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 12"
+        },
+        "rate": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999"
+        },
+        "power": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999"
+        },
+        "npc": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999999"
+        },
+        "win": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999999"
+        },
+        "lose": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999999"
+        },
+        "icon": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "queue": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (auth.uid === $uid || (!newData.exists() && data.child('t').val() < now - 60000))",
+        ".validate": "newData.hasChildren(['name','rate','power','icon','t'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 12"
+        },
+        "rate": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999"
+        },
+        "power": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999"
+        },
+        "icon": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "match": {
+          ".write": "auth != null && !data.exists() && newData.child('by').val() === auth.uid && data.parent().child('t').val() > now - 60000",
+          ".validate": "!data.exists() && newData.hasChildren(['by']) && newData.child('by').val() === auth.uid",
+          "by": {
+            ".validate": "newData.val() === auth.uid"
+          },
+          "code": {
+            ".validate": "newData.isString() && newData.val().length === 6"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "rooms": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('host/uid').val() === auth.uid) || (data.child('created').val() < now - 3600000 && newData.child('host/uid').val() === auth.uid) || (data.child('host/uid').val() === auth.uid && !newData.exists()))",
+        "guest": {
+          ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid && root.child('rooms').child($code).child('host').exists()"
+        },
+        "m": {
+          "$turn": {
+            "h": {
+              ".write": "auth != null && !data.exists() && root.child('rooms').child($code).child('host/uid').val() === auth.uid",
+              ".validate": "newData.isString() && newData.val().length < 120"
+            },
+            "g": {
+              ".write": "auth != null && !data.exists() && root.child('rooms').child($code).child('guest/uid').val() === auth.uid",
+              ".validate": "newData.isString() && newData.val().length < 120"
+            }
+          }
+        },
+        "quit": {
+          "h": {
+            ".write": "auth != null && root.child('rooms').child($code).child('host/uid').val() === auth.uid"
+          },
+          "g": {
+            ".write": "auth != null && root.child('rooms').child($code).child('guest/uid').val() === auth.uid"
+          }
+        }
+      }
+    },
+    "fpsRank": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "rate"
+      ],
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['name','rate','win','lose','kill','card','t'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 12"
+        },
+        "rate": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999"
+        },
+        "win": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999999"
+        },
+        "lose": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999999"
+        },
+        "kill": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999999"
+        },
+        "card": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "incRank": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "lg",
+        "asc",
+        "inf"
+      ],
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['name','lg','asc','icon','t'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 12"
+        },
+        "lg": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 300"
+        },
+        "asc": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999"
+        },
+        "inf": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000"
+        },
+        "icon": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "fpsSurv": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "wave"
+      ],
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['name','wave','kill','card','t'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 12"
+        },
+        "wave": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9999"
+        },
+        "kill": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999"
+        },
+        "card": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "fpsQueue": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (auth.uid === $uid || (!newData.exists() && data.child('t').val() < now - 60000))",
+        ".validate": "newData.hasChildren(['name','rate','t'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 12"
+        },
+        "rate": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "match": {
+          ".write": "auth != null && !data.exists() && newData.child('by').val() === auth.uid && data.parent().child('t').val() > now - 60000",
+          ".validate": "!data.exists() && newData.hasChildren(['by']) && newData.child('by').val() === auth.uid",
+          "by": {
+            ".validate": "newData.val() === auth.uid"
+          },
+          "code": {
+            ".validate": "newData.isString() && newData.val().length === 6"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "fpsRooms": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('host/uid').val() === auth.uid) || (data.child('created').val() < now - 3600000 && newData.child('host/uid').val() === auth.uid) || (data.child('host/uid').val() === auth.uid && !newData.exists()))",
+        "guest": {
+          ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid && root.child('fpsRooms').child($code).child('host').exists()"
+        },
+        "p": {
+          "h": {
+            ".write": "auth != null && root.child('fpsRooms').child($code).child('host/uid').val() === auth.uid",
+            ".validate": "newData.isString() && newData.val().length < 300"
+          },
+          "g": {
+            ".write": "auth != null && root.child('fpsRooms').child($code).child('guest/uid').val() === auth.uid",
+            ".validate": "newData.isString() && newData.val().length < 300"
+          }
+        },
+        "quit": {
+          "h": {
+            ".write": "auth != null && root.child('fpsRooms').child($code).child('host/uid').val() === auth.uid"
+          },
+          "g": {
+            ".write": "auth != null && root.child('fpsRooms').child($code).child('guest/uid').val() === auth.uid"
+          }
+        }
+      }
+    }
+  }
+}
