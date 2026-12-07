@@ -576,3 +576,9 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - 腕は bind 時 ±0.3rad 開いた姿勢。animHuman は従来どおり Bone の rotation を設定
 - 形状は HGEO にキャッシュ(オプションごと)。ADV.debug に dist/yaw/pitch セッタ追加
 - 元ソース adv/gfx_d.js
+
+## 2026-12-07 全キャラ高品質化 (adv chars v3)
+- 共通基盤 gfx_e.js: PB(部品登録)/surfNet(ブロック単位の部品リストで高速化)/rigMesh(骨+皮膚)/skinMat(頂点ごと金属・粗さ・発光・色づけ + シェーダで細部の凹凸: 金属傷/布目/肌/毛・岩)
+- 人型: 顔(目・まぶたのくぼみ・鼻・唇・耳・眉)、手の親指、長老=白ひげ・刺繍ローブ、ミオ=長髪。騎士は鋲・金縁など追加。マントは sheen 布
+- 敵: オオカミ/カニ/ゴーレムを骨入りなめらかメッシュに(尻尾ゆれ追加)。スライムはクリアコートの透明ジェル
+- 生成形状は IndexedDB(hoshiAdvGeo、GVER で版管理)にキャッシュ → 2回目以降は読み込みのみ。形を変えたら GVER を上げる
