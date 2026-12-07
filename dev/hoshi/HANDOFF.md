@@ -547,3 +547,17 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - 詳細の「🛒 ○ptで1枚追加」の下に 10枚 / 100枚 / 買えるだけ を追加（.dbuys > .buyrow、data-n=1|10|100|max）
 - buyCopy(i,n): max は floor(pt/BUY)。count('buy',n)。2回押し確認(twice)はそのまま
 - ui2 レイアウトの移動対象に .dbuys を追加
+
+## 2026-12-07 ほしくず冒険記（オープンワールド・アクションADV）(adv)
+- 新ファイル: tools/adv/adv.js, adv.css, three.min.js（three r150 UMD、先頭のconsole.warn行を削除）、three.LICENSE
+- fps/apply.py が fps-js の後に three-js / advcss / adv-js を注入。入口はバトル画面 bMenu の advbanner → ADV.open()
+- dup.js は scriptごとに1行出る。main は「functions 88」、adv-js は107。'start' の重複は以前からある別script
+- pre_fps.html: window.cutout=cutout を追加（※画像カードは soft 判定ばかりなので、結局キャラはカード型スタンド standee() で描画）
+- 世界: 480×480、SEG160 の高さ格子 HG（gh() は三角形補間でメッシュと一致）。地域 bio(): 0草原(南西/村) 1森(南東) 2砂漠(北東) 3雪原(北西) 4山(中央)
+- 村 VIL(-135,135): 長老ポラリス(メイン)・よろず屋ミオ(回復薬100pt)・掲示板(日替わり討伐依頼)・たき火(回復/記録/昼夜切替)
+- 祠 SHR 4つ（推奨Lv5/10/15/20、守護者は既存モデル拡大版）→星のかけら→中央 星見の山の結界解除→ラスボス 星喰らい Lv26
+- 宝箱30個(stats.adv.ch)、昼夜8分周期（夜は敵強化＋影ぼし）、ワープは訪れた祠（クリア済み）と村
+- 操作: 左半分スティック/右半分カメラ、⚔3連撃・回避(無敵)・属性魔法(elemOf)・ジャンプ・回復薬。PC: WASD/J/K/L/Space/E/Q
+- 保存: stats.adv {lv,xp,q,sh,ch,pot,kills,clear,pos,qual,bt,card,tod}。報酬は stats.pt に加算（祠 3000〜7500、ラスボス 10000）
+- テスト: wtest/adv1〜5.py（swiftshader で約1/3速なので待ち時間長め）。ADV.debug に spawnEnemy/gh/hurt/press/SHR
+- 予告画像 vid/tweet_teaser_adv.png（匂わせのみ）
