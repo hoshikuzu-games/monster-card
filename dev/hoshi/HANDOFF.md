@@ -542,3 +542,8 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - bulkTargets/bulkMost/bulkMode/bulkRun(m)。行は {i,k,kind:'lb'|'aw'|'god',from,to,ok,fail,cards}。演出 tfx に kind を渡す
 - stats.bulkm に最後のモード保存。BMK で★◆✦（TT は別スコープで参照不可）
 - テスト: wtest/bulk3.py、告知画像 vid/tweet_bulk.png
+
+## 2026-12-07 カード追加の一括購入 (buyn)
+- 詳細の「🛒 ○ptで1枚追加」の下に 10枚 / 100枚 / 買えるだけ を追加（.dbuys > .buyrow、data-n=1|10|100|max）
+- buyCopy(i,n): max は floor(pt/BUY)。count('buy',n)。2回押し確認(twice)はそのまま
+- ui2 レイアウトの移動対象に .dbuys を追加

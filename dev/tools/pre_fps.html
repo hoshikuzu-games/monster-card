@@ -490,7 +490,7 @@ html.lite .c.aw3{animation:none!important}
 #book .c.canup.canaw::after{content:'◆ 覚醒OK';background:#7ff0ff}
 .awn{color:#7ff0ff}.merge.max small{display:block;margin:6px 0}.daw,.dbuy,.sellrow button{display:block;width:100%;margin:6px 0 0;padding:10px;border:0;border-radius:99px;font-weight:900}
 .daw{background:#7ff0ff;color:#04242a}.sellrow{display:flex;gap:6px}.sellrow button{background:#ffffff22;color:#fff;font-size:.8rem}.dbuy{background:#ffffff18;border:1px solid #ffd23d88;color:#ffe9a0;font-size:.8rem;margin:8px 0}
-.daw:disabled,.dbuy:disabled,.sellrow button:disabled{opacity:.4}
+.buyrow{display:flex;gap:6px;margin-bottom:8px}.buyrow .dbuy{flex:1;margin:0;padding:8px 4px;line-height:1.2}.buyrow .dbuy small{display:block;font-size:.7rem;opacity:.8;font-weight:bold}.daw:disabled,.dbuy:disabled,.sellrow button:disabled{opacity:.4}
 .dbox.shop{text-align:left}.dbox.shop h3{text-align:center;margin:4px 0;color:#ffe27a}.spt{text-align:center;font-weight:900;margin:4px 0}.dbox.shop h4{margin:12px 0 2px;font-size:.8rem;color:#ffe27a;border-bottom:1px solid #ffffff33}
 .sitem{display:flex;align-items:center;gap:8px;margin:7px 0}.sitem span{flex:1;min-width:0}.sitem b{display:block;font-size:.85rem}.sitem small{display:block;opacity:.7;font-size:.66rem}
 .sbuy{flex:none;width:76px;padding:9px 0;border:0;border-radius:99px;background:#ffd23d;color:#251a00;font-weight:900;font-size:.78rem}.sbuy:disabled{background:#ffffff1c;color:#fff7}
@@ -1158,7 +1158,7 @@ function showDetail(i){const [n,e,r]=C[i],fr=FRIEND[e],o=document.createElement(
  document.getElementById('detail')?.remove();o.id='detail';
  o.innerHTML=`<div class="dbox" style="--k:${R[r][0]}" data-r="${r}" role="dialog" aria-label="${n}の詳細">${card3d(i)}<small class="d3hint">指で回せます・タップで裏返し</small><h3>${n}</h3>
  <dl><div><dt>属性</dt><dd style="color:${EL[elemOf(i)].c}">${EL[elemOf(i)].i}${EL[elemOf(i)].n}</dd></div><div><dt>力</dt><dd>${cpow(i)}</dd></div><div><dt>特性</dt><dd>${ABIL[abOf(i)].n}<br><small style="font-weight:normal;opacity:.8">${ABIL[abOf(i)].d}</small></dd></div><div><dt>コスト</dt><dd>${cost(i)}</dd></div><div><dt>所持</dt><dd>${own[i]||0}枚</dd></div>${fr&&fr.followers!=null?`<div><dt>フォロワー</dt><dd>${fr.followers.toLocaleString('ja-JP')}</dd></div>`:''}</dl>
- ${fr&&fr.x?`<a class="dx" href="https://x.com/${fr.x}" target="_blank" rel="noopener noreferrer">𝕏 @${fr.x}</a>`:''}<button class="dshare">📤 画像付きで𝕏に共有</button>${rukiBox(i)}${mergeBox(i)}${own[i]&&BUY[r]?`<button class="dbuy"${stats.pt<BUY[r]?' disabled':''}>🛒 ${BUY[r]}ptで1枚追加（所持 ${stats.pt}pt）</button>`:''}<button class="dclose">閉じる</button></div>`;
+ ${fr&&fr.x?`<a class="dx" href="https://x.com/${fr.x}" target="_blank" rel="noopener noreferrer">𝕏 @${fr.x}</a>`:''}<button class="dshare">📤 画像付きで𝕏に共有</button>${rukiBox(i)}${mergeBox(i)}${own[i]&&BUY[r]?`<div class="dbuys"><button class="dbuy" data-n="1"${stats.pt<BUY[r]?' disabled':''}>🛒 ${BUY[r]}ptで1枚追加（所持 ${stats.pt.toLocaleString('ja-JP')}pt）</button><div class="buyrow">${[10,100].map(n=>`<button class="dbuy" data-n="${n}"${stats.pt<BUY[r]*n?' disabled':''}>${n}枚<small>${(BUY[r]*n).toLocaleString('ja-JP')}pt</small></button>`).join('')}<button class="dbuy" data-n="max"${stats.pt<BUY[r]*2?' disabled':''}>買えるだけ<small>${Math.floor(stats.pt/BUY[r]).toLocaleString('ja-JP')}枚</small></button></div></div>`:''}<button class="dclose">閉じる</button></div>`;
  o.onclick=ev=>{if(ev.target===o||ev.target.closest('.dclose'))return o.remove();
   const mt=ev.target.closest('.mtab');if(mt&&!o.dataset.busy){dk={i,k:+mt.dataset.k};se('pa',1.1);return redetail(i)}
   if(ev.target.closest('.dmerge'))tryMerge(i,o);
@@ -1166,7 +1166,7 @@ function showDetail(i){const [n,e,r]=C[i],fr=FRIEND[e],o=document.createElement(
   if(ev.target.closest('.dgod'))tryGod(i,o);
   const sb=ev.target.closest('.dsell'),bb=ev.target.closest('.dbuy');
   if(sb&&!o.dataset.busy)twice(sb,'もう一度で交換',()=>{if(sellDup(i,+sb.dataset.n,dk.k)){ding();upDone();redetail(i)}});
-  if(bb&&!o.dataset.busy)twice(bb,'もう一度押すと購入',()=>buyCopy(i))};{const inBook=!document.querySelector('[data-view=book]').classList.contains('off'),t=hasKira(i)?dk.k:inBook?bookKind():0;if(t)kiraSkin(o.querySelector('.d3'),t)}zpanel(o,i,dk.k);document.body.append(o);spin3d(o.querySelector('.d3'),i);bindShare(i,o.querySelector('.dshare'))}
+  if(bb&&!o.dataset.busy)twice(bb,'もう一度押すと購入',()=>buyCopy(i,bb.dataset.n))};{const inBook=!document.querySelector('[data-view=book]').classList.contains('off'),t=hasKira(i)?dk.k:inBook?bookKind():0;if(t)kiraSkin(o.querySelector('.d3'),t)}zpanel(o,i,dk.k);document.body.append(o);spin3d(o.querySelector('.d3'),i);bindShare(i,o.querySelector('.dshare'))}
 // 結果一覧が出た直後は、開封中の連打がカードに当たるので無視する（連打が続く間は延長し、少し手を止めれば押せる）
 // 重い端末では描くのに時間がかかるので、秒数は画面に出てから数える。指を置いた時刻がそれより後のタップだけ通す
 let newReady=0,newDown=null;const guardNew=()=>{newReady=Infinity;newDown=null;realRAF(()=>realRAF(()=>{newReady=realNow()+400}))};
@@ -2618,7 +2618,7 @@ function redetail(i){const o=document.getElementById('detail'),top=o?.scrollTop|
 function upResult(ok,kind,i){const box=document.querySelector('#detail .dbox');zshow(i,kind,ok,kind==='aw'?aw[i]||0:godOf(i),0);if(ok)setTimeout(()=>box.isConnected&&mergeWin(box),750)}
 async function tryAwaken(i,o){if(o.dataset.busy||!canAw(i))return;o.dataset.busy=1;kyuiin();const ok=awakenOnce(i)==='ok';upDone();await charging_(o.querySelector('.dbox'));if(!o.isConnected)return;redetail(i);zturnNext=ok&&aw[i]>=AWMAX?{i,to:'god'}:null;upResult(ok,'aw',i)}
 async function tryGod(i,o){if(o.dataset.busy||!canGod(i))return;o.dataset.busy=1;kyuiin();const ok=godOnce(i)==='ok';upDone();await charging_(o.querySelector('.dbox'));if(!o.isConnected)return;redetail(i);zturnNext=null;upResult(ok,'god',i)}
-function buyCopy(i){const v=BUY[C[i][2]];if(!v||!own[i]||stats.pt<v)return;stats.pt-=v;own[i]++;count('buy');ding();upDone();redetail(i)}
+function buyCopy(i,n=1){const v=BUY[C[i][2]];if(!v||!own[i])return;n=n==='max'?Math.floor(stats.pt/v):Math.floor(+n||1);if(n<1||stats.pt<v*n)return;stats.pt-=v*n;own[i]+=n;count('buy',n);ding();upDone();redetail(i)}
 // ── ptショップ ──
 const TICKETS=[['SR','SR以上確定パック',300],['SSR','SSR以上確定パック',1200],['UR','UR以上確定パック',5000]];
 // 持ち込み道具は使うとなくなる。[キー, 名前, 1個の値段, 1戦で追加で持ち込める数]
@@ -5974,7 +5974,7 @@ function build_(o,i){const box=o.querySelector('.dbox'),k=dk.i===i&&dk.k&&varN(i
  const lv_=levels(i,k);{const ai=h.querySelector('.tart img'),ek=C[i][1];if(ai&&IMG[ek])cutout(ek).then(u=>{if(u&&ai.isConnected){ai.src=u;ai.parentElement.classList.add('cut')}})}box.prepend(bar,sw,h,lv_);
  if(steps){const s=el('div','tsteps zpanel_',[['限界突破','lb'],['覚醒','aw'],['神化','god']].map(([t,key],n)=>{const now=['lb','aw','god'].indexOf(q.p);return`<span class="${n<now?'done':n===now?'now':'lock'}">${n<now?'✓':n===now?'▶':'🔒'} ${t}</span>`}).join(''));box.querySelector('.tlv').after(s)}
  box.querySelector('.dclose').textContent='⮌ 詳細にもどる';
- const L=el('div','tleft'),Rr=el('div','tright');L.append(h);Rr.append(...[...box.children].filter(e=>e.matches('.tbar,.tswitch,.tlv,.tsteps,.merge,.mtabs,.mnote,.dbuy,.dclose')));box.append(L,Rr);
+ const L=el('div','tleft'),Rr=el('div','tright');L.append(h);Rr.append(...[...box.children].filter(e=>e.matches('.tbar,.tswitch,.tlv,.tsteps,.merge,.mtabs,.mnote,.dbuys,.dbuy,.dclose')));box.append(L,Rr);
  const g=el('i','tghost','凸');L.prepend(g);fit(o)}
 // 横画面に固定: 縦持ちのときは画面ごと90度回す(iPhoneのブラウザは向きを固定できないため)
 function fit(o){if(!o||!o.classList.contains('totsu'))return;setTimeout(()=>o.querySelectorAll('.thero').forEach(tfit),60);const w=innerWidth,h=innerHeight,port=h>w;o.classList.toggle('rot',port);
