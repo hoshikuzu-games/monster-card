@@ -569,3 +569,10 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - 画質: 軽い=影草なし / ふつう=影1024・草9000 / きれい=影2048・草16000。applyQual()で即時反映
 - 冒険記が開かない不具合: カード0枚時の alert(iframeで無効)→画面内メッセージに。THREE無しでも ADV.open がエラー画面を出す
 - 元ソース: adv/gfx_a.js gfx_b.js gfx_c.js (組込み済み・参考用)、旧版 adv_before_real.js
+
+## 2026-12-07 人型をなめらか化 (adv human2)
+- mkHuman を全面置き換え: 形を距離関数(楕円体・テーパー付きカプセルを smooth-union)で定義 → Surface Nets で継ぎ目のない1枚メッシュ(約2.6万三角) → SkinnedMesh で骨(J.*はBone)に重みづけ
+- 色/金属感/粗さは頂点ごと(mr 属性、humanMat の onBeforeCompile)。paint=1 のプリミティブは形を変えず色だけ(バイザー・溝)
+- 腕は bind 時 ±0.3rad 開いた姿勢。animHuman は従来どおり Bone の rotation を設定
+- 形状は HGEO にキャッシュ(オプションごと)。ADV.debug に dist/yaw/pitch セッタ追加
+- 元ソース adv/gfx_d.js

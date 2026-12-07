@@ -8184,22 +8184,75 @@ function mkFinal(){const g=new T.Group(),m=SM(0x241040,.25,.6,{emissive:0x5a2aa0
  const eye=part(GEO.sph,new T.MeshBasicMaterial({color:0xffe46b}),.7,.7,.4,0,7,2.8);g.add(eye);const halo=new T.Sprite(new T.SpriteMaterial({map:MAT.dotTex,color:0x9a5cff,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.6}));halo.scale.setScalar(16);halo.position.y=7;g.add(halo);
  g.userData={body:core,rings,shards,mats:[m],h:10};return g}
 // ── 人型（騎士・村人）──
-function mkHuman(o={}){const g=new T.Group(),J={},ar=SM(o.armor??0x8d96a0,.32,.9),cl=SM(o.cloth??0x5a2030,.9,0,{side:T.DoubleSide}),sk=SM(0xe9c2a0,.65,0),lt=SM(0x3b2a1e,.75,0),tr=SM(o.trim??0xc9a24a,.3,.95),mail=o.robe?cl:ar,ad=(p,m,x,y,z)=>{m.position.set(x,y,z);m.castShadow=true;p.add(m);return m};
- J.root=new T.Group();g.add(J.root);J.hip=new T.Group();J.hip.position.y=1.0;J.root.add(J.hip);
- ad(J.hip,new T.Mesh(new T.CylinderGeometry(.24,.26,.2,32),lt),0,0,0);ad(J.hip,new T.Mesh(new T.CylinderGeometry(.26,o.robe?.5:.36,o.robe?.95:.42,32,4,true),cl),0,o.robe?-.42:-.22,0);
- J.chest=new T.Group();J.chest.position.y=.1;J.hip.add(J.chest);ad(J.chest,cap(.23,.3,mail),0,.33,0);if(!o.robe){ad(J.chest,new T.Mesh(GEO.sph,ar),0,.42,.05).scale.set(.27,.24,.21);ad(J.chest,new T.Mesh(GEO.sph,tr),0,.22,.12).scale.set(.12,.06,.06)}
- for(const s of[-1,1])ad(J.chest,new T.Mesh(GEO.sph,o.robe?cl:ar),s*.32,.6,0).scale.set(.17,.12,.17);
- J.head=new T.Group();J.head.position.y=.8;J.chest.add(J.head);ad(J.head,cap(.07,.06,sk),0,-.08,0);
- if(o.helm){ad(J.head,new T.Mesh(GEO.sph,ar),0,.1,0).scale.set(.17,.2,.19);ad(J.head,new T.Mesh(GEO.box,SM(0x050505,.5,0)),0,.1,.17).scale.set(.2,.025,.04);ad(J.head,new T.Mesh(GEO.box,tr),0,.24,0).scale.set(.03,.1,.32);const pl=ad(J.head,new T.Mesh(new T.ConeGeometry(.06,.5,10),SM(o.plume??0xd03040,.9,0)),0,.36,-.12);pl.rotation.x=-1.0}
- else{ad(J.head,new T.Mesh(GEO.sph,sk),0,.1,.02).scale.set(.13,.15,.13);ad(J.head,new T.Mesh(GEO.sph,o.hair?SM(o.hair,.8,0):cl),0,.14,-.03).scale.set(.17,.18,.17);if(o.beard)ad(J.head,new T.Mesh(GEO.cone,SM(0xeeeeee,.9,0)),0,-.05,.1).scale.set(.1,.25,.07)}
- for(const s of[-1,1]){const k=s<0?'r':'l',ua=new T.Group();ua.rotation.order='YXZ';ua.position.set(s*.33,.56,0);J.chest.add(ua);ad(ua,cap(.075,.24,o.robe?cl:ar),0,-.17,0);const fa=new T.Group();fa.position.y=-.36;ua.add(fa);ad(fa,cap(.068,.2,o.robe?cl:ar),0,-.14,0);ad(fa,new T.Mesh(GEO.sph,o.robe?sk:lt),0,-.32,0).scale.setScalar(.075);J['ua'+k]=ua;J['fa'+k]=fa;
-  const th=new T.Group();th.position.set(s*.13,-.1,0);J.hip.add(th);ad(th,cap(.095,.3,o.robe?cl:mail),0,-.22,0);const sh=new T.Group();sh.position.y=-.46;th.add(sh);ad(sh,cap(.08,.28,o.robe?lt:ar),0,-.2,0);ad(sh,new T.Mesh(GEO.box,lt),0,-.42,.05).scale.set(.13,.1,.26);J['th'+k]=th;J['sh'+k]=sh}
- if(o.cape){const cp=new T.Group();cp.position.set(0,.66,-.2);J.chest.add(cp);const cg=new T.PlaneGeometry(.62,1.15,4,10).translate(0,-.57,0),cpp=cg.attributes.position;for(let k=0;k<cpp.count;k++){const x=cpp.getX(k),y=cpp.getY(k),t=-y/1.15;cpp.setX(k,x*(.72+t*.45));cpp.setZ(k,-Math.cos(x/.62*Math.PI)*.06-t*.04+Math.sin(x*14+t*6)*.015*t)}cg.computeVertexNormals();const cm=new T.Mesh(cg,SM(o.cape,.9,0,{side:T.DoubleSide}));cm.castShadow=true;cp.add(cm);J.cape=cp}
- if(o.sword){const s=new T.Group();s.position.y=-.33;J.far.add(s);const bl=SM(0xdfe6ee,.18,1,{emissive:new T.Color(o.glow||'#ffffff'),emissiveIntensity:.25});ad(s,new T.Mesh(new T.BoxGeometry(.065,.018,1.2),bl),0,0,.78);ad(s,new T.Mesh(new T.ConeGeometry(.033,.14,4).rotateX(Math.PI/2),bl),0,0,1.44);ad(s,new T.Mesh(GEO.box,tr),0,0,.15).scale.set(.34,.05,.06);{const gp=ad(s,new T.Mesh(GEO.cyl,lt),0,0,0);gp.scale.set(.03,.22,.03);gp.rotation.x=Math.PI/2}ad(s,new T.Mesh(GEO.sph,tr),0,0,-.13).scale.setScalar(.045);J.sword=s}
- if(o.shield){const sh=new T.Group();sh.position.set(.08,-.2,.02);sh.rotation.y=Math.PI/2;J.fal.add(sh);ad(sh,new T.Mesh(new T.CylinderGeometry(.3,.3,.05,28).rotateX(Math.PI/2),ar),0,0,0);ad(sh,new T.Mesh(new T.TorusGeometry(.3,.025,8,32),tr),0,0,.02);
-  const em=new T.Mesh(new T.CircleGeometry(.24,32),new T.MeshStandardMaterial({color:0xffffff,roughness:.5}));em.position.z=.031;sh.add(em);J.emblem=em}
+// ── なめらかな人型：形を距離関数で作り、継ぎ目のない1枚の皮膚にして骨で曲げる ──
+const HGEO=new Map();let HMAT=null;
+function humanMat(){if(HMAT)return HMAT;HMAT=new T.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:1});
+ HMAT.onBeforeCompile=sh=>{sh.vertexShader='attribute vec2 mr;\nvarying vec2 vMR;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvMR=mr;');
+  sh.fragmentShader='varying vec2 vMR;\n'+sh.fragmentShader.replace('#include <roughnessmap_fragment>','float roughnessFactor=vMR.y;').replace('#include <metalnessmap_fragment>','float metalnessFactor=vMR.x;')};
+ HMAT.customProgramCacheKey=()=>'hmr';return HMAT}
+function primD(q,x,y,z){if(q.e){const px=(x-q.a[0])/q.r[0],py=(y-q.a[1])/q.r[1],pz=(z-q.a[2])/q.r[2],k0=Math.hypot(px,py,pz),k1=Math.hypot(px/q.r[0],py/q.r[1],pz/q.r[2]);return k1<1e-9?-Math.min(...q.r):k0*(k0-1)/k1}
+ const ax=x-q.a[0],ay=y-q.a[1],az=z-q.a[2],t=cl((ax*q.bx+ay*q.by+az*q.bz)/q.bb,0,1);return Math.hypot(ax-q.bx*t,ay-q.by*t,az-q.bz*t)-(q.r1+(q.r2-q.r1)*t)}
+function smin(a,b,k){if(k<=0)return Math.min(a,b);const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25}
+function surfNet(prims,h){const sol=prims.filter(q=>!q.paint);let x0=1e9,y0=1e9,z0=1e9,x1=-1e9,y1=-1e9,z1=-1e9;
+ for(const q of prims){if(!q.e){q.bx=q.b[0]-q.a[0];q.by=q.b[1]-q.a[1];q.bz=q.b[2]-q.a[2];q.bb=q.bx*q.bx+q.by*q.by+q.bz*q.bz||1e-9}const m=q.e?Math.max(...q.r):Math.max(q.r1,q.r2),pa=q.a,pb=q.e?q.a:q.b,M=m+.06;
+  q.lo=[Math.min(pa[0],pb[0])-M,Math.min(pa[1],pb[1])-M,Math.min(pa[2],pb[2])-M];q.hi=[Math.max(pa[0],pb[0])+M,Math.max(pa[1],pb[1])+M,Math.max(pa[2],pb[2])+M];
+  if(!q.paint){x0=Math.min(x0,q.lo[0]);y0=Math.min(y0,q.lo[1]);z0=Math.min(z0,q.lo[2]);x1=Math.max(x1,q.hi[0]);y1=Math.max(y1,q.hi[1]);z1=Math.max(z1,q.hi[2])}}
+ const f=(x,y,z)=>{let d=1e9;for(const q of sol){if(x<q.lo[0]||y<q.lo[1]||z<q.lo[2]||x>q.hi[0]||y>q.hi[1]||z>q.hi[2])continue;d=smin(d,primD(q,x,y,z),q.k)}return d};
+ const nx=Math.ceil((x1-x0)/h),ny=Math.ceil((y1-y0)/h),nz=Math.ceil((z1-z0)/h),X=nx+1,Y=ny+1,F=new Float32Array(X*Y*(nz+1));
+ for(let k=0;k<=nz;k++)for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)F[i+X*(j+Y*k)]=f(x0+i*h,y0+j*h,z0+k*h);
+ const CV=new Int32Array(nx*ny*nz).fill(-1),pos=[],E=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],cv=new Float32Array(8);
+ for(let k=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let m=0;for(let c=0;c<8;c++){const v=F[(i+(c&1))+X*((j+(c>>1&1))+Y*(k+(c>>2&1)))];cv[c]=v;if(v<0)m|=1<<c}if(m===0||m===255)continue;
+  let sx=0,sy=0,sz=0,n=0;for(const[a,b]of E){if((cv[a]<0)===(cv[b]<0))continue;const t=cv[a]/(cv[a]-cv[b]);sx+=(a&1)+((b&1)-(a&1))*t;sy+=(a>>1&1)+((b>>1&1)-(a>>1&1))*t;sz+=(a>>2&1)+((b>>2&1)-(a>>2&1))*t;n++}
+  CV[i+nx*(j+ny*k)]=pos.length/3;pos.push(x0+(i+sx/n)*h,y0+(j+sy/n)*h,z0+(k+sz/n)*h)}
+ const idx=[],C=(i,j,k)=>CV[i+nx*(j+ny*k)],quad=(a,b,c,d,flip)=>{if(a<0||b<0||c<0||d<0)return;flip?idx.push(a,c,b,a,d,c):idx.push(a,b,c,a,c,d)};
+ for(let k=1;k<nz;k++)for(let j=1;j<ny;j++)for(let i=0;i<nx;i++){const a=F[i+X*(j+Y*k)]<0;if(a===(F[i+1+X*(j+Y*k)]<0))continue;quad(C(i,j-1,k-1),C(i,j,k-1),C(i,j,k),C(i,j-1,k),!a)}
+ for(let k=1;k<nz;k++)for(let j=0;j<ny;j++)for(let i=1;i<nx;i++){const a=F[i+X*(j+Y*k)]<0;if(a===(F[i+X*(j+1+Y*k)]<0))continue;quad(C(i-1,j,k-1),C(i-1,j,k),C(i,j,k),C(i,j,k-1),!a)}
+ for(let k=0;k<nz;k++)for(let j=1;j<ny;j++)for(let i=1;i<nx;i++){const a=F[i+X*(j+Y*k)]<0;if(a===(F[i+X*(j+Y*(k+1))]<0))continue;quad(C(i-1,j-1,k),C(i,j-1,k),C(i,j,k),C(i-1,j,k),!a)}
+ // 面の上に寄せて、法線は距離関数の勾配から
+ const nv=pos.length/3,nor=new Float32Array(nv*3),e=.004;for(let v=0;v<nv;v++){let x=pos[v*3],y=pos[v*3+1],z=pos[v*3+2],gx=0,gy=0,gz=0;
+  for(let it=0;it<3;it++){const d=f(x,y,z);gx=f(x+e,y,z)-f(x-e,y,z);gy=f(x,y+e,z)-f(x,y-e,z);gz=f(x,y,z+e)-f(x,y,z-e);const L2=(gx*gx+gy*gy+gz*gz)/(4*e*e);if(L2<1e-6)break;const s=d/L2/(2*e);if(it<2){x-=gx*s;y-=gy*s;z-=gz*s}}
+  const L=Math.hypot(gx,gy,gz)||1;pos[v*3]=x;pos[v*3+1]=y;pos[v*3+2]=z;nor[v*3]=gx/L;nor[v*3+1]=gy/L;nor[v*3+2]=gz/L}
+ // 三角の向きをそろえる
+ for(let t=0;t<idx.length;t+=3){const[a,b,c]=[idx[t],idx[t+1],idx[t+2]],ux=pos[b*3]-pos[a*3],uy=pos[b*3+1]-pos[a*3+1],uz=pos[b*3+2]-pos[a*3+2],wx=pos[c*3]-pos[a*3],wy=pos[c*3+1]-pos[a*3+1],wz=pos[c*3+2]-pos[a*3+2];
+  const fx=uy*wz-uz*wy,fy=uz*wx-ux*wz,fz=ux*wy-uy*wx;if(fx*(nor[a*3]+nor[b*3]+nor[c*3])+fy*(nor[a*3+1]+nor[b*3+1]+nor[c*3+1])+fz*(nor[a*3+2]+nor[b*3+2]+nor[c*3+2])<0){idx[t+1]=c;idx[t+2]=b}}
+ // 色・金属感・骨の重み
+ const col=new Float32Array(nv*3),mr=new Float32Array(nv*2),si=new Uint16Array(nv*4),sw=new Float32Array(nv*4),cc=new T.Color(),ds=new Float32Array(prims.length);
+ for(let v=0;v<nv;v++){const x=pos[v*3],y=pos[v*3+1],z=pos[v*3+2];let dm=1e9,ds0=1e9;for(let p=0;p<prims.length;p++){const d=primD(prims[p],x,y,z);ds[p]=d;if(d<dm)dm=d;if(!prims[p].paint&&d<ds0)ds0=d}
+  let W=0,r=0,g=0,b=0,me=0,ro=0;const bw=new Map();for(let p=0;p<prims.length;p++){const q=prims[p],w=Math.exp(-(ds[p]-dm)/.006);if(w>.001){cc.setHex(q.c);r+=cc.r*w;g+=cc.g*w;b+=cc.b*w;me+=q.mt*w;ro+=q.rg*w;W+=w}
+   if(!q.paint){const w2=Math.exp(-(ds[p]-ds0)/.014);if(w2>.002)bw.set(q.bone,(bw.get(q.bone)||0)+w2)}}
+  const wn=.86+.22*fbm(x*28+y*9,z*28-y*31);col[v*3]=r/W*wn;col[v*3+1]=g/W*wn;col[v*3+2]=b/W*wn;mr[v*2]=me/W;mr[v*2+1]=ro/W;const top=[...bw].sort((a,b)=>b[1]-a[1]).slice(0,4),S=top.reduce((s,a)=>s+a[1],0);top.forEach(([bn,w],n)=>{si[v*4+n]=bn;sw[v*4+n]=w/S})}
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('normal',new T.BufferAttribute(nor,3));geo.setAttribute('color',new T.BufferAttribute(col,3));geo.setAttribute('mr',new T.BufferAttribute(mr,2));
+ geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));geo.setAttribute('skinWeight',new T.BufferAttribute(sw,4));geo.setIndex(idx);geo.computeBoundingSphere();return geo}
+function humanPrims(o,J){const BI=['root','hip','chest','head','ual','fal','uar','far','thl','shl','thr','shr'],bi=b=>BI.indexOf(Object.keys(J).find(k=>J[k]===b)),W=(b,x=0,y=0,z=0)=>b.localToWorld(new T.Vector3(x,y,z)).toArray(),L=[];
+ const M={skin:[0xd9a982,0,.55],cloth:[o.cloth??0x5a2030,0,.88],armor:[o.armor??0x868d96,.85,.42],mail:[0x5c626a,.75,.5],leather:[0x3a281c,0,.7],trim:[o.trim??0xc9a24a,.95,.28],dark:[0x070707,.3,.6],plume:[o.plume??0xd03040,0,.8],hair:[o.hair??0x6a4a3a,0,.75],beard:[0xe8e8e8,0,.9]};
+ const add=(q,m,bone,k,paint)=>{const mm=M[m];q.c=mm[0];q.mt=mm[1];q.rg=mm[2];q.bone=typeof bone==='number'?bone:bi(bone);q.k=k??.02;q.paint=!!paint;L.push(q)};
+ const El=(a,r,m,bone,k,p)=>add({e:1,a,r},m,bone,k,p),Cp=(a,b,r1,r2,m,bone,k,p)=>add({a,b,r1,r2},m,bone,k,p);
+ if(!o.robe){El([0,.98,0],[.2,.14,.15],'leather',1,0);Cp([0,1.02,0],[0,1.3,0],.17,.19,'mail',2,.05);El([0,1.43,.02],[.25,.26,.17],'armor',2,.05);El([0,1.45,.16],[.03,.19,.035],'armor',2,.03);El([0,1.2,.02],[.215,.035,.165],'mail',2,0,1);El([0,1.13,.02],[.205,.03,.16],'mail',2,0,1);El([0,1.71,0],[.15,.08,.13],'armor',2,.04);El([0,1.62,.12],[.2,.012,.08],'trim',2,0,1);
+  El([0,1.02,0],[.212,.042,.162],'leather',1,.01);El([0,1.02,.16],[.045,.032,.02],'trim',1,.01);Cp([0,.99,0],[0,.84,0],.2,.225,'cloth',1,.03)}
+ else{Cp([0,1.5,0],[0,1.0,0],.2,.24,'cloth',2,.05);Cp([0,1.0,0],[0,.04,0],.24,.42,'cloth',1,.06);El([0,1.0,0],[.25,.035,.2],'trim',1,.01)}
+ Cp([0,1.6,0],[0,1.74,0],.075,.068,o.helm?'mail':'skin',2,.04);Cp([0,1.74,0],[0,1.86,0],.068,.06,o.helm?'mail':'skin',3,.03);
+ if(o.helm){El([0,1.95,0],[.145,.17,.16],'armor',3,.03);El([0,1.79,0],[.12,.05,.12],'armor',3,.03);El([0,1.96,.15],[.11,.014,.06],'dark',3,0,1);for(let q=0;q<3;q++)El([0,1.88-q*.025,.15],[.05,.006,.04],'dark',3,0,1);El([0,2.08,-.01],[.024,.08,.165],'trim',3,.015);Cp([0,2.12,-.06],[0,2.06,-.24],.05,.035,'plume',3,.04);Cp([0,2.06,-.24],[0,1.9,-.33],.035,.015,'plume',3,.03)}
+ else{El([0,1.97,.01],[.115,.14,.125],'skin',3,.03);El([0,1.95,.13],[.018,.03,.025],'skin',3,.015);for(const s of[-1,1])El([s*.045,1.99,.112],[.017,.013,.012],'dark',3,0,1);
+  El([0,2.03,-.04],[.128,.125,.125],'hair',3,.01);if(o.long)Cp([0,2.0,-.06],[0,1.68,-.1],.12,.09,'hair',3,.03);if(o.beard)Cp([0,1.9,.09],[0,1.68,.07],.075,.02,'beard',3,.03)}
+ for(const s of[-1,1]){const k=s<0?'r':'l',ua=J['ua'+k],fa=J['fa'+k],th=J['th'+k],sh=J['sh'+k];
+  if(o.robe){El(W(ua,0,-.02),[.11,.09,.11],'cloth',ua,.05);Cp(W(ua,0,-.05),W(fa),.072,.072,'cloth',ua,.03);Cp(W(fa),W(fa,0,-.26),.072,.1,'cloth',fa,.02);El(W(fa,0,-.34),[.045,.065,.04],'skin',fa,.02)}
+  else{El(W(ua,0,.03),[.15,.085,.15],'armor',ua,.015);El(W(ua,0,-.05),[.135,.055,.135],'armor',ua,.01);El(W(ua,0,-.015),[.145,.008,.145],'dark',ua,0,1);Cp(W(ua,0,-.05),W(fa),.072,.065,'mail',ua,.02);El(W(fa),[.075,.075,.075],'armor',fa,.01);
+   Cp(W(fa,0,-.03),W(fa,0,-.27),.07,.058,'armor',fa,.015);El(W(fa,0,-.25),[.075,.012,.075],'trim',fa,0,1);El(W(fa,0,-.33),[.05,.075,.045],'leather',fa,.02);
+   Cp(W(th),W(sh),.118,.095,'mail',th,.03);El(W(th,0,-.22,.035),[.11,.18,.09],'armor',th,.015);El(W(sh,0,0,.05),[.07,.07,.06],'armor',sh,.01);Cp(W(sh,0,-.04),W(sh,0,-.36),.092,.07,'armor',sh,.015);El(W(sh,0,-.33),[.078,.012,.078],'trim',sh,0,1);El(W(sh,0,-.42,.05),[.07,.055,.13],'leather',sh,.03)}}
+ return L}
+function mkHuman(o={}){const g=new T.Group(),J={},ar=SM(o.armor??0x9aa3ad,.3,.92),cl=SM(o.cloth??0x5a2030,.9,0,{side:T.DoubleSide}),lt=SM(0x3a281c,.7,0),tr=SM(o.trim??0xc9a24a,.28,.95),ad=(p,m,x,y,z)=>{m.position.set(x,y,z);m.castShadow=true;p.add(m);return m},B=()=>new T.Bone();
+ J.root=B();J.hip=B();J.hip.position.y=1.0;J.root.add(J.hip);J.chest=B();J.chest.position.y=.1;J.hip.add(J.chest);J.head=B();J.head.position.y=.8;J.chest.add(J.head);
+ for(const s of[-1,1]){const k=s<0?'r':'l',ua=B();ua.rotation.order='YXZ';ua.position.set(s*.33,.56,0);ua.rotation.z=s*.3;J.chest.add(ua);const fa=B();fa.position.y=-.36;ua.add(fa);const th=B();th.position.set(s*.13,-.1,0);J.hip.add(th);const sh=B();sh.position.y=-.46;th.add(sh);J['ua'+k]=ua;J['fa'+k]=fa;J['th'+k]=th;J['sh'+k]=sh}
+ const bones=['root','hip','chest','head','ual','fal','uar','far','thl','shl','thr','shr'].map(k=>J[k]);J.root.updateMatrixWorld(true);
+ const key=JSON.stringify([o.helm,o.robe,o.beard,o.long,o.cloth,o.armor,o.trim,o.plume,o.hair]);let geo=HGEO.get(key);if(!geo){geo=surfNet(humanPrims(o,J),.02);HGEO.set(key,geo)}
+ const body=new T.SkinnedMesh(geo,humanMat());body.add(J.root);body.bind(new T.Skeleton(bones));body.castShadow=true;body.receiveShadow=true;body.frustumCulled=false;g.add(body);J.body=body;
+ if(o.cape){const cp=new T.Group();cp.position.set(0,.6,-.19);J.chest.add(cp);const cg=new T.PlaneGeometry(.62,1.15,40,16).translate(0,-.57,0),cpp=cg.attributes.position;for(let k=0;k<cpp.count;k++){const x=cpp.getX(k),y=cpp.getY(k),t=-y/1.15;cpp.setX(k,x*(.72+t*.45));cpp.setZ(k,-Math.cos(x/.62*Math.PI)*.07-t*.05+Math.sin(x*34)*(.012+.03*t))}cg.computeVertexNormals();const cm=new T.Mesh(cg,SM(o.cape,.9,0,{side:T.DoubleSide}));cm.castShadow=true;cp.add(cm);J.cape=cp}
+ if(o.sword){const s=new T.Group();s.position.y=-.33;J.far.add(s);const bl=SM(0xdfe6ee,.18,1,{emissive:new T.Color(o.glow||'#ffffff'),emissiveIntensity:.25});ad(s,new T.Mesh(new T.BoxGeometry(.065,.018,1.2),bl),0,0,.78);ad(s,new T.Mesh(new T.ConeGeometry(.033,.14,4).rotateX(Math.PI/2),bl),0,0,1.44);ad(s,new T.Mesh(new T.CapsuleGeometry(.025,.3,6,12).rotateZ(Math.PI/2),tr),0,0,.15);{const gp=ad(s,new T.Mesh(GEO.cyl,lt),0,0,0);gp.scale.set(.03,.22,.03);gp.rotation.x=Math.PI/2}ad(s,new T.Mesh(GEO.sph,tr),0,0,-.13).scale.setScalar(.045);J.sword=s}
+ if(o.shield){const sh=new T.Group();sh.position.set(.09,-.2,.02);sh.rotation.y=Math.PI/2;J.fal.add(sh);const sg=new T.SphereGeometry(1,48,8,0,Math.PI*2,0,.3).rotateX(Math.PI/2).translate(0,0,-.955);ad(sh,new T.Mesh(sg,ar),0,0,0);ad(sh,new T.Mesh(new T.TorusGeometry(.3,.022,10,48),tr),0,0,.012);
+  const em=new T.Mesh(new T.CircleGeometry(.24,40),new T.MeshStandardMaterial({color:0xffffff,roughness:.5}));em.position.z=.05;sh.add(em);J.emblem=em}
  if(o.staff){const st=ad(J.far,new T.Mesh(GEO.cyl,lt),0,-.3,.1);st.scale.set(.03,1.9,.03);st.rotation.x=Math.PI/2*.15;ad(J.far,new T.Mesh(GEO.sph,MAT.glowC),0,.62,.24).scale.setScalar(.1)}
  g.scale.setScalar(o.s||1.15);g.userData={J,mats:[ar,cl]};return g}
+
 function emblem(H,ci){const e=C[ci]?.[1];if(!H.userData.J.emblem||!e||!IMG[e])return;const im=new Image();im.onload=()=>{const c=canv(256,(g,S)=>{g.beginPath();g.arc(S/2,S/2,S/2,0,7);g.clip();const r=Math.max(S/im.width,S/im.height);g.drawImage(im,(S-im.width*r)/2,(S-im.height*r)*.25,im.width*r,im.height*r)}),t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;const m=H.userData.J.emblem.material;m.map=t;m.needsUpdate=true};im.src=IMG[e]}
 const ease=u=>u<.5?2*u*u:1-(-2*u+2)**2/2;
 function animHuman(H,s){const J=H.userData.J,mv=s.mv||0,ph=s.ph||0,t=s.t||0,sw=Math.sin(ph);
@@ -8286,11 +8339,11 @@ function buildVillage(){const cx=VIL.x,cz=VIL.z;
  world.acts.push({x:cx,z:cz,r:3.2,label:'休む',fn:rest});
  const bx=cx+7,bz=cz+3,by=gh(bx,bz),wd=SM(0xffffff,.85,0,{map:TEX.wood});scene.add(part(GEO.box,wd,.15,1.8,.15,bx-.9,by+.9,bz),part(GEO.box,wd,.15,1.8,.15,bx+.9,by+.9,bz),part(GEO.box,wd,2.2,1.2,.12,bx,by+1.6,bz),part(GEO.box,SM(0xf3e8cc,.9,0),.5,.6,.02,bx-.5,by+1.6,bz+.07),part(GEO.box,SM(0xf3e8cc,.9,0),.5,.5,.02,bx+.4,by+1.65,bz+.07));addColR({x:bx,z:bz,hx:1.1,hz:.3});
  world.acts.push({x:bx,z:bz,r:2.6,label:'依頼を見る',fn:board,name:'討伐依頼の掲示板'});
- const ex=cx-6,ez=cz+4;npcHuman({robe:1,cloth:0x4a3a7a,beard:1,staff:1,s:1.1},ex,ez,Math.PI*.8);addCol({x:ex,z:ez,r:.7});
+ const ex=cx-6,ez=cz+4;npcHuman({robe:1,cloth:0x4a3a7a,beard:1,hair:0xcfcfcf,staff:1,s:1.1},ex,ez,Math.PI*.8);addCol({x:ex,z:ez,r:.7});
  world.npcs.push({x:ex,z:ez,y:gh(ex,ez)+2.6,name:'長老ポラリス'});world.acts.push({x:ex,z:ez,r:3,label:'話す',fn:talkElder,name:'長老ポラリス'});
  const mx=cx+5,mz=cz-6,my=gh(mx,mz);scene.add(part(GEO.box,SM(0xffffff,.85,0,{map:TEX.wood}),3,1,1.2,mx,my+.5,mz-.8),part(GEO.box,SM(0xd86a8a,.9,0,{side:T.DoubleSide}),3.4,.1,1.8,mx,my+2.7,mz-.8),part(GEO.cyl,SM(0x4a3222,.8,0),.06,2.7,.06,mx-1.6,my+1.35,mz+.05),part(GEO.cyl,SM(0x4a3222,.8,0),.06,2.7,.06,mx+1.6,my+1.35,mz+.05));
  for(let k=0;k<4;k++)scene.add(part(GEO.sph,SM([0xd84a3a,0x5ad86a,0xffd23d,0x8a5ad8][k],.35,0),.14,.17,.14,mx-1+k*.65,my+1.15,mz-.6));addColR({x:mx,z:mz-.8,hx:1.6,hz:.7});
- npcHuman({cloth:0xd86a8a,hair:0x6a3a2a,robe:1,s:1.0},mx,mz-1.9,0);world.npcs.push({x:mx,z:mz-1.9,y:my+2.5,name:'よろず屋ミオ'});world.acts.push({x:mx,z:mz+.6,r:3,label:'話す',fn:talkShop,name:'よろず屋ミオ'})}
+ npcHuman({cloth:0xd86a8a,hair:0x6a3a2a,robe:1,long:1,s:1.0},mx,mz-1.9,0);world.npcs.push({x:mx,z:mz-1.9,y:my+2.5,name:'よろず屋ミオ'});world.acts.push({x:mx,z:mz+.6,r:3,label:'話す',fn:talkShop,name:'よろず屋ミオ'})}
 function crystal(col,x,y,z){const m=SM(col,.1,.2,{emissive:col,emissiveIntensity:1.3,transparent:true,opacity:.92}),c=part(GEO.oct,m,.8,1.4,.8,x,y,z);scene.add(c);const s=new T.Sprite(new T.SpriteMaterial({map:MAT.dotTex,color:col,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));s.position.set(x,y,z);s.scale.setScalar(5);scene.add(s);return[c,s]}
 function beam(col,x,y,z){const b=new T.Mesh(new T.CylinderGeometry(.9,.9,160,10,1,true),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.22,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false}));b.position.set(x,y+80,z);scene.add(b);return b}
 function buildShrines(){const st=SM(0xffffff,.9,0,{map:TEX.stone});SHR.forEach((s,i)=>{const y=gh(s.x,s.z);for(let k=0;k<8;k++){const a=k/8*Math.PI*2,px=s.x+Math.cos(a)*9,pz=s.z+Math.sin(a)*9,h=k%3===1?2.6:5.2;const pm=part(GEO.box,st,1.1,h,1.1,px,gh(px,pz)+h/2-.3,pz);pm.receiveShadow=true;scene.add(pm);world.occ.push(pm);if(h>3){const tp=part(GEO.box,st,1.4,.35,1.4,px,gh(px,pz)+h-.15,pz);scene.add(tp)}addCol({x:px,z:pz,r:.8})}
@@ -8313,7 +8366,7 @@ function buildSky(){const u={top:{value:new T.Color(0x3f7fd0)},bot:{value:new T.
 let pmrem=null,envRT=null,envTod=-1;
 function updEnv(force){if(!pmrem)return;if(!force&&Math.abs(tod-envTod)<.012)return;envTod=tod;const rt=pmrem.fromScene(world.envScene,0,.1,1000);if(envRT)envRT.dispose();envRT=rt;scene.environment=rt.texture}
 // ── プレイヤー ──
-function mkPlayer(){const ci=card(),el=elOf(ci),col=EL?.[el]?.c||'#ffffff',H=mkHuman({helm:1,sword:1,shield:1,cape:new T.Color(col).multiplyScalar(.1).getHex(),plume:new T.Color(col).getHex(),cloth:0x2a2a36,glow:col});emblem(H,ci);scene.add(H);
+function mkPlayer(){const ci=card(),el=elOf(ci),col=EL?.[el]?.c||'#ffffff',H=mkHuman({helm:1,sword:1,shield:1,cape:new T.Color(col).multiplyScalar(.1).getHex(),plume:new T.Color(col).multiplyScalar(.1).getHex(),cloth:0x2a2a36,glow:col});emblem(H,ci);scene.add(H);
  const sh=blob(1.4);P={g:H,sh,ci,el,col,x:0,y:0,z:0,vy:0,face:0,hp:pHp(),mp:100,st:100,inv:0,roll:0,rdx:0,rdz:0,atk:null,ground:true,bob:0,ph:0,mvS:0,spawn:[VIL.x+2,VIL.z+6],lastHurt:0};
  const p=A.pos&&Math.abs(A.pos[0])<HALF?A.pos:P.spawn;P.x=p[0];P.z=p[1];P.y=gh(P.x,P.z);P.face=Math.PI}
 
@@ -8570,7 +8623,7 @@ function resize(){if(!R||!root)return;const w=root.clientWidth||innerWidth,h=roo
 function close(){if(A&&P)save();run=false;cancelAnimationFrame(raf);removeEventListener('resize',resize);removeEventListener('keydown',onKey);removeEventListener('keyup',onKey);document.removeEventListener('visibilitychange',vis);
  try{envRT?.dispose();pmrem?.dispose();envRT=pmrem=null;grass=null;R?.dispose();R?.forceContextLoss?.()}catch{}R=null;scene?.traverse(o=>{o.geometry?.dispose?.()});scene=null;world=null;P=null;ens.length=0;SHR.forEach(s=>{s.boss=null});root?.remove();root=null;document.documentElement.classList.remove('advon');
  try{const m=document.querySelector('meta[name=viewport]');if(m&&m.dataset.ao!==undefined){m.content=m.dataset.ao;delete m.dataset.ao}}catch{}try{showModes?.()}catch{}}
-window.ADV={open,close,get state(){return{P,A,ens,world,tod,paused,talkQ}},set tod(v){tod=v},debug:{spawnEnemy,gh,hurt,kill,press,SHR,frags}};
+window.ADV={open,close,get state(){return{P,A,ens,world,tod,paused,talkQ}},set tod(v){tod=v},debug:{spawnEnemy,gh,hurt,kill,press,SHR,frags,set dist(v){camDist=v},set yaw(v){camYaw=v},set pitch(v){camPitch=v}}};
 })();
 </script>
 </body></html>
