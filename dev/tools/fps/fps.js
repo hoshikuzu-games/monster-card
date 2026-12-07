@@ -781,7 +781,7 @@ function startGame(on){const g=G(),surv=!on&&g.mode===1,br=!on&&g.mode===2,map=b
  if(br){s.goal=1e9;const R0=Math.hypot(WX,WZ)*.68;s.br={ph:0,mode:'wait',t:BRP[0][0],tot:1,cx:WX*(.36+Math.random()*.28),cz:WZ*(.36+Math.random()*.28),r:R0,from:R0,to:R0,zt:0};s.endNow=()=>endBR(false);lootInit();brPlan();slotsInit();P.guns.length=1;P.cur=0;P.po=0;P.gn=0;P.sp=0;P.arm=0;q('.mini').style.pointerEvents='auto';q('.mini').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();mapToggle()},sig);setTimeout(()=>{if(!s.dead&&s.br)airDrop()},25000);setTimeout(()=>{if(s.dead)return;center('<small>生き残れ！ 敵90人<br>宝箱を開けて武器を集めろ</small>',2200);fx.bars('#ffd23d',1800);fx.text('BATTLE ROYALE','#ffd23d',1800,40,'22%')},500)}
  // ══ バトロワ大型アプデ2: 宝箱・5スロット・ポーション/シールド・全体マップ ══
  function lrar(){const LRC=[40,30,17,9,4];let x=Math.random()*100;for(let k=0;k<5;k++){if(x<LRC[k])return k;x-=LRC[k]}return 0}
- function lcol(l){return l.k==='hp'?[.35,1,.5]:l.k==='sp'?[.4,.7,1]:l.k==='gn'?[1,.6,.3]:hex(GCOL[l.g.r])}
+ function lcol(l){return l.k==='hp'?[.35,1,.5]:l.k==='sp'?[.4,.7,1]:l.k==='gn'?[1,.6,.3]:hex(GCOL[l.g?.r|0]||GCOL[0])}
  function lopen(x,z){return x>3&&z>3&&x<WX-3&&z<WZ-3&&!hAt(x,z)&&!hAt(x+.8,z)&&!hAt(x-.8,z)&&!hAt(x,z+.8)&&!hAt(x,z-.8)}
  function lootAdd(x,z,k,g){const l={x,z,k,g,taken:false,t0:Math.random()*6};(s.loot||(s.loot=[])).push(l);return l}
  function slotsUsed(){return P.guns.length+(P.po>0?1:0)+(P.sp>0?1:0)+(P.gn>0?1:0)}
@@ -800,7 +800,7 @@ function startGame(on){const g=G(),surv=!on&&g.mode===1,br=!on&&g.mode===2,map=b
    if(l.k==='hp'){if(P.po>0?P.po<5:used<5){P.po++;ok=true;msg='🧪 ポーション'}}
    else if(l.k==='sp'){if(P.sp>0?P.sp<5:used<5){P.sp++;ok=true;msg='🛡 シールドポーション'}}
    else if(l.k==='gn'){if(P.gn>0?P.gn<5:used<5){P.gn++;ok=true;msg='💣 グレネード'}}
-   else{const w={gun:l.g,s:gunStat(l.g),ammo:gunStat(l.g).mag};if(used<5){P.guns.push(w);ok=true;msg=`🔫 ${l.g.n} をゲット`}else{let wi=0;for(let k=1;k<P.guns.length;k++)if(P.guns[k].gun.r<P.guns[wi].gun.r)wi=k;if(l.g.r>P.guns[wi].gun.r){P.guns[wi]=w;if(wi===P.cur){P.reload=0;showGun()}ok=true;msg=`🔫 ${l.g.n} に入れ替え`}}}
+   else if(l.g){const w={gun:l.g,s:gunStat(l.g),ammo:gunStat(l.g).mag};if(used<5){P.guns.push(w);ok=true;msg=`🔫 ${l.g.n} をゲット`}else{let wi=0;for(let k=1;k<P.guns.length;k++)if(P.guns[k].gun.r<P.guns[wi].gun.r)wi=k;if(l.g.r>P.guns[wi].gun.r){P.guns[wi]=w;if(wi===P.cur){P.reload=0;showGun()}ok=true;msg=`🔫 ${l.g.n} に入れ替え`}}}
    if(ok){l.taken=true;se('pa',1.1);center(`<small>${msg}</small>`,900);if(l.k==='gun'&&l.g.r>=3)fx.flash(GCOL[l.g.r],120,.25)}}
   s.loot=s.loot.filter(l=>!l.taken);
   const b=s.br;if(b&&map.lm){const L=map.lm.find(L=>Math.hypot(L.x-P.x,L.z-P.z)<L.r);const nm=L?L.n:'';if(nm!==s.lmIn){s.lmIn=nm;if(nm)center(`<small>📍 ${nm}</small>`,1500)}}
@@ -912,7 +912,7 @@ function startGame(on){const g=G(),surv=!on&&g.mode===1,br=!on&&g.mode===2,map=b
   else if(!v.target||Math.random()<.5)v.target=from;
   if(v.hp<=0&&!v.remote)die(v,from,head);
   return true}
- function die(v,from,head){{v.hp=0;v.alive=false;if(s.br&&!v.me&&v.guns?.[0]){lootAdd(v.x,v.z,'gun',v.guns[0].gun);if(Math.random()<.5)lootAdd(v.x+.8,v.z+.4,Math.random()<.5?'hp':'ar')}v.resp=3.2;v.d++;from.k++;s.score[from.team]++;v.fall=.001;part(v.x,1.2,v.z,v.team?[1,.45,.55]:[.45,.75,1],26,4.5,.24,1);part(v.x,1.4,v.z,[1,.92,.5],14,3,.18,1.1);
+ function die(v,from,head){{v.hp=0;v.alive=false;if(s.br&&!v.me&&v.guns?.[0]){lootAdd(v.x,v.z,'gun',v.guns[0].gun);if(Math.random()<.5)lootAdd(v.x+.8,v.z+.4,Math.random()<.5?'hp':'sp')}v.resp=3.2;v.d++;from.k++;s.score[from.team]++;v.fall=.001;part(v.x,1.2,v.z,v.team?[1,.45,.55]:[.45,.75,1],26,4.5,.24,1);part(v.x,1.4,v.z,[1,.92,.5],14,3,.18,1.1);
    feed(`<b class="t${from.team}">${esc(from.name)}</b> ▶ <b class="t${v.team}">${esc(v.name)}</b>`);
    if(from.me){s.ul=Math.min(100,s.ul+12);sfx('ko',.8,200);center('<small>撃破！</small>',700);s.stk=(s.stk||0)+1;const sk=s.stk;se('x_katana',.55);if(head)se('x_glass',.5);fx.inv(65);fx.flash(head?'#fff':'#ff2040',140,.5);fx.slash(head||sk>2?5:3,head?'#ffd23d':'#ff2040');fx.pulse(1.06);fx.burst(head?'#ffd23d':'#ff2a4a');fx.text(head?'HEADSHOT':sk===2?'DOUBLE KILL':sk===3?'TRIPLE KILL':sk===4?'QUAD KILL':sk>4?sk+' KILL STREAK':'ELIMINATED',head?'#ffd23d':'#ff2a4a',900,head?48:40)}if(v.me){s.ult=0;se('down',1);s.stk=0;se('x_wasted',.8);fx.inv(90);fx.flash('#ff0020',320,.6);fx.bars('#ff0020',1400);fx.jit(16,420);center(br?'<b>脱落…</b>':`<b>やられた</b><small>3秒で復帰</small>`,2800);s.zoom=false}
    if(s.score[from.team]>=s.goal)end();if(surv&&v.me&&v.d>=3)end();if(br&&!s.over){if(v.me)endBR(false);else if(!s.ents.some(o=>!o.me&&o.alive))endBR(true)}}}
@@ -1123,7 +1123,7 @@ function startGame(on){const g=G(),surv=!on&&g.mode===1,br=!on&&g.mode===2,map=b
   s.mini-=dt;if(s.mini>0)return;s.mini=.1;if(s.br){miniBR();return}const k=168/WX;mini.clearRect(0,0,168,168);mini.fillStyle='#070918b0';mini.fillRect(0,0,168,168);for(let r=0;r<H;r++)for(let c=0;c<W;c++){const h_=HGT[grid[r][c]];if(h_){mini.fillStyle=HC[grid[r][c]]||'#8d97c4';mini.fillRect(c*CS*k,r*CS*k,CS*k+.5,CS*k+.5)}}
   for(const e of s.ents){if(!e.alive||e.me)continue;if(e.team&&!(e.cd>-.9||s.ents.some(o=>!o.team&&o.alive&&sees(o,e))))continue;mini.fillStyle=e.team?'#ff5468':'#3fb4ff';mini.beginPath();mini.arc(e.x*k,e.z*k,4.5,0,7);mini.fill()}
   mini.save();mini.translate(P.x*k,P.z*k);mini.rotate(P.yaw);mini.fillStyle='#ffe27a';mini.beginPath();mini.moveTo(0,-8);mini.lineTo(6,6);mini.lineTo(0,3);mini.lineTo(-6,6);mini.fill();mini.restore()}
- function loop(){if(s.dead)return;const now=realNow(),dt=Math.min(.05,(now-s.last)/1000);s.last=now;if(!s.paused){update(dt);if(s.dead)return;render();hud(dt)}else render();realRAF(loop)}
+ function loop(){if(s.dead)return;const now=realNow(),dt=Math.min(.05,(now-s.last)/1000);s.last=now;try{if(!s.paused){update(dt);if(s.dead)return;render();hud(dt)}else render()}catch(e){console.error('fps loop',e)}realRAF(loop)}
  gl.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!s.dead){stopGame();lobby('描画が止まったため試合を中断しました')}},sig);
  if(!s.br)center(on?`<b>VS ${esc(F.name)}</b><small>先に${WINK}回倒した方の勝ち</small>`:'<b>FIGHT!</b><small>先に12回倒したチームの勝ち</small>',1600);se('open',.8);realRAF(loop)}
 window.FPS={open,close,get state(){return S},G,gunStat,newGun,start:()=>startGame(),O,applyOnline,get net(){return N}};

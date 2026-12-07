@@ -524,3 +524,12 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 
 ## フレンド追加(pre_before_friends9.html)
 - 117五等分のソルベ(SSR,1018,力87,x:vaniraaa118) 118いがったね(R,305,力57,x:enattagi_)。C=119、図鑑117。告知 vid/tweet_friends9.png
+
+## 2026-12-07 バトロワ固まり修正 (brfix)
+- 原因: 敵を倒すと50%で 'ar' という存在しない種類のアイテムを落とし、lcol() が l.g.r を読んで例外 → loop() の rAF が止まり画面が固まる（DOMのスティックだけ動く）
+- 修正は fps/fps_pre_world.js 側（world_patch.py が fps.js を毎回再生成するので fps.js を直接直しても消える）
+  - 'ar' → 'sp'（シールド）
+  - lcol: l.g が無くても落ちない
+  - 拾う処理: else → else if(l.g)
+  - loop(): update/render/hud を try/catch、例外でも realRAF を続ける
+- テスト: wtest/brfreeze.py / brfreeze2.py（own を与えてから FPS.open → mode=2 → start）
