@@ -561,3 +561,11 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - 保存: stats.adv {lv,xp,q,sh,ch,pot,kills,clear,pos,qual,bt,card,tod}。報酬は stats.pt に加算（祠 3000〜7500、ラスボス 10000）
 - テスト: wtest/adv1〜5.py（swiftshader で約1/3速なので待ち時間長め）。ADV.debug に spawnEnemy/gh/hurt/press/SHR
 - 予告画像 vid/tweet_teaser_adv.png（匂わせのみ）
+
+## 2026-12-07 冒険記リアル化 (adv real)
+- adv.js のグラフィックを刷新: MeshStandardMaterial+ACESトーンマップ+sRGB、太陽の影(PCFSoft, QUALで1024/2048)、PMREM環境光、FogExp2、太陽つき空シェーダ
+- 手続きテクスチャ(地面/岩/漆喰/屋根/石/木/葉ノーマル)、なめらか地形(SEG200)、区画分けインスタンスの木・岩、風でゆれる草(プレイヤー周辺)
+- プレイヤーは人型騎士 mkHuman+animHuman(盾にカード絵 emblem)。長老・ミオも人型。紙人形(standee/paper)は廃止
+- 画質: 軽い=影草なし / ふつう=影1024・草9000 / きれい=影2048・草16000。applyQual()で即時反映
+- 冒険記が開かない不具合: カード0枚時の alert(iframeで無効)→画面内メッセージに。THREE無しでも ADV.open がエラー画面を出す
+- 元ソース: adv/gfx_a.js gfx_b.js gfx_c.js (組込み済み・参考用)、旧版 adv_before_real.js
