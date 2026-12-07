@@ -502,3 +502,6 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - 新 S.ia = この∞での累計パック(ゲーム内の解放判定・★インフレ項に使用)。S.all は実績と順位用の生涯記録(∞でも消えない)。
 - ∞でリセット: pk/run/ia/生産/強化/自動化/★/✦/★強化/🌳ツリー/研究/スキルCD。残る: ∞P・∞ツリー・実績・順位用記録(all/asc回数)・デイリーミッション・タップ数等の記録。
 - 実績 +3(∞ツリー 10/50/150)。告知 vid/tweet_itree.png。テスト wtest/inf3.py
+
+## フレンド追加(pre_before_friends8.html)
+- 115ねむ(SR,850,力85,リンクなし) 116黄色いターメリックライス(R,101,力54,x:naaaaan0816)。C=117、図鑑115。画像は480px/q74。告知 vid/tweet_friends8.png。テスト wtest/fr8.py
