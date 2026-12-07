@@ -1,0 +1,31 @@
+#store .mcard{padding:10px;border-radius:14px;background:linear-gradient(160deg,#2b2466,#171233);border:2px solid #8f7bff;color:#fff}#store .mcard>b{font-size:1.1rem}#store .mcard>span{display:block;margin:4px 0;font-weight:900;color:#ffd23d}#store .mcard>span small{display:block;font-weight:600;color:#cfd6ee}
+#store .mcard>i{display:block;height:9px;border-radius:99px;background:#0006;margin:6px 0;overflow:hidden}#store .mcard>i>i{display:block;height:100%;background:linear-gradient(90deg,#7b5cff,#62e8ff)}
+#store .stamps{display:flex;gap:4px;margin:8px 0 2px;padding:6px;border-radius:10px;background:#0d0a26}#store .stamps em{flex:1;text-align:center;font-style:normal;padding:5px 0;border-radius:8px;background:#ffffff14;color:#fff4;font-size:.9rem}#store .stamps em.on{background:#ffd23d;color:#7a4b00;box-shadow:0 0 8px #ffd23d}
+#store .mbtn{flex:none;margin-left:6px;padding:9px 12px;border:0;border-radius:99px;background:#ffd23d;color:#251a00;font-weight:900;font-size:.78rem}#store .mbtn.go{background:#ff8ab8;color:#fff;box-shadow:0 0 10px #ff8ab8}#store .mbtn.poor{opacity:.5}#store .mbtn:disabled{opacity:.45}
+#store .mrow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#store .mrow .mbtn{margin:0;flex:1 1 auto}#store .mbtn.jk{font-size:1.5rem;padding:8px 0}#store .jkres{display:block;margin-top:4px;color:#ffd23d}#store .mcard>b small{font-size:.7rem;margin-left:2px}#kujiwin.gC{--c:#62e8ff}
+#store .mcard>b{display:block;font-size:1.3rem}#store .mcard>small{display:block;margin:4px 0}
+[data-view=shop][data-clerk=m] #bubble::before{content:'レン'}
+
+html.mclerk #store .scene :is(.pt,.fx){transition:none!important}
+/* 詳細の属性・力・特性…が枠からはみ出さないよう2行に折り返す */
+#detail .dbox dl{flex-wrap:wrap!important;justify-content:center!important;gap:8px 10px!important;max-width:100%!important;box-sizing:border-box}
+#detail .dbox dl>div{flex:0 1 auto!important;min-width:0!important;padding-left:12px!important;padding-right:12px!important;text-align:center}
+#detail .dbox dl>div:nth-child(3){flex:1 1 100%!important;order:5}
+#detail .dbox dl :is(dd,small){white-space:normal!important}
+/* ── 召喚録II（大型アップデート）── */
+#bigbtn{display:block;width:100%;margin:0 0 8px;padding:11px;position:relative;background:linear-gradient(90deg,#3a1a78,#8a4de0,#3a1a78);border-color:#c58bff;color:#fff}#bigbtn em{font-style:normal;margin-left:8px;padding:1px 8px;border-radius:99px;background:#ff2d55;font-size:.75rem}
+html.ui2 #bigbtn{border-radius:6px 18px 6px 18px;font-weight:900;letter-spacing:.04em;box-shadow:inset 0 2px 0 #ffffff40,0 5px 0 #0007}
+html.locked :is(#bigbtn){visibility:hidden}
+#biglayer{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.bigstar{position:absolute;top:-8vh;pointer-events:auto;border:0;background:none;font-size:2.4rem;filter:drop-shadow(0 0 10px #ffe27a);animation:bigfall 5s linear forwards;padding:10px}
+.bigstar.pop{animation:none;transform:scale(1.6);opacity:0;transition:.4s}
+@keyframes bigfall{to{transform:translate(-38vw,112vh) rotate(-20deg)}}
+.bignote{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:60;padding:8px 16px;border-radius:99px;background:#1b1240ee;border:2px solid #ffd23d;color:#fff;font-weight:900;font-size:.85rem;animation:bignote 2.2s ease-out forwards;pointer-events:none}
+@keyframes bignote{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}
+.bigbox .bighead{margin:2px 0 4px;font-size:1.05rem;font-weight:900;text-align:center}.bigbox .bighead small{display:block;font-size:.68rem;opacity:.8;font-weight:700;margin-top:2px;color:#ffe27a}
+.bigbox .htabs button{font-size:1rem}.bigbox h4{margin:12px 0 2px;font-size:.85rem;color:#ffe27a}
+.bigbox .hchips{flex-wrap:wrap}.bigbox .hchips button{flex:1 0 20%}
+.bigbox .sbuy.tkt{width:40px;margin-right:4px;background:#7ad9ff}
+.bigwheel{position:relative;width:min(260px,70vw);margin:8px auto}.bigwheel svg{width:100%;display:block;filter:drop-shadow(0 4px 12px #0009)}#bigrot{transform-origin:0 0}
+.bigpin{position:absolute;left:50%;top:-10px;transform:translateX(-50%);color:#ffd23d;font-style:normal;font-size:1.4rem;text-shadow:0 2px 4px #000}
+.bigspin{display:block;width:80%!important;margin:6px auto;padding:12px 0!important;font-size:.95rem!important}

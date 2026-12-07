@@ -1,0 +1,11 @@
+#fps .gn,#fps .po,#fps .ul{position:absolute;border-radius:50%;border:2px solid #fff8;background:#0a0b1e99;font-weight:900;padding:0;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+#fps .gn,#fps .po{width:56px;height:56px;font-size:.5rem}#fps .gn span,#fps .po span{font-size:1.15rem}#fps .gn b,#fps .po b{position:absolute;right:-3px;top:-3px;min-width:19px;height:19px;border-radius:99px;background:#ff3d6e;border:1px solid #fff;font-size:.62rem;line-height:17px}
+#fps .po b{background:#22b866}#fps .gn.dis,#fps .po.dis{opacity:.4}
+#fps .gn{right:176px;bottom:calc(env(safe-area-inset-bottom) + 146px)}#fps .po{right:176px;bottom:calc(env(safe-area-inset-bottom) + 214px)}
+#fps .ul{right:24px;bottom:calc(env(safe-area-inset-bottom) + 336px);width:66px;height:66px;font-size:.62rem;--u:0;background:radial-gradient(circle,#0a0b1eee 56%,#0000 58%),conic-gradient(#ffcf40 calc(var(--u)*1%),#ffffff26 0)}
+#fps .ul.ready{animation:ulready .8s ease-in-out infinite;background:radial-gradient(circle,#7a4a00 56%,#0000 58%),conic-gradient(#ffcf40 100%,#ffcf40 0);color:#fff}
+#fps .ul.run{background:radial-gradient(circle,#7a1020 56%,#0000 58%),conic-gradient(#ff5f7e 100%,#ff5f7e 0)}
+@keyframes ulready{0%,100%{box-shadow:0 0 0 0 #ffcf4099}50%{box-shadow:0 0 18px 6px #ffcf40cc}}
+#fps .fgame.ult::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,#0000 45%,#ff5f1f55 100%);animation:ultpulse .6s ease-in-out infinite alternate;z-index:3}
+@keyframes ultpulse{from{opacity:.5}to{opacity:1}}
+@media (orientation:landscape) and (max-height:520px){#fps .gn{bottom:62px;right:196px}#fps .po{bottom:136px;right:196px}#fps .ul{bottom:244px;right:30px}}

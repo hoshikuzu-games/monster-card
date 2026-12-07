@@ -1,0 +1,10 @@
+p='/home/claude/tools/pre_fps.html';s=open(p,encoding='utf-8').read()
+js=open('/home/claude/tools/mart/mart.js',encoding='utf-8').read();css=open('/home/claude/tools/mart/mart.css',encoding='utf-8').read();ml=open('/home/claude/tools/mart/male.js',encoding='utf-8').read()
+a=s.index('<style id="mart2css">');b=s.index('</script>',s.index('<script id="mart2">'))+len('</script>')
+if '<script id="mart3">' in s:b=s.index('</script>',s.index('<script id="mart3">'))+len('</script>')
+if '<script id="mart4">' in s:b=s.index('</script>',s.index('<script id="mart4">'))+len('</script>')
+if '<script id="mart5">' in s:b=s.index('</script>',s.index('<script id="mart5">'))+len('</script>')
+vd=open('/home/claude/tools/mart/voice_data.js',encoding='utf-8').read()
+bg=open('/home/claude/tools/mart/big.js',encoding='utf-8').read()
+s=s[:a]+'<style id="mart2css">\n'+css+'</style>\n<script id="mart2">\n'+js+'</script>\n<script id="mart3">\n'+ml+'</script>\n<script id="mart4">\n'+vd+'</script>\n<script id="mart5">\n'+bg+'</script>'+s[b:]
+open(p,'w',encoding='utf-8').write(s);print('ok')
