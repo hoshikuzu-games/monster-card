@@ -8424,7 +8424,11 @@ function buildWorld(){initH();world={chests:[],npcs:[],acts:[],beams:[],lamps:[]
   pos[k*3]=x;pos[k*3+1]=h;pos[k*3+2]=z;uv[k*2]=i/SEG;uv[k*2+1]=j/SEG;tcol(x,z,h,sl,c);colr[k*3]=c.r;colr[k*3+1]=c.g;colr[k*3+2]=c.b}
  for(let j=0;j<SEG;j++)for(let i=0;i<SEG;i++){const a=j*N+i,b=a+1,d=a+N,e=d+1;idx.push(a,d,b,b,d,e)}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('color',new T.BufferAttribute(colr,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
- const ground=new T.Mesh(g,SM(0xffffff,.96,0,{vertexColors:true,map:TEX.ground,normalMap:TEX.groundN,normalScale:new T.Vector2(.4,.4)}));ground.receiveShadow=true;scene.add(ground);world.ground=ground;
+ const gm=SM(0xffffff,.96,0,{vertexColors:true,map:TEX.ground,normalMap:TEX.groundN,normalScale:new T.Vector2(.4,.4)});
+ {const TS=25,NT=SEG/TS,mkG=(i0,j0,w,s)=>{const ix=[];for(let j=0;j<w;j+=s)for(let i=0;i<w;i+=s){const a=(j0+j)*N+i0+i,b=a+s,d=a+s*N,e=d+s;ix.push(a,d,b,b,d,e)}const q=new T.BufferGeometry();for(const k in g.attributes)q.setAttribute(k,g.attributes[k]);q.setIndex(ix);return q},tiles=[];
+  for(let tj=0;tj<NT;tj++)for(let ti=0;ti<NT;ti++){const cx=-HALF+(ti+.5)*TS*CELL,cz=-HALF+(tj+.5)*TS*CELL,g1=mkG(ti*TS,tj*TS,TS,1),g5=mkG(ti*TS,tj*TS,TS,5);for(const q of[g1,g5])q.boundingSphere=new T.Sphere(new T.Vector3(cx,35,cz),TS*CELL*.72+60);
+   const m=new T.Mesh(g5,gm);m.receiveShadow=true;m.userData={g1,g5,cx,cz,l:5};scene.add(m);tiles.push(m)}
+  const bk=new T.Mesh(mkG(0,0,SEG,5),gm);bk.position.y=-.7;bk.frustumCulled=false;scene.add(bk);world.tiles=tiles;world.ground=tiles[0]}
  const water=new T.Mesh(new T.PlaneGeometry(SZ+400,SZ+400).rotateX(-Math.PI/2),SM(0x1d4a63,.06,.1,{transparent:true,opacity:.86,normalMap:TEX.waterN,normalScale:new T.Vector2(.35,.35)}));water.position.y=-.05;water.receiveShadow=true;scene.add(water);world.water=water;
  // 木・岩・花
  const R=rng(20261207),broad=[],pine=[],spine=[],cact=[],rocks=[],flowers=[];
@@ -8692,7 +8696,7 @@ function step(dt){{const tn=performance.now();for(const f of world.fires)f.s.sca
  P.mvS=lerp(P.mvS,sp>3&&!P.roll?1:0,Math.min(1,dt*10));P.ph+=dt*11*P.mvS*(sp>7.3?1+(sp/7.2-1)*.9:1);const H=P.g;H.position.set(P.x,P.y,P.z);H.rotation.y=P.face;P.sh.position.set(P.x,gy+.06,P.z);H.visible=!(P.inv>.5&&!(P.roll>0)&&(P.inv*20|0)%2);
  animHuman(H,{mv:P.mvS,ph:P.ph,t:performance.now()/1000,air:!P.ground,atk:P.atk?{i:P.atk.i,u:P.atk.t/P.atk.d}:null,roll:P.roll>0?P.roll/.38:0,hurt:P.inv-.6});
  grassU.value=performance.now()/1000;grassUpd();const wn=world.water.material.normalMap;if(wn)wn.offset.set(grassU.value*.012,grassU.value*.007);
- for(const h of world.humans)animHuman(h,{t:grassU.value});
+ for(const h of world.humans)if(h.visible)animHuman(h,{t:grassU.value});
  // 敵の出現と消去
  spawnLoop(dt);updEnemies(dt);updProj(dt);updTele(dt);updFx(dt);
  // 祠と山
@@ -8797,7 +8801,7 @@ function setRS(v){rsc=v;if(!R)return;R.setPixelRatio(Math.min(devicePixelRatio||
 function loop(){if(!run)return;raf=requestAnimationFrame(loop);try{let dt=Math.min(.05,clock.getDelta());fcnt++;
  const raw=dt*1000;if(raw<100)ftE+=(raw-ftE)*.05;rsT+=dt;if(rsT>1.2&&!paused){rsT=0;if(ftE>24&&rsc>.55)setRS(Math.max(.55,rsc-.15));else if(ftE<15.5&&rsc<1)setRS(Math.min(1,rsc+.1))}
  if(R.shadowMap.enabled)R.shadowMap.needsUpdate=!(fcnt&1);
- if(world?.chunks&&fcnt%8===0&&P){for(const m of world.chunks){const d=Math.hypot(m.c[0]-P.x,m.c[1]-P.z),near=d<105;m.hi.visible=near;if(m.lo)m.lo.visible=!near&&d<260;else m.hi.visible=d<260}}if(hitStop>0){hitStop-=dt;dt*=.1}if(!paused)step(dt);updCam(dt);labelsUpd();updDnum(dt);if(fcnt<8||fcnt%3===0)hud();R.render(scene,cam)}catch(e){console.error('adv',e)}}
+ if(world?.chunks&&fcnt%8===0&&P){for(const m of world.chunks){const d=Math.hypot(m.c[0]-P.x,m.c[1]-P.z),near=d<90;m.hi.visible=near;if(m.lo)m.lo.visible=!near&&d<200;else m.hi.visible=near}for(const t of world.tiles){const u=t.userData,l=Math.hypot(u.cx-P.x,u.cz-P.z)<135?1:5;if(l!==u.l){u.l=l;t.geometry=l===1?u.g1:u.g5}}for(const h of world.humans)h.visible=Math.hypot(h.position.x-P.x,h.position.z-P.z)<95}if(hitStop>0){hitStop-=dt;dt*=.1}if(!paused)step(dt);updCam(dt);labelsUpd();updDnum(dt);if(fcnt<8||fcnt%3===0)hud();R.render(scene,cam)}catch(e){console.error('adv',e)}}
 // ── UI ──
 function mkUI(){root.innerHTML=`<canvas class="avc"></canvas><div class="ahud"><div class="avig"></div><div class="aflash"></div>
  <div class="atop"><div class="abars"><div class="alv"><b>Lv 1</b><i><i></i></i></div><div class="advbar hp"><i></i><span></span></div><div class="advbar mp"><i></i></div><div class="advbar st"><i></i></div></div>
