@@ -612,3 +612,12 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - adv.css: .atalk.typing .aport = ピコピコ(apk .36s)、.settle = 終了時のぽんと跳ね(apn)。横画面は .atalk の overflow を外して立ち絵が切れないようにした。
 - ワールド内の3Dミオは変更なし。他NPCは立ち絵なし(PORTに追加すれば出る)。
 - 立ち絵サイズ調整: 縦 height min(27vh,230px)、下半分(約4.5rem)を会話ウィンドウの背面に。.atalk の背景/枠を ::before(z-index:-1)に移し、.aport は z-index:-2。横画面は 150px。
+
+## 冒険記 大型アップデート(広大マップ・町・ランドマーク・装備・ストーリー)
+- マップ: SZ=1500(面積約10倍)、HALF=750、SEG=375、CELL=4。HGは initH() で遅延生成(buildWorld冒頭)。ground テクスチャ repeat=340。instChunks のキーは *100。木の試行 245000(バイオームは10m格子 BQ でキャッシュ)。宝箱90個。
+- 配置は fitLand() が候補地の周囲を調べて陸地へ自動補正(TOWNS/SHR/LMS/START)。ROADS(街道)は H() で最低高さ1.3まで盛り上げ、水で分断されないように保証。tcol で道の色。
+- TOWNS: ホシミ村(開始)/若葉の里ミドリ/砂の街ソラ/雪あかりの里ユキミ。buildTowns で家6軒・街灯・たき火・掲示板・長老/店。START=目覚めの浜(buildStart)。LMS=ランドマーク18(風車・塔・大樹・野営地・遺跡・洞門・オアシス・石碑)。発見で+200pt(A.lm ビット)、野営地は休憩&ワープ、石碑3つで物語のヒント(A.ob)。
+- 装備: A.eq={w,s,h,a}(GEAR表)。最初は丸裸(mkHuman の ar=0 で肌+パンツ、ar=1 布の服、ar≥2 は鎧)。素手は攻撃×0.5。防御は pDef()。buy/giveSet→rebuildPlayer(ジオメトリは IndexedDB キャッシュ、GVER='g5')。
+- ストーリー: A.ms(0目覚め→1長老→2腕試し(A.tk)→3鍛冶屋→4自由探索)、A.rg(町ごとの出会い/報告)、A.sq(町ごとのお願い)、MEM(祠クリア時の記憶)、FINTRO(最終戦前会話)。順番は自由。objective()/questText() が道しるべ(📍)を出し、☰→目的地で選択。
+- マイグレーション(migrate): 旧セーブ(A.v!==2)は座標・宝箱をリセット、進行があれば ms=4 とレベル相応の装備を付与。タイトルに「最初からやり直す」。
+- ダッシュ: 移動し続けると最大×1.4(P.runT)。
