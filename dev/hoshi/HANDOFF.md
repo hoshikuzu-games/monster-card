@@ -504,7 +504,7 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - 実績 +3(∞ツリー 10/50/150)。告知 vid/tweet_itree.png。テスト wtest/inf3.py
 
 ## フレンド追加(pre_before_friends8.html)
-- 115ねむ(SR,850,力85,リンクなし) 116黄色いターメリックライス(R,101,力54,x:naaaaan0816)。C=117、図鑑115。画像は480px/q74。告知 vid/tweet_friends8.png。テスト wtest/fr8.py
+- 115ねむ(SR,833,力85,リンクなし) 116黄色いターメリックライス(R,101,力54,x:naaaaan0816)。C=117、図鑑115。画像は480px/q74。告知 vid/tweet_friends8.png。テスト wtest/fr8.py
 
 ## ツリー表示修正(🌳/♾共通, pre_before_trtap.html)
 - 枝ラベル絵文字を小さく(12px)・半径45・pointer-events:none(iPhoneで大きく描かれ最初のノードを隠していた)。中心アイコンも同様。♾ は '♾️'(VS16)。
