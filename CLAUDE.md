@@ -29,7 +29,7 @@ Claude Code側から公開する場合は同じslugへ publish_files(as: index.h
 tools/wtest の playwright スクリプト(viewport 393x852)。#tut を消してから操作。ヘッドレスなので実機タッチは未検証。
 
 ## 毎回のルール
-- 更新ごとにツイート文(大型は140字以内)と告知画像を出す
+- 【ユーザー指示・必須】大きいアプデのたびに、ツイート文(140字以内)と告知画像(1200×675、vid/tweet_xxx.png)を必ず用意して渡す。小さい更新でもツイート文は出す
 - 本番と試し版を両方公開、index.htmlを渡す。GitHub Pages(main)へはClaudeがindex.htmlをpushする(ユーザー依頼 2026-12-07)
 - 新Firebaseパスを使ったら database.rules.json 更新とMuse AI依頼文
 - チート対策はユーザーが不要と回答済み
