@@ -645,3 +645,4 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - 状態は既存の scene.dataset(face/eye/look/mo/mouth/blush)をMutationObserverで読んで切替: joy→smile, wink→wink, wide→wow, angry→half(+mPout=口2), shy→shy(+頬b1), wet→cry, soft→e, eye=shut→blink, half→half, look→side。口パク mouth=1→口19、2→口0、mSmile→口5、mO→口18。
 - 恋愛シミュ「星降る九日間」の立体ミオ(WebGL)は旧絵のまま(未対応)。
 - wtest/w10.py で全表情のスクショ確認。
+- 修正: 旧CSS `#store .scene[data-face] .e-half{opacity:0!important}` と新ミオの画像クラス `e-half` が衝突し、むくれ顔などで目が消えていた → 新ミオの目レイヤーは `ne-` 接頭辞に変更。まばたき(閉じ目)は薄い14番ではなく9番(smile)を使う(店・冒険記とも)。口2(ト字)はむくれ(mPout)専用。

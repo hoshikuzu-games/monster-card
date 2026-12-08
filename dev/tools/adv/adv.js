@@ -529,7 +529,7 @@ function mioBuild(box){if(mio&&mio.box===box)return mio;box.style.aspectRatio=MI
  for(const k in MIO.eyes)mio.eyes[k]=mk('me',MIO.eyes[k].s,MIO.eyes[k]);
  for(const k in MIO.mouth)mio.mouth[k]=mk('mm',MIO.mouth[k].s,MIO.mouth[k]);
  setInterval(mioTick,120);return mio}
-function mioDraw(){const m=mio;if(!m)return;const e=m.bl&&!NOBLINK[m.emo]?'blink':m.emo,cm=MX[m.emo][0],mo=m.mo!=null?m.mo:cm;
+function mioDraw(){const m=mio;if(!m)return;const e=m.bl&&!NOBLINK[m.emo]?'smile':m.emo,cm=MX[m.emo][0],mo=m.mo!=null?m.mo:cm;
  m.base[0].hidden=m.emo==='shy';m.base[1].hidden=m.emo!=='shy';
  for(const k in m.eyes)m.eyes[k].hidden=k!==e;
  for(const k in m.mouth)m.mouth[k].hidden=k!==mo}

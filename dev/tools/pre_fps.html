@@ -5107,13 +5107,13 @@ const css=document.createElement('style');css.textContent=`#store .mio3{position
 const FE={joy:'smile',wink:'wink',wide:'wow',angry:'half',shy:'shy',wet:'cry',soft:'e'};
 const _svg3=storeSvg;storeSvg=function(){const s=_svg3();if(stats.clerk==='m')return s;const a=s.indexOf('<g class="cbreath">'),b=s.indexOf('<rect y="258"');if(a<0||b<0)return s;
  const im=(c,u,p)=>`<img class="${c}" alt="" draggable="false" src="${u}"${p?` style="left:${p.x}%;top:${p.y}%;width:${p.w}%"`:''}>`;
- let l=im('mb b0',MIO3.b0)+im('mb b1',MIO3.b1);for(const k in MIO3.eyes)l+=im('me e-'+k,MIO3.eyes[k].s,MIO3.eyes[k]);for(const k in MIO3.mouth)l+=im('mm o-'+k,MIO3.mouth[k].s,MIO3.mouth[k]);
+ let l=im('mb b0',MIO3.b0)+im('mb b1',MIO3.b1);for(const k in MIO3.eyes)l+=im('me ne-'+k,MIO3.eyes[k].s,MIO3.eyes[k]);for(const k in MIO3.mouth)l+=im('mm o-'+k,MIO3.mouth[k].s,MIO3.mouth[k]);
  return s.slice(0,a)+'<g class="cbreath"><g class="chead" style="display:none"><text></text></g></g></svg><div class="mio3 cbreath"><div class="mhead">'+l+'</div></div><svg viewBox="0 0 360 334" aria-hidden="true">'+s.slice(b)};
 const _sb3=storeBuild;storeBuild=function(){const had=$('store');_sb3();if(had)return;const s=document.querySelector('#store .scene'),L=s&&s.querySelector('.mhead');if(!L)return;
- const sync=()=>{const d=s.dataset,f=d.face,e=f?FE[f]||'n':d.eye==='shut'?'blink':d.eye==='half'?'half':d.look?'side':'n',
+ const sync=()=>{const d=s.dataset,f=d.face,e=f?FE[f]||'n':d.eye==='shut'?'smile':d.eye==='half'?'half':d.look?'side':'n',
   o=d.mouth==='1'?'19':d.mouth==='2'?'0':d.mo==='mO'?'18':d.mo==='mPout'?'2':(f==='shy'||f==='wet')?'':'5',b1=f==='shy'||+d.blush>0;
   L.querySelector('.b0').classList.toggle('on',!b1);L.querySelector('.b1').classList.toggle('on',b1);
-  for(const i of L.querySelectorAll('.me'))i.classList.toggle('on',i.classList.contains('e-'+e));for(const i of L.querySelectorAll('.mm'))i.classList.toggle('on',i.classList.contains('o-'+o))};
+  for(const i of L.querySelectorAll('.me'))i.classList.toggle('on',i.classList.contains('ne-'+(L.querySelector('.ne-'+e)?e:'n')));for(const i of L.querySelectorAll('.mm'))i.classList.toggle('on',i.classList.contains('o-'+o))};
  new MutationObserver(sync).observe(s,{attributes:true,attributeFilter:['data-face','data-mo','data-mouth','data-eye','data-look','data-blush']});sync()};
 }
 // 切り替え

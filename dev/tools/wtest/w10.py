@@ -13,7 +13,7 @@ with sync_playwright() as p:
     J("document.querySelector('[data-tab=shop]').click()");pg.wait_for_timeout(1500)
     sc=pg.locator('#store .scene')
     print(J("!!document.querySelector('#store .mio3')"))
-    states={'n':{},'speak':{'mouth':'2'},'joy':{'face':'joy','mo':'mSmile'},'wink':{'face':'wink','mo':'mSmile'},'wide':{'face':'wide','mo':'mO'},'angry':{'face':'angry','mo':'mPout'},'shy':{'face':'shy','blush':'2'},'wet':{'face':'wet','mo':'mSmile'},'soft':{'face':'soft'},'blink':{'eye':'shut'},'look':{'look':'l'}}
+    states={'n':{},'speak':{'mouth':'2'},'joy':{'face':'joy','mo':'mSmile'},'wink':{'face':'wink','mo':'mSmile'},'wide':{'face':'wide','mo':'mO'},'angry':{'face':'angry','mo':'mPout'},'shy':{'face':'shy','blush':'2'},'wet':{'face':'wet','mo':'mSmile'},'soft':{'face':'soft'},'blink':{'eye':'shut'},'angry2':{'face':'angry','mo':'mPout','blush':'1','eye':'shut'},'look':{'look':'l'}}
     for k,v in states.items():
         J("(v=>{const s=document.querySelector('#store .scene');for(const a of ['face','mo','mouth','blush','eye','look'])delete s.dataset[a];Object.assign(s.dataset,v)})("+__import__('json').dumps(v)+")")
         pg.wait_for_timeout(300);sc.screenshot(path=S+f'shop_{k}.png')
