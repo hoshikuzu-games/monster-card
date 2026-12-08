@@ -5111,7 +5111,7 @@ const _svg3=storeSvg;storeSvg=function(){const s=_svg3();if(stats.clerk==='m')re
  return s.slice(0,a)+'<g class="cbreath"><g class="chead" style="display:none"><text></text></g></g></svg><div class="mio3 cbreath"><div class="mhead">'+l+'</div></div><svg viewBox="0 0 360 334" aria-hidden="true">'+s.slice(b)};
 const _sb3=storeBuild;storeBuild=function(){const had=$('store');_sb3();if(had)return;const s=document.querySelector('#store .scene'),L=s&&s.querySelector('.mhead');if(!L)return;
  const sync=()=>{const d=s.dataset,f=d.face,e=f?FE[f]||'n':d.eye==='shut'?'smile':d.eye==='half'?'half':d.look?'side':'n',
-  o=d.mouth==='1'?'19':d.mouth==='2'?'0':d.mo==='mO'?'18':d.mo==='mPout'?'2':(f==='shy'||f==='wet')?'':'5',b1=f==='shy'||+d.blush>0;
+  o=d.mouth==='1'?'19':d.mouth==='2'?'0':d.mo==='mO'?'18':d.mo==='mPout'?(s.querySelector('.emotes .x')?'2':'19'):(f==='shy'||f==='wet')?'':'5',b1=f==='shy'||+d.blush>0;
   L.querySelector('.b0').classList.toggle('on',!b1);L.querySelector('.b1').classList.toggle('on',b1);
   for(const i of L.querySelectorAll('.me'))i.classList.toggle('on',i.classList.contains('ne-'+(L.querySelector('.ne-'+e)?e:'n')));for(const i of L.querySelectorAll('.mm'))i.classList.toggle('on',i.classList.contains('o-'+o))};
  new MutationObserver(sync).observe(s,{attributes:true,attributeFilter:['data-face','data-mo','data-mouth','data-eye','data-look','data-blush']});sync()};
