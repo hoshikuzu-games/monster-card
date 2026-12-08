@@ -13,10 +13,10 @@ def sc(v):return round(v*S)
 W,H=sc(CX1-CX0),sc(CY1-CY0)
 def b64(im,q=80):
     b=io.BytesIO();im.save(b,'WEBP',quality=q,method=6);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
-OV={2:(U+'378832f8-image.jpg',(-400,-498))}  # 怒り口: ユーザー再提供(576x576, 原寸座標へ+400,+498)
+OV={2:U+'3af7af1b-image.png'}  # 怒り口: ユーザー提供の透過PNG(1456x2048, 原寸座標)
 def load(i):
     if i in OV:
-        n=Image.new('RGB',(1455,2048),'white');n.paste(Image.open(OV[i][0]).convert('RGB'),(400,498));return n
+        a=Image.open(OV[i]).convert('RGBA');n=Image.new('RGB',(1455,2048),'white');n.paste(a.crop((0,0,1455,2048)),(0,0),a.crop((0,0,1455,2048)));return n
     return Image.open(fs[i]).convert('RGB')
 # 本体: 背景(白)を端からの塗りつぶしで透過
 def body(i):

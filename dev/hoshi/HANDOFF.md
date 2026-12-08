@@ -647,3 +647,4 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - wtest/w10.py で全表情のスクショ確認。
 - 修正: 旧CSS `#store .scene[data-face] .e-half{opacity:0!important}` と新ミオの画像クラス `e-half` が衝突し、むくれ顔などで目が消えていた → 新ミオの目レイヤーは `ne-` 接頭辞に変更。まばたき(閉じ目)は薄い14番ではなく9番(smile)を使う(店・冒険記とも)。口2(ト字)はむくれ(mPout)専用。
 - 怒り口(口2)をユーザー再提供の576px素材に差し替え(mio_build.py の OV。素材順は ORD で固定)。
+- 怒り口は透過PNG(3af7af1b, 原寸座標)に再差し替え。
