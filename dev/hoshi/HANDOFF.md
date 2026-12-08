@@ -638,3 +638,10 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - セリフ配列の3番目に表情キー: n/e/sad/half/smile/side/wink/wow/cry/shy。省略時 n。台詞表示中は4文字ごとに口が開閉、停止で閉じ口、2〜5秒おきにまばたき(smile/wink/cry/shyは除外)。
 - ミオの店セリフに表情を付与(挨拶smile/購入wink/金貨不足sad/所持上限wow)。ADV.debug.talk で試せる。wtest/w9.py。
 - index.html 約9.4MB。
+
+## 2026-12-08 ほしくずマート(ショップ)の店員ミオを新立ち絵に差し替え
+- mart/male.js の末尾近く(storeBuild上書きの直後)に新ミオ処理を追加(MIO3定数=冒険記と同じ素材)。※pre_fps.htmlのmart2〜5区間はinject.pyが毎回上書きするので、そこに書くこと。
+- storeSvg を再上書き: 女性店員のとき、旧 `<g class="cbreath">`(SVG絵)を非表示プレースホルダに置換し、SVGを前後2枚(背景/カウンター)に分けて間にHTMLの `.mio3>.mhead`(体+目11+口9を darken で重ねた<img>群)を挟む。男性店員(レン)は従来のまま。
+- 状態は既存の scene.dataset(face/eye/look/mo/mouth/blush)をMutationObserverで読んで切替: joy→smile, wink→wink, wide→wow, angry→half(+mPout=口2), shy→shy(+頬b1), wet→cry, soft→e, eye=shut→blink, half→half, look→side。口パク mouth=1→口19、2→口0、mSmile→口5、mO→口18。
+- 恋愛シミュ「星降る九日間」の立体ミオ(WebGL)は旧絵のまま(未対応)。
+- wtest/w10.py で全表情のスクショ確認。
