@@ -631,3 +631,10 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - migrate(): A.v!==3 なら冒険の記録を全消去(qual/card のみ保持)。A.v=3。ptは触らない。
 - 独自通貨「金貨」: A.gold。givePt(v)は A.gold に加算(count('adv')は従来どおり)。店・報酬・宝箱・討伐などの表示は「金貨」、HUDは左上の🪙。ガチャのpt(stats.pt)は冒険では増減しない。
 - ミニマップをタップ→openMap(): 全画面ワールドマップ。ドラッグ移動・ピンチ/ホイール/＋－で拡大縮小・📍現在地。marks(…,mini=2,fo) で世界座標描画。mapImg は512px。
+
+## 2026-12-08 ミオ立ち絵 表情差分・口パク・まばたき
+- 素材(ユーザー提供の1455x2048 JPG 22枚: 体2・顔(髪+目)11・口9)を dev/tools/adv/mio_build.py で 0.4倍WebP化 → adv/mio/mio.js(MIO定数)。adv.js に PORT/MX/mioBuild/mioSet/mioTalk/mioTick を追加(旧PORTの1行は `let typeT=0;` も含んでいたので注意)。
+- 合成は CSS `mix-blend-mode:darken`(体の上に目レイヤー・口レイヤーを重ねる)。体は白背景を端からのflood fillで透過。'shy'のみ体b1(頬赤め)。
+- セリフ配列の3番目に表情キー: n/e/sad/half/smile/side/wink/wow/cry/shy。省略時 n。台詞表示中は4文字ごとに口が開閉、停止で閉じ口、2〜5秒おきにまばたき(smile/wink/cry/shyは除外)。
+- ミオの店セリフに表情を付与(挨拶smile/購入wink/金貨不足sad/所持上限wow)。ADV.debug.talk で試せる。wtest/w9.py。
+- index.html 約9.4MB。
