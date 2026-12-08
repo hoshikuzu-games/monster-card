@@ -5,14 +5,19 @@ from PIL import Image
 from scipy import ndimage
 U='/root/.claude/uploads/c0f70f64-d66e-54a2-b369-acbe50e96ec2/'
 fs=[f for f in sorted(glob.glob(U+'*.jpg'),key=os.path.getmtime) if Image.open(f).size==(1455,2048)]
-assert len(fs)==22
+ORD='85c50680 35bc0d0c 89f56a95 ee73078f 23d3dc6d 289e892b 4dccfb89 01b50795 670fed5b e522cfbd bebaac07 b575fc33 a2868b37 93715dc0 157baf6a fca15fd1 71d8ad72 c4114e3c cda49db6 89c957d8 8f9d9d78 ab501fc0'.split()
+fs=[U+o+'-image.jpg' for o in ORD]
 S=.4
 CX0,CX1,CY0,CY1=90,1270,0,2048           # 全身クロップ
 def sc(v):return round(v*S)
 W,H=sc(CX1-CX0),sc(CY1-CY0)
 def b64(im,q=80):
     b=io.BytesIO();im.save(b,'WEBP',quality=q,method=6);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
-def load(i):return Image.open(fs[i]).convert('RGB')
+OV={2:(U+'378832f8-image.jpg',(-400,-498))}  # 怒り口: ユーザー再提供(576x576, 原寸座標へ+400,+498)
+def load(i):
+    if i in OV:
+        n=Image.new('RGB',(1455,2048),'white');n.paste(Image.open(OV[i][0]).convert('RGB'),(400,498));return n
+    return Image.open(fs[i]).convert('RGB')
 # 本体: 背景(白)を端からの塗りつぶしで透過
 def body(i):
     im=load(i).crop((CX0,CY0,CX1,CY1));a=np.array(im).astype(int)
