@@ -35,8 +35,10 @@ B0,al=body(20);B1,_=body(21)
 M={'W':W,'H':H,'b0':b64(B0,82),'b1':b64(B1,82)}
 def part(i,box,q=80):
     x0,y0,x1,y1=box;im=load(i).crop(box).resize((sc(x1-x0),sc(y1-y0)),Image.LANCZOS)
+    if box==FB:  # 本体の透明部分には重ねない(白が出ないよう、体のアルファでマスク)
+        m=Image.fromarray(al[y0-CY0:y1-CY0,x0-CX0:x1-CX0]).resize(im.size,Image.LANCZOS);im=im.convert('RGBA');im.putalpha(m)
     return {'s':b64(im,q),'x':round((x0-CX0)/(CX1-CX0)*100,3),'y':round((y0-CY0)/(CY1-CY0)*100,3),'w':round((x1-x0)/(CX1-CX0)*100,3)}
-FB=(380,480,1060,880)
+FB=(380,480,1060,985)
 names={4:'n',6:'e',7:'sad',8:'half',9:'smile',10:'side',11:'wink',12:'wow',13:'cry',14:'blink',15:'shy'}
 M['eyes']={k:part(i,FB,78) for i,k in names.items()}
 mb={0:(640,832,730,914),1:(655,846,725,916),2:(640,850,712,913),3:(618,830,748,930),5:(642,875,725,910),16:(622,838,744,896),17:(620,814,740,958),18:(634,830,728,957),19:(636,861,723,905)}
