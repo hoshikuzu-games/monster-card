@@ -3,8 +3,8 @@
 ユーザーは日本人・iPhoneのみ・Asia/Tokyo。返答は日本語、簡潔に。単一HTMLのガチャゲーム。ユーザーが index.html をGitHub Pagesへ自分でアップロードする。
 
 ## 公開アーティファクト(claude.ai)
-- 本番 slug 0c6efd77-596a-4b10-99c9-8b3197b19746 (最新 1796920770-2d0b)
-- 試し引き版 slug cf3dce65-3b54-4d23-b622-6df970adbc6c (最新 1796920778-df85)
+- 本番 slug 0c6efd77-596a-4b10-99c9-8b3197b19746 (最新 1796921098-4fca)
+- 試し引き版 slug cf3dce65-3b54-4d23-b622-6df970adbc6c (最新 1796921102-9e9a)
 Claude Code側から公開する場合は同じslugへ publish_files(as: index.html)。公開できない環境ならindex.htmlを渡すだけでよい。
 
 ## リポジトリ構成(2026-12-07〜)
