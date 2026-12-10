@@ -145,6 +145,33 @@ const _sb3=storeBuild;storeBuild=function(){const had=$('store');_sb3();if(had)r
   for(const i of L.querySelectorAll('.me'))i.classList.toggle('on',i.classList.contains('ne-'+(L.querySelector('.ne-'+e)?e:'n')));for(const i of L.querySelectorAll('.mm'))i.classList.toggle('on',i.classList.contains('o-'+o))};
  new MutationObserver(sync).observe(s,{attributes:true,attributeFilter:['data-face','data-mo','data-mouth','data-eye','data-look','data-blush']});sync()};
 }
+// ── ミオのプロフィール(公式設定)。ショップの「📖 ミオのプロフィール」から開く ──
+{
+const PF=[['名前','ミオ'],['お仕事','ほしくずマートの店員（冒険記の村では「よろず屋ミオ」）'],['年齢','24歳（大人のお姉さん）'],['誕生日','7月7日（七夕）・かに座'],['身長','160cm'],
+ ['髪・目','焦げ茶のセミロング。内側と毛先にオレンジ色。星のヘアピン。茶色の目'],['服装','紺のエプロンに白いシャツ、胸には「ミオ」の名札'],
+ ['性格','おだやかで丁寧。照れ屋で、ちょっと天然。お客さんのうれしそうな顔が好き'],
+ ['話しかた','一人称は「わたし」、相手は「あなた」。です・ます調。照れるとことばがつまる'],['口ぐせ','「えへへ」「……な、なんでしょう？」「内緒ですよ」'],
+ ['好きなもの','星空／パックを開けるしゅんかん／新商品の味見／前髪がうまくいった日'],['苦手なもの','暗いところ（停電は少しこわい）／じっと見つめられること'],
+ ['ひみつ','休憩中に、こっそりパックを開けている'],['ほかの顔','カード「ミオ」（GR・光属性）／冒険記の村の道具屋／恋愛ゲーム「ミオと星降る九日間」のヒロイン']];
+const EX=[['n','5','いらっしゃいませ。ミオです。'],['smile','5','星を見るのが好きなんです。'],['wink','5','休憩中にパック開けてるの、内緒ですよ。'],['shy','','そんなに見られると照れます……。'],['wow','1','えっ、プロフィールまで見ちゃうんですか？']];
+const css=document.createElement('style');css.textContent=`#miopf{position:fixed;inset:0;z-index:99990;display:flex;flex-direction:column;color:#fff;background:radial-gradient(90% 50% at 50% -6%,#2a1f7acc,#0000 70%),#06070f;text-align:left;font-family:inherit}
+#miopf .pt{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 6px}#miopf .pt button{width:40px;height:40px;border-radius:50%;border:1px solid #fff4;background:#ffffff14;color:#fff;font-size:1rem}#miopf .pt b{letter-spacing:.2em;font-size:.82rem;background:linear-gradient(90deg,#5ae1ff,#ff7ac8);-webkit-background-clip:text;background-clip:text;color:transparent}
+#miopf .pb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 14px calc(env(safe-area-inset-bottom) + 26px)}
+#miopf .pp{position:relative;margin:0 auto;width:min(66%,260px);aspect-ratio:${MIO3.W}/${MIO3.H};cursor:pointer;border-radius:28px 8px 28px 8px;overflow:hidden;background:radial-gradient(90% 70% at 50% 35%,#fffaf2,#f1e4f7 60%,#d6c6f0);box-shadow:0 0 30px #ff9a4a44,0 8px 24px #000a}#miopf .pp img{position:absolute;max-width:none;opacity:0;pointer-events:none}#miopf .pp img.on{opacity:1}#miopf .pp .mb{left:0;top:0;width:100%;height:100%}#miopf .pp :is(.me,.mm){mix-blend-mode:darken}
+#miopf .sb{margin:8px auto 4px;max-width:330px;padding:9px 14px;border-radius:16px;background:#ffffff18;border:1px solid #fff4;text-align:center;font-size:.8rem;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+#miopf .nm{text-align:center;margin:4px 0 10px}#miopf .nm b{font-size:1.5rem;letter-spacing:.14em}#miopf .nm small{display:block;font-size:.68rem;opacity:.7;letter-spacing:.1em}
+#miopf dl{margin:0;display:flex;flex-direction:column;gap:7px}#miopf .rw{display:flex;gap:10px;padding:9px 12px;border-radius:14px 5px 14px 5px;background:linear-gradient(120deg,#ffffff14,#ffffff05);border:1px solid #ffffff24}
+#miopf dt{flex:none;width:5.2em;font-size:.68rem;font-weight:900;color:#ffb36b;letter-spacing:.04em;padding-top:1px}#miopf dd{margin:0;font-size:.78rem;line-height:1.6}#miopf .fn{font-size:.6rem;opacity:.5;text-align:center;margin:12px 0 0}`;document.head.append(css);
+function openPf(){if($('miopf'))return;const o=document.createElement('div');o.id='miopf';
+ const im=(c,u,q)=>`<img class="${c}" alt="" draggable="false" src="${u}"${q?` style="left:${q.x}%;top:${q.y}%;width:${q.w}%"`:''}>`;
+ let l=im('mb b0',MIO3.b0)+im('mb b1',MIO3.b1);for(const [e] of EX)l+=im('me x-'+e,MIO3.eyes[e].s,MIO3.eyes[e]);for(const m of new Set(EX.map(x=>x[1]).filter(Boolean)))l+=im('mm y-'+m,MIO3.mouth[m].s,MIO3.mouth[m]);
+ o.innerHTML=`<div class="pt"><button type="button" aria-label="閉じる">✕</button><b>PROFILE</b></div><div class="pb"><div class="pp">${l}</div><div class="sb"></div><div class="nm"><b>ミオ</b><small>MIO ／ ほしくずマートの店員さん</small></div><dl>${PF.map(r=>`<div class="rw"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl><p class="fn">※ ミオの絵をタップすると表情とひとことが変わります。年齢・誕生日などは現在の設定です。</p></div>`;
+ document.body.append(o);let i=0;const pp=o.querySelector('.pp'),sb=o.querySelector('.sb');
+ const show=()=>{const [e,m,t]=EX[i];pp.querySelectorAll('img').forEach(x=>x.classList.remove('on'));pp.querySelector(e==='shy'?'.b1':'.b0').classList.add('on');pp.querySelector('.x-'+e).classList.add('on');if(m)pp.querySelector('.y-'+m).classList.add('on');sb.textContent=t};
+ show();pp.onclick=()=>{i=(i+1)%EX.length;show();try{se('pa',.8)}catch{}};o.querySelector('.pt button').onclick=()=>o.remove()}
+const _sbp=storeBuild;storeBuild=function(){_sbp();if(stats.clerk==='m'||$('miopf-b'))return;const a=$('romentry')||document.querySelector('#store .scene');if(!a)return;const b=document.createElement('button');b.type='button';b.id='miopf-b';b.textContent='📖 ミオのプロフィール';b.style.cssText='display:block;width:100%;margin:8px 0 0;padding:11px 14px;border-radius:14px 5px 14px 5px;border:1px solid #ffffff3a;background:linear-gradient(120deg,#ffffff18,#ffffff08);color:#fff;font-weight:900;font-size:.85rem;letter-spacing:.06em';a.after(b);b.onclick=()=>{try{se('pa',1.1)}catch{}openPf()}};
+window.MIOPF=openPf;
+}
 // 切り替え
 function setClerk(c){stats.clerk=c;saveStats();const st=$('store');st&&st.remove();applyVoice();storeEnter()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-clerk]');if(b&&b.closest('#shelves')&&b.tagName==='BUTTON'){const c=b.dataset.clerk;if(c!==(stats.clerk==='m'?'m':'f'))setClerk(c)}},true);
