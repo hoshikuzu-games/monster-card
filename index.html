@@ -6247,7 +6247,8 @@ html.incon,html.incon body{overflow:hidden}
 #inc .itabs button{font-size:.62rem;letter-spacing:-.04em}#inc .itabs{gap:3px;padding:4px 8px 6px}
 #inc .icombo{position:absolute;left:0;right:0;bottom:4px;font-weight:900;font-size:.8rem;color:#ffe27a;text-shadow:0 0 6px #000;pointer-events:none}
 #inc .inova{margin-top:10px;background:linear-gradient(135deg,#1b3a7a,#6a2a9a)}
-#inc .iinf{padding:12px;border-radius:14px;background:linear-gradient(135deg,#0d0730,#4a1580 55%,#0b3550);border:1.5px solid #c9a0ffaa;box-shadow:0 0 18px #9a5cff55 inset}#inc .iinf h3{margin:0 0 6px;font-size:.95rem;color:#e6d4ff}#inc .iinf p{margin:0 0 10px;font-size:.7rem;line-height:1.6}#inc .iinf .igo{background:linear-gradient(90deg,#9a5cff,#4fd2ff);color:#fff}#inc .itree .trcore{fill:#3a1470;stroke:#c9a0ff}#inc .iinf .igo:disabled{background:#ffffff22;color:#fff8}
+#inc .iinf{padding:12px;border-radius:14px;background:linear-gradient(135deg,#0d0730,#4a1580 55%,#0b3550);border:1.5px solid #c9a0ffaa;box-shadow:0 0 18px #9a5cff55 inset}#inc .iinf h3{margin:0 0 6px;font-size:.95rem;color:#e6d4ff}#inc .iinf p{margin:0 0 10px;font-size:.7rem;line-height:1.6}#inc .iinf .igo{background:linear-gradient(90deg,#9a5cff,#4fd2ff);color:#fff}#inc .itree .trcore{fill:#3a1470;stroke:#c9a0ff}#inc .iet{background:linear-gradient(135deg,#031a2e,#0b4a6e 55%,#2a0f5a);border-color:#7ad9ffaa;box-shadow:0 0 18px #4fd2ff55 inset}#inc .iet h3{color:#cdeeff}#inc .iet .igo{background:linear-gradient(90deg,#4fd2ff,#b48cff)}#inc .itabs [data-t=et]{color:#9fe6ff}#inc .itabs [hidden]{display:none}#inc .etree .trcore{fill:#0b3c5e;stroke:#7ad9ff}
+#inc .iinf .igo:disabled{background:#ffffff22;color:#fff8}
 #inc .trtop{font-size:.95rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}#inc .trchips{display:flex;gap:4px;overflow-x:auto;padding:2px 0}#inc .trchips button{flex:none;border:0;border-radius:9px;padding:6px 8px;background:#ffffff14;color:#fff;font-size:.7rem;font-weight:800;border-bottom:3px solid var(--c)}#inc .trchips button.lk{opacity:.45}
 #inc .trfull{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom));background:radial-gradient(120% 60% at 50% 0,#33226f,#0c0a1f 70%);text-align:left}#inc .trx{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid #ffffff55;background:#0008;color:#fff;font-size:1.15rem;font-weight:900}#inc .trfull .trinfo{min-height:0;max-height:34vh;overflow-y:auto}#inc .trwrap{flex:1;min-height:0;position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#2b2160,#0c0e24 75%);border:2px solid #ffffff22}#inc .trsvg{width:100%;height:100%;touch-action:none;display:block;cursor:grab;user-select:none}
 #inc .trzoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}#inc .trzoom button{width:38px;height:38px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:1.1rem;font-weight:800}
@@ -6290,11 +6291,12 @@ const ASC_MIN=1e11;
 // ── ♾ インフィニティ（3段階めの昇天）: パックがカンスト(CAP)すると解放。∞P で永久強化 ──
 const startPk=()=>Math.max(S.sp.bs?1e3*Math.pow(8,S.sp.bs-1):0,itEff().start);
 const infSpd=()=>S.infT?Math.min(10,Math.max(1,864e5/Math.max(1,Date.now()-S.infT))):1;
-const infGain=()=>S.run<CAP?0:Math.max(1,Math.floor(itEff().ip*infSpd()));
+const infGain=()=>S.run<CAP?0:Math.max(1,Math.floor(itEff().ip*etEff().ip*infSpd()));
+const ET_MIN=2e4,etGain=()=>(S.ie||0)<ET_MIN?0:Math.max(1,Math.floor(Math.sqrt(S.ie/ET_MIN)*etEff().ep));
 const ascGain=()=>S.run<ASC_MIN?0:Math.floor(Math.sqrt(S.run/1e10)*(1+.1*(S.sp.sg||0))*trEff().star*itEff().star);
 let capB=0,lastPush=Date.now(),lastSig='',S=null,M={},fx={},root=null,tm=0,tab='gen',buyN=1,lastSave=0,rows={},seen={},snd=0,goldT=0,abT=0,atAcc=0,toastQ=[];
-const fresh=()=>({v:1,pk:0,run:0,all:0,g:Array(GEN.length).fill(0),up:{},au:{},st:0,sp:{},asc:0,taps:0,gold:0,nova:0,sn:0,stAll:0,ach:{},last:Date.now(),seen:{},sk:{},rs:{},ms:{d:'',c:{},k:{}},rsd:0,sku:0,msd:0,inf:0,ip:0,ipAll:0,ipu:{},infT:0,itn:Array.from({length:10},()=>Array(30).fill(0)),tn:Array.from({length:10},()=>Array(100).fill(0))});
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===1){const f=fresh();S={...f,...d,g:[...f.g.map((x,i)=>+d.g?.[i]||0)],up:d.up||{},au:d.au||{},sp:d.sp||{},ach:d.ach||{},seen:d.seen||{},sk:d.sk||{},rs:d.rs||{},ms:d.ms||{d:'',c:{},k:{}},ipu:d.ipu||{},tn:Array.from({length:10},(_,b)=>Array.from({length:100},(_,j)=>d.tn&&d.tn[b]?(d.tn[b][j]?1:0):(d.tr&&j<+d.tr[b]?1:0)))}}else S=fresh()}catch{S=fresh()}itMig()}
+const fresh=()=>({v:1,pk:0,run:0,all:0,g:Array(GEN.length).fill(0),up:{},au:{},st:0,sp:{},asc:0,taps:0,gold:0,nova:0,sn:0,stAll:0,ach:{},last:Date.now(),seen:{},sk:{},rs:{},ms:{d:'',c:{},k:{}},rsd:0,sku:0,msd:0,inf:0,ip:0,ipAll:0,ipu:{},infT:0,et:0,ep:0,epAll:0,ie:0,etT:0,etn:Array.from({length:6},()=>Array(20).fill(0)),itn:Array.from({length:10},()=>Array(30).fill(0)),tn:Array.from({length:10},()=>Array(100).fill(0))});
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===1){const f=fresh();S={...f,...d,g:[...f.g.map((x,i)=>+d.g?.[i]||0)],up:d.up||{},au:d.au||{},sp:d.sp||{},ach:d.ach||{},seen:d.seen||{},sk:d.sk||{},rs:d.rs||{},ms:d.ms||{d:'',c:{},k:{}},ipu:d.ipu||{},etn:Array.from({length:6},(_,b)=>Array.from({length:20},(_,j)=>d.etn&&d.etn[b]&&d.etn[b][j]?1:0)),tn:Array.from({length:10},(_,b)=>Array.from({length:100},(_,j)=>d.tn&&d.tn[b]?(d.tn[b][j]?1:0):(d.tr&&j<+d.tr[b]?1:0)))}}else S=fresh()}catch{S=fresh()}itMig()}
 function save(){try{S.last=Date.now();localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
 const sumG=()=>S.g.reduce((a,b)=>a+b,0),kindsOwned=()=>{let k=0;try{for(const i in own)if(own[i]>0)k++}catch{}return k};
 const ACH=[...[1e2,1e3,1e6,1e9,1e12,1e15,1e20,1e30,1e50,1e100,1e200].map((v,i)=>({id:'t'+i,n:'累計パック '+fmt(v),d:'いままでに作ったパックが '+fmt(v)+' 個',f:()=>S.all>=v})),
@@ -6306,7 +6308,7 @@ const ACH=[...[1e2,1e3,1e6,1e9,1e12,1e15,1e20,1e30,1e50,1e100,1e200].map((v,i)=>
  ...[1e50,1e100,1e150,1e250].map((v,i)=>({id:'tt'+i,n:'累計パック '+fmt(v),d:'いままでに作ったパックが '+fmt(v)+' 個',f:()=>S.all>=v})),...[20000,100000].map((v,i)=>({id:'cc'+i,n:'カード '+fmt(v)+'枚',d:'生産カードを、合計 '+v+' 枚持つ',f:()=>sumG()>=v})),...[10,50,200].map((v,i)=>({id:'aa'+i,n:'昇天 '+v+'回',d:'昇天を '+v+' 回する',f:()=>S.asc>=v})),...[10,20].map((v,i)=>({id:'nn'+i,n:'超新星 '+v+'回',d:'超新星を '+v+' 回する',f:()=>S.nova>=v})),...[100].map((v,i)=>({id:'kk'+i,n:'図鑑 '+v+'種',d:'ガチャの図鑑に '+v+' 種類そろえる',f:()=>kindsOwned()>=v})),...[500,1000].map((v,i)=>({id:'gg'+i,n:'ゴールデン '+v+'回',d:'ゴールデンパックを '+v+' 回とる',f:()=>S.gold>=v})),...[1e6,1e7].map((v,i)=>({id:'pp'+i,n:'タップ '+fmt(v)+'回',d:'パックを '+v+' 回タップする',f:()=>S.taps>=v})),
  ...[10,50,100,250,500,1000].map((v,i)=>({id:'tr'+i,n:'ツリー '+v+'段',d:'アップグレードツリーを合計 '+v+' 段 強化する',f:()=>trTot()>=v})),
  ...[1,10,30].map((v,i)=>({id:'rs'+i,n:'研究 '+v+'回',d:'研究を '+v+' 回完了する',f:()=>(S.rsd||0)>=v})),...[10,50,200].map((v,i)=>({id:'sk'+i,n:'スキル '+v+'回',d:'スキルを '+v+' 回使う',f:()=>(S.sku||0)>=v})),...[1,7,30].map((v,i)=>({id:'ms'+i,n:'ミッション全達成 '+v+'日',d:'デイリーミッションを全部達成した日が '+v+' 日',f:()=>(S.msd||0)>=v})),
- ...[1,5,25,100].map((v,i)=>({id:'if'+i,n:'インフィニティ '+v+'回',d:'インフィニティを '+v+' 回する',f:()=>(S.inf||0)>=v})),...[10,50,150].map((v,i)=>({id:'it'+i,n:'∞ツリー '+v+'個',d:'∞ツリーを合計 '+v+'個 強化する',f:()=>itTot()>=v})),...[10,100,1000].map((v,i)=>({id:'ip'+i,n:'∞P '+v,d:'∞Pを合計 '+v+' 手に入れる',f:()=>(S.ipAll||0)>=v})),
+ ...[1,5,25,100].map((v,i)=>({id:'if'+i,n:'インフィニティ '+v+'回',d:'インフィニティを '+v+' 回する',f:()=>(S.inf||0)>=v})),...[10,50,150].map((v,i)=>({id:'it'+i,n:'∞ツリー '+v+'個',d:'∞ツリーを合計 '+v+'個 強化する',f:()=>itTot()>=v})),...[1,3,10,30].map((v,i)=>({id:'et'+i,n:'エターニティ '+v+'回',d:'エターニティを '+v+' 回する',f:()=>(S.et||0)>=v})),...[10,100,1000].map((v,i)=>({id:'ep'+i,n:'🌀P '+v,d:'🌀Pを合計 '+v+' 手に入れる',f:()=>(S.epAll||0)>=v})),...[10,100,1000].map((v,i)=>({id:'ip'+i,n:'∞P '+v,d:'∞Pを合計 '+v+' 手に入れる',f:()=>(S.ipAll||0)>=v})),
  ...[1000,10000,100000].map((v,i)=>({id:'p'+i,n:'タップ '+fmt(v)+'回',d:'パックを '+v+' 回タップする',f:()=>S.taps>=v}))];
 const achN=()=>{let n=0;for(const a of ACH)if(S.ach&&S.ach[a.id])n++;return n};
 const novaGain=()=>S.stAll<300?0:Math.floor(Math.sqrt(S.stAll/300)*itEff().nova);
@@ -6317,6 +6319,7 @@ function calc(){let all=1,tap=1,cost=1,gold=1,coll=1;const gm=Array(GEN.length).
  {const T_=trEff();all*=T_.all;tap*=T_.tap;cost*=T_.cost;gold*=T_.gold;for(let i=0;i<GEN.length;i++)gm[i]*=T_.gm[i]}
  {const L_=id=>(S.rs&&S.rs[id]&&S.rs[id].lv)||0;all*=(1+.08*L_('rp'))*Math.pow(1.06,L_('rm'));tap*=1+.1*L_('rt');cost*=Math.pow(.98,L_('rc'));gold*=Math.pow(.97,L_('rg'))}
  {const I_=itEff();all*=(1+(S.inf||0))*I_.all;tap*=I_.tap;cost*=I_.cost}
+ {const E_=etEff();all*=(1+10*(S.et||0))*E_.all}
  let kinds=0;try{for(const i in own)if(own[i]>0)kinds++}catch{}
  const cb=1+.01*kinds*coll*(1+.1*(S.sp.cl||0)),star=(1+.02*S.st)*Math.min(1e6,Math.pow(1.002,Math.min(S.st,20000)))*(1+.05*Math.pow(Math.max(0,Math.log10(S.ia+1)-20),2))*(1+.1*(S.sp.pm||0))*(1+.02*achN())*(1+.3*(S.sn||0));let cps=0;
  for(let i=0;i<GEN.length;i++){const n=S.g[i];if(!n)continue;let ms=0;for(const m of MS)if(n>=m)ms++;cps+=n*GEN[i].p*Math.pow(2,ms)*gm[i]}
@@ -6342,7 +6345,7 @@ function tick(){if(!S)return;const now=Date.now();let dt=(now-S.last)/1000;S.las
 function open(){close();load();calc();root=el('div');root.id='inc';document.body.append(root);document.documentElement.classList.add('incon');
  root.innerHTML=`<header><button type="button" class="ix">✕ とじる</button><h2>PACK FACTORY</h2><div class="ihr"><span class="ist"></span><button type="button" class="ihelp">？あそびかた</button></div></header>
  <section class="itop"><div class="icnt"><small>パック</small><b></b><em></em></div><div class="iarena"><div class="ipack" id="ipack"><div class="ptop"></div><div class="pbody"><i>★</i><b></b><small></small></div><div class="pshine"></div></div><div class="ifx"></div><div class="icombo"></div></div></section>
- <nav class="itabs">${[['gen','カード'],['up','強化'],['au','自動化'],['sh','★昇天'],['inf','♾無限'],['lab','🧪ラボ'],['tree','🌳ツリー'],['ach','🏅実績'],['rk','🏆順位']].map(([k,n])=>`<button type="button" data-t="${k}">${n}</button>`).join('')}</nav><div class="ibuy"></div><div class="ilist"></div>`;
+ <nav class="itabs">${[['gen','カード'],['up','強化'],['au','自動化'],['sh','★昇天'],['inf','♾無限'],['et','🌀永劫'],['lab','🧪ラボ'],['tree','🌳ツリー'],['ach','🏅実績'],['rk','🏆順位']].map(([k,n])=>`<button type="button" data-t="${k}">${n}</button>`).join('')}</nav><div class="ibuy"></div><div class="ilist"></div>`;
  root.querySelector('.ix').onclick=close;root.querySelector('.ihelp').onclick=help;
  const pk=root.querySelector('#ipack');pk.addEventListener('pointerdown',e=>{e.preventDefault();tap(e)});
  root.querySelectorAll('.itabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;se('pa',.7);build()});
@@ -6356,7 +6359,8 @@ function tap(e){const tn=performance.now();combo=tn-lastTap<500?Math.min(60,comb
  for(let k=0;k<7;k++){const s=el('i','isp');const a=Math.random()*Math.PI*2,d=34+Math.random()*60;s.style.cssText=`left:${r.width/2}px;top:${r.height*.3}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-30}px;--c:hsl(${Math.random()*60+40} 100% 70%)`;ar.append(s);setTimeout(()=>s.remove(),650)}}
 const packName=n=>['ほしくずパック','キラパック','キラキラパック','ゴールドパック','プラチナパック','レインボーパック','ギャラクシーパック','ビッグバンパック','アルティメットパック','∞パック'][Math.min(9,Math.max(0,Math.floor(Math.log10(Math.max(1,n))/3)))];
 function paintTop(){const c=root.querySelector('.icnt');c.querySelector('b').textContent=fmt(S.pk);c.querySelector('em').textContent=`毎秒 ${fmt(M.cps)}　タップ +${fmt(M.tap)}`+(fx.fr>0?`　🔥フィーバー×7 ${Math.ceil(fx.fr)}s`:'')+(fx.ck>0?`　👆連打×20 ${Math.ceil(fx.ck)}s`:'')+(S.run>=CAP?'　♾カンスト！「♾無限」タブへ':'');
- root.querySelector('.ist').textContent=(S.inf?`♾${fmt(S.inf)} `:'')+(S.sn?`✦${fmt(S.sn)} `:'')+(S.st?`★${fmt(S.st)}`:'');const p=root.querySelector('#ipack');p.style.setProperty('--h',(Math.log10(Math.max(1,S.run))*37+250)%360+'deg');p.querySelector('b').textContent=packName(S.run);p.querySelector('small').textContent=`図鑑 ${M.kinds}種 +${Math.round(M.cb*100-100)}%`;
+ {const eb=root.querySelector('.itabs [data-t=et]');if(eb)eb.hidden=!((S.inf||0)>=3||S.et||S.ie>=ET_MIN/10)}
+ root.querySelector('.ist').textContent=(S.et?`🌀${fmt(S.et)} `:'')+(S.inf?`♾${fmt(S.inf)} `:'')+(S.sn?`✦${fmt(S.sn)} `:'')+(S.st?`★${fmt(S.st)}`:'');const p=root.querySelector('#ipack');p.style.setProperty('--h',(Math.log10(Math.max(1,S.run))*37+250)%360+'deg');p.querySelector('b').textContent=packName(S.run);p.querySelector('small').textContent=`図鑑 ${M.kinds}種 +${Math.round(M.cb*100-100)}%`;
  const cb2=root.querySelector('.icombo');if(cb2){const on=combo>=5&&performance.now()-lastTap<700;cb2.textContent=on?`COMBO ${combo}　タップ ×${(1+combo/60).toFixed(2)}`:'';}
  const tl=Math.floor(Math.log10(Math.max(1,S.run))/3);p.classList.toggle('big',tl>=3);p.dataset.lv=Math.min(tl,9)}
 function visSig(){let n=0;if(tab==='gen'){for(let i=0;i<GEN.length;i++)if(S.g[i]>0||S.run>=GEN[i].c*.5||S.ia>=GEN[i].c*.5)n++}else if(tab==='up'){for(const u of UPL)if(S.up[u.id]||S.run>=u.c*.5||S.ia>=u.c*.5)n++}else if(tab==='au'){for(const a of AUL)if(S.au[a.id]||S.run>=a.un||S.ia>=a.un)n++}return tab+n}
@@ -6369,10 +6373,11 @@ function build(){lastSig=visSig();root.classList.toggle('rk',tab==='rk');root.qu
  if(tab==='ach'){achView(L);return}
  if(tab==='sh'){L.append(ascBox());if((S.stAll||0)>=100||S.nova>0)L.append(novaBox())}
  if(tab==='inf'){L.append(infBox());itView(L)}
+ if(tab==='et'){L.append(etBox());etView(L)}
  const items=tab==='gen'?GEN.map((g,i)=>({key:'g'+i,card:cardOf(g),name:C[cardOf(g)]?.[0]||'?',rank:g.r,show:()=>S.g[i]>0||S.run>=g.c*.5||S.ia>=g.c*.5,next:()=>i>0&&S.g[i-1]===0&&S.run<g.c*.5,kind:'gen',i}))
  :tab==='up'?UPL.map(u=>({key:'u'+u.id,card:pick(u.r,u.k),name:C[pick(u.r,u.k)]?.[0],rank:u.r,show:()=>S.up[u.id]||S.run>=u.c*.5||S.ia>=u.c*.5,kind:'up',u}))
  :tab==='au'?AUL.map(a=>({key:'a'+a.id,card:pick(a.r,a.k),name:C[pick(a.r,a.k)]?.[0],rank:a.r,show:()=>S.au[a.id]||S.run>=a.un||S.ia>=a.un,kind:'au',a}))
- :tab==='inf'?[]
+ :tab==='inf'||tab==='et'?[]
  :SHL.map(a=>({key:'s'+a.id,card:pick(a.r,a.k),name:C[pick(a.r,a.k)]?.[0],rank:a.r,show:()=>true,kind:'sh',a}));
  for(const it of items){if(!it.show()){if(it.next&&it.next()){const r=el('div','irow lock','<span class="ith"></span><span class="itx"><b>？？？</b><small>もっとパックを集めると、次のカードが登場する</small></span>');L.append(r);break}continue}
   const art=(()=>{try{return IMG[C[it.card][1]]||null}catch{return null}})(),r=el('div','irow');r.style.setProperty('--c',TC(it.rank));
@@ -6380,6 +6385,7 @@ function build(){lastSig=visSig();root.classList.toggle('rk',tab==='rk');root.qu
   const fresh=!seen[it.key]&&!S.seen[it.key];if(fresh){S.seen[it.key]=1;seen[it.key]=1;r.classList.add('ent');if(it.kind!=='sh'&&it.kind!=='ip')toast(it)}
   r.querySelector('.ibtn').onclick=()=>doBuy(it);L.append(r);rows[it.key]={r,it}}
  if(tab==='sh'){const h=el('p','inote','★は昇天すると手に入る永久ポイント。強化カードは昇天しても残ります。');L.append(h)}
+ if(tab==='et'){L.append(el('p','inote','🌀P（永劫ポイント）は、エターニティでだけ手に入るポイント。🌀Pで買える「永劫ツリー」の強化は、エターニティしても消えません。'))}
  if(tab==='inf'){L.append(el('p','inote','∞P（インフィニティポイント）は、インフィニティでだけ手に入るポイント。∞Pで買える「∞ツリー」の強化は、インフィニティしても消えません。'))}
  updRows()}
 let rkKind='lg';
@@ -6416,7 +6422,7 @@ function updRows(){for(const k in rows){const {r,it}=rows[k],b=r.querySelector('
   else if(it.kind==='au'){const a=it.a,l=S.au[a.id]||0;name=`${a.t} <em>Lv.${l}${a.max<100?'/'+a.max:''}</em>`;desc=a.d(Math.max(1,l));done=l>=a.max;cost=done?0:a.c(l);can=!done&&S.pk>=cost;b.innerHTML=done?'MAX':fmt(cost)}
   else{const a=it.a,l=S.sp[a.id]||0;name=`${a.t} <em>Lv.${l}</em>`;desc=a.d(l);done=l>=a.max;cost=done?0:a.c(l);can=!done&&S.st>=cost;b.innerHTML=done?'MAX':`★${fmt(cost)}`}
   const nh=`${name}`;if(n.dataset.v!==nh){n.dataset.v=nh;n.innerHTML=nh}if(d.dataset.v!==desc){d.dataset.v=desc;d.innerHTML=desc}b.disabled=!can;r.classList.toggle('done',done);r.classList.toggle('can',can)}
- const ab=root.querySelector('.iasc');if(ab)updAsc(ab);const nb=root.querySelector('.inova');if(nb)updNova(nb);const ib=root.querySelector('.iinf');if(ib)updInf(ib)}
+ const ab=root.querySelector('.iasc');if(ab)updAsc(ab);const nb=root.querySelector('.inova');if(nb)updNova(nb);const ib=root.querySelector('.iinf:not(.iet)');if(ib)updInf(ib);const eb=root.querySelector('.iet');if(eb)updEt(eb)}
 function ascBox(){const b=el('div','iasc');b.innerHTML=`<h3>🌟 昇天</h3><p></p><button type="button" class="igo">昇天する</button>`;b.querySelector('.igo').onclick=ascend;updAsc(b);return b}
 function updAsc(b){const g=ascGain();b.querySelector('p').innerHTML=g?`いまのパック（この周 ${fmt(S.run)}）を★に変える。<br>昇天で <b>★${fmt(g)}</b> もらえる。生産カードと強化カードがリセットされ、★1つにつき全体の生産 +2%。<br>手持ちの★ ${fmt(S.st)}（生産 ×${(1+.02*S.st).toFixed(2)}）／昇天 ${S.asc}回`:`この周のパックが ${fmt(ASC_MIN)} を超えると昇天できます（いま ${fmt(S.run)}）。<br>手持ちの★ ${fmt(S.st)}／昇天 ${S.asc}回`;const go=b.querySelector('.igo');go.disabled=!g;go.textContent=g?`昇天する（★+${fmt(g)}）`:'まだ昇天できない'}
 function novaBox(){const b=el('div','iasc inova');b.innerHTML=`<h3>💫 超新星（2段階めの昇天）</h3><p></p><button type="button" class="igo">超新星にする</button>`;b.querySelector('.igo').onclick=nova;updNova(b);return b}
@@ -6432,9 +6438,10 @@ function updInf(b){const g=infGain(),p=b.querySelector('p'),sp=infSpd(),h=`<br>�
  const go=b.querySelector('.igo');go.disabled=!g;go.textContent=g?`インフィニティ（∞P+${fmt(g)}）`:'まだできない'}
 function infinity(){const g=infGain();if(!g)return;const o=el('div','idlg');o.innerHTML=`<div><h3>インフィニティしますか？</h3><p>∞P <b>${fmt(g)}</b> を手に入れます。<br><b>∞P と ∞ツリー</b>以外は、★・✦・カード・自動化・🌳ツリー・研究まで<b>すべて消えます</b>（∞ツリーの「記憶」で買ったものは残ります）。<br>実績と順位の記録は残ります。</p><button type="button" class="igo">インフィニティ</button><button type="button" class="ino">やめる</button></div>`;root.append(o);
  o.querySelector('.ino').onclick=()=>o.remove();o.querySelector('.igo').onclick=()=>{o.remove();doInf(0)}}
-function doInf(q){const g=infGain();if(!g)return;S.ip=(S.ip||0)+g;S.ipAll=(S.ipAll||0)+g;S.inf=(S.inf||0)+1;S.infT=Date.now();capB=0;S.st=0;S.stAll=0;S.sn=0;if(!IM(2))S.sp={};S.run=0;S.ia=0;S.g=Array(GEN.length).fill(0);if(!IM(1))S.up={};if(!IM(0))S.au={};if(!IM(3)){S.tn=Array.from({length:10},()=>Array(100).fill(0));trV++}if(!IM(4))S.rs={};S.sk={};S.pk=startPk();fx={};if(!q){seen={};S.seen={}}calc();save();
+function doInf(q){const g=infGain();if(!g)return;S.ip=(S.ip||0)+g;S.ipAll=(S.ipAll||0)+g;S.ie=(S.ie||0)+g;S.inf=(S.inf||0)+1;S.infT=Date.now();capB=0;S.st=0;S.stAll=0;S.sn=0;if(!IM(2))S.sp={};S.run=0;S.ia=0;S.g=Array(GEN.length).fill(0);if(!IM(1))S.up={};if(!IM(0))S.au={};if(!IM(3)){S.tn=Array.from({length:10},()=>Array(100).fill(0));trV++}if(!IM(4))S.rs={};S.sk={};S.pk=startPk();fx={};if(!q){seen={};S.seen={}}calc();save();
  if(q){if(root){paintTop();banner(`<b>♾ 自動インフィニティ</b><small>∞P+${fmt(g)}</small>`,1500)}return}se('super',1.6);try{flash('#c9a0ff',1,1400)}catch{}tab='inf';build();paintTop();banner(`<b>♾ INFINITY</b><small>∞P ${fmt(g)} 獲得／${S.inf}回め</small>`,2400)}
 function autoP(){if(!S)return;if(S.run>=CAP&&!capB){capB=1;if(root&&!IA(2))banner(`<b>♾ カンスト！</b><small>「♾無限」タブでインフィニティできます</small>`,2600)}
+ if(EA(0)){const g=etGain();if(g&&g>=Math.max(1,S.ep||0)){doEt(1);return}}if(EA(1)&&itBuyAll()&&root)paintTop();
  if(IA(2)&&S.run>=CAP){doInf(1);return}if(IA(1)){const g=novaGain();if(g&&g>=Math.max(1,S.sn||0)){doNova(1);return}}if(IA(0)){const g=ascGain();if(g&&g>=Math.max(1,S.st)){doAsc(1);return}}if(IA(3)&&trBuyAll()&&root)paintTop()}
 function ascend(){const g=ascGain();if(!g)return;const o=el('div','idlg');o.innerHTML=`<div><h3>昇天しますか？</h3><p>★ <b>${fmt(g)}</b> を手に入れます。<br>生産カード・強化カードは最初からやり直し（★の強化は残ります）。</p><button type="button" class="igo">昇天する</button><button type="button" class="ino">やめる</button></div>`;root.append(o);
  o.querySelector('.ino').onclick=()=>o.remove();o.querySelector('.igo').onclick=()=>{o.remove();doAsc(0)}}
@@ -6472,6 +6479,8 @@ function help(){se('pa',.7);const o=el('div','idlg ihelpd');o.innerHTML=`<div><h
 <p>昇天をくり返して、手に入れた★の合計が300をこえると、「★昇天」タブの下に「超新星」が出ます。超新星にすると、★も★の強化もカードも全部最初に戻りますが、かわりに<b>✦</b>がもらえます。✦は永久に残り、✦1つにつき全体の生産が +30% です。昇天よりずっと大きな伸びになります。</p>
 <h4>♾ インフィニティ（新・3段階めの昇天）</h4>
 <p>この周のパックが上限（カンスト）に届くと、「♾無限」タブでインフィニティできます。<b>∞P</b>と<b>∞ツリー</b>以外は、★・✦・カード・🌳ツリー・研究まですべて最初に戻ります（実績と順位の記録は残ります）。∞Pはインフィニティでだけ手に入り、「♾無限」タブの<b>∞ツリー</b>（10本の枝×30）に使えます。生産×3・タップ×5・★×2などの強化、「記憶」の枝で🌳ツリーや研究を残す、「自動」の枝で自動昇天・自動超新星・自動インフィニティなど。1回ごとに全体の生産も +100%。前回のインフィニティから早いほど∞Pが増えます（最大×10）。</p>
+<h4>🌀 エターニティ（新・4段階めの昇天）</h4>
+<p>インフィニティをくり返して、この周に手に入れた∞Pがたまると、「🌀永劫」タブでエターニティできます（インフィニティ3回で、タブが出ます）。<b>🌀P</b>と<b>永劫ツリー</b>以外は、∞P・∞ツリー・インフィニティ回数までぜんぶ最初に戻ります（実績と順位の記録は残ります）。エターニティ1回ごとに全体の生産 +1000%。永劫ツリー（6本の枝×20）の「記憶」で、∞ツリーの枝を残せます。</p>
 <h4>👆 コンボ（新）</h4>
 <p>パックを連続でタップすると「COMBO」がたまって、最大で1タップのパックが2倍になります。タップをやめると、0.5秒でリセットされます。</p>
 <h4>ほかに知っておくこと</h4>
@@ -6531,7 +6540,7 @@ const TN=100,ADJ=['新芽の','小さな','ひかる','強き','深き','紅の'
 const TRC=['#7fd88a','#ffb347','#6ab7ff','#ff7aa8','#ffd23d','#c58bff','#7ad9ff','#9aa8ff','#4de0c0','#ff8a5c'];
 const trLv=[],trPos=[],trStart=[];{let n=0,l=0;while(n<TN){const s=Math.min(1+(l>>1),6,TN-n);trLv.push(s);trStart.push(n);for(let k=0;k<s;k++)trPos.push({l,k,s});n+=s;l++}}
 const trPar=j=>{const p=trPos[j];if(p.l===0)return -1;const pn=trLv[p.l-1];return trStart[p.l-1]+(p.s>1?Math.round(p.k*(pn-1)/(p.s-1)):0)};
-const trXY=(b,j)=>{const p=trPos[j],r=70+p.l*34,dt=Math.min(32/r,.56/p.s),a=-Math.PI/2+b*Math.PI/5+(p.k-(p.s-1)/2)*dt;return[Math.cos(a)*r,Math.sin(a)*r]};
+let trB=10;const trXY=(b,j)=>{const p=trPos[j],r=70+p.l*34,dt=Math.min(32/r,.56/p.s),a=-Math.PI/2+b*2*Math.PI/trB+(p.k-(p.s-1)/2)*dt;return[Math.cos(a)*r,Math.sin(a)*r]};
 const trOwn=(b,j)=>!!(S.tn&&S.tn[b]&&S.tn[b][j]);
 const trN=b=>(S.tn&&S.tn[b]?S.tn[b].reduce((a,x)=>a+(x?1:0),0):0);
 const trTot=()=>{let t=0;for(let b=0;b<10;b++)t+=trN(b);return t};
@@ -6550,7 +6559,7 @@ function trBuy(b,j){if(trOwn(b,j)||trGate(b,j))return false;const c=trCost(b,j);
 function trBuyAll(){let n=0;for(;;){let best=null,bc=Infinity;for(let b=0;b<10;b++)for(let j=0;j<TN;j++){if(trOwn(b,j)||trGate(b,j))continue;const c=trCost(b,j);if(c<=S.pk&&c<bc){bc=c;best=[b,j]}}if(!best)break;if(!trBuy(best[0],best[1]))break;n++}if(n)calc();return n}
 function trView(L){const w=el('div','ilab',`<p class="inote">🌳 アップグレードツリー　<b>${trTot()}/${TB.length*TN}</b></p><button type="button" class="ibtn" data-open="1" style="align-self:center;padding:14px 26px;font-size:.95rem">🌳 ツリーを開く（全画面）</button>`);L.append(w);w.querySelector('[data-open]').onclick=()=>trOpen()}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#inc .itabs [data-t="tree"]');if(t)setTimeout(trOpen,30)});
-function trOpen(T){T=T&&T.own?T:NT;if(document.querySelector('#inc .trfull'))return;const root=document.getElementById('inc')||document.body,box=el('div','ilab trmap trfull'+(T.cls?' '+T.cls:''));root.append(box);
+function trOpen(T){T=T&&T.own?T:NT;trB=T.br.length;if(document.querySelector('#inc .trfull'))return;const root=document.getElementById('inc')||document.body,box=el('div','ilab trmap trfull'+(T.cls?' '+T.cls:''));root.append(box);
  box.innerHTML=`<div class="trtop"></div><div class="trchips"></div><div class="trwrap"><svg class="trsvg" xmlns="http://www.w3.org/2000/svg"></svg><div class="trzoom"><button type="button" data-z="in">＋</button><button type="button" data-z="out">－</button><button type="button" data-z="home">◎</button></div></div><div class="trinfo"><small>ノードをタップすると くわしく出ます。ドラッグで動かす・つまんで拡大</small></div>`;
  const svg=box.querySelector('svg'),NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
  const gE=mk('g',{}),gN=mk('g',{}),gT=mk('g',{});svg.append(gE,gN,gT);
@@ -6617,6 +6626,39 @@ const itSum=b=>{const n=itN(b),E=itEff();if(b===7){const k=MEM.filter((_,j)=>itO
  return 'この枝の合計（いま）：'+[`全体の生産 ×${fmt(Math.pow(3,n))}`,`タップ力 ×${fmt(Math.pow(5,n))}`,`昇天の★ ×${fmt(Math.pow(2,n))}`,`超新星の✦ ×${fmt(Math.pow(2,n))}`,`カードの価格 ×${Math.pow(.6,n).toPrecision(2)}`,`始まりのパック ${fmt(E.start)}`,`∞P ×${fmt(Math.pow(1.5,n))}`,'','',`全体の生産 ×${fmt(Math.pow(10,n))}`][b]};
 IT.sum=itSum;
 function itView(L){const w=el('div','ilab',`<p class="inote">♾ インフィニティ・ツリー　<b>${itTot()}/${ITB.length*ITN}</b>　手持ち ∞P <b>${fmt(S.ip||0)}</b></p><button type="button" class="ibtn" data-open="1" style="align-self:center;padding:14px 26px;font-size:.95rem">♾ ∞ツリーを開く（全画面）</button>`);L.append(w);w.querySelector('[data-open]').onclick=()=>trOpen(IT)}
+
+// ── 🌀 エターニティ（4段階めの昇天）: インフィニティの上。∞Pがたまると解放。🌀Pで永久強化 ──
+const ETB=[['生産','🌌',1],['∞P','💎',1],['🌀P','🌀',2],['開幕','🚀',2],['記憶','🧠',3],['自動','🤖',3]],ETN=20,ETC=['#7ad9ff','#b48cff','#ff7aa8','#ffb347','#4de0c0','#ffd23d'];
+const ETMEM=['生産','タップ','★','✦','値札','開幕','∞P','記憶','自動','無限'],ETAUT=['自動エターニティ','∞ツリーを自動で買う'];
+const etOwn=(b,j)=>!!(S.etn&&S.etn[b]&&S.etn[b][j]);
+const etN=b=>S.etn&&S.etn[b]?S.etn[b].reduce((a,x)=>a+(x?1:0),0):0;
+const etTot=()=>{let t=0;for(let b=0;b<6;b++)t+=etN(b);return t};
+let etV=0,etCh=null;
+function etEff(){if(etCh&&etCh.S===S&&etCh.v===etV)return etCh.e;const n=[];for(let b=0;b<6;b++)n[b]=etN(b);let m4=0,a5=0;for(let j=0;j<ETN;j++){if(j>=ETMEM.length&&etOwn(4,j))m4++;if(j>=ETAUT.length&&etOwn(5,j))a5++}
+ const e={all:Math.pow(20,n[0])*Math.pow(3,a5),ip:Math.pow(3,n[1]),ep:Math.pow(1.5,n[2])*Math.pow(1.2,m4),inf:10*n[3]};etCh={S,v:etV,e};return e}
+const EM=j=>etOwn(4,j),EA=j=>etOwn(5,j);
+const etCost=(b,j)=>Math.ceil((1+.3*b)*Math.pow(1.5,j));
+const etName=(b,j)=>b===4&&j<ETMEM.length?'記憶：∞ツリー「'+ETMEM[j]+'」':b===5&&j<ETAUT.length?ETAUT[j]:ADJ[j%20]+ETB[b][0];
+const etDesc=(b,j)=>b===4&&j<ETMEM.length?`エターニティのあとも、∞ツリーの「${ETMEM[j]}」の枝が残る`:b===4?'エターニティでもらえる🌀P ×1.2':b===5&&j<ETAUT.length?['∞P がたまって、もらえる🌀Pが手持ち以上になったら自動でエターニティ','1秒ごとに∞ツリーを買えるだけ買う'][j]:b===5?'全体の生産 ×3'
+ :['全体の生産 ×20','インフィニティでもらえる∞P ×3','エターニティでもらえる🌀P ×1.5','エターニティのあと、インフィニティ回数 +10 から始まる'][b];
+function etGate(b,j){const P=trPar(j);if(P>=0&&!etOwn(b,P))return 'つながる前の強化を先に買う';if(j===0&&(S.et||0)<ETB[b][2])return `エターニティ ${ETB[b][2]}回で解放`;return ''}
+function etBuy(b,j){if(etOwn(b,j)||etGate(b,j))return false;const c=etCost(b,j);if((S.ep||0)<c)return false;S.ep-=c;S.etn[b][j]=1;etV++;return true}
+function etBuyAll(){let n=0;for(;;){let best=null,bc=Infinity;for(let b=0;b<6;b++)for(let j=0;j<ETN;j++){if(etOwn(b,j)||etGate(b,j))continue;const c=etCost(b,j);if(c<=(S.ep||0)&&c<bc){bc=c;best=[b,j]}}if(!best)break;if(!etBuy(best[0],best[1]))break;n++}if(n){calc();save()}return n}
+const ET={icon:'🌀',title:'永劫ツリー',cls:'itree etree',n:ETN,br:ETB,col:ETC,own:etOwn,cnt:etN,tot:etTot,cost:etCost,name:etName,desc:etDesc,gate:etGate,buy:(b,j)=>{const ok=etBuy(b,j);if(ok)save();return ok},buyAll:etBuyAll,have:()=>S.ep||0,cur:c=>'🌀P '+fmt(c)};
+ET.sum=b=>{const E=etEff(),n=etN(b);if(b===4){const k=ETMEM.filter((_,j)=>etOwn(4,j));return `いま残せる∞ツリーの枝：${k.length?k.join('・'):'まだなし'}（🌀P ×${E.ep.toFixed(2)}）`}
+ if(b===5){const k=ETAUT.filter((_,j)=>etOwn(5,j));return `いま動いている自動：${k.length?k.join('・'):'まだなし'}`}
+ return 'この枝の合計（いま）：'+[`全体の生産 ×${fmt(Math.pow(20,n))}`,`∞P ×${fmt(Math.pow(3,n))}`,`🌀P ×${fmt(Math.pow(1.5,n))}`,`始まりのインフィニティ ${10*n}回`][b]};
+function etBox(){const b=el('div','iinf iet');b.innerHTML=`<h3>🌀 エターニティ（4段階めの昇天）</h3><p></p><button type="button" class="igo">エターニティ</button>`;b.querySelector('.igo').onclick=eternity;updEt(b);return b}
+function updEt(b){const g=etGain(),p=b.querySelector('p'),h=`<br>手持ちの🌀P <b>${fmt(S.ep||0)}</b>／エターニティ ${S.et||0}回（生産 ×${fmt(1+10*(S.et||0))}）`;
+ p.innerHTML=g?`∞Pがたまりました！（この周で ${fmt(S.ie||0)}）<br>エターニティすると <b>🌀P ${fmt(g)}</b> もらえる。<br><b>🌀P と 永劫ツリー</b>以外は、∞P・∞ツリー・インフィニティ回数まで、すべて最初から（永劫ツリーの「記憶」で、∞ツリーの枝を残せます）。${h}`:`インフィニティでこの周に手に入れた∞Pが <b>${fmt(ET_MIN)}</b> に届くと、エターニティできます（いま ${fmt(S.ie||0)}）。<br>🌀Pは永劫ツリーに使えます。1回ごとに全体の生産 +1000%。${h}`;
+ const go=b.querySelector('.igo');go.disabled=!g;go.textContent=g?`エターニティ（🌀P+${fmt(g)}）`:'まだできない'}
+function eternity(){const g=etGain();if(!g)return;const o=el('div','idlg');o.innerHTML=`<div><h3>エターニティしますか？</h3><p>🌀P <b>${fmt(g)}</b> を手に入れます。<br><b>🌀P と 永劫ツリー</b>以外は、∞P・∞ツリー・インフィニティ回数・★・✦・カード・🌳ツリー・研究まで<b>すべて消えます</b>（永劫ツリーの「記憶」で選んだ∞ツリーの枝は残ります）。<br>実績と順位の記録は残ります。</p><button type="button" class="igo">エターニティ</button><button type="button" class="ino">やめる</button></div>`;root.append(o);
+ o.querySelector('.ino').onclick=()=>o.remove();o.querySelector('.igo').onclick=()=>{o.remove();doEt(0)}}
+function doEt(q){const g=etGain();if(!g)return;S.ep=(S.ep||0)+g;S.epAll=(S.epAll||0)+g;S.et=(S.et||0)+1;S.etT=Date.now();S.ie=0;S.ip=0;S.infT=0;capB=0;
+ for(let b=0;b<10;b++)if(!EM(b))S.itn[b]=Array(ITN).fill(0);itV++;etV++;S.inf=etEff().inf;
+ S.st=0;S.stAll=0;S.sn=0;if(!IM(2))S.sp={};S.run=0;S.ia=0;S.g=Array(GEN.length).fill(0);if(!IM(1))S.up={};if(!IM(0))S.au={};if(!IM(3)){S.tn=Array.from({length:10},()=>Array(100).fill(0));trV++}if(!IM(4))S.rs={};S.sk={};S.pk=startPk();fx={};if(!q){seen={};S.seen={}}calc();save();
+ if(q){if(root){paintTop();banner(`<b>🌀 自動エターニティ</b><small>🌀P+${fmt(g)}</small>`,1500)}return}se('super',1.8);try{flash('#7ad9ff',1,1600)}catch{}tab='et';build();paintTop();banner(`<b>🌀 ETERNITY</b><small>🌀P ${fmt(g)} 獲得／${S.et}回め</small>`,2600)}
+function etView(L){const w=el('div','ilab',`<p class="inote">🌀 永劫ツリー　<b>${etTot()}/${ETB.length*ETN}</b>　手持ち 🌀P <b>${fmt(S.ep||0)}</b></p><button type="button" class="ibtn" data-open="1" style="align-self:center;padding:14px 26px;font-size:.95rem">🌀 永劫ツリーを開く（全画面）</button>`);L.append(w);w.querySelector('[data-open]').onclick=()=>trOpen(ET)}
 const OLDC={ig:l=>Math.ceil(Math.pow(2,l)),it:l=>Math.ceil(Math.pow(1.5,l)),is:l=>Math.ceil(2*Math.pow(1.8,l)),iv:l=>Math.ceil(3*Math.pow(2,l)),ic:l=>Math.ceil(2*Math.pow(1.7,l)),ib:l=>Math.ceil(2*Math.pow(1.6,l)),ix:l=>Math.ceil(5*Math.pow(3,l)),ia:()=>1,iu:()=>3,ik:()=>8,aa:()=>2,an:()=>6,ai:()=>15};
 function itMig(){if(!S)return;if(S.ia==null)S.ia=S.all||0;S.itn=Array.from({length:10},(_,b)=>Array.from({length:ITN},(_,j)=>S.itn&&S.itn[b]&&S.itn[b][j]?1:0));
  if(S.ipu&&Object.keys(S.ipu).length){let r=0;for(const k in S.ipu){const f=OLDC[k],l=+S.ipu[k]||0;if(f)for(let x=0;x<l;x++)r+=f(x)}S.ip=(S.ip||0)+r;S.ipAll=Math.max(S.ipAll||0,S.ip)}S.ipu={};itV++}
