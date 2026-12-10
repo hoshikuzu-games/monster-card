@@ -694,3 +694,7 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - ショップ最上部に「🎚 ミオの親密度（おためし）」(select)。いまの親密度以下の段階を選ぶと、そのころのセリフ・ボイスになる。「（いま）」で元どおり。女性店員のときのみ。
 - 実装: pre_fps.html の favLv() を stats.favOv(下げる方向のみ。上限は favReal)で上書き。stats.fav・お礼(l.got)は不変。window.mio に FAV/favReal/favLv を公開。UI は mart/male.js(shopDraw ラップ。「// ── レンの声」の直前)。stats.favOv は saveStats で保存(null=解除)。バックアップ pre_before_favov.html / male_before_favov.js。
 - テスト wtest/w18.py。
+
+## 2026-12-10 店員ボイスのエコー除去+ノイズ除去
+- 原因: __voice が out(=マスターのコンボルバーリバーブ経由)に接続されていた。sfxG(ドライ)へ変更。ゲインはミオ1.0/レン1.3(ノーマライズ後ピーク保護)
+- ミオ録音10本を ffmpeg(highpass80/afftdn/gate/無音トリム/loudnorm -16)で処理し voice_data.js に再埋め込み。処理済みは dev/tools/vid/mio_voice/。元は voice_data_before_denoise.js

@@ -197,7 +197,7 @@ window.__voice=function(text){try{stop();window.__vstat='';
  if(!b64&&fm&&k.length>=10)for(const q in D)if(q.length>=10&&(k.startsWith(q)||k.endsWith(q))){k=q;b64=D[q];break}
  if(Array.isArray(b64)){const n=(window.__vn=((window.__vn||0)+1)%b64.length);k+='#'+n;b64=b64[n]}if(!b64){window.__vstat='声なしセリフ';return}k=(fm?'f:':'m:')+k
  const A=audio();if(A&&ac.state==='running'&&out){
-  const play=buf=>{if((stats.clerk!=='m')!==fm)return;stop();const n=ac.createBufferSource(),g=ac.createGain();n.buffer=buf;g.gain.value=1.5;n.connect(g);g.connect(out);n.start();cur=n;n.onended=()=>{if(cur===n)cur=null};window.__vstat='WebAudio再生'};
+  const play=buf=>{if((stats.clerk!=='m')!==fm)return;stop();const n=ac.createBufferSource(),g=ac.createGain();n.buffer=buf;g.gain.value=fm?1:1.3;n.connect(g);g.connect((typeof sfxG!=='undefined'&&sfxG)||out);n.start();cur=n;n.onended=()=>{if(cur===n)cur=null};window.__vstat='WebAudio再生'};
   if(cache[k]){play(cache[k]);return}
   ac.decodeAudioData(u8(b64).buffer.slice(0),buf=>{cache[k]=buf;play(buf)},()=>viaEl(k,b64))
  }else{viaEl(k,b64)}}catch(e){window.__vstat='例外:'+e}};
