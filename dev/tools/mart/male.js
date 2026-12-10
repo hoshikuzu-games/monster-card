@@ -185,10 +185,12 @@ const stop=()=>{try{cur&&cur.stop()}catch{}cur=null;try{el&&el.pause()}catch{}};
 const u8=b64=>{const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u};
 const viaEl=(k,b64)=>{try{if(!urls[k])urls[k]=URL.createObjectURL(new Blob([u8(b64)],{type:'audio/mp4'}));if(!el){el=new Audio();el.preload='auto'}el.src=urls[k];el.volume=1;const pr=el.play();if(pr&&pr.catch)pr.catch(e=>{window.__vstat='HTML再生NG:'+(e&&e.name)});window.__vstat='HTML再生'}catch(e){window.__vstat='HTML例外:'+e}};
 window.__voice=function(text){try{stop();window.__vstat='';
- if(stats.clerk!=='m'){window.__vstat='女性店員';return}if(typeof muted!=='undefined'&&muted){window.__vstat='ミュート中';return}
- const D=window.__voiceData;if(!D){window.__vstat='データなし';return}const k=norm(text),b64=D[k];if(!b64){window.__vstat='声なしセリフ';return}
+ const fm=stats.clerk!=='m';if(typeof muted!=='undefined'&&muted){window.__vstat='ミュート中';return}
+ const D=fm?window.__voiceDataF:window.__voiceData;if(!D){window.__vstat='データなし';return}let k=fm?norm(text).replace(/[、。，．！？!?…・「」『』（）()〜~]/g,''):norm(text),b64=D[k];
+ if(!b64&&fm&&k.length>=10)for(const q in D)if(q.length>=10&&(k.startsWith(q)||k.endsWith(q))){k=q;b64=D[q];break}
+ if(Array.isArray(b64)){const n=(window.__vn=((window.__vn||0)+1)%b64.length);k+='#'+n;b64=b64[n]}if(!b64){window.__vstat='声なしセリフ';return}k=(fm?'f:':'m:')+k
  const A=audio();if(A&&ac.state==='running'&&out){
-  const play=buf=>{if(stats.clerk!=='m')return;stop();const n=ac.createBufferSource(),g=ac.createGain();n.buffer=buf;g.gain.value=1.5;n.connect(g);g.connect(out);n.start();cur=n;n.onended=()=>{if(cur===n)cur=null};window.__vstat='WebAudio再生'};
+  const play=buf=>{if((stats.clerk!=='m')!==fm)return;stop();const n=ac.createBufferSource(),g=ac.createGain();n.buffer=buf;g.gain.value=1.5;n.connect(g);g.connect(out);n.start();cur=n;n.onended=()=>{if(cur===n)cur=null};window.__vstat='WebAudio再生'};
   if(cache[k]){play(cache[k]);return}
   ac.decodeAudioData(u8(b64).buffer.slice(0),buf=>{cache[k]=buf;play(buf)},()=>viaEl(k,b64))
  }else{viaEl(k,b64)}}catch(e){window.__vstat='例外:'+e}};
