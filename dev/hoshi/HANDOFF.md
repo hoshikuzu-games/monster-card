@@ -674,3 +674,11 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - mart/male.js(Mio3ブロックの後、「// 切り替え」の前)に追加。ショップの #romentry の下に「📖 ミオのプロフィール」ボタン(女性店員のときのみ)→全画面 #miopf。立ち絵タップで表情+ひとこと5種が切り替わる。window.MIOPF() で直接開ける。バックアップ mart/male_before_profile.js。
 - 設定(PF配列)。絵(焦げ茶セミロング・オレンジのインナー・星のヘアピン・紺エプロン+名札)と既存セリフ(わたし/あなた/敬語/星が好き/休憩中にパック/前髪)に合わせて作成。ユーザーから具体的な指定が無かったので、年齢24歳・誕生日7/7・身長160cm・苦手=暗所(停電シーン対応)などは仮案。変更は PF 配列を編集。
 - テスト wtest/w15.py。
+
+## 2026-12-11 ミオ立ち絵 v2: ユーザー作成の透過済み「表情つき全身PNG」に差し替え
+- 素材: ユーザーが背景透過した1455x2048のPNG 11表情(n/e/sad/half/smile/side/wink/wow/shy/cry/angry。泣きはユーザー版)。adv/mio_build2.py → adv/mio/mio2.js(MIO={W,H,frames{},mouth{}}、約600KB)。旧 mio_build.py/mio.js(体+目パーツ方式)は不使用(残置)。
+- 口パクは口パーツ(白背景JPGの白を透過化。怒り口2はユーザーPNGのアルファ)を通常ブレンドで重ねる。閉じ口は絵に描き込み済みなので重ねない(MXの閉じ口指定は無効)。まばたきは'smile'フレーム(NOBLINK: smile/wink/cry/shy/wow/angry は無し)。
+- adv.js: MIO定数+mioBuild/mioDraw を差し替え(バックアップ adv_before_mio2.js/css)。adv.css: .mm は normal、.me は未使用。
+- mart/male.js: MIO3 を同データに差し替え、sync() はフレーム切替(怒りは 💢 emote が出ている時だけ 'angry' フレーム。mO→口18、mouth=1→19、2→0 を重ねる)。プロフィール画面もフレーム方式。バックアップ male_before_mio2.js。
+- 頬赤め体(b1)の独立切替は廃止('shy'フレームのみ赤め)。テスト wtest/w9.py(冒険記) w10.py(ショップ) w15.py(プロフィール) w16.py(口の拡大)。
+- index.html 約10.4MB(上限16MiB)。
