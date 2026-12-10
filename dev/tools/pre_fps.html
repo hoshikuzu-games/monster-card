@@ -4476,7 +4476,7 @@ function kujiBag(k){stats.bag={...stats.bag,[k]:Math.min(BAG_MAX,(stats.bag?.[k]
 const GIFTS=[['coffee','缶コーヒー','☕',100,1],['sweets','ごほうびスイーツ','🍰',300,4],['bento','ちょっといいお弁当','🍱',1000,15]];
 const FAV=[[0,'はじめまして',''],[5,'顔見知り','合成お守り ×2'],[15,'常連さん','キラ確率アップ券 ×1'],[30,'仲良し','大合成お守り ×2'],[60,'親友','覚醒お守り ×3'],[100,'特別なお客様','3000pt']];
 const FAVGIFT=[null,()=>stats.charm=(stats.charm||0)+2,()=>stats.kiraUp=(stats.kiraUp||0)+1,()=>stats.charmB=(stats.charmB||0)+2,()=>stats.charmA=(stats.charmA||0)+3,()=>stats.pt+=3000];
-const favLv=()=>FAV.reduce((n,f,k)=>(stats.fav||0)>=f[0]?k:n,0);
+const favReal=()=>FAV.reduce((n,f,k)=>(stats.fav||0)>=f[0]?k:n,0),favLv=()=>{const r=favReal();return stats.favOv!=null?Math.min(r,Math.max(0,+stats.favOv||0)):r};
 const SAY={
  idle:['今日もいい星が出てますね。','レジ横のくじ、さっき補充しましたよ。','キラ加工、けっこう人気なんです。','ふぁ……あ、失礼しました。','お守り、わたしも一つ持ってます。','バトル道具は使うとなくなるので、ご注意くださいね。','新しいカード、入荷してるみたいですよ。','温かいもの、いかがですか？','ゆっくり見ていってください。'],
  fav:[[],['また来てくれたんですね。','お顔、覚えちゃいました。'],['いつものですか？ ふふ。','常連さんが来ると安心します。'],['今日はどんなカードが出ました？','休憩中にわたしもパック開けてるんです。'],['あなたの図鑑、今度見せてくださいね。','ここだけの話、くじは補充直後が好きです。'],['来てくれるのを待ってました。','いつも本当にありがとうございます！']],
@@ -4739,7 +4739,7 @@ const _enter=storeEnter;storeEnter=function(note){refreshSay();_enter(note);cons
 idleLater=function(){clearTimeout(clerk.idle);clerk.idle=setTimeout(()=>{if(!storeOn())return;react(choose('idle'))},11000+rnd(9000))};
 // 買い物の時はほほえむ
 const _bow=bow;bow=function(){_bow();setTimeout(()=>{const s=scene();if(s&&!s.dataset.face&&!s.dataset.mo)face(tier()>2?'s,1':'g',2200)},0)};
-window.mio={F,act,give,face,react,level,tier,lines:L,up:UPLINE};
+window.mio={F,act,give,face,react,level,tier,lines:L,up:UPLINE,FAV,favReal,favLv};
 })();
 </script>
 <style id="mart2css">
@@ -5150,6 +5150,13 @@ const _d=shopDraw;shopDraw=function(){_d();const box=$('shelves');if(!box)return
  // 名前の置き換え(ミオの依頼など)
  if(m){box.querySelectorAll('h4,small,b').forEach(n=>{if(n.children.length===0&&n.textContent.includes('ミオ'))n.textContent=n.textContent.replaceAll('ミオ',NAME.m)});const lp=$('lovepanel');}};
 
+// ── ミオの親密度「おためし」: 親密度を今より下げて、初期のセリフ・ボイスを聞けるようにする(本当の親密度・お礼は減らない) ──
+{
+const _df=shopDraw;shopDraw=function(){_df();const box=$('shelves');if(!box||stats.clerk==='m'||!window.mio||!window.mio.FAV)return;const M=window.mio,real=M.favReal(),cur=M.favLv();
+ let o='';for(let k=0;k<=real;k++)o+=`<option value="${k}"${k===cur?' selected':''}>${M.FAV[k][1]}${k===real?'（いま）':''}</option>`;
+ box.insertAdjacentHTML('afterbegin',`<section id="mfav"><h4>🎚 ミオの親密度（おためし）</h4><div class="mrow"><select id="favov" style="flex:1;padding:10px;border-radius:10px;border:1px solid #fff5;background:#14123a;color:#fff;font-size:.85rem">${o}</select></div><small style="display:block;color:#cfd6ee">いまより下の親密度を選ぶと、そのころのセリフ・ボイスになります。ほんとうの親密度やお礼は減りません。「（いま）」にすると元どおりです。</small></section>`)};
+document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('#favov');if(!s)return;const M=window.mio,v=+s.value;stats.favOv=v>=M.favReal()?null:v;saveStats();const st=$('store');st&&st.remove();storeEnter()});
+}
 // ── レンの声(録音)。セリフの文字列から音声を探して再生 ──
 {const norm=t=>String(t).replace(/\s/g,'');let cur=null,el=null,cache={},urls={};window.__vstat='';
 const stop=()=>{try{cur&&cur.stop()}catch{}cur=null;try{el&&el.pause()}catch{}};

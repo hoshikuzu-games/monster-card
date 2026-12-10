@@ -689,3 +689,8 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - 収録: いらっしゃいませ/こんばんは。いらっしゃいませ。/はい、なんでしょう？/そんなに見られると照れます。/えっ、いいんですか？ うれしいです！/来てくれるのを待ってました(2テイク)/ポイントが少し足りないみたいです/またのご利用をお待ちしております(=しています)/おめでとうございます。
 - ゲーム側: tier0のpoorを「ポイントが少し足りないみたいです。」に、tier0 talk に「はい、なんでしょう？」、tier1 pm に「来てくれるのを待ってました。」を追加(pre_fps.html。バックアップ pre_before_miovoice.html)。
 - 声が無い代表: 「ありがとうございます！」など。追加依頼5本(ありがとうございます！/いつもありがとうございます！/おはようございます！ 今日も早いですね。/わたし、実は星を見るのが好きなんです。/休憩中にパック開けてるんですよ。内緒です。)。録音が届いたら voice_data.js に追加。テスト wtest/w17.py。index.html 約11MB。
+
+## 2026-12-11 ミオ親密度「おためし」(初期ボイスを聞けるように)
+- ショップ最上部に「🎚 ミオの親密度（おためし）」(select)。いまの親密度以下の段階を選ぶと、そのころのセリフ・ボイスになる。「（いま）」で元どおり。女性店員のときのみ。
+- 実装: pre_fps.html の favLv() を stats.favOv(下げる方向のみ。上限は favReal)で上書き。stats.fav・お礼(l.got)は不変。window.mio に FAV/favReal/favLv を公開。UI は mart/male.js(shopDraw ラップ。「// ── レンの声」の直前)。stats.favOv は saveStats で保存(null=解除)。バックアップ pre_before_favov.html / male_before_favov.js。
+- テスト wtest/w18.py。

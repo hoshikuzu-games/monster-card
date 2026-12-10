@@ -179,6 +179,13 @@ const _d=shopDraw;shopDraw=function(){_d();const box=$('shelves');if(!box)return
  // 名前の置き換え(ミオの依頼など)
  if(m){box.querySelectorAll('h4,small,b').forEach(n=>{if(n.children.length===0&&n.textContent.includes('ミオ'))n.textContent=n.textContent.replaceAll('ミオ',NAME.m)});const lp=$('lovepanel');}};
 
+// ── ミオの親密度「おためし」: 親密度を今より下げて、初期のセリフ・ボイスを聞けるようにする(本当の親密度・お礼は減らない) ──
+{
+const _df=shopDraw;shopDraw=function(){_df();const box=$('shelves');if(!box||stats.clerk==='m'||!window.mio||!window.mio.FAV)return;const M=window.mio,real=M.favReal(),cur=M.favLv();
+ let o='';for(let k=0;k<=real;k++)o+=`<option value="${k}"${k===cur?' selected':''}>${M.FAV[k][1]}${k===real?'（いま）':''}</option>`;
+ box.insertAdjacentHTML('afterbegin',`<section id="mfav"><h4>🎚 ミオの親密度（おためし）</h4><div class="mrow"><select id="favov" style="flex:1;padding:10px;border-radius:10px;border:1px solid #fff5;background:#14123a;color:#fff;font-size:.85rem">${o}</select></div><small style="display:block;color:#cfd6ee">いまより下の親密度を選ぶと、そのころのセリフ・ボイスになります。ほんとうの親密度やお礼は減りません。「（いま）」にすると元どおりです。</small></section>`)};
+document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('#favov');if(!s)return;const M=window.mio,v=+s.value;stats.favOv=v>=M.favReal()?null:v;saveStats();const st=$('store');st&&st.remove();storeEnter()});
+}
 // ── レンの声(録音)。セリフの文字列から音声を探して再生 ──
 {const norm=t=>String(t).replace(/\s/g,'');let cur=null,el=null,cache={},urls={};window.__vstat='';
 const stop=()=>{try{cur&&cur.stop()}catch{}cur=null;try{el&&el.pause()}catch{}};
