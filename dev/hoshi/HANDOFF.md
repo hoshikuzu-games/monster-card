@@ -712,3 +712,11 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - インクリメンタル「永劫」タブ下部に「🌟 ミオ両替所」。所持パックの1%をptに両替(パックは0に)、4時間に1回(実時間)、パック1e6以上で可。stats.mioX={t,n,tot}。定数 MX_RATE/MX_CD/MX_MIN(pre_fps.html)
 - 1e290pt(ミオ本体の価格)まで: 最大でも1回 1e288pt なので理論最短は約100回×4時間≒17日以上。調整は MX_RATE/MX_CD
 - クラス .imx(.iasc/.iinf と別。updRows の querySelector と衝突するため)。テスト wtest/w21.py
+
+## 2026-12-11 新作「天球儀 ─ 宇宙をぜんぶ集める」(3Dインクリメンタル)
+- tools/cosmos/cosmos.js(CSS・UI込み、three.min.js を共用)。apply.py が adv-js の後に <script id="cos-js"> として注入、バトルタブにバナー(COSMOS.open())
+- 6スケール(惑星/恒星/銀河/銀河団/宇宙の網/宇宙)。各スケールの総数 N=1e9*10^(3.6t)(t5で1e27)。タップ/船団(5種)/強化(3系統)/図鑑/再誕(暗黒物質DM)/DMショップ。前スケール30%で解放、完全収集で全体×3。放置8hまで
+- 3D: Points でスケールごとの天体配置(惑星は恒星系+公転、渦巻銀河、銀河団、宇宙の網、泡宇宙)。収集率に応じて点が点灯
+- 保存: localStorage 'hoshi_cosmos'(クラウド同期なし。stats.* は未使用)
+- バランス: wtest/w23.py のボットで検証(理想プレイ: 惑星8分〜宇宙完了 約11日)。定数 tools/cosmos/cosmos.js の TI.forEach 行(N/V/Cb/gk)
+- 告知画像 vid/tweet_cosmos.png。テスト wtest/w22.py
