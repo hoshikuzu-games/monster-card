@@ -761,3 +761,6 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - マルチ: Firebase RTDB `star/rooms/$code/$uid`(PUT毎0.9秒+GET)。ルームコード5文字、最大4人(参加時に2回GETして動いている人数を数える)。仲間が150m以内で収量+20%/遠くても+5%(TM)。ルーム中の超新星は時刻(90秒枠)+コードのハッシュで全員同じ場所。エモート4種。ログインは hoshi_net(アカウント)があれば共用、なければ hoshi_star_net の匿名。
 - database.rules.json(ルート/dev/hoshi両方)に `star` ブロック追加(dev側には hate も同期)。**Muse AI にルール公開の依頼が必要**。
 - テスト: wtest/w31.py(Firebaseをモックして2人合流・スキル・タブ)。mkembed.py: 変数名 FBX (mk.py が `const FB={key:'` の出現数を数えるため衝突回避)。
+
+### 追記: star3d を「STELLAR HARVEST ─ 10垓の星を刈る」に改名(2026-12-11)
+- タイトル/バナー文言変更、告知画像 dev/tools/vid/tweet_stellar.png(wtest/w32.py で生成)。

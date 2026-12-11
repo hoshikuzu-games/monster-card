@@ -2,7 +2,7 @@ p='/home/claude/hoshi/index.html';s=open('/home/claude/tools/pre_fps.html',encod
 def rep(a,b):
     global s
     assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
-rep("  netRow(),no&&el('p','bwarn',","  bbtn('<b>STAR SHOOTER（FPS）</b><small>カードキャラが銃で戦う3対3・銃ガチャ・お絵描き銃</small>',()=>FPS.open(),'fpsbanner'),bbtn('<b>ほしくず冒険記（オープンワールド）</b><small>カードのキャラで広い大地を冒険・剣と魔法のアクション</small>',()=>ADV.open(),'advbanner'),bbtn('<b>ぜんぶ集める ─ 宇宙のほしくず回収員（3D）</b><small>宇宙の恒星10垓個を、一人称で集めつくす。探索・超新星・彗星・任務も</small>',()=>STAR3D.open(),'cosbanner'),netRow(),no&&el('p','bwarn',")
+rep("  netRow(),no&&el('p','bwarn',","  bbtn('<b>STAR SHOOTER（FPS）</b><small>カードキャラが銃で戦う3対3・銃ガチャ・お絵描き銃</small>',()=>FPS.open(),'fpsbanner'),bbtn('<b>ほしくず冒険記（オープンワールド）</b><small>カードのキャラで広い大地を冒険・剣と魔法のアクション</small>',()=>ADV.open(),'advbanner'),bbtn('<b>STELLAR HARVEST ─ 10垓の星を刈る（3D）</b><small>宇宙の恒星10垓個を、一人称で集めつくす。探索・超新星・彗星・任務も</small>',()=>STAR3D.open(),'cosbanner'),netRow(),no&&el('p','bwarn',")
 js=open('/home/claude/tools/fps/fps.js',encoding='utf-8').read();css=open('/home/claude/tools/fps/fps.css',encoding='utf-8').read()
 i=s.rindex('</body>') if '</body>' in s else len(s)
 s=s[:i]+'<style id="fpscss">\n'+css+'</style>\n<script id="fps-js">\n'+js+'</script>\n'+s[i:]

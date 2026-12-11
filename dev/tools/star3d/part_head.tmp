@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no,maximum-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ぜんぶ集める ─ 宇宙のほしくず回収員</title>
+<title>STELLAR HARVEST ─ 10垓の星を刈る</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
@@ -31,7 +31,7 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 .it button{padding:9px 10px;min-width:92px;border:0;border-radius:10px;background:linear-gradient(90deg,#ffd23d,#ff8ac2);color:#241200;font-weight:900;font-size:.74rem}.it button:disabled{background:#ffffff22;color:#fff8}
 #cl{width:100%;margin-top:8px;padding:12px;border-radius:12px;border:1px solid #fff5;background:#ffffff18;color:#fff;font-size:.85rem}
 #title{position:fixed;inset:0;z-index:40;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
-#title h1{margin:0;font-size:1.5rem;letter-spacing:.12em;background:linear-gradient(90deg,#7fd8ff,#ff9ae6,#ffe27a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#title h1{margin:0;font-size:1.55rem;letter-spacing:.16em;font-weight:900;background:linear-gradient(90deg,#7fd8ff,#ff9ae6,#ffe27a);-webkit-background-clip:text;background-clip:text;color:transparent}
 #title p{margin:0;font-size:.78rem;opacity:.75;line-height:1.8}#title button{padding:14px 34px;border-radius:99px;border:1px solid #8eefff;background:#ffffff14;color:#fff;font-size:1rem;letter-spacing:.2em}
 
 #prog{left:12px;right:12px;top:calc(env(safe-area-inset-top) + 86px)}
@@ -58,7 +58,7 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 <div id="radio"><img id="rimg" alt=""><div id="rtx"></div></div>
 <div id="shop"><div class="bx"><div class="tb" id="shtabs"></div><div class="cr" id="shcr"></div><div id="shl"></div><button id="cl" type="button">とじる</button></div></div>
 <div id="end"><h1>ぜんぶ、集めた。</h1><p>宇宙の恒星 10垓個。<br>最後のひとつまで、あなたが回収しました。<br>…ミオ「おつかれさま、回収員さん。」</p><button id="endc" type="button">星のない空を眺める</button></div>
-<div id="title"><h1>ぜんぶ集める</h1><p>宇宙のほしくず回収員<br>ひとつの星を指でつまむところから、<br>宇宙の恒星 10垓個をぜんぶ集めるまで。</p><button id="go" type="button">はじめる</button><p style="font-size:.66rem;opacity:.5">左:移動　右ドラッグ:視点　右下:集める　PC:WASD/ドラッグ/Space</p></div>
+<div id="title"><h1>STELLAR HARVEST</h1><p>宇宙のほしくず回収員<br>ひとつの星を指でつまむところから、<br>宇宙の恒星 10垓個をぜんぶ集めるまで。</p><button id="go" type="button">はじめる</button><p style="font-size:.66rem;opacity:.5">左:移動　右ドラッグ:視点　右下:集める　PC:WASD/ドラッグ/Space</p></div>
 <script>/*THREE*/</script>
 <script>
 const FRAMES=/*FRAMES*/{};
