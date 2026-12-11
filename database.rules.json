@@ -331,6 +331,18 @@
           }
         }
       }
+    },
+    "star": {
+      "rooms": {
+        "$code": {
+          ".read": "auth != null",
+          ".validate": "$code.matches(/^[A-Z0-9]{5}$/)",
+          "$uid": {
+            ".write": "auth != null && $uid === auth.uid",
+            ".validate": "!newData.exists() || (newData.hasChildren(['n','x','y','z','t']) && newData.child('n').isString() && newData.child('n').val().length < 20 && newData.child('x').isNumber() && newData.child('y').isNumber() && newData.child('z').isNumber() && newData.child('t').isNumber())"
+          }
+        }
+      }
     }
   }
 }

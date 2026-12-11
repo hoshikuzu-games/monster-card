@@ -753,3 +753,11 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 ### 追記: star3d を本編の「バトルタブ」バナーへ統合 + やること追加(2026-12-11)
 - star3d/embed.js(mkembed.py が src.html+three を iframe srcdoc に埋め込む)を apply.py が注入。バナーは旧天球儀の位置に置換(STAR3D.open/close、✕もどる)。apply_before_star3d.py がバックアップ。three は別realmだと WebGL2判定が崩れるため iframe 内に同梱。
 - 追加要素: 天体12か所の発見(+5%/個・近くはホットゾーン×2・方位コンパス)、超新星(近づいて回収)、彗星(照準を重ねて回収)、任務(5種ローテ)、推進器強化。
+
+### 追記: star3d にスキルツリー/アップグレード大量追加 + 最大4人マルチ、天球儀を削除(2026-12-11)
+- 天球儀(dev/tools/cosmos と tweet_cosmos.png, w22/w23)を削除。バナーは star3d のみ。
+- パネルは1枚3タブ(ショップ/スキル/マルチ)。ショップは道具・強化(射程拡張Lv6追加)/自動回収/その他(買取・貨物・推進器・幸運)。
+- スキルツリー4系統×7=28ノード(収集/経済/探索/自動)。SP=星の桁数+任務3回ごと+天体発見+超新星(最大10)。効果は ym/cm/aum/tsx/sk() で各所に反映。
+- マルチ: Firebase RTDB `star/rooms/$code/$uid`(PUT毎0.9秒+GET)。ルームコード5文字、最大4人(参加時に2回GETして動いている人数を数える)。仲間が150m以内で収量+20%/遠くても+5%(TM)。ルーム中の超新星は時刻(90秒枠)+コードのハッシュで全員同じ場所。エモート4種。ログインは hoshi_net(アカウント)があれば共用、なければ hoshi_star_net の匿名。
+- database.rules.json(ルート/dev/hoshi両方)に `star` ブロック追加(dev側には hate も同期)。**Muse AI にルール公開の依頼が必要**。
+- テスト: wtest/w31.py(Firebaseをモックして2人合流・スキル・タブ)。mkembed.py: 変数名 FBX (mk.py が `const FB={key:'` の出現数を数えるため衝突回避)。

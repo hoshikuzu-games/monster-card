@@ -39,7 +39,7 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 #pb{height:5px;border-radius:9px;background:#ffffff26;margin:3px 0;overflow:hidden;position:relative}
 #pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fd8ff,#ff9ae6,#ffe27a);box-shadow:0 0 8px #9ae}
 #pb u{position:absolute;top:0;bottom:0;width:1px;background:#0006}
-#quest{left:12px;top:calc(env(safe-area-inset-top) + 128px);font-size:.66rem;color:#ffe9a8;max-width:52%}#cmp{right:12px;top:calc(env(safe-area-inset-top) + 128px);font-size:.66rem;text-align:right;color:#bfe8ff}#rate{font-size:.66rem;opacity:.85}
+#quest{left:12px;top:calc(env(safe-area-inset-top) + 128px);font-size:.66rem;color:#ffe9a8;max-width:52%}#cmp{right:12px;top:calc(env(safe-area-inset-top) + 128px);font-size:.66rem;text-align:right;color:#bfe8ff}#skb,#mpb{right:22px;width:52px;height:52px;font-size:.6rem;display:flex;background:#7fd8ff33;border-color:#7fd8ff}#skb{bottom:calc(env(safe-area-inset-bottom) + 218px)}#mpb{bottom:calc(env(safe-area-inset-bottom) + 278px)}#team{right:12px;top:calc(env(safe-area-inset-top) + 178px);font-size:.62rem;text-align:right;line-height:1.5;color:#dff}.tb{display:flex;gap:6px;margin-bottom:8px}.tb button{flex:1;padding:8px 4px;border-radius:10px;border:1px solid #fff4;background:#ffffff14;color:#fff;font-size:.74rem}.tb button.on{background:#ffd23d;color:#241200;font-weight:900}#rate{font-size:.66rem;opacity:.85}
 #gain{position:fixed;left:50%;top:40%;transform:translate(-50%,0);font-size:1rem;font-weight:800;color:#ffe9a8;text-shadow:0 0 10px #ffb84d;pointer-events:none;opacity:0;white-space:nowrap}
 #gain.p{animation:gp .8s ease-out}
 @keyframes gp{0%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-50px) scale(.9)}}
@@ -52,11 +52,11 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 <canvas id="gl"></canvas><div id="frame"></div>
 <div class="hud" id="top"><div><span>✦ クレジット</span><b id="cr">0</b><div id="bag"><i></i></div><small id="bagt"></small></div><div style="text-align:right"><span id="tn"></span><div id="rate"></div></div></div>
 <div class="hud" id="prog"><div class="l"><span>集めた恒星</span><span id="stt"></span></div><div id="pb"><i></i></div><div class="l"><span id="pct"></span><span>宇宙の恒星 10垓（1e21）</span></div></div>
-<div class="hud" id="quest"></div><div class="hud" id="cmp"></div><div class="hud" id="cross"></div><div class="hud" id="msg"></div><div id="gain"></div>
+<div class="hud" id="quest"></div><div class="hud" id="cmp"></div><div class="hud" id="team"></div><div class="hud" id="cross"></div><div class="hud" id="msg"></div><div id="gain"></div>
 <div id="joy"></div><div id="stick"><i></i></div>
-<button class="btn" id="act" type="button">集める</button><button class="btn" id="tool" type="button">道具</button><button class="btn" id="shopb" type="button" style="display:flex">🛒<br>納品<br>ショップ</button>
+<button class="btn" id="act" type="button">集める</button><button class="btn" id="tool" type="button">道具</button><button class="btn" id="shopb" type="button" style="display:flex">🛒<br>納品<br>ショップ</button><button class="btn" id="skb" type="button">🌳<br>スキル</button><button class="btn" id="mpb" type="button">👥<br>マルチ</button>
 <div id="radio"><img id="rimg" alt=""><div id="rtx"></div></div>
-<div id="shop"><div class="bx"><h3>回収ポッド ─ ショップ</h3><div class="cr" id="shcr"></div><div id="shl"></div><button id="cl" type="button">とじる</button></div></div>
+<div id="shop"><div class="bx"><div class="tb" id="shtabs"></div><div class="cr" id="shcr"></div><div id="shl"></div><button id="cl" type="button">とじる</button></div></div>
 <div id="end"><h1>ぜんぶ、集めた。</h1><p>宇宙の恒星 10垓個。<br>最後のひとつまで、あなたが回収しました。<br>…ミオ「おつかれさま、回収員さん。」</p><button id="endc" type="button">星のない空を眺める</button></div>
 <div id="title"><h1>ぜんぶ集める</h1><p>宇宙のほしくず回収員<br>ひとつの星を指でつまむところから、<br>宇宙の恒星 10垓個をぜんぶ集めるまで。</p><button id="go" type="button">はじめる</button><p style="font-size:.66rem;opacity:.5">左:移動　右ドラッグ:視点　右下:集める　PC:WASD/ドラッグ/Space</p></div>
 <script>/*THREE*/</script>
