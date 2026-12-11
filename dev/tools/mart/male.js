@@ -186,6 +186,16 @@ const _df=shopDraw;shopDraw=function(){_df();const box=$('shelves');if(!box||sta
  box.insertAdjacentHTML('afterbegin',`<section id="mfav"><h4>🎚 ミオの親密度（おためし）</h4><div class="mrow"><select id="favov" style="flex:1;padding:10px;border-radius:10px;border:1px solid #fff5;background:#14123a;color:#fff;font-size:.85rem">${o}</select></div><small style="display:block;color:#cfd6ee">いまより下の親密度を選ぶと、そのころのセリフ・ボイスになります。ほんとうの親密度やお礼は減りません。「（いま）」にすると元どおりです。</small></section>`)};
 document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('#favov');if(!s)return;const M=window.mio,v=+s.value;stats.favOv=v>=M.favReal()?null:v;saveStats();const st=$('store');st&&st.remove();storeEnter()});
 }
+// ── ミオ本体(持ち歩き): 購入すると全画面の端にミオがついてくる
+(()=>{const LN=[['いらっしゃいませ。','n'],['はい、なんでしょう？','smile'],['そんなに見られると照れます。','shy'],['来てくれるのを待ってました。','smile'],['えへへ。','wink'],['休憩したら、パック開けようかな……。','wink']];
+const st=document.createElement('style');st.textContent=`#mioco{position:fixed;left:2px;bottom:calc(env(safe-area-inset-bottom) + 70px);width:74px;z-index:60;display:none;-webkit-tap-highlight-color:transparent;transition:transform .25s}#mioco.on{display:block}#mioco img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 4px 8px #000a);animation:miocob 4s ease-in-out infinite;transform-origin:50% 100%}#mioco:active{transform:scale(.94)}@keyframes miocob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}#mioco .mb2{position:absolute;left:62px;bottom:96px;width:max-content;max-width:190px;padding:7px 11px;border-radius:14px 14px 14px 3px;background:#fff;color:#2a1f4a;font-size:.72rem;line-height:1.5;box-shadow:0 4px 14px #0007;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}#mioco .mb2.s{opacity:1;transform:none}`;document.head.append(st);
+const d=document.createElement('div');d.id='mioco';d.innerHTML='<div class="mb2"></div><img alt="ミオ">';document.body.append(d);
+const im=d.querySelector('img'),bx=d.querySelector('.mb2');let t0=0,bt=0;
+const face=k=>{im.src=MIO3.frames[k]||MIO3.frames.n};
+const sync=()=>{const on=!!stats.mioCo&&!stats.mioOff;d.classList.toggle('on',on);if(on)face('n')};
+d.addEventListener('click',()=>{const[l,f]=LN[Math.floor(Math.random()*LN.length)];face(f);bx.textContent=l;bx.classList.add('s');clearTimeout(t0);t0=setTimeout(()=>{bx.classList.remove('s');face('n')},3200);try{if(stats.clerk!=='m'&&window.__voice)window.__voice(l)}catch{}});
+setInterval(()=>{if(!d.classList.contains('on')||bx.classList.contains('s'))return;face('smile');setTimeout(()=>{if(!bx.classList.contains('s'))face('n')},140)},4200);
+window.mioCo={sync};setTimeout(sync,600);setInterval(()=>{if(!!stats.mioCo&&!stats.mioOff!==d.classList.contains('on'))sync()},1500)})();
 // ── レンの声(録音)。セリフの文字列から音声を探して再生 ──
 {const norm=t=>String(t).replace(/\s/g,'');let cur=null,el=null,cache={},urls={};window.__vstat='';
 const stop=()=>{try{cur&&cur.stop()}catch{}cur=null;try{el&&el.pause()}catch{}};

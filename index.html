@@ -4534,7 +4534,7 @@ function shopDraw(){const box=$('shelves');if(!box)return;const bag=stats.bag||{
  ${sec('店員さんに差し入れ',`<div class="fav"><b>仲良し度：${FAV[lv_][1]}</b><i><i style="width:${next?(fav-FAV[lv_][0])/(next[0]-FAV[lv_][0])*100:100}%"></i></i><small>${next?`次の「${next[1]}」まで あと${next[0]-fav}　お礼：${next[2]}`:'いちばんの仲良しです！'}</small></div>`+GIFTS.map(([k,n,ic,price,up])=>item('g'+k,ic,n,`仲良し度 +${up}`,price)).join(''))}
  ${sec('バトル道具（使うとなくなる）',(stats.bagBack?`<p class="snote">持ち込み道具は消費式になりました。以前の購入分 ${stats.bagBack}pt はお返ししました。</p>`:'')+POUCH.map(([k,name,price,cap])=>{const n=bag[k]||0;return item('b'+k,{potion:'🧪',power:'🔴',revive:'💫'}[k],name+' ×1',`手持ち ${n}個・1戦で+${cap}個まで持ち込み`,price,n>=BAG_MAX?'最大':'')}).join(''))}
  ${sec('カードの整理',item('allaw','◆','一括覚醒',`覚醒できる ${aws.length}種類（確率で失敗・カードは消費）`,0,aws.length?'':'なし').replace('>0pt<','>覚醒<')+item('allsell','♻️','余りをまとめて交換',`神化✦${GODMAX}（と力0）のカードの余り`,0,gain?'':'なし').replace('>0pt<',`>+${gain}pt<`))}
- ${MIOI()>=0&&!own[MIOI()]?sec('✨ ミオを迎える',`<div class="sitem"><i>🌟</i><span><b>ミオ（GR・光属性）</b><small>ほしくずマートの看板店員。カードとして図鑑に迎えられます</small></span><button type="button" class="sbuy${stats.pt<MIO_PRICE?' poor':''}" data-k="miocard" data-price="${MIO_PRICE}">${ptF(MIO_PRICE)}pt</button></div>`):''}
+ ${!stats.mioCo?sec('✨ ミオを連れて歩く',`<div class="sitem"><i>🌟</i><span><b>ミオ本体</b><small>購入すると、ガチャやバトルなどの画面にもミオがついてきます（タップでおしゃべり）</small></span><button type="button" class="sbuy${stats.pt<MIO_PRICE?' poor':''}" data-k="miocard" data-price="${MIO_PRICE}">${ptF(MIO_PRICE)}pt</button></div>`):sec('✨ ミオと一緒',item('miotog','🌟','ミオを連れて歩く',`いま：${stats.mioOff?'おるすばん':'ついてきてる'}`,0).replace('>0pt<',`>${stats.mioOff?'連れていく':'おるすばんにする'}<`))}
  <p class="snote">図鑑でカードを開くと、持っているカードをptで1枚追加したり、完凸した余りを1枚ずつ交換できます。</p>`;
  const rp=$('regpt');if(rp)rp.textContent=ptF(stats.pt)+'pt';scrollTo(0,y)}
 const sellable=()=>C.map((c,i)=>i).filter(i=>canSell(i)&&(i!==RUKI||stats.ruki)&&(!C[i][3]||(aw[i]||0)>=AWMAX&&godOf(i)>=GODMAX));
@@ -4543,7 +4543,8 @@ function shopClick(ev){const b=ev.target.closest('.sbuy');if(!b||b.disabled)retu
  twice(b,'もう一度',()=>{if(stats.pt<price)return;let note=pick(SAY.buy);
   const pay=()=>{stats.pt-=price;count('spent',price)};
   if(k[0]==='t'){const t=TICKETS.find(x=>'t'+x[0]===k);if(state==='done')build();if(buyTicket(t[0],t[2])){setTab('gacha');return}return say('開封の途中では使えないみたいです。')}
-  if(k==='miocard'){const mi=MIOI();if(mi<0||own[mi])return;pay();own[mi]=1;count('buy',1);upDone();note='ミオです。……わたしを、迎えてくれるんですね。ありがとうございます。';shopDraw()}
+  if(k==='miocard'){if(stats.mioCo)return;pay();stats.mioCo=1;stats.mioOff=0;saveStats();note='ミオです。これからは、どこでもご一緒しますね。えへへ。';window.mioCo&&window.mioCo.sync();shopDraw()}
+  else if(k==='miotog'){stats.mioOff=stats.mioOff?0:1;saveStats();window.mioCo&&window.mioCo.sync();shopDraw();return}
   else if(k==='charm'){pay();stats.charm=(stats.charm||0)+1}
   else if(k==='charmb'){pay();stats.charmB=(stats.charmB||0)+1}
   else if(k==='charma'){pay();stats.charmA=(stats.charmA||0)+1}
@@ -5162,6 +5163,16 @@ const _df=shopDraw;shopDraw=function(){_df();const box=$('shelves');if(!box||sta
  box.insertAdjacentHTML('afterbegin',`<section id="mfav"><h4>🎚 ミオの親密度（おためし）</h4><div class="mrow"><select id="favov" style="flex:1;padding:10px;border-radius:10px;border:1px solid #fff5;background:#14123a;color:#fff;font-size:.85rem">${o}</select></div><small style="display:block;color:#cfd6ee">いまより下の親密度を選ぶと、そのころのセリフ・ボイスになります。ほんとうの親密度やお礼は減りません。「（いま）」にすると元どおりです。</small></section>`)};
 document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('#favov');if(!s)return;const M=window.mio,v=+s.value;stats.favOv=v>=M.favReal()?null:v;saveStats();const st=$('store');st&&st.remove();storeEnter()});
 }
+// ── ミオ本体(持ち歩き): 購入すると全画面の端にミオがついてくる
+(()=>{const LN=[['いらっしゃいませ。','n'],['はい、なんでしょう？','smile'],['そんなに見られると照れます。','shy'],['来てくれるのを待ってました。','smile'],['えへへ。','wink'],['休憩したら、パック開けようかな……。','wink']];
+const st=document.createElement('style');st.textContent=`#mioco{position:fixed;left:2px;bottom:calc(env(safe-area-inset-bottom) + 70px);width:74px;z-index:60;display:none;-webkit-tap-highlight-color:transparent;transition:transform .25s}#mioco.on{display:block}#mioco img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 4px 8px #000a);animation:miocob 4s ease-in-out infinite;transform-origin:50% 100%}#mioco:active{transform:scale(.94)}@keyframes miocob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}#mioco .mb2{position:absolute;left:62px;bottom:96px;width:max-content;max-width:190px;padding:7px 11px;border-radius:14px 14px 14px 3px;background:#fff;color:#2a1f4a;font-size:.72rem;line-height:1.5;box-shadow:0 4px 14px #0007;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}#mioco .mb2.s{opacity:1;transform:none}`;document.head.append(st);
+const d=document.createElement('div');d.id='mioco';d.innerHTML='<div class="mb2"></div><img alt="ミオ">';document.body.append(d);
+const im=d.querySelector('img'),bx=d.querySelector('.mb2');let t0=0,bt=0;
+const face=k=>{im.src=MIO3.frames[k]||MIO3.frames.n};
+const sync=()=>{const on=!!stats.mioCo&&!stats.mioOff;d.classList.toggle('on',on);if(on)face('n')};
+d.addEventListener('click',()=>{const[l,f]=LN[Math.floor(Math.random()*LN.length)];face(f);bx.textContent=l;bx.classList.add('s');clearTimeout(t0);t0=setTimeout(()=>{bx.classList.remove('s');face('n')},3200);try{if(stats.clerk!=='m'&&window.__voice)window.__voice(l)}catch{}});
+setInterval(()=>{if(!d.classList.contains('on')||bx.classList.contains('s'))return;face('smile');setTimeout(()=>{if(!bx.classList.contains('s'))face('n')},140)},4200);
+window.mioCo={sync};setTimeout(sync,600);setInterval(()=>{if(!!stats.mioCo&&!stats.mioOff!==d.classList.contains('on'))sync()},1500)})();
 // ── レンの声(録音)。セリフの文字列から音声を探して再生 ──
 {const norm=t=>String(t).replace(/\s/g,'');let cur=null,el=null,cache={},urls={};window.__vstat='';
 const stop=()=>{try{cur&&cur.stop()}catch{}cur=null;try{el&&el.pause()}catch{}};
