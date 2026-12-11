@@ -764,3 +764,6 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 
 ### 追記: star3d を「STELLAR HARVEST ─ 10垓の星を刈る」に改名(2026-12-11)
 - タイトル/バナー文言変更、告知画像 dev/tools/vid/tweet_stellar.png(wtest/w32.py で生成)。
+
+### 追記: STELLAR HARVEST を下部タブ「STELLAR」に(バナー廃止、2026-12-11)
+- embed_tpl.js が #tabs に data-tab=star ボタンを追加(工場タブと同じ capture クリックで全画面起動)。アイコンは星。apply.py のバトルバナーは削除。テスト wtest/w33.py。
