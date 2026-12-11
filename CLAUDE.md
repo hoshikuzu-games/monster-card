@@ -35,6 +35,9 @@ tools/wtest の playwright スクリプト(viewport 393x852)。#tut を消して
 - チート対策はユーザーが不要と回答済み
 - 変更ごとに hoshi/HANDOFF.md に追記
 
+## 新作ゲームの設計基準
+- 3D作業型インクリメンタルの設計基準は dev/hoshi/DESIGN_3D_INCREMENTAL.md(ユーザー指定)。新作はこれに従う
+
 ## 主要仕様メモ(詳細は HANDOFF.md)
 - カード: C=[name,key,rank,power]、own/lv/aw/stats、saveStats()
 - 召喚録II: mart/big.js (stats.big、クラウド同期)
