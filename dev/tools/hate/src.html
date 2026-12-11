@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ほしくずの果て</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:#cfd6ee;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column;max-width:560px;margin:0 auto;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font-family:inherit;color:inherit}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+header{padding:calc(env(safe-area-inset-top) + 10px) 14px 6px;display:flex;align-items:baseline;gap:8px}
+header b{letter-spacing:.3em;font-size:.8rem;color:#8ea0d8;font-weight:400}header span{margin-left:auto;font-size:.66rem;opacity:.5}
+#res{padding:0 14px;font-size:.8rem;line-height:1.9;min-height:1.9em}
+#res div{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff10}#res i{font-style:normal;opacity:.6;font-size:.7rem}
+#tabs{display:flex;gap:4px;padding:8px 14px 0}
+#tabs button{flex:none;padding:6px 12px;border:1px solid #ffffff22;border-bottom:0;background:#ffffff08;font-size:.74rem;border-radius:8px 8px 0 0;color:#9aa6cc}
+#tabs button.on{background:#ffffff16;color:#fff}
+#main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 4px;border-top:1px solid #ffffff22}
+.act{display:block;width:100%;margin:0 0 10px;padding:13px 12px;background:#ffffff0c;border:1px solid #ffffff33;border-radius:4px;text-align:left;font-size:.86rem;position:relative;overflow:hidden}
+.act small{display:block;opacity:.6;font-size:.68rem;margin-top:3px;line-height:1.5}
+.act:disabled{opacity:.35}.act .cd{position:absolute;left:0;bottom:0;height:2px;background:#8eefff;width:0}
+.act.big{padding:22px 12px;text-align:center;font-size:1rem;letter-spacing:.2em}
+h5{margin:14px 0 6px;font-size:.7rem;letter-spacing:.2em;color:#8ea0d8;font-weight:400}
+.pn{font-size:.76rem;line-height:1.7;opacity:.8;margin:6px 0}
+#log{height:104px;overflow:hidden;padding:6px 14px 8px;font-size:.74rem;line-height:1.55;display:flex;flex-direction:column-reverse;border-top:1px solid #ffffff22;background:linear-gradient(0deg,#000,#000a);padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
+#log p{margin:0;opacity:.9}#log p:nth-child(2){opacity:.65}#log p:nth-child(3){opacity:.45}#log p:nth-child(4){opacity:.3}#log p:nth-child(n+5){opacity:.18}
+#mio{position:fixed;inset:0;z-index:20;display:none;background:#000b;align-items:flex-end;justify-content:center}
+#mio.on{display:flex}
+#mio .bx{position:relative;width:min(560px,100%);padding:14px 16px calc(env(safe-area-inset-bottom) + 16px) 128px;min-height:150px;background:linear-gradient(0deg,#0a0e24,#0a0e24ee);border-top:1px solid #8ea0d866}
+#mio img{position:absolute;left:4px;bottom:0;width:118px;filter:drop-shadow(0 0 12px #4a6adc55)}
+#mio .nm{font-size:.68rem;letter-spacing:.2em;color:#8ea0d8;margin-bottom:4px}
+#mio .tx{font-size:.88rem;line-height:1.75;min-height:4.4em;color:#fff}
+#mio button{margin-top:8px;float:right;padding:7px 16px;border:1px solid #8ea0d899;background:#ffffff10;border-radius:99px;font-size:.74rem}
+input[type=text]{width:100%;padding:10px;border-radius:6px;border:1px solid #ffffff44;background:#ffffff0c;color:#fff;font-size:.9rem;-webkit-user-select:text;user-select:text;margin-bottom:8px}
+.rk{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid #ffffff10;font-size:.76rem}.rk b{width:1.8em;opacity:.6;font-weight:400}.rk span{flex:1}.rk i{font-style:normal;opacity:.7}
+.wm{font-size:.72rem;line-height:1.8}.wm .ok{color:#ffe27a}.wm .no{opacity:.4}
+.bar{height:3px;background:#ffffff22;margin:4px 0 10px}.bar i{display:block;height:100%;background:#8eefff}
+</style></head><body>
+<canvas id="sky"></canvas>
+<header><b>ほしくずの果て</b><span id="sync"></span></header>
+<div id="res"></div>
+<div id="tabs"></div>
+<div id="main"></div>
+<div id="log"></div>
+<div id="mio"><div class="bx"><img id="mimg" alt=""><div class="nm">ミオ</div><div class="tx" id="mtx"></div><button type="button" id="mnx">つづく</button></div></div>
+<script>
+const FRAMES=/*FRAMES*/{};
+(()=>{
+'use strict';
+const KEY='hoshi_hate',NETK='hoshi_net',HNET='hoshi_hate_net';
+const FB={key:'AIzaSyAfw3zQoY2hgQHkKo--LQhmLEbYCEVZf7k',db:'https://hoshikuzu-bf29e-default-rtdb.asia-southeast1.firebasedatabase.app',auth:'https://identitytoolkit.googleapis.com/v1/accounts:signUp',refresh:'https://securetoken.googleapis.com/v1/token'};
+const $=id=>document.getElementById(id);
+const fmt=n=>{if(!isFinite(n))return'∞';if(n<1e3)return n<10?String(Math.round(n*100)/100):n<100?String(Math.round(n*10)/10):String(Math.floor(n));const SF=['','K','M','B','T','Qa','Qi'],e=Math.floor(Math.log10(n)/3);if(e<SF.length){const v=n/Math.pow(1e3,e);return(v<10?v.toFixed(2):v<100?v.toFixed(1):v.toFixed(0))+SF[e]}return n.toExponential(2).replace('e+','e')};
+const dur=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}時間${m}分`:m?`${m}分${s%60}秒`:`${s}秒`};
+// ───────── 状態 ─────────
+const fresh=()=>({v:1,t:Date.now(),play:0,dust:0,picked:0,bags:0,hands:0,tele:0,light:0,lightAll:0,lens:0,dawn:0,dawnAll:0,flags:{},log:[],name:'',pickAt:0,gazeAt:0,pk:0,seenW:0});
+let S=fresh();
+const loadLocal=()=>{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)S={...fresh(),...j,flags:j.flags||{},log:j.log||[]}}catch{}};
+const save=()=>{S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+// ───────── 世界ボーナス ─────────
+const WM=[[2e3,'最初の灯り'],[1e4,'二つめの灯り'],[5e4,'港の灯り'],[2e5,'塔の灯り'],[1e6,'街道の灯り'],[5e6,'大きな灯り'],[2e7,'丘の灯り'],[1e8,'空を照らす灯り']];
+let world={total:0,ok:false,top:[]};
+const wBonus=()=>1+.03*WM.filter(m=>world.total>=m[0]).length;
+// ───────── 計算 ─────────
+const CAPB=30,bagCost=()=>Math.ceil(25*Math.pow(1.4,S.bags)),handCost=()=>Math.ceil(60*Math.pow(1.3,S.hands)),lensCost=()=>Math.ceil(4*Math.pow(1.9,S.lens));
+const cap=()=>Math.floor(CAPB*Math.pow(1.45,S.bags));
+const pickPow=()=>1+S.dawn;
+const mult=()=>(1+.15*S.lens)*(1+.25*S.dawn)*wBonus();
+const rate=()=>S.hands*.05*mult();
+const isNight=()=>{const h=new Date().getHours();return h>=20||h<6};
+const gazeGain=()=>(1+S.lens)*(isNight()?2:1);
+const dawnNeed=()=>Math.ceil(80*Math.pow(2.8,S.dawn));
+const score=()=>Math.floor(S.dawnAll*1000+S.lightAll*10+Math.log10(S.picked+1)*10);
+// ───────── ログ / ミオ ─────────
+function log(t){S.log.unshift(t);S.log.length=Math.min(S.log.length,40);drawLog()}
+function drawLog(){$('log').innerHTML=S.log.slice(0,8).map(t=>`<p>${t}</p>`).join('')}
+let mq=[],mon=false,mtimer=0,mline='';
+function say(lines){mq.push(...lines.map(l=>typeof l==='string'?[l,'n']:l));if(!mon)nextM()}
+function nextM(){if(!mq.length){mon=false;$('mio').classList.remove('on');draw();return}mon=true;const[l,f]=mq.shift();mline=l;$('mio').classList.add('on');$('mimg').src=FRAMES[f]||FRAMES.n||'';const el=$('mtx');el.textContent='';let i=0;clearInterval(mtimer);mtimer=setInterval(()=>{el.textContent=l.slice(0,++i);if(i>=l.length)clearInterval(mtimer)},38);$('mnx').textContent=mq.length?'つづく':'とじる'}
+$('mnx').onclick=()=>{if($('mtx').textContent.length<mline.length){clearInterval(mtimer);$('mtx').textContent=mline;return}nextM()};
+// ───────── イベント(解き明かし) ─────────
+const F=k=>S.flags[k],set=k=>{S.flags[k]=1};
+const EV=[
+ ['i0',()=>S.picked>=1,()=>log('ここは、暗い。何もない。')],
+ ['i1',()=>S.picked>=3,()=>log('指先に、ほしくずがひっかかった。')],
+ ['i2',()=>S.picked>=10,()=>log('ポケットが、いっぱいになってきた。')],
+ ['i3',()=>S.dust>=cap()&&S.picked>=20,()=>log('これ以上は、持てない。袋があれば……。')],
+ ['mio',()=>S.bags>=1,()=>{log('袋を縫っていると、だれかの声がした。');say([['……だれか、いるんですか？ 光が、動いたから。','wow'],['あ、えっと……わたし、ミオです。この「果て」で、ずっとひとりで観測をしていて。','shy'],['星くずを拾っているんですね。わたしも昔、そうでした。','smile'],['ゆっくりでいいんです。ここは、そういう場所ですから。','n']])}],
+ ['world',()=>F('mio')&&S.picked>=60,()=>{log('遠くに、いくつか灯りが見える。');say([['あ、見えますか？ 遠くの灯り。','wow'],['わたしのほかにも、星くずを拾っている人がいるみたいです。','smile'],['その人たちが集めた分は、ぜんぶ同じ空に積もっていきます。「世界」のところから見られますよ。','n']])}],
+ ['hand',()=>F('mio')&&S.picked>=120,()=>{log('「手が足りないなら、見習いを雇いませんか」と、ミオが言った。')}],
+ ['obs0',()=>S.picked>=500,()=>{log('山のむこうに、古い建物の影が見える。')}],
+ ['obs',()=>S.picked>=800&&F('mio'),()=>{log('建物の扉が、少しだけ開いている。');say([['……この先、観測所の跡です。わたしの、居場所だった場所。','sad'],['中に、望遠鏡の部品が残っています。直せば、空が見えますよ。','smile']])}],
+ ['tele',()=>S.tele>=1,()=>{log('望遠鏡を覗いた。星くずは、光の粒だった。');say([['わあ……ちゃんと、見えます。','wow'],['星くずは、遠い光のかけらなんです。ずっとここに降ってきていたんですね。','n'],['空を見上げてみてください。光を、ひとつぶ分けてもらえます。','smile']])}],
+ ['lens',()=>S.lightAll>=5,()=>{log('光を集める鏡が作れそうだ。')}],
+ ['dawn0',()=>S.lightAll>=dawnNeed()*.5&&S.dawn===0,()=>{say([['空の端が、うっすら明るい気がしませんか？','wow'],['もう少し光が集まったら、夜明けを呼べるかもしれません。','smile']])}],
+ ['dawn1',()=>S.dawnAll>=1,()=>{log('朝になった。ほしくずは、まだ手のひらにある。');say([['……朝、です。','wow'],['何度も夜明けを迎えるたびに、拾える星くずが増えて、手も強くなります。','smile'],['それと、夜は星がよく見えるんですよ。夜ふけの空は、光を倍くれます。','wink']])}],
+ ['dawn3',()=>S.dawnAll>=3,()=>{say([['空に、うすく線が見えませんか……？','wow'],['星と星を、結べそうです。でも、まだ、わたしにもよく分かりません。','sad'],['この先は、もう少しだけ待っていてください。','n']]);log('空に、見えない線がかすかに走っている。（つづく）')}]
+];
+function runEvents(){for(const[id,c,r]of EV){if(!F(id)&&c()){set(id);r()}}}
+function WMF(){const n=WM.filter(m=>world.total>=m[0]).length;if(n>S.seenW&&world.ok&&F('world')){S.seenW=n;log(`世界の空に灯りがひとつ増えた。（${WM[n-1][1]}）`);say([[`世界じゅうの星くずが、${fmt(WM[n-1][0])}をこえました。みんなの生産が、すこし増えますよ。`,'smile']])}}
+// ───────── 行動 ─────────
+function pick(){const now=Date.now();if(now-S.pickAt<700)return;S.pickAt=now;const g=pickPow();S.picked+=g;S.pk+=g;S.dust=Math.min(cap(),S.dust+g);runEvents();drawRes()}
+function gaze(){const now=Date.now(),wait=900000-(now-S.gazeAt);if(wait>0||!S.tele)return;S.gazeAt=now;const g=gazeGain();S.light+=g;S.lightAll+=g;log(`${isNight()?'夜空':'空'}を見上げた。光が${g}つぶ、降りてきた。`);runEvents();draw()}
+const buyBag=()=>{const c=bagCost();if(S.dust<c)return;S.dust-=c;S.bags++;log(`袋を縫った。ポケットが ${cap()} まで入る。`);runEvents();draw()};
+const buyHand=()=>{const c=handCost();if(S.dust<c)return;S.dust-=c;S.hands++;log('見習いが、ほしくずを拾いはじめた。');runEvents();draw()};
+const buildTele=()=>{if(S.dust<600||S.tele)return;S.dust-=600;S.tele=1;runEvents();draw()};
+const buyLens=()=>{const c=lensCost();if(S.light<c)return;S.light-=c;S.lens++;log('鏡を磨いた。光の集まりがよくなった。');draw()};
+function dawn(){if(S.light<dawnNeed())return;if(!confirm('夜明けを呼びますか？\n星くず・袋・見習い・望遠鏡・鏡がぜんぶ消えます。\n（朝焼けの力は残ります）'))return;S.dawn++;S.dawnAll++;Object.assign(S,{dust:0,bags:0,hands:0,tele:0,light:0,lens:0,pickAt:0,gazeAt:0});log('夜が、明けた。');save();runEvents();draw();syncCloud()}
+// ───────── 画面 ─────────
+let tab='main';
+const tabs=()=>[['main','手元'],...(S.tele?[['obs','観測所']]:[]),...(F('world')?[['world','世界']]:[]),['menu','…']];
+function drawRes(){const r=[];r.push(`<div><span>ほしくず</span><span>${fmt(S.dust)} <i>/ ${cap()}</i></span></div>`);if(S.hands)r.push(`<div><span>毎秒</span><span>+${fmt(rate())}</span></div>`);if(S.tele)r.push(`<div><span>光</span><span>${fmt(S.light)}</span></div>`);if(S.dawnAll)r.push(`<div><span>朝焼け</span><span>${S.dawn}</span></div>`);$('res').innerHTML=S.picked?r.join(''):'';cdAnim()}
+function act(h,sub,fn,dis,cls=''){const b=document.createElement('button');b.type='button';b.className='act '+cls;b.innerHTML=h+(sub?`<small>${sub}</small>`:'')+'<span class="cd"></span>';b.disabled=!!dis;b.onclick=fn;return b}
+const pn=t=>Object.assign(document.createElement('p'),{className:'pn',textContent:t});
+function draw(){const T=tabs();if(!T.find(x=>x[0]===tab))tab='main';const tb=$('tabs');tb.innerHTML='';T.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.className=k===tab?'on':'';b.onclick=()=>{tab=k;draw()};tb.append(b)});tb.style.display=S.picked>40?'flex':'none';
+ const m=$('main'),sc=m.scrollTop;m.innerHTML='';drawRes();drawLog();
+ if(tab==='main'){
+  m.append(act('星くずを拾う',S.picked<5?'':'ひとつぶずつ',pick,0,'big'));m.lastChild.id='pickb';
+  if(F('i3'))m.append(act('袋を縫う（ポケット ×1.45）',`ほしくず ${bagCost()}`,buyBag,S.dust<bagCost()));
+  if(F('hand'))m.append(act(`見習いを雇う（毎秒 +${(.05*mult()).toFixed(3)}）`,`ほしくず ${handCost()}　いま ${S.hands}人`,buyHand,S.dust<handCost()));
+  if(F('obs')&&!S.tele)m.append(act('望遠鏡を直す','ほしくず 600（ポケットが足りないときは袋を）',buildTele,S.dust<600));
+  if(F('obs0')&&!F('obs'))m.append(pn('山のむこうに、古い建物の影が見える。'));
+ }
+ if(tab==='obs'){
+  m.append(pn('観測所の跡。望遠鏡が、静かに空を向いている。'));
+  const w=900000-(Date.now()-S.gazeAt),nt=isNight()?'　夜ふけ ×2':'';m.append(act('空を見上げる',w>0?`あと ${dur(w/1000)}　（光 +${gazeGain()}${nt}）`:`光 +${gazeGain()}${nt}`,gaze,w>0,'big'));
+  if(F('lens'))m.append(act(`集光鏡を磨く（Lv${S.lens}）`,`光 ${lensCost()}　空の光 +1／生産 +15%`,buyLens,S.light<lensCost()));
+  const need=dawnNeed(),h=document.createElement('h5');h.textContent='夜明け';m.append(h,pn(`光が ${need} たまると、夜明けを呼べる。（いま ${fmt(S.light)} / ${need}）`));
+  m.insertAdjacentHTML('beforeend',`<div class="bar"><i style="width:${Math.min(100,S.light/need*100)}%"></i></div>`);
+  m.append(act('夜明けを呼ぶ','すべてが夜に戻り、朝焼けの力が残る',dawn,S.light<need))}
+ if(tab==='world'){
+  m.insertAdjacentHTML('beforeend',`<h5>世界の空</h5><p class="pn">世界じゅうで拾われたほしくず：<b style="color:#ffe27a">${world.ok?fmt(world.total):'つながっていない'}</b></p><div class="wm">${WM.map(w=>`<div class="${world.total>=w[0]?'ok':'no'}">${world.total>=w[0]?'●':'○'} ${fmt(w[0])}　${w[1]}${world.total>=w[0]?'（生産 +3%）':''}</div>`).join('')}</div><p class="pn">いまの世界ボーナス ×${wBonus().toFixed(2)}</p><h5>観測者の名前</h5>`);
+  const inp=document.createElement('input');inp.type='text';inp.maxLength=12;inp.placeholder='名前（12文字まで）';inp.value=S.name||'';m.append(inp,act('名前をつけて灯りをともす','ランキングに載ります',()=>{const n=inp.value.replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,12);if(!n)return;S.name=n;save();rankPut();log(`「${n}」の灯りがともった。`);draw()}));
+  m.insertAdjacentHTML('beforeend','<h5>遠くの灯り</h5><div id="rk"></div>');drawRank();rankGet()}
+ if(tab==='menu'){
+  m.insertAdjacentHTML('beforeend',`<h5>クラウド</h5><p class="pn" id="cinfo">${cloudInfo()}</p>`);m.append(act('いますぐクラウドに保存','',()=>syncCloud()));
+  m.insertAdjacentHTML('beforeend',`<h5>きろく</h5><p class="pn">遊んだ時間 ${dur(S.play)}<br>拾ったほしくず ${fmt(S.picked)}<br>夜明け ${S.dawnAll}回　光の合計 ${fmt(S.lightAll)}</p>`);
+  m.append(act('はじめからやり直す','ローカルのデータを消します（クラウドは残ります）',()=>{if(confirm('ほんとうに最初からやり直しますか？')&&confirm('もとに戻せません。いいですか？')){localStorage.removeItem(KEY);S=fresh();tab='main';log('ここは、暗い。何もない。');draw()}}));
+  m.insertAdjacentHTML('beforeend','<p class="pn" style="margin-top:18px;opacity:.5">ほしくずの果て　ほしくず召喚録の世界のはなし</p>')}
+ m.scrollTop=sc}
+function cdAnim(){const b=$('pickb');if(!b)return;const f=Math.min(1,(Date.now()-S.pickAt)/700);b.querySelector('.cd').style.width=(f<1?(1-f)*100:0)+'%'}
+// ───────── ネット ─────────
+const nets=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return{}}};
+let me=nets(HNET),tok=null,exp=0;
+function ident(){const mn=nets(NETK);return mn.acc&&mn.refresh?{refresh:mn.refresh,uid:mn.uid,acc:true}:{refresh:me.refresh,uid:me.uid,acc:false}}
+async function token(){if(tok&&Date.now()<exp)return tok;const id=ident();
+ const keep=(t,rf,uid,sec)=>{tok=t;exp=Date.now()+(Math.max(60,Math.min(3600,+sec||3600))-90)*1000;if(id.acc){const m=nets(NETK);m.refresh=rf;localStorage.setItem(NETK,JSON.stringify(m))}else{me={refresh:rf,uid};localStorage.setItem(HNET,JSON.stringify(me))}return t};
+ if(id.refresh){const r=await fetch(`${FB.refresh}?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(id.refresh)});if(r.ok){const j=await r.json();return keep(j.id_token,j.refresh_token,j.user_id,j.expires_in)}if(r.status>=500||r.status===429)throw new Error('auth '+r.status);if(id.acc)throw new Error('relogin')}
+ const r=await fetch(`${FB.auth}?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});if(!r.ok)throw new Error('auth '+r.status);const j=await r.json();return keep(j.idToken,j.refreshToken,j.localId,j.expiresIn)}
+async function req(method,path,body,q=''){const t=await token(),r=await fetch(`${FB.db}/${path}.json?auth=${t}${q}`,{method,body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw new Error('db '+r.status);return r.json()}
+const myUid=()=>ident().uid||me.uid;
+const isAcc=()=>!!ident().acc;
+let syncMsg='',pulled=false;
+function cloudInfo(){return isAcc()?'ほしくず召喚録のアカウントでログイン中。このデータは自動でクラウドに保存されます。'+(syncMsg?'<br>'+syncMsg:''):'クラウド保存には、ほしくず召喚録（同じブラウザ）でアカウントにログインしてください。ログインしていなくても、ランキングと世界の空は使えます。'}
+async function syncCloud(){if(!isAcc())return;try{await token();const u=myUid();
+  if(!pulled){pulled=true;const rem=await req('GET',`hate/saves/${u}`);if(rem&&rem.d){const r=JSON.parse(rem.d),rs=(r.dawnAll||0)*1e6+(r.lightAll||0)*1e3+(r.picked||0),ls=S.dawnAll*1e6+S.lightAll*1e3+S.picked;if(rs>ls){S={...fresh(),...r,pk:0};save();syncMsg='クラウドのデータを読み込みました。';log('クラウドの記録を読み込んだ。');draw();return}}}
+  await req('PUT',`hate/saves/${u}`,{v:1,t:{'.sv':'timestamp'},d:JSON.stringify({...S,log:S.log.slice(0,10)})});syncMsg='保存しました '+new Date().toLocaleTimeString('ja-JP');$('sync').textContent='☁';const ci=$('cinfo');if(ci)ci.innerHTML=cloudInfo()}catch(e){syncMsg='クラウドに接続できません';$('sync').textContent='×'}}
+async function worldFlush(){const d=Math.min(5000,Math.floor(S.pk));if(d<1)return;try{await req('PUT','hate/world/total',{'.sv':{increment:d}});S.pk-=d}catch{}}
+async function worldGet(){try{const v=await req('GET','hate/world/total');world.total=+v||0;world.ok=true;WMF()}catch{world.ok=false}}
+async function rankPut(){if(!S.name)return;try{await req('PUT',`hate/rank/${myUid()}`,{name:S.name,score:score(),dawn:S.dawnAll,t:{'.sv':'timestamp'}})}catch{}}
+async function rankGet(){try{const v=await req('GET','hate/rank',undefined,'&orderBy=%22score%22&limitToLast=20');world.top=Object.values(v||{}).sort((a,b)=>b.score-a.score);drawRank()}catch{}}
+function drawRank(){const e=$('rk');if(!e)return;e.innerHTML=world.top.length?world.top.map((r,i)=>`<div class="rk"><b>${i+1}</b><span>${String(r.name).replace(/[<>&"']/g,'')}</span><i>夜明け${r.dawn||0}回</i></div>`).join(''):'<p class="pn">まだ灯りがありません。</p>'}
+// ───────── 星空 ─────────
+const cv=$('sky'),cx=cv.getContext('2d');let stars=[];
+function sky(){const w=cv.width=innerWidth,h=cv.height=innerHeight;stars=Array.from({length:70},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.2+.3,p:Math.random()*6.28}))}
+function skyDraw(t){const lit=Math.min(1,.15+S.dawnAll*.1+S.lightAll/400),d=Math.min(1,S.dawnAll/6);cx.clearRect(0,0,cv.width,cv.height);const g=cx.createLinearGradient(0,0,0,cv.height);g.addColorStop(0,`rgb(${4+d*20|0},${6+d*14|0},${16+d*40|0})`);g.addColorStop(1,`rgb(${d*40|0},${d*14|0},${6+d*24|0})`);cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height);
+ if(S.picked>=1)for(const s of stars){cx.globalAlpha=lit*(.4+.6*Math.sin(t/900+s.p)**2);cx.fillStyle='#cfe4ff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}cx.globalAlpha=1}
+// ───────── ループ ─────────
+let last=Date.now(),sT=0,wT=0,uT=0;
+function advance(dt){S.play+=dt;if(S.hands){const before=S.dust;S.dust=Math.min(cap(),S.dust+rate()*dt);const g=S.dust-before;S.picked+=g;S.pk+=g}}
+function frame(){const n=Date.now(),dt=Math.min(.5,(n-last)/1000);last=n;advance(dt);sT+=dt;wT+=dt;uT+=dt;if(uT>.25){uT=0;runEvents();drawRes();if(tab==='obs'&&!mon)draw()}if(sT>8){sT=0;save()}if(wT>60){wT=0;worldFlush().then(worldGet);rankPut();if(isAcc())syncCloud()}requestAnimationFrame(t=>{skyDraw(t);frame()})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();worldFlush()}else last=Date.now()});
+window.addEventListener('resize',sky);
+// ───────── 起動 ─────────
+loadLocal();
+const off=Math.min(12*3600,(Date.now()-S.t)/1000);if(S.hands&&off>20){const b=S.dust;S.dust=Math.min(cap(),S.dust+rate()*off);S.picked+=S.dust-b;setTimeout(()=>log(`おかえりなさい。${dur(off)}のあいだに、ほしくずが ${fmt(S.dust-b)} たまった。`),300)}
+sky();if(!S.log.length)log('ここは、暗い。何もない。');
+runEvents();draw();worldGet();rankGet();if(isAcc())syncCloud();frame();
+window.HATE={get S(){return S},adv:(s,nd)=>{for(let i=0;i<s;i++)advance(1);runEvents();if(!nd)draw()},pick:()=>{S.pickAt=0;pick()},gaze,buyBag,buyHand,buildTele,buyLens,dawn,cap,rate,score,say,world,mult,bagCost,handCost,lensCost,dawnNeed,skip:()=>{mq.length=0;mon=false;$("mio").classList.remove("on")},reset:()=>{S=fresh();save()}};
+})();
+</script></body></html>
