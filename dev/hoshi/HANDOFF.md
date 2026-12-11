@@ -767,3 +767,6 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 
 ### 追記: STELLAR HARVEST を下部タブ「STELLAR」に(バナー廃止、2026-12-11)
 - embed_tpl.js が #tabs に data-tab=star ボタンを追加(工場タブと同じ capture クリックで全画面起動)。アイコンは星。apply.py のバトルバナーは削除。テスト wtest/w33.py。
+
+## フレンド追加(pre_before_friends10.html)
+- 119十字架_mania(UR,3980,力99,x:granny_gn) 120エイージャ(SSR,1484,力90,x:eiija64825) 121らい。(UR,3659,力98,x:lai_p01)。C=122。画像は add10.py(480x720ぼかし背景)。告知 vid/tweet_friends10.png。テスト wtest/fr10.py
