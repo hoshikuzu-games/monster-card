@@ -11,7 +11,7 @@ with sync_playwright() as p:
     ctx=b.new_context(viewport={'width':393,'height':852},has_touch=True,is_mobile=True,device_scale_factor=2);pg=ctx.new_page();J=pg.evaluate
     pg.goto(base+'index.html');pg.wait_for_timeout(3500);J("document.getElementById('tut')?.remove()")
     pg.screenshot(path=O+'p1.png')
-    J("(()=>{const i=C.findIndex(c=>c[1]==='119');own[i]=1;showDetail(i)})()");pg.wait_for_timeout(1200);pg.screenshot(path=O+'p2.png')
+    J("(()=>{const i=C.findIndex(c=>c[1]==='99');own[i]=1;showDetail(i)})()");pg.wait_for_timeout(1200);pg.screenshot(path=O+'p2.png')
     J("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));document.querySelectorAll('.close,.dclose,[data-close]').forEach(b=>b.click())");pg.wait_for_timeout(500)
     J("STAR3D.open()");pg.wait_for_timeout(2500);fr=pg.frames[-1];fr.click('#go');pg.wait_for_timeout(500)
     fr.evaluate("G.S.own=5;G.S.sel=4;G.S.stars=3.3e9;G.S.disc=[0,1,2];G.hold=true");pg.wait_for_timeout(2500)
