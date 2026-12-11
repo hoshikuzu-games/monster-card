@@ -156,7 +156,7 @@ function rSkill(el){const left=spLeft();$('shcr').innerHTML=`スキルポイン�
 function dock(){if(S.bag>0){qev('dock');const g=S.bag*price();S.cr+=g;emitDock(g);S.bag=0}}
 function emitDock(g){tone(660,.2,.08,'triangle');$('gain').textContent='納品 +'+fmtJ(g);$('gain').classList.remove('p');void $('gain').offsetWidth;$('gain').classList.add('p')}
 const shopOpen=()=>$('shop').classList.contains('on');
-$('shopb').onclick=()=>{au();dock();ptab=0;shop();$('shop').classList.add('on')};$('skb').onclick=()=>{au();ptab=1;shop();$('shop').classList.add('on')};$('mpb').onclick=()=>{au();ptab=2;shop();$('shop').classList.add('on')};$('cl').onclick=()=>$('shop').classList.remove('on');
+$('shopb').onclick=()=>{au();dock();ptab=0;shop();$('shop').classList.add('on')};$('skb').onclick=()=>{au();ptab=1;shop();$('shop').classList.add('on')};$('mpb').onclick=()=>{au();ptab=2;shop();$('shop').classList.add('on')};$('cl').onclick=()=>$('shop').classList.remove('on');$('shop').addEventListener('click',e=>{if(e.target===$('shop'))$('shop').classList.remove('on')});
 $('tool').onclick=()=>{au();S.sel=(S.sel+1)%S.own;tone(500+S.sel*60,.12,.08);msg(TN[S.sel]+'：'+TD[S.sel]);top()};
 // ───── 操作 ─────
 let yaw=0,pitch=0,mv={x:0,y:0},keys={},started=false,tapQ=0;

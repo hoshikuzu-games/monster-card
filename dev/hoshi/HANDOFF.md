@@ -775,3 +775,6 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - カード「ミオ」(IMG 99・2か所に定義あり)をイラスト(frames.json の wink)+星空グラデ背景の480x720に差し替え。
 - 冒険記のよろず屋ミオ: 3Dモデルを scene と world.humans から外し、MIO.frames.n のスプライト(mioSprite、sRGB・fogなし)に。モデルを visible=false にしても距離で再表示されるので remove が必須。テスト wtest/w34.py
 - 宣伝画像 vid/tweet_game.png を再生成(wtest/promo.py)。
+
+### 追記: STELLAR HARVEST 横画面対応(2026-12-11)
+- part_head.tmp 末尾の @media(orientation:landscape)and(max-height:560px) でHUD/ボタン/パネルを再配置。パネルの「とじる」を sticky、背景タップでも閉じる。テスト wtest/w35.py(852x393)。
