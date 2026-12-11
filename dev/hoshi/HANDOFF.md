@@ -770,3 +770,8 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 
 ## フレンド追加(pre_before_friends10.html)
 - 119十字架_mania(UR,3980,力99,x:granny_gn) 120エイージャ(SSR,1484,力90,x:eiija64825) 121らい。(UR,3659,力98,x:lai_p01)。C=122。画像は add10.py(480x720ぼかし背景)。告知 vid/tweet_friends10.png。テスト wtest/fr10.py
+
+## ミオの絵をイラストに統一(pre_before_mioart.html / adv/adv_before_mioart.js)
+- カード「ミオ」(IMG 99・2か所に定義あり)をイラスト(frames.json の wink)+星空グラデ背景の480x720に差し替え。
+- 冒険記のよろず屋ミオ: 3Dモデルを scene と world.humans から外し、MIO.frames.n のスプライト(mioSprite、sRGB・fogなし)に。モデルを visible=false にしても距離で再表示されるので remove が必須。テスト wtest/w34.py
+- 宣伝画像 vid/tweet_game.png を再生成(wtest/promo.py)。

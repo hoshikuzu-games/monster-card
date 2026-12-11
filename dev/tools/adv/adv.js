@@ -387,6 +387,7 @@ const LOOK={elder:{robe:1,cloth:0x4a3a7a,beard:1,hair:0xcfcfcf,staff:1,s:1.1},mi
  M1:{robe:1,cloth:0x8a6a3a,hair:0x3a2a1a,beard:1,beardc:0x3a2a1a,apron:1,s:1.12},M2:{robe:1,cloth:0xb04a6a,hair:0x1a1a1a,long:1,apron:1,s:1.0},M3:{robe:1,cloth:0x4a5a7a,hair:0xaaaaaa,beard:1,apron:1,s:1.15}};
 function campfire(cx,cz){const y=gh(cx,cz);for(let k=0;k<8;k++){const a=k/8*6.28;scene.add(part(GEO.rock,SM(0x777068,.9,0),.32,.22,.32,cx+Math.cos(a)*.9,y+.1,cz+Math.sin(a)*.9))}for(let k=0;k<5;k++){const s=part(GEO.cyl,SM(0x4a3222,.9,0),.09,1.3,.09,cx,y+.35,cz);s.rotation.set(1.1,k*1.25,0);scene.add(s)}
  const f=new T.Sprite(new T.SpriteMaterial({map:MAT.dotTex,color:0xff8a2d,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));f.position.set(cx,y+1,cz);f.scale.setScalar(2.4);scene.add(f);world.fires.push({s:f,x:cx,z:cz});addCol({x:cx,z:cz,r:.9});return y}
+function mioSprite(x,z){try{const tx=new T.TextureLoader().load(MIO.frames.n);tx.encoding=T.sRGBEncoding;const sp=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,alphaTest:.05,fog:false,toneMapped:false,depthWrite:true}));const hh=2.7;sp.scale.set(hh*472/819,hh,1);sp.center.set(.5,0);sp.position.set(x,gh(x,z)+.02,z);scene.add(sp);(world.mioSps=world.mioSps||[]).push(sp)}catch(e){}}
 function npc(o,x,z,face,name,fn,label='話す'){const H=npcHuman(o,x,z,face);addCol({x,z,r:.7});world.npcs.push({x,z,y:gh(x,z)+2.5*(o.s||1),name});world.acts.push({x,z,r:3,label,fn,name});return H}
 function stall(mx,mz,roofc,cols){const my=gh(mx,mz),wd=SM(0xffffff,.85,0,{map:TEX.wood});scene.add(part(GEO.box,wd,3,1,1.2,mx,my+.5,mz-.8),part(GEO.box,SM(roofc,.9,0,{side:T.DoubleSide}),3.4,.1,1.8,mx,my+2.7,mz-.8),part(GEO.cyl,SM(0x4a3222,.8,0),.06,2.7,.06,mx-1.6,my+1.35,mz+.05),part(GEO.cyl,SM(0x4a3222,.8,0),.06,2.7,.06,mx+1.6,my+1.35,mz+.05));
  cols.forEach((c,k)=>scene.add(part(GEO.sph,SM(c,.35,0),.14,.17,.14,mx-1+k*(2/Math.max(1,cols.length-1||1)),my+1.15,mz-.6)));addColR({x:mx,z:mz-.8,hx:1.6,hz:.7})}
@@ -398,7 +399,7 @@ function buildTowns(){world.fireL=new T.PointLight(0xff9a40,1.6,22,1.6);world.fi
   world.acts.push({x:bx,z:bz,r:2.6,label:'依頼を見る',fn:board,name:'討伐依頼の掲示板'});
   const lx=cx-6,lz=cz+4;
   if(i===0){npc(LOOK.elder,lx,lz,Math.PI*.8,'長老ポラリス',talkElder);world.NP.elder=[lx,lz];
-   const mx=cx+5,mz=cz-6;stall(mx,mz,0xd86a8a,[0xd84a3a,0x5ad86a,0xffd23d,0x8a5ad8]);npc(LOOK.mio,mx,mz-1.9,0,'よろず屋ミオ',talkShop).userData.keep=1;world.acts[world.acts.length-1].x=mx;world.acts[world.acts.length-1].z=mz+.6;
+   const mx=cx+5,mz=cz-6;stall(mx,mz,0xd86a8a,[0xd84a3a,0x5ad86a,0xffd23d,0x8a5ad8]);{const Hm=npc(LOOK.mio,mx,mz-1.9,0,'よろず屋ミオ',talkShop);Hm.userData.keep=1;scene.remove(Hm);world.humans.splice(world.humans.indexOf(Hm),1);mioSprite(mx,mz-1.9)}world.acts[world.acts.length-1].x=mx;world.acts[world.acts.length-1].z=mz+.6;
    const sx=cx-5,sz=cz-8;stall(sx,sz,0x6a4a3a,[0xb0b8c4,0x8a7a6a,0xdfe6ee,0x9a8a7a]);npc(LOOK.smith,sx,sz-1.9,0,'鍛冶屋ガンテツ',talkSmith);world.acts[world.acts.length-1].z=sz+.6;world.NP.smith=[sx,sz+.6];
    const an=part(GEO.box,SM(0x2a2a30,.4,.9),.6,.5,.9,sx+2.6,gh(sx+2.6,sz-1)+.3,sz-1);scene.add(an)}
   else{npc(LOOK['L'+i],lx,lz,Math.PI*.8,TNAME[i],()=>talkLeader(i));world.NP['L'+i]=[lx,lz];
