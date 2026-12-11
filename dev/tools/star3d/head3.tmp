@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ぜんぶ集める ─ 宇宙のほしくず回収員</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;pointer-events:none;text-shadow:0 1px 4px #000,0 0 8px #000a}
+#top{left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);display:flex;justify-content:space-between;align-items:flex-start;font-size:.8rem}
+#top b{font-size:1.3rem;display:block;line-height:1.1}
+#bag{margin-top:6px;width:150px;height:8px;border-radius:9px;background:#ffffff33;overflow:hidden}#bag i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fd8ff,#ffe27a)}
+#bag.full i{background:#ff6a6a}
+#prog{text-align:right}#prog small{display:block;opacity:.8;font-size:.66rem}
+#cross{left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fffc;box-shadow:0 0 6px #000}
+#msg{left:50%;top:22%;transform:translateX(-50%);font-size:.9rem;opacity:0;transition:opacity .3s;text-align:center;white-space:nowrap}#msg.s{opacity:1}
+.btn{position:fixed;border-radius:50%;border:2px solid #ffffff88;background:#ffffff22;color:#fff;font-size:.78rem;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.btn:active,.btn.on{background:#ffffff66}
+#act{right:22px;bottom:calc(env(safe-area-inset-bottom) + 34px);width:92px;height:92px;font-size:.9rem}
+#tool{right:128px;bottom:calc(env(safe-area-inset-bottom) + 24px);width:56px;height:56px}
+#shopb{right:22px;bottom:calc(env(safe-area-inset-bottom) + 142px);width:64px;height:64px;display:none;background:#ffd23d55;border-color:#ffd23d}
+#joy{position:fixed;left:0;bottom:0;width:48%;height:46%}
+#stick{position:fixed;width:110px;height:110px;margin:-55px;border-radius:50%;border:2px solid #ffffff55;background:#ffffff14;display:none;pointer-events:none}#stick i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#ffffff77}
+#radio{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 96px);display:none;gap:8px;align-items:center;padding:8px 10px;border-radius:14px;background:#0a1030ee;border:1px solid #8ea0d8aa;font-size:.76rem;line-height:1.6}
+#radio.on{display:flex}#radio img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#e9dcf5;flex:none}
+#shop{position:fixed;inset:0;background:#000c;display:none;align-items:flex-end;justify-content:center;z-index:30;touch-action:pan-y}
+#shop.on{display:flex}#shop .bx{width:min(520px,100%);max-height:78%;overflow-y:auto;background:#0a0e24;border-top:1px solid #8ea0d8aa;padding:14px 14px calc(env(safe-area-inset-bottom) + 14px);border-radius:18px 18px 0 0}
+#shop h3{margin:0 0 4px;font-size:.95rem}#shop .cr{font-size:.8rem;color:#ffe27a;margin-bottom:8px}
+.it{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:6px 0;border-radius:12px;background:#ffffff10;border:1px solid #ffffff22;font-size:.78rem}.it span{flex:1;line-height:1.4}.it small{display:block;opacity:.65;font-size:.66rem}
+.it button{padding:9px 10px;min-width:92px;border:0;border-radius:10px;background:linear-gradient(90deg,#ffd23d,#ff8ac2);color:#241200;font-weight:900;font-size:.74rem}.it button:disabled{background:#ffffff22;color:#fff8}
+#cl{width:100%;margin-top:8px;padding:12px;border-radius:12px;border:1px solid #fff5;background:#ffffff18;color:#fff;font-size:.85rem}
+#title{position:fixed;inset:0;z-index:40;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+#title h1{margin:0;font-size:1.5rem;letter-spacing:.12em;background:linear-gradient(90deg,#7fd8ff,#ff9ae6,#ffe27a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#title p{margin:0;font-size:.78rem;opacity:.75;line-height:1.8}#title button{padding:14px 34px;border-radius:99px;border:1px solid #8eefff;background:#ffffff14;color:#fff;font-size:1rem;letter-spacing:.2em}
+</style></head><body>
+<canvas id="gl"></canvas>
+<div class="hud" id="top"><div><span>✦ クレジット</span><b id="cr">0</b><div id="bag"><i></i></div><small id="bagt"></small></div></div>
+<div class="hud" id="cross"></div><div class="hud" id="msg"></div>
+<div id="joy"></div><div id="stick"><i></i></div>
+<button class="btn" id="act" type="button">拾う</button><button class="btn" id="tool" type="button">道具</button><button class="btn" id="shopb" type="button">🛒<br>ショップ</button>
+<div id="radio"><img id="rimg" alt=""><div id="rtx"></div></div>
+<div id="shop"><div class="bx"><h3>回収ポッド ─ ショップ</h3><div class="cr" id="shcr"></div><div id="shl"></div><button id="cl" type="button">とじる</button></div></div>
+<div id="title"><h1>ぜんぶ集める</h1><p>宇宙のほしくず回収員<br>足もとの石ころから、<br>宇宙に1秭（10²⁴）ある星ぜんぶを集めるまで。</p><button id="go" type="button">はじめる</button><p style="font-size:.66rem;opacity:.5">左:移動　右ドラッグ:視点　右下:拾う/吸う</p></div>
+<script>/*THREE*/</script>
