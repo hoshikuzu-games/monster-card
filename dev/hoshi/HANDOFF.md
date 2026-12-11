@@ -707,3 +707,8 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - male.js: #mioco(画面左下に固定のミオ、タップでおしゃべり+声)。stats.mioOff で「おるすばん」切替(ショップの miotog)
 - pt表示を ptF()(万/億/兆…無量大数、超えると 1.00e290)に変更。mart.js の割引対象から miocard を除外
 - 現状 1e290pt を稼ぐ手段はない(実質購入不可)。テスト: wtest/w20.py
+
+## 2026-12-11 ミオ両替所(パック→pt)
+- インクリメンタル「永劫」タブ下部に「🌟 ミオ両替所」。所持パックの1%をptに両替(パックは0に)、4時間に1回(実時間)、パック1e6以上で可。stats.mioX={t,n,tot}。定数 MX_RATE/MX_CD/MX_MIN(pre_fps.html)
+- 1e290pt(ミオ本体の価格)まで: 最大でも1回 1e288pt なので理論最短は約100回×4時間≒17日以上。調整は MX_RATE/MX_CD
+- クラス .imx(.iasc/.iinf と別。updRows の querySelector と衝突するため)。テスト wtest/w21.py

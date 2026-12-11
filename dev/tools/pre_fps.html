@@ -6357,6 +6357,7 @@ html.lite #inc::before,html.lite #inc .paura,html.lite #inc .pring{animation:non
 #inc .ibtn{min-width:86px;padding:9px 8px;border-radius:12px 4px 12px 4px;border:1px solid #fff6;background:linear-gradient(160deg,#ffe27a,#ff9a2e 60%,#ff6a3d);color:#2a1300;box-shadow:0 0 14px #ffb34766,inset 0 1px 0 #fff9;text-shadow:0 1px 0 #fff6}
 #inc .ibtn:disabled{background:linear-gradient(160deg,#ffffff18,#ffffff08);border-color:var(--gb);color:#ffffff90;box-shadow:none;text-shadow:none}
 #inc .ibtn:active:not(:disabled){transform:scale(.95)}
+#inc .imx{flex-shrink:0;padding:14px;border-radius:18px 6px 18px 6px;border:1px solid #fff4;background:linear-gradient(135deg,#1d3a6acc,#6a2a7acc);box-shadow:0 8px 24px #0008}#inc .imx h3{margin:0 0 6px;font-size:.92rem;letter-spacing:.06em}#inc .imx p{margin:0 0 10px;font-size:.7rem;line-height:1.6}
 #inc .iasc,#inc .iinf{flex-shrink:0;border-radius:18px 6px 18px 6px;padding:14px;border:1px solid #fff4;position:relative;overflow:hidden;box-shadow:0 8px 24px #0008,inset 0 0 30px #ffffff10}
 #inc .iasc h3,#inc .iinf h3{letter-spacing:.06em;font-size:.92rem}
 #inc .iasc{background:linear-gradient(135deg,#3a2a7acc,#7a2a6acc)}
@@ -6490,7 +6491,7 @@ function build(){lastSig=visSig();root.classList.toggle('rk',tab==='rk');root.qu
  if(tab==='ach'){achView(L);return}
  if(tab==='sh'){L.append(ascBox());if((S.stAll||0)>=100||S.nova>0)L.append(novaBox())}
  if(tab==='inf'){L.append(infBox());itView(L)}
- if(tab==='et'){L.append(etBox());etView(L)}
+ if(tab==='et'){L.append(etBox());L.append(mioXBox());etView(L)}
  const items=tab==='gen'?GEN.map((g,i)=>({key:'g'+i,card:cardOf(g),name:C[cardOf(g)]?.[0]||'?',rank:g.r,show:()=>S.g[i]>0||S.run>=g.c*.5||S.ia>=g.c*.5,next:()=>i>0&&S.g[i-1]===0&&S.run<g.c*.5,kind:'gen',i}))
  :tab==='up'?UPL.map(u=>({key:'u'+u.id,card:pick(u.r,u.k),name:C[pick(u.r,u.k)]?.[0],rank:u.r,show:()=>S.up[u.id]||S.run>=u.c*.5||S.ia>=u.c*.5,kind:'up',u}))
  :tab==='au'?AUL.map(a=>({key:'a'+a.id,card:pick(a.r,a.k),name:C[pick(a.r,a.k)]?.[0],rank:a.r,show:()=>S.au[a.id]||S.run>=a.un||S.ia>=a.un,kind:'au',a}))
@@ -6765,6 +6766,15 @@ const ET={icon:'🌀',title:'永劫ツリー',cls:'itree etree',n:ETN,br:ETB,col
 ET.sum=b=>{const E=etEff(),n=etN(b);if(b===4){const k=ETMEM.filter((_,j)=>etOwn(4,j));return `いま残せる∞ツリーの枝：${k.length?k.join('・'):'まだなし'}（🌀P ×${E.ep.toFixed(2)}）`}
  if(b===5){const k=ETAUT.filter((_,j)=>etOwn(5,j));return `いま動いている自動：${k.length?k.join('・'):'まだなし'}`}
  return 'この枝の合計（いま）：'+[`全体の生産 ×${fmt(Math.pow(20,n))}`,`∞P ×${fmt(Math.pow(3,n))}`,`🌀P ×${fmt(Math.pow(1.5,n))}`,`始まりのインフィニティ ${10*n}回`][b]};
+// ── ミオ両替所: パックをptに両替(ミオ本体の代金 1e290pt 用)。1回は所持パックの1%、4時間に1回だけ
+const MX_RATE=.01,MX_CD=4*3600e3,MX_MIN=1e6;
+function mioXBox(){const b=el('div','imx');b.innerHTML=`<h3>🌟 ミオ両替所（パック → pt）</h3><p></p><button type="button" class="igo">両替する</button>`;
+ const p=b.querySelector('p'),go=b.querySelector('.igo'),mx=()=>stats.mioX||(stats.mioX={t:0,n:0,tot:0});
+ const upd=()=>{if(!b.isConnected){clearInterval(iv);return}const x=mx(),w=x.t+MX_CD-Date.now(),g=Math.floor(S.pk*MX_RATE);
+  p.innerHTML=`いまのパックの <b>1%</b> を、ショップで使える <b>pt</b> に両替します（パックは0になります）。<br>両替できるのは <b>4時間に1回</b>。<br>今回の両替：<b>${typeof ptF==='function'?ptF(g):fmt(g)}pt</b>／これまで ${x.n}回・合計 ${typeof ptF==='function'?ptF(x.tot):fmt(x.tot)}pt`+(w>0?`<br>次まで あと ${Math.floor(w/3600e3)}時間${Math.floor(w%3600e3/60e3)}分`:'');
+  go.disabled=w>0||S.pk<MX_MIN;go.textContent=w>0?'クールダウン中':S.pk<MX_MIN?`パックが ${fmt(MX_MIN)} 以上必要`:`両替する（+${typeof ptF==='function'?ptF(g):fmt(g)}pt）`};
+ go.onclick=()=>{const x=mx();if(x.t+MX_CD>Date.now()||S.pk<MX_MIN)return;const g=Math.floor(S.pk*MX_RATE);stats.pt+=g;x.tot+=g;x.n++;x.t=Date.now();S.pk=0;saveStats();save();se('super',1);paintTop();upd();try{showModes()}catch{}};
+ const iv=setInterval(upd,1000);upd();return b}
 function etBox(){const b=el('div','iinf iet');b.innerHTML=`<h3>🌀 エターニティ（4段階めの昇天）</h3><p></p><button type="button" class="igo">エターニティ</button>`;b.querySelector('.igo').onclick=eternity;updEt(b);return b}
 function updEt(b){const g=etGain(),p=b.querySelector('p'),h=`<br>手持ちの🌀P <b>${fmt(S.ep||0)}</b>／エターニティ ${S.et||0}回（生産 ×${fmt(1+10*(S.et||0))}）`;
  p.innerHTML=g?`∞Pがたまりました！（この周で ${fmt(S.ie||0)}）<br>エターニティすると <b>🌀P ${fmt(g)}</b> もらえる。<br><b>🌀P と 永劫ツリー</b>以外は、∞P・∞ツリー・インフィニティ回数まで、すべて最初から（永劫ツリーの「記憶」で、∞ツリーの枝を残せます）。${h}`:`インフィニティでこの周に手に入れた∞Pが <b>${fmt(ET_MIN)}</b> に届くと、エターニティできます（いま ${fmt(S.ie||0)}）。<br>🌀Pは永劫ツリーに使えます。1回ごとに全体の生産 +1000%。${h}`;
