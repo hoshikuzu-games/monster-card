@@ -1,0 +1,4 @@
+(function(){const H=__H__;let o=null;
+function open(){if(o)return;o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:99990;background:#000';const f=document.createElement('iframe');f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';f.setAttribute('allow','autoplay');f.srcdoc=H;const x=document.createElement('button');x.textContent='✕ もどる';x.style.cssText='position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:2;padding:9px 18px;border-radius:99px;border:1px solid #fff6;background:#000a;color:#fff;font-size:.8rem';x.onclick=close;o.append(f,x);document.body.append(o)}
+function close(){if(!o)return;try{o.firstChild.contentWindow.G.save()}catch(e){}o.remove();o=null}
+window.STAR3D={open,close}})();

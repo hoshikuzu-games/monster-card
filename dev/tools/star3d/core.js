@@ -15,12 +15,12 @@ const AUC=[0,0,300,5e3,6e5,4e8,5e12,2e17].map((x,k)=>x*F[Math.min(k,6)]);
 const PRC0=300*F[2],PW_G=1.85,AU_G=1.5,PR_G=2.6,PW_M=1.38,PR_M=1.25,AU_R=.18,LVC=12,AUCAP=15,PRCAP=14;
 // 道具ごとの形: 射程, 円すいcos, 必要ターゲット数
 const TS=[{r:16,c:.93,n:1},{r:30,c:.82,n:6},{r:64,c:.96,n:6},{r:42,c:-2,n:10},{r:110,c:.6,n:14},{r:150,c:.35,n:18},{r:210,c:-2,n:24}];
-let S={v:3,stars:0,cr:0,bag:0,sel:0,own:1,lv:[0,0,0,0,0,0,0],au:[0,0,0,0,0,0,0],pr:0,bg:0,sp:0,ms:0,t:0,off:0,tut:0};
+let S={v:3,stars:0,cr:0,bag:0,sel:0,own:1,lv:[0,0,0,0,0,0,0],au:[0,0,0,0,0,0,0],pr:0,bg:0,sp:0,ms:0,t:0,off:0,tut:0,disc:[],q:{n:0,p:0}};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.v===3)S=Object.assign(S,o)}catch{}
-const mult=k=>Math.pow(PW_M,S.lv[k]),rate=k=>B[k]*mult(k),price=()=>Math.pow(PR_M,S.pr);
-const autoRate=()=>{let r=0;for(let k=1;k<7;k++)r+=S.au[k]*B[k]*AU_R*mult(k);return r};
+const gb=()=>1+.05*S.disc.length,mult=k=>Math.pow(PW_M,S.lv[k]),rate=k=>B[k]*mult(k)*gb(),price=()=>Math.pow(PR_M,S.pr);
+const autoRate=()=>{let r=0;for(let k=1;k<7;k++)r+=S.au[k]*B[k]*AU_R*mult(k)*gb();return r};
 const bagCap=()=>Math.max(40,rate(S.sel)*(25+12*S.bg));
-const maxSpd=()=>14+4*S.sp;
+const maxSpd=()=>14+10*S.sp;
 // ───── three ─────
 const cv=$('gl');
 const R=new T.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});
@@ -108,19 +108,19 @@ let selTool=()=>S.sel;
 function top(){ $('cr').textContent=fmtJ(S.cr);const cap=bagCap();$('bag').firstElementChild.style.width=Math.min(100,S.bag/cap*100)+'%';$('bag').classList.toggle('full',S.bag>=cap*.98);$('bagt').textContent='貨物 '+fmtJ(S.bag)+' / '+fmtJ(cap);
  $('tn').textContent=TN[S.sel]+'  Lv'+(S.lv[S.sel]+1);$('rate').textContent='1秒あたり '+fmtJ(rate(S.sel))+(autoRate()?' ＋自動 '+fmtJ(autoRate()):'');
  $('stt').textContent=fmtJ(S.stars)+' 個';const lg=S.stars<1?0:Math.log10(S.stars)/21;$('pb').firstElementChild.style.width=(lg*100).toFixed(1)+'%';
- const p=S.stars/GOAL*100;$('pct').textContent=p<=0?'宇宙の 0%':p<1e-4?'宇宙の 1京分の1以下':p<.001?'宇宙の '+p.toExponential(1).replace('e-','×10⁻')+'%':'宇宙の '+p.toFixed(p<10?3:1)+'%';$('tool').innerHTML=TN[S.sel].replace(/(.{4})/,'$1<br>')}
+ const p=S.stars/GOAL*100;$('pct').textContent=p<=0?'宇宙の 0%':p<1e-4?'宇宙の 1京分の1以下':p<.001?'宇宙の '+p.toExponential(1).replace('e-','×10⁻')+'%':'宇宙の '+p.toFixed(p<10?3:1)+'%';$('quest').innerHTML='📋 任務: '+Q.t+' <b>'+fmtJ(S.q.p)+'/'+fmtJ(Q.need)+'</b>';cmpUpd();$('tool').innerHTML=TN[S.sel].replace(/(.{4})/,'$1<br>')}
 $('pb').insertAdjacentHTML('beforeend',Array.from({length:20},(_,i)=>`<u style="left:${(i+1)/21*100}%"></u>`).join(''));
 // ───── ショップ ─────
 function shop(){const L=[],add=(t,d,c,fn,dis)=>L.push({t,d,c,fn,dis});
  if(S.own<7)add('道具: '+TN[S.own],TD[S.own]+(S.own>1?'（操作が変わります）':''),TOOLC[S.own],()=>{S.own++;S.sel=S.own-1;chime();radio(TL[S.own-1]);msg(TN[S.sel]+' を手に入れた')});
  for(let k=1;k<S.own;k++){add(`${TN[k]} 強化 Lv${S.lv[k]}/${LVC}`,`集める量 ×${PW_M}（現在 毎秒 ${fmtJ(rate(k))}）`,PWB[k]*Math.pow(PW_G,S.lv[k]),()=>S.lv[k]++,S.lv[k]>=LVC);
-  add(`自動回収機: ${TN[k]} ×${S.au[k]}/${AUCAP}`,`手を離しても毎秒 ${fmtJ(B[k]*AU_R*mult(k))} 個ずつ集める`,AUC[k+1]*Math.pow(AU_G,S.au[k]),()=>S.au[k]++,S.au[k]>=AUCAP)}
+  add(`自動回収機: ${TN[k]} ×${S.au[k]}/${AUCAP}`,`手を離しても毎秒 ${fmtJ(B[k]*AU_R*mult(k)*gb())} 個ずつ集める`,AUC[k+1]*Math.pow(AU_G,S.au[k]),()=>S.au[k]++,S.au[k]>=AUCAP)}
  add(`買取価格 Lv${S.pr}/${PRCAP}`,`星1つの値段 ×${PR_M}（いま ${price().toFixed(2)}）`,PRC0*Math.pow(PR_G,S.pr),()=>S.pr++,S.pr>=PRCAP);
  add(`貨物室 Lv${S.bg}/8`,'ためておける量が増える',200*F[2]*Math.pow(2.2,S.bg),()=>S.bg++,S.bg>=8);
  add(`推進器 Lv${S.sp}/5`,'飛ぶのが速くなる',400*Math.pow(3,S.sp),()=>S.sp++,S.sp>=5);
  const el=$('shl');el.innerHTML='';$('shcr').textContent='クレジット '+fmtJ(S.cr);
  L.forEach(i=>{const d=document.createElement('div');d.className='it';d.innerHTML=`<span>${i.t}<small>${i.d}</small></span>`;const b=document.createElement('button');b.type='button';b.textContent=i.dis?'MAX':fmtJ(i.c);b.disabled=i.dis||S.cr<i.c;b.onclick=()=>{if(S.cr<i.c)return;S.cr-=i.c;i.fn();tone(880,.15,.1,'triangle');save();shop();top()};d.append(b);el.append(d)})}
-function dock(){if(S.bag>0){const g=S.bag*price();S.cr+=g;emitDock(g);S.bag=0}}
+function dock(){if(S.bag>0){qev('dock');const g=S.bag*price();S.cr+=g;emitDock(g);S.bag=0}}
 function emitDock(g){tone(660,.2,.08,'triangle');$('gain').textContent='納品 +'+fmtJ(g);$('gain').classList.remove('p');void $('gain').offsetWidth;$('gain').classList.add('p')}
 const shopOpen=()=>$('shop').classList.contains('on');
 $('shopb').onclick=()=>{au();dock();shop();$('shop').classList.add('on')};$('cl').onclick=()=>$('shop').classList.remove('on');
@@ -140,7 +140,7 @@ const vel3=new T.Vector3();
 // ───── 回収の核 ─────
 let accY=0,popT=0,gateS=1,charge=0,wellP=new T.Vector3(),flowN=0;
 const SHIP=new T.Vector3();
-function gain(y,manual){if(y<=0)return;const cap=bagCap();if(manual){if(S.bag>=cap){once('full',()=>radio(['貨物がいっぱいです。母艦に近づくか、🛒を押すと納品できます。','n']));return 0}y=Math.min(y,cap-S.bag);S.bag+=y}else S.cr+=y*price();S.stars+=y;return y}
+function gain(y,manual){if(y<=0)return;const cap=bagCap();if(manual){if(S.bag>=cap){once('full',()=>radio(['貨物がいっぱいです。母艦に近づくか、🛒を押すと納品できます。','n']));return 0}y=Math.min(y,cap-S.bag);S.bag+=y}else S.cr+=y*price();S.stars+=y;qev('stars',y);return y}
 function absorb(i){const x=pos[i*3],y=pos[i*3+1],z=pos[i*3+2],c=[col[i*3],col[i*3+1],col[i*3+2]];if(flowN<14){emit(x,y,z,c,2,3);flowN++}spawn(i,true);if(rnd()<.4&&performance.now()-lastBeep>70){lastBeep=performance.now();tone(900+rnd()*900,.07,.035,'sine')}}
 function collect(dt,time){
  const k=S.sel,ts=TS[k];let inCone=0;cam.updateMatrixWorld();cam.getWorldDirection(v4);const fx=v4.x,fy=v4.y,fz=v4.z;const cx=cam.position.x,cy=cam.position.y,cz=cam.position.z;
@@ -160,7 +160,7 @@ function collect(dt,time){
    col[i*3]=Math.min(2,col[i*3]+dt*2);col[i*3+1]=Math.min(2,col[i*3+1]+dt*2);col[i*3+2]=Math.min(2,col[i*3+2]+dt*2);if(k>0)inCone++}}
  flowN=0;
  // 収量(実数)
- if(active){const need=ts.n;let g=Math.min(1,inCone/need);let sp=1;if(k===1){sp=Math.min(1,vel3.length()/(maxSpd()*.45));g*=sp;if(sp<.3&&hold)once('sweep',()=>msg('網は、前へ飛びながら使います'))}
+ if(active){const need=ts.n;let g=Math.min(1,inCone/need)*hotMul;let sp=1;if(k===1){sp=Math.min(1,vel3.length()/(maxSpd()*.45));g*=sp;if(sp<.3&&hold)once('sweep',()=>msg('網は、前へ飛びながら使います'))}
   if(k===6){charge=Math.min(1,charge+dt*.5);g*=.35+.65*charge}else charge=0;
   gateS=g;const y=gain(rate(k)*dt*g,true);if(y){accY+=y;popT+=dt;if(popT>.55){popT=0;showGain(accY);accY=0}}}else{gateS=0;if(k===6)charge=0}
  // 見た目
@@ -173,6 +173,36 @@ function collect(dt,time){
  if(hum){const t=ac.currentTime;humG.gain.setTargetAtTime(on?.05+k*.01:0,t,.1);hum.frequency.setTargetAtTime(48+k*16+gateS*30,t,.15);humF.frequency.setTargetAtTime(240+k*160+gateS*400,t,.2)}
  return active}
 function showGain(g){const e=$('gain');e.textContent='+'+fmtJ(g);e.classList.remove('p');void e.offsetWidth;e.classList.add('p')}
+
+// ───── 発見・イベント・任務 ─────
+function lmTex(h){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');let gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(.12,`hsla(${h},90%,75%,.95)`);gr.addColorStop(.4,`hsla(${h},90%,55%,.35)`);gr.addColorStop(1,'transparent');g.fillStyle=gr;g.fillRect(0,0,128,128);g.strokeStyle=`hsla(${h},90%,80%,.5)`;g.lineWidth=2;g.beginPath();g.ellipse(64,64,58,20,.5,0,6.283);g.stroke();g.beginPath();g.ellipse(64,64,58,20,-.5,0,6.283);g.stroke();return new T.CanvasTexture(c)}
+const LMN=['琴座のゆりかご','赤い巨星の亡霊','かに星雲のかけら','連星のゆりかご','パルサーの灯台','星の墓場','暗黒星雲','渦巻きの中心','古い球状星団','彗星の巣','ブラックホールの縁','最果ての光'];
+const LMH=[200,10,330,50,260,150,280,30,220,170,0,45];
+const lms=LMN.map((n,i)=>{const a=i*2.399,e=Math.sin(i*1.7)*.6,d=240+i*95;const s=new T.Sprite(new T.SpriteMaterial({map:lmTex(LMH[i]),blending:T.AdditiveBlending,depthWrite:false,transparent:true}));s.position.set(Math.cos(a)*Math.cos(e)*d,Math.sin(e)*d,Math.sin(a)*Math.cos(e)*d);s.scale.setScalar(46);sc.add(s);return s});
+const novaS=new T.Sprite(new T.SpriteMaterial({map:lmTex(40),blending:T.AdditiveBlending,depthWrite:false,transparent:true}));novaS.visible=false;sc.add(novaS);
+const comS=new T.Sprite(new T.SpriteMaterial({map:lmTex(190),blending:T.AdditiveBlending,depthWrite:false,transparent:true}));comS.visible=false;sc.add(comS);
+let nova=null,novaT=35,com=null,comT=14,hotMul=1,hotShown=0;
+const QK=['stars','comet','nova','disc','dock'];
+function qdef(n){let k=QK[n%5];if(k==='disc'&&S.disc.length>=12)k='stars';const r=rate(S.sel),rw=r*price()*150+60;
+ if(k==='stars'){const need=Math.max(15,Math.floor(r*90));return{k,need,rw,t:'星を'+fmtJ(need)+'個集める'}}
+ if(k==='comet')return{k,need:2,rw,t:'彗星をつかまえる'};if(k==='nova')return{k,need:1,rw,t:'超新星を回収する'};if(k==='disc')return{k,need:1,rw,t:'未発見の天体を見つける'};return{k,need:3,rw,t:'母艦で納品する'}}
+let Q=qdef(S.q.n);
+function qev(k,a=1){if(Q.k!==k)return;S.q.p+=a;if(S.q.p>=Q.need){S.cr+=Q.rw;msg('任務達成！ +'+fmtJ(Q.rw)+' クレジット');chime([660,880]);S.q.n++;S.q.p=0;Q=qdef(S.q.n)}}
+function bonus(x,y,z,k,mul){const b=rate(S.sel)*mul;S.stars+=b;S.cr+=b*price();showGain(b);emit(x,y,z,[1,.9,.6],40,14);chime();qev('stars',b)}
+function events(dt,now){
+ hotMul=1;
+ lms.forEach((s,i)=>{const got=S.disc.includes(i),d=s.position.distanceTo(cam.position);s.material.opacity=got?.55:.75+.25*Math.sin(now*2+i);s.scale.setScalar((got?30:46)*(1+.06*Math.sin(now*3+i)));
+  if(!got&&d<48){S.disc.push(i);chime([392,523,659,784,1047]);radio([`「${LMN[i]}」を発見！ ここでは星がたくさん集まりますよ。`,'wow']);msg('天体を発見！ 回収量 +5%');qev('disc');emit(s.position.x,s.position.y,s.position.z,[1,.8,.5],60,20);save()}
+  if(got&&d<180)hotMul=2});
+ if(hotMul>1){if(!hotShown)msg('ホットゾーン！ 回収量 ×2');hotShown=1}else hotShown=0;
+ novaT-=dt;if(!nova&&novaT<=0&&started){const d=new T.Vector3(rnd()*2-1,(rnd()-.5)*.6,rnd()*2-1).normalize();nova={p:cam.position.clone().addScaledVector(d,80+rnd()*60),t:45};novaS.visible=true;msg('✨超新星が爆発！ 近づいて回収');once('nova1',()=>radio(['超新星です！ 消える前に近づいて、回収してください。','wow']));chime([880,1175])}
+ if(nova){nova.t-=dt;novaS.position.copy(nova.p);novaS.scale.setScalar(12+5*Math.sin(now*9));const d=nova.p.distanceTo(cam.position);if(d<8){bonus(nova.p.x,nova.p.y,nova.p.z,0,30);qev('nova');nova=null;novaS.visible=false;novaT=50+rnd()*50}else if(nova.t<=0){nova=null;novaS.visible=false;novaT=40;msg('超新星は消えてしまった…')}}
+ comT-=dt;if(!com&&comT<=0&&started){const d=new T.Vector3(rnd()*2-1,(rnd()-.5)*.6,rnd()*2-1).normalize(),pe=new T.Vector3(-d.z,0,d.x).normalize();com={p:cam.position.clone().addScaledVector(d,70+rnd()*40).addScaledVector(pe,-60),v:pe.multiplyScalar(30+rnd()*14),t:5};comS.visible=true;once('com1',()=>radio(['彗星です！ 画面の中心に重ねて、ボタンを押してつかまえて。','smile']))}
+ if(com){com.p.addScaledVector(com.v,dt);com.t-=dt;comS.position.copy(com.p);comS.scale.setScalar(7);emit(com.p.x,com.p.y,com.p.z,[.5,.85,1],2,1.2);v3.copy(com.p).sub(cam.position);const d=v3.length();cam.getWorldDirection(v4);if(hold&&v3.dot(v4)/d>.985&&d<170){bonus(com.p.x,com.p.y,com.p.z,0,12);qev('comet');com.t=0;comS.visible=false;com=null;comT=18+rnd()*20}else if(com.t<=0){com=null;comS.visible=false;comT=14+rnd()*14}}
+}
+function cmpUpd(){let tg=null,nm='';if(nova){tg=nova.p;nm='超新星'}else{let bd=1e9;lms.forEach((s,i)=>{if(S.disc.includes(i))return;const d=s.position.distanceTo(cam.position);if(d<bd){bd=d;tg=s.position;nm='未発見の天体'}})}
+ const e=$('cmp');if(!tg){e.textContent='天体 12/12 発見ずみ';return}
+ v3.copy(tg).sub(cam.position);const d=v3.length();v3.applyQuaternion(cam.quaternion.clone().invert());const ang=Math.atan2(v3.x,v3.y);e.innerHTML=`<span style="display:inline-block;transform:rotate(${ang}rad);font-size:.9rem">▲</span> ${nm} ${Math.round(d)}m<br>発見 ${S.disc.length}/12`}
 // ───── ループ ─────
 let last=0,sv=0,tt=0,shake=0,fov=72,gm=0;
 function save(){S.off=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
@@ -185,9 +215,9 @@ function frame(ts){requestAnimationFrame(frame);const now=ts/1000;let dt=Math.mi
    const a=new T.Vector3(ix,0,iy);if(a.length()>1)a.normalize();a.applyEuler(new T.Euler(pitch,yaw,0,'YXZ'));const m=maxSpd();vel3.lerp(a.multiplyScalar(m),Math.min(1,dt*2.2))}else vel3.multiplyScalar(.9);
   cam.position.addScaledVector(vel3,dt);
   cam.rotation.set(pitch+(rnd()-.5)*shake,yaw+(rnd()-.5)*shake,0);
-  if(tt>.4)collect(dt,now);else{}
+  events(dt,now);if(tt>.4)collect(dt,now);
   // 自動
-  const ar=autoRate();if(ar>0){const y=ar*dt;S.stars+=y;S.cr+=y*price()}
+  const ar=autoRate();if(ar>0){const y=ar*dt;S.stars+=y;S.cr+=y*price();qev('stars',y)}
   // 母艦で納品
   if(S.bag>0&&mom.position.distanceTo(cam.position)<60){dock()}
   // 見た目: FOV, 揺れ
@@ -213,6 +243,6 @@ $('go').onclick=()=>{$('title').style.display='none';started=true;au();tt=0;
  setTimeout(()=>radio(S.stars>0?['おかえりなさい、回収員さん。続きを集めましょう。','smile']:['……聞こえますか？ こちらミオ。宇宙にある星を、ぜんぶ集めるお仕事です。','n','まずは目の前の星を、右下のボタンでタップしてつまんでください。','smile']),700);top()};
 $('endc').onclick=()=>$('end').classList.remove('on');
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);
-window.G={S,cam,collect,gain,save,shop,top,TS,B,rate,price,autoRate,fmtJ,get hold(){return hold},set hold(v){hold=v},set tapQ(v){tapQ=v},set started(v){started=v},start(){$('go').click()},st,pos,NS,mom,tick:(dt)=>{}};
+window.G={S,cam,collect,gain,save,shop,top,TS,B,rate,price,autoRate,fmtJ,get hold(){return hold},set hold(v){hold=v},set tapQ(v){tapQ=v},set started(v){started=v},start(){$('go').click()},st,pos,NS,mom,ev(){novaT=0;comT=0},get nova(){return nova},get com(){return com},get Q(){return Q}};
 requestAnimationFrame(frame);
 })();

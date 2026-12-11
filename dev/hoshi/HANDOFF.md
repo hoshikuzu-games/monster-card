@@ -749,3 +749,7 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 - 経済は dev/hoshi 外の sim3.py(理想プレイ約9日)の係数 F=[1,1,3,30,200,600,1000] を移植。自動回収機・買取価格・貨物室・推進器あり。おるすばん50%(最大12h)。
 - 描画: カスタムシェーダの恒星6500点(瞬き・スパイク)、天の川スカイドーム、星雲スプライト、母艦、ビーム/井戸/衝撃波、火花、集めるほど宇宙が暗くなる。音はWebAudio(うなり+ブリップ+チャイム)。
 - ソースは dev/tools/star3d/{part_head.tmp,core.js} を結合して src.html を作り build.py でビルド。テスト wtest/w28.py。
+
+### 追記: star3d を本編の「バトルタブ」バナーへ統合 + やること追加(2026-12-11)
+- star3d/embed.js(mkembed.py が src.html+three を iframe srcdoc に埋め込む)を apply.py が注入。バナーは旧天球儀の位置に置換(STAR3D.open/close、✕もどる)。apply_before_star3d.py がバックアップ。three は別realmだと WebGL2判定が崩れるため iframe 内に同梱。
+- 追加要素: 天体12か所の発見(+5%/個・近くはホットゾーン×2・方位コンパス)、超新星(近づいて回収)、彗星(照準を重ねて回収)、任務(5種ローテ)、推進器強化。
