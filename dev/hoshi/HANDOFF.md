@@ -701,3 +701,8 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 
 ## 2026-12-10 昇天ボタンが押せない不具合の修正
 - 原因: UI v2 で .iasc/.iinf に overflow:hidden を付けた結果、flex列の中で高さ0近くまで縮み、ボタンが下の行に隠れて押せなかった。`flex-shrink:0` を追加(超新星・インフィニティ・エターニティも同じ)。wtest/w19.py で elementFromPoint がボタン自身になることを確認
+
+## 2026-12-11 ミオをptで購入(カンスト値)
+- ショップ最下部に「✨ ミオを迎える」(未所持時のみ)。価格 MIO_PRICE=1e290(ゲーム内のカンスト値 CAP と同じ)。購入で図鑑のミオ(GR)が own=1。mart.js の割引対象から k==='miocard' を除外
+- pt表示を ptF()(万/億/兆…無量大数、さらに上は 1.00e290 形式)に変更: ptline/lookpt/スロット/ウォレット/regpt
+- 現状 1e290pt を稼ぐ手段はない(実質購入不可)。テスト: wtest/w20.py

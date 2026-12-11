@@ -906,6 +906,9 @@ function draw(){{const k=secretPick();if(k>=0)return k}let x=Math.random()*100,r
 // ── 実績 ──
 const STAT_KEY='hoshi2stats';
 const sum=()=>Object.values(own).reduce((a,b)=>a+b,0);
+const PTU=['','万','億','兆','京','垓','秭','穣','溝','澗','正','載','極','恒河沙','阿僧祇','那由他','不可思議','無量大数'];
+const ptF=n=>{n=+n||0;if(!isFinite(n))return'∞';if(n<1e8)return Math.floor(n).toLocaleString('ja-JP');const e=Math.floor(Math.log10(n)),g=Math.floor(e/4);if(g>=PTU.length)return(n/Math.pow(10,e)).toFixed(2)+'e'+e;const v=n/Math.pow(10,g*4);return(v<100?v.toFixed(2):v.toFixed(1))+PTU[g]};
+const MIOI=()=>C.findIndex(c=>c[0]==='ミオ'&&c[2]==='GR'),MIO_PRICE=1e290;
 let stats={packs:Math.floor(sum()/5),promo:0,lucky:0,dry:0,maxDry:0,done:{},pt:0,paid:{},unlocked:{},mode:1,queue:[]},loaded=false;
 try{const v=JSON.parse(localStorage.getItem(STAT_KEY));if(v)stats={...stats,...v}}catch{}
 const saveStats=()=>{if(window.CLOUD_FREEZE)return;try{localStorage.setItem(STAT_KEY,JSON.stringify(stats))}catch{}};
@@ -919,7 +922,7 @@ const PT={N:3,R:8,SR:25,SSR:80,UR:250,XR:800,LR:1500,GR:3000,SECRET:3000},ACH_PT
 let lastGain=0;
 const open_=n=>n===1||stats.unlocked[n];
 const label=n=>n===1?'1枚':n+'連';
-function showModes(){$('ptline').textContent='所持 '+stats.pt+'pt';renderPacks();autoUI();
+function showModes(){$('ptline').textContent='所持 '+ptF(stats.pt)+'pt';renderPacks();autoUI();
  $('modes').replaceChildren(...Object.keys(COST).map(Number).map(n=>{const b=document.createElement('button');
   b.className='mode'+(stats.mode===n?' on':'')+(open_(n)?'':' lock');
   b.innerHTML=open_(n)?label(n):'🔒'+label(n)+'<small>'+COST[n]+'ptで解放</small>';b.onclick=()=>choose(n);return b}));showFx()}
@@ -2543,7 +2546,7 @@ function applyLook(){if(stats.look?.box==='capsule2')stats.look.box='capsule';
  capsule=lookNow('box')==='capsule';$('pack').dataset.box=lookNow('box');$('again').textContent=capsule?'もう1個':'もう1パック';
  document.body.dataset.bg=lookNow('bg');const sk=LOOKS.skin.items.find(i=>i[0]===lookNow('skin'));skinBody=sk[2];PACK_COLOR=sk[3];
  packShape=LOOKS.shape.items.findIndex(i=>i[0]===lookNow('shape'));$('pack').dataset.shape=lookNow('shape');applyExtra()}
-function showLooks(){$('lookpt').textContent='所持 '+stats.pt+'pt';$('looks').replaceChildren(...Object.entries(LOOKS).flatMap(([g,set])=>{
+function showLooks(){$('lookpt').textContent='所持 '+ptF(stats.pt)+'pt';$('looks').replaceChildren(...Object.entries(LOOKS).flatMap(([g,set])=>{
  const h=document.createElement('h3');h.textContent=set.label;const row=document.createElement('div');row.className='lookrow';
  row.append(...set.items.filter(([k])=>!(g==='shape'&&k==='star')||lookOpen(g,k)).map(([k,name,body,color,own_,need])=>{const cost=need?0:own_||set.cost,grad=Array.isArray(body)?`;background:linear-gradient(135deg,${body.join()})`:'';const b=document.createElement('button'),open=lookOpen(g,k);b.className='mode look'+(lookNow(g)===k?' on':'')+(open?'':' lock');b.dataset.look=g+':'+k;
   const icon=g==='float'?(FLOATS.find(x=>x[0]===k)[2]||`<b style="color:${FLOATS.find(x=>x[0]===k)[3]}">●</b>`):g==='tap'?(TAPS.find(x=>x[0]===k)[2]||'◎'):g==='title'?'Aa':'';
@@ -2677,7 +2680,7 @@ function slotOpen(){document.getElementById('detail')?.remove();if(!slotLine)slo
  const draw=k=>drums[k].style.transform=`translateZ(calc(-1 * var(--rad))) rotateX(${reel[k].a}deg)`;
  const paint=()=>{drums.forEach((d,k)=>[...d.children].forEach(f=>f.innerHTML=slotFace(f.dataset.r)));
   q('.spay tbody').innerHTML=SLOT_PAY.map(([r,m,two])=>{const t=`<i class="th" style="--k:${R[r][0]}">${slotArt(slotLine[r])}</i>`;return`<tr><td>${t}${t}${two?'<i class="th any">？</i>':t}</td><td><b style="color:${R[r][0]}">${r}</b></td><td>×${m}</td><td>${SLOT_STRIP[0].filter(v=>v===r).length}個</td></tr>`}).join('')};
- const ui=()=>{q('.spt').textContent='所持 '+stats.pt+'pt';o.querySelectorAll('[data-bet]').forEach(b=>{b.classList.toggle('on',+b.dataset.bet===bet);b.disabled=!!spin});q('.swap3').disabled=!!spin;
+ const ui=()=>{q('.spt').textContent='所持 '+ptF(stats.pt)+'pt';o.querySelectorAll('[data-bet]').forEach(b=>{b.classList.toggle('on',+b.dataset.bet===bet);b.disabled=!!spin});q('.swap3').disabled=!!spin;
   const l=q('.lever');l.textContent=spin?(spin.n<3?'ストップ（'+(spin.n+1)+'/3）':'…'):'レバーを引く（'+bet+'pt）';l.disabled=spin?spin.n>=3:stats.pt<bet;l.classList.toggle('stop',!!spin)};
  const after=()=>{showModes();achievements()};
  const coins=n=>{if(isLite())return;for(let k=0;k<n;k++){const c=document.createElement('i');c.className='coin';c.style.left=Math.random()*100+'vw';document.documentElement.append(c);const dx=(Math.random()-.5)*160,t=900+Math.random()*900;
@@ -3745,7 +3748,7 @@ function autoTick(){if(!stats.autoBuy||!stats.autoOn||autoBusy||window.CLOUD_FRE
  const step=()=>{const m=Math.min(n,20000);try{autoPull(m,sum)}catch(e){console.error(e);n=m}n-=m;if(n>0)return setTimeout(step,0);
   autoBusy=false;saveOwn();saveStats();if(big||++autoK%10===0)try{achievements()}catch{}
   const l=sum.last;autoMsg=l>=0?`🤖 ${C[l][0]}（${C[l][2]}）${sum.lastK?(sum.lastK===2?'🌈キラキラ':'✨キラ'):''} +${sum.pt}pt`:'';
-  try{$('ptline').textContent='所持 '+stats.pt+'pt'}catch{}autoUI();if(big)autoPop(total,sum)};step()}
+  try{$('ptline').textContent='所持 '+ptF(stats.pt)+'pt'}catch{}autoUI();if(big)autoPop(total,sum)};step()}
 function autoPop(n,sum){const b=sum.best,o=document.createElement('div');o.className='autopop';
  o.innerHTML=`<h3>🤖 自動ガチャ</h3><p>離れていた間に <b>${n.toLocaleString('ja-JP')}枚</b> 引きました</p><p>+${sum.pt.toLocaleString('ja-JP')}pt　キラ ${sum.kira.toLocaleString('ja-JP')}枚</p>${b>=0?`<p>いちばん良かったカード：<b>${C[b][0]}</b>（${C[b][2]}）</p>`:''}<button type="button">OK</button>`;
  o.querySelector('button').onclick=()=>o.remove();document.body.append(o)}
@@ -4523,7 +4526,7 @@ function shopDraw(){const box=$('shelves');if(!box)return;const bag=stats.bag||{
  const aws=C.map((c,i)=>i).filter(canAw),sells=sellable(),gain=sells.reduce((a,i)=>a+spareOf(i)*SELL[C[i][2]],0);
  const list=kiraList();if(!list.includes(clerk.card))clerk.card=list[0];const ci=clerk.card,r=ci===undefined?'':C[ci][2],p1=KIRAMAKE[r],p2=p1*3;
  const lv_=favLv(),next=FAV[lv_+1],fav=stats.fav||0;
- box.innerHTML=`<div class="wallet"><span>所持ポイント</span><b>${stats.pt.toLocaleString('ja-JP')}<small>pt</small></b></div>
+ box.innerHTML=`<div class="wallet"><span>所持ポイント</span><b>${ptF(stats.pt)}<small>pt</small></b></div>
  ${sec('確定パック',TICKETS.map(([r,name,price])=>item('t'+r,'🎫',name,'次のパックの1枚が'+r+'以上',price)).join(''))}
  ${sec('お守り・券',item('charm','🧿','合成お守り',`次の合成の成功率+${CHARM}%（所持 ${stats.charm||0}）`,CHARM_COST)+item('charmb','🔮','大合成お守り',`次の合成の成功率+${CHARMB}%・こちらを先に使う（所持 ${stats.charmB||0}）`,CHARMB_COST)+item('charma','🎐','覚醒お守り',`次の覚醒か神化の成功率+${AWCHARM}%（所持 ${stats.charmA||0}）`,AWCHARM_COST)+item('kup','🌈','キラ確率アップ券',`次の開封1回、キラとキラキラが出る確率1.4倍（所持 ${stats.kiraUp||0}）`,KIRAUP_COST))}
  ${sec('レジ横くじ（1回 '+KUJI_COST+'pt）',`<div class="kuji">${KUJI.map(([g,p,n])=>`<div><b>${g}賞</b><span>${n}</span><em>${p}%</em></div>`).join('')}</div>`+item('kuji','🎟️','くじを引く','はずれなし',KUJI_COST))}
@@ -4531,15 +4534,17 @@ function shopDraw(){const box=$('shelves');if(!box)return;const bag=stats.bag||{
  ${sec('店員さんに差し入れ',`<div class="fav"><b>仲良し度：${FAV[lv_][1]}</b><i><i style="width:${next?(fav-FAV[lv_][0])/(next[0]-FAV[lv_][0])*100:100}%"></i></i><small>${next?`次の「${next[1]}」まで あと${next[0]-fav}　お礼：${next[2]}`:'いちばんの仲良しです！'}</small></div>`+GIFTS.map(([k,n,ic,price,up])=>item('g'+k,ic,n,`仲良し度 +${up}`,price)).join(''))}
  ${sec('バトル道具（使うとなくなる）',(stats.bagBack?`<p class="snote">持ち込み道具は消費式になりました。以前の購入分 ${stats.bagBack}pt はお返ししました。</p>`:'')+POUCH.map(([k,name,price,cap])=>{const n=bag[k]||0;return item('b'+k,{potion:'🧪',power:'🔴',revive:'💫'}[k],name+' ×1',`手持ち ${n}個・1戦で+${cap}個まで持ち込み`,price,n>=BAG_MAX?'最大':'')}).join(''))}
  ${sec('カードの整理',item('allaw','◆','一括覚醒',`覚醒できる ${aws.length}種類（確率で失敗・カードは消費）`,0,aws.length?'':'なし').replace('>0pt<','>覚醒<')+item('allsell','♻️','余りをまとめて交換',`神化✦${GODMAX}（と力0）のカードの余り`,0,gain?'':'なし').replace('>0pt<',`>+${gain}pt<`))}
+ ${MIOI()>=0&&!own[MIOI()]?sec('✨ ミオを迎える',`<div class="sitem"><i>🌟</i><span><b>ミオ（GR・光属性）</b><small>ほしくずマートの看板店員。カードとして図鑑に迎えられます</small></span><button type="button" class="sbuy${stats.pt<MIO_PRICE?' poor':''}" data-k="miocard" data-price="${MIO_PRICE}">${ptF(MIO_PRICE)}pt</button></div>`):''}
  <p class="snote">図鑑でカードを開くと、持っているカードをptで1枚追加したり、完凸した余りを1枚ずつ交換できます。</p>`;
- const rp=$('regpt');if(rp)rp.textContent=stats.pt+'pt';scrollTo(0,y)}
+ const rp=$('regpt');if(rp)rp.textContent=ptF(stats.pt)+'pt';scrollTo(0,y)}
 const sellable=()=>C.map((c,i)=>i).filter(i=>canSell(i)&&(i!==RUKI||stats.ruki)&&(!C[i][3]||(aw[i]||0)>=AWMAX&&godOf(i)>=GODMAX));
 function shopClick(ev){const b=ev.target.closest('.sbuy');if(!b||b.disabled)return;const k=b.dataset.k,price=+b.dataset.price;
  if(stats.pt<price){se('bsel',1.4);return say(pick(SAY.poor))}
  twice(b,'もう一度',()=>{if(stats.pt<price)return;let note=pick(SAY.buy);
   const pay=()=>{stats.pt-=price;count('spent',price)};
   if(k[0]==='t'){const t=TICKETS.find(x=>'t'+x[0]===k);if(state==='done')build();if(buyTicket(t[0],t[2])){setTab('gacha');return}return say('開封の途中では使えないみたいです。')}
-  if(k==='charm'){pay();stats.charm=(stats.charm||0)+1}
+  if(k==='miocard'){const mi=MIOI();if(mi<0||own[mi])return;pay();own[mi]=1;count('buy',1);upDone();note='ミオです。……わたしを、迎えてくれるんですね。ありがとうございます。';shopDraw()}
+  else if(k==='charm'){pay();stats.charm=(stats.charm||0)+1}
   else if(k==='charmb'){pay();stats.charmB=(stats.charmB||0)+1}
   else if(k==='charma'){pay();stats.charmA=(stats.charmA||0)+1}
   else if(k==='kup'){pay();stats.kiraUp=(stats.kiraUp||0)+1;note='次の開封が楽しみですね！'}
@@ -4950,7 +4955,7 @@ const _draw=shopDraw;shopDraw=function(){_draw();const box=$('shelves');if(!box)
  const m=M(),ri=rankOf();if((m.rk||0)<ri){let t='';for(let i=(m.rk||0)+1;i<=ri;i++){RANKS[i][4]?.();t=`会員ランクが「${RANKS[i][0]}」に上がりました！ 特典：${RWD[i]}`}m.rk=ri;saveStats();upDone();setTimeout(()=>note(t,'s,1,k'),300)}
  if(m.stampWin){m.stampWin=0;saveStats();setTimeout(()=>note('スタンプがたまりました！ プレゼントをどうぞ。（大合成お守り・覚醒お守り・キラ券・1000ptのどれか）','s,1,k'),300)}
  // 割引
- const d=disc();if(d)box.querySelectorAll('.sbuy[data-price]').forEach(b=>{const k=b.dataset.k,p=+b.dataset.price;if(b.disabled||!p||/^t(SR|SSR|UR)$/.test(k)||b.dataset.disc)return;const n=Math.max(1,Math.ceil(p*(100-d)/100));b.dataset.price=n;b.dataset.disc=1;b.innerHTML=`<s style="opacity:.55;font-size:.7em">${p}</s> ${n}pt`;b.classList.toggle('poor',stats.pt<n)});
+ const d=disc();if(d)box.querySelectorAll('.sbuy[data-price]').forEach(b=>{const k=b.dataset.k,p=+b.dataset.price;if(b.disabled||!p||k==='miocard'||/^t(SR|SSR|UR)$/.test(k)||b.dataset.disc)return;const n=Math.max(1,Math.ceil(p*(100-d)/100));b.dataset.price=n;b.dataset.disc=1;b.innerHTML=`<s style="opacity:.55;font-size:.7em">${p}</s> ${n}pt`;b.classList.toggle('poor',stats.pt<n)});
  w?.insertAdjacentHTML('afterend',sections());
  // くじ10連
  const kb=box.querySelector('.sbuy[data-k=kuji]'),ks=kb?.closest('.sitem');if(ks){const p10=Math.ceil(KUJI_COST*10*(100-d)/100);ks.insertAdjacentHTML('afterend',`<div class="sitem"><i>🎟️</i><span><b>くじ10連</b><small>10回分のお値段で11回引ける！</small></span><button type="button" class="mbtn${stats.pt<p10?' poor':''}" data-m="k10" data-price="${p10}">${p10}pt</button></div>`)}

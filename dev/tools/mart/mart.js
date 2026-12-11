@@ -66,7 +66,7 @@ const _draw=shopDraw;shopDraw=function(){_draw();const box=$('shelves');if(!box)
  const m=M(),ri=rankOf();if((m.rk||0)<ri){let t='';for(let i=(m.rk||0)+1;i<=ri;i++){RANKS[i][4]?.();t=`会員ランクが「${RANKS[i][0]}」に上がりました！ 特典：${RWD[i]}`}m.rk=ri;saveStats();upDone();setTimeout(()=>note(t,'s,1,k'),300)}
  if(m.stampWin){m.stampWin=0;saveStats();setTimeout(()=>note('スタンプがたまりました！ プレゼントをどうぞ。（大合成お守り・覚醒お守り・キラ券・1000ptのどれか）','s,1,k'),300)}
  // 割引
- const d=disc();if(d)box.querySelectorAll('.sbuy[data-price]').forEach(b=>{const k=b.dataset.k,p=+b.dataset.price;if(b.disabled||!p||/^t(SR|SSR|UR)$/.test(k)||b.dataset.disc)return;const n=Math.max(1,Math.ceil(p*(100-d)/100));b.dataset.price=n;b.dataset.disc=1;b.innerHTML=`<s style="opacity:.55;font-size:.7em">${p}</s> ${n}pt`;b.classList.toggle('poor',stats.pt<n)});
+ const d=disc();if(d)box.querySelectorAll('.sbuy[data-price]').forEach(b=>{const k=b.dataset.k,p=+b.dataset.price;if(b.disabled||!p||k==='miocard'||/^t(SR|SSR|UR)$/.test(k)||b.dataset.disc)return;const n=Math.max(1,Math.ceil(p*(100-d)/100));b.dataset.price=n;b.dataset.disc=1;b.innerHTML=`<s style="opacity:.55;font-size:.7em">${p}</s> ${n}pt`;b.classList.toggle('poor',stats.pt<n)});
  w?.insertAdjacentHTML('afterend',sections());
  // くじ10連
  const kb=box.querySelector('.sbuy[data-k=kuji]'),ks=kb?.closest('.sitem');if(ks){const p10=Math.ceil(KUJI_COST*10*(100-d)/100);ks.insertAdjacentHTML('afterend',`<div class="sitem"><i>🎟️</i><span><b>くじ10連</b><small>10回分のお値段で11回引ける！</small></span><button type="button" class="mbtn${stats.pt<p10?' poor':''}" data-m="k10" data-price="${p10}">${p10}pt</button></div>`)}
