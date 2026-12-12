@@ -778,3 +778,6 @@ FPS大型アプデ1: サバイバル(g.mode=1, fps/surv_patch.py→fps_pre_world
 
 ### 追記: STELLAR HARVEST 横画面対応(2026-12-11)
 - part_head.tmp 末尾の @media(orientation:landscape)and(max-height:560px) でHUD/ボタン/パネルを再配置。パネルの「とじる」を sticky、背景タップでも閉じる。テスト wtest/w35.py(852x393)。
+
+### 修正: STELLAR HARVEST のパネルがスクロールできない(2026-12-12)
+- 原因: window の touchmove ハンドラが常に preventDefault していた。パネル表示中は return。.bx に touch-action:pan-y。テスト wtest/w36.py(CDPで実タッチドラッグ)。
